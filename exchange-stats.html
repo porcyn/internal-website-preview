@@ -351,7 +351,7 @@
           class="hidden md:hidden inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 border border-slate-300 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-2xs"
           aria-label="ย้อนกลับไปดูรายชื่อหน่วยงาน">
           <i data-lucide="arrow-left" class="w-4 h-4 text-slate-700 shrink-0"></i>
-          <span>ดูรายชื่อหน่วยงาน</span>
+          <span>ย้อนกลับดูรายชื่อหน่วยงาน</span>
         </button>
 
         <div id="header-brand-badge" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -406,7 +406,7 @@
               id="org-search-input"
               oninput="handleOrgSearch(this.value)"
               placeholder="ค้นหาชื่อหน่วยงาน หรือ ID..."
-              class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-medium text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 shadow-2xs transition-all"
+              class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-400 rounded-xl text-xs font-medium text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 shadow-2xs transition-all"
               aria-label="ค้นหาชื่อหน่วยงาน หรือ ID"
             >
             <button id="clear-search-btn" onclick="clearOrgSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 p-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" aria-label="ล้างคำค้นหา">
@@ -419,20 +419,20 @@
             <button type="button" onclick="setFilter('all')" id="filter-pill-all" role="tab" aria-selected="true" class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-xs transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
               ทั้งหมด <span id="count-all">(8)</span>
             </button>
-            <button type="button" onclick="setFilter('exceeded')" id="filter-pill-exceeded" role="tab" aria-selected="false" class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-rose-900 border border-rose-300 hover:bg-rose-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-600">
+            <button type="button" onclick="setFilter('exceeded')" id="filter-pill-exceeded" role="tab" aria-selected="false" class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-rose-900 border border-rose-400 hover:bg-rose-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-600">
               เกิน <span id="count-exceeded" class="font-extrabold">(1)</span>
             </button>
-            <button type="button" onclick="setFilter('near-limit')" id="filter-pill-near-limit" role="tab" aria-selected="false" class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-600">
+            <button type="button" onclick="setFilter('near-limit')" id="filter-pill-near-limit" role="tab" aria-selected="false" class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-amber-950 border border-amber-400 hover:bg-amber-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-600">
               ใกล้เต็ม <span id="count-near" class="font-extrabold">(2)</span>
             </button>
-            <button type="button" onclick="setFilter('normal')" id="filter-pill-normal" role="tab" aria-selected="false" class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-emerald-950 border border-emerald-300 hover:bg-emerald-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <button type="button" onclick="setFilter('normal')" id="filter-pill-normal" role="tab" aria-selected="false" class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-emerald-950 border border-emerald-400 hover:bg-emerald-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600">
               ปกติ <span id="count-normal" class="font-extrabold">(5)</span>
             </button>
           </div>
         </div>
 
         <!-- Org List Scrollable Container (With pt-3 to prevent top card clipping) -->
-        <div class="flex-1 overflow-y-auto px-2.5 sm:px-3 pt-3 pb-4 space-y-2.5 overflow-x-hidden" id="org-list-container" role="listbox" aria-label="รายชื่อหน่วยงาน">
+        <div class="flex-1 overflow-y-auto px-2.5 sm:px-3 pt-3 pb-16 space-y-2.5 overflow-x-hidden" id="org-list-container" role="listbox" aria-label="รายชื่อหน่วยงาน">
           <!-- Rendered via JavaScript: Sorted by usage % desc -->
         </div>
 
@@ -440,7 +440,7 @@
         <div class="p-3 bg-white border-t border-slate-200 text-xs text-slate-700 flex items-center justify-center shrink-0 shadow-2xs">
           <span class="flex items-center gap-1.5 font-medium">
             <i data-lucide="clock" class="w-4 h-4 text-blue-600" aria-hidden="true"></i>
-            <span>รีเซ็ตโควตาทุกวันศุกร์ เวลา 11:00 น.</span>
+            <span>รอบโควตารีเซ็ตพร้อมกันทุกวันศุกร์ เวลา 11:00 น.</span>
           </span>
         </div>
       </section>
@@ -469,7 +469,7 @@
                   <div class="flex items-center gap-1.5 sm:gap-2 flex-nowrap mt-1.5 sm:mt-2">
                     <span id="selected-org-status-badge" class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-rose-100 text-rose-950 border border-rose-300 inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0">
                       <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-700 shrink-0" aria-hidden="true"></i>
-                      <span>เกินโควตา (102%)</span>
+                      <span class="whitespace-nowrap">เกินโควตา (102%)</span>
                     </span>
                     <span class="font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-full text-[11px] sm:text-xs border border-slate-300 inline-flex items-center whitespace-nowrap shrink-0" id="selected-org-id">
                       ID: ORG-1002
@@ -488,8 +488,74 @@
             </div>
           </div>
 
+          
+
+          <!-- Sub-Tabs Navigation (Dual-mode: Desktop Full-Width Grid & Mobile Dropdown like organizations.html) -->
+          
+          <!-- 1. Desktop Tab Bar (Hidden on mobile < sm, visible on desktop >= sm) -->
+          <div class="hidden sm:grid grid-cols-3 gap-1.5 p-1.5 bg-slate-200/80 rounded-2xl border border-slate-300 w-full shadow-2xs">
+            <button type="button" onclick="switchDetailTab('overview')" id="tab-btn-overview"
+              class="detail-tab-btn w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-slate-900 text-white shadow-xs whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-600"
+              role="tab" aria-selected="true" aria-controls="tab-content-overview">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+              <span>ภาพรวมโควตา & กราฟ</span>
+            </button>
+            <button type="button" onclick="switchDetailTab('endpoints')" id="tab-btn-endpoints"
+              class="detail-tab-btn w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer text-slate-700 hover:text-slate-900 hover:bg-white/80 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-600"
+              role="tab" aria-selected="false" aria-controls="tab-content-endpoints">
+              <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+              <span>สัดส่วน API & สาเหตุ Error</span>
+            </button>
+            <button type="button" onclick="switchDetailTab('table')" id="tab-btn-table"
+              class="detail-tab-btn w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer text-slate-700 hover:text-slate-900 hover:bg-white/80 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-600"
+              role="tab" aria-selected="false" aria-controls="tab-content-table">
+              <i data-lucide="table-2" class="w-4 h-4 shrink-0"></i>
+              <span>ตารางข้อมูลรายวัน</span>
+            </button>
+          </div>
+
+          <!-- 2. Mobile Responsive Dropdown (Visible on mobile < sm, hidden on desktop >= sm, exact organizations.html style) -->
+          <div class="sm:hidden relative w-full" id="mobile-detail-tab-dropdown-wrapper">
+            <button type="button" onclick="toggleMobileDetailTabDropdown(event)" id="mobile-detail-tab-trigger"
+              class="w-full flex items-center justify-between gap-2 bg-white hover:bg-slate-50 border border-slate-300 rounded-2xl px-4 py-3 text-xs font-bold text-slate-900 transition-all cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span id="mobile-detail-tab-current-icon" class="text-blue-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                </span>
+                <span id="mobile-detail-tab-current-label" class="font-bold text-slate-900 truncate">ภาพรวมโควตา & กราฟ</span>
+              </div>
+              <i data-lucide="chevron-down" id="mobile-detail-tab-chevron" class="w-4 h-4 text-slate-500 transition-transform shrink-0"></i>
+            </button>
+
+            <!-- Dropdown Options Menu -->
+            <div id="mobile-detail-tab-menu"
+              class="hidden absolute top-full mt-1.5 left-0 right-0 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-xl z-50 flex flex-col gap-1">
+              <button type="button" onclick="selectMobileDetailTab('overview')"
+                class="mobile-detail-tab-item flex items-center gap-2.5 w-full p-2.5 rounded-xl text-xs font-bold text-slate-900 bg-slate-100 text-left cursor-pointer"
+                data-tab="overview">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600 shrink-0"></i>
+                <span>ภาพรวมโควตา & กราฟ</span>
+              </button>
+              <button type="button" onclick="selectMobileDetailTab('endpoints')"
+                class="mobile-detail-tab-item flex items-center gap-2.5 w-full p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 text-left cursor-pointer"
+                data-tab="endpoints">
+                <i data-lucide="layers" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                <span>สัดส่วน API & สาเหตุ Error</span>
+              </button>
+              <button type="button" onclick="selectMobileDetailTab('table')"
+                class="mobile-detail-tab-item flex items-center gap-2.5 w-full p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 text-left cursor-pointer"
+                data-tab="table">
+                <i data-lucide="table-2" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                <span>ตารางข้อมูลรายวัน</span>
+              </button>
+            </div>
+          </div>
+
           <!-- ========================================================================= -->
-          <!-- 2. QUOTA STATUS CARD: แอดมินมอนิเตอร์ High Contrast & Non-Color Indicators -->
+          <!-- TAB 1: ภาพรวมโควตา & กราฟ (OVERVIEW & DAILY CHART)                         -->
+          <!-- ========================================================================= -->
+          <div id="tab-content-overview" class="detail-tab-content space-y-6" role="tabpanel" aria-labelledby="tab-btn-overview">
+            <!-- 2. QUOTA STATUS CARD: แอดมินมอนิเตอร์ High Contrast & Non-Color Indicators -->
           <!-- ========================================================================= -->
           <div class="bg-white rounded-3xl p-4 sm:p-6 lg:p-7 border border-slate-200 shadow-sm relative overflow-hidden">
             
@@ -499,9 +565,8 @@
                 <div class="w-2.5 h-2.5 rounded-full bg-blue-700 shrink-0" aria-hidden="true"></div>
                 <h2 class="text-xs sm:text-base font-bold text-slate-900 tracking-tight whitespace-nowrap shrink-0"><span class="sm:hidden">สถานะโควตา</span><span class="hidden sm:inline">สถานะโควตา Exchange API</span></h2>
               </div>
-              <span id="usage-status-badge" class="inline-flex items-center gap-1 text-[11px] sm:text-xs text-rose-950 font-bold bg-rose-100 border border-rose-300 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-2xs shrink-0 whitespace-nowrap">
-                <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-700 shrink-0" aria-hidden="true"></i>
-                <span>เกินโควตา (102%)</span>
+              <span class="text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full hidden sm:inline-block">
+                รอบสัปดาห์ปัจจุบัน
               </span>
             </div>
 
@@ -511,25 +576,54 @@
               <span id="headline-text" class="leading-relaxed">เกินโควตา: ปริมาณการเรียกใช้เกินเพดานที่กำหนด ระบบเริ่มจำกัดความเร็วการส่งข้อมูล (Rate Limit) กรุณาปรับเพิ่มโควตาเพื่อให้ระบบกลับมาทำงานด้วยความเร็วปกติ</span>
             </div>
 
-            <!-- Quota Usage Progress Box (Responsive, Zero Text Breaking) -->
+            <!-- Quota Usage Progress Box with 100% Threshold Divider Line -->
             <div class="space-y-3 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
                 <div>
-                  <div class="text-slate-900 font-bold text-sm sm:text-base whitespace-nowrap">โควตารอบการใช้งาน</div>
+                  <div class="text-slate-900 font-bold text-sm sm:text-base whitespace-nowrap">โควตารอบการใช้งานสัปดาห์</div>
                   <div id="week-reset-text" class="text-xs text-slate-700 font-semibold mt-0.5 flex items-center gap-1.5">
                     <i data-lucide="clock" class="w-4 h-4 text-blue-600" aria-hidden="true"></i>
                     <span>รีเซ็ตวันศุกร์ 11:00 น.</span>
                   </div>
                 </div>
                 <div class="sm:text-right flex items-baseline sm:flex-col justify-between sm:justify-start gap-1">
-                  <span id="week-percent-text" class="font-extrabold text-slate-950 text-base sm:text-lg">102%</span>
-                  <div id="week-numbers-text" class="text-xs text-slate-700 font-bold">255,000 / 250,000 reqs</div>
+                  <div class="flex items-center sm:justify-end gap-2">
+                    <span class="text-xl sm:text-2xl font-black text-slate-900" id="week-used-text">255,000</span>
+                    <span class="text-xs font-semibold text-slate-600">/ <span id="week-limit-text">250,000</span> reqs</span>
+                  </div>
+                  <span id="week-percent-text" class="text-xs font-bold text-rose-700">102% ของโควตา</span>
                 </div>
               </div>
 
-              <!-- Progress bar with accessible track -->
-              <div class="relative w-full bg-slate-200 rounded-full h-3.5 overflow-hidden" role="progressbar" id="week-progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="การใช้โควตา">
-                <div id="week-progress-bar" class="bg-rose-600 h-3.5 rounded-full transition-all duration-500" style="width: 100%;"></div>
+              <!-- Progress Bar Container with 115% Total Scale -->
+              <div class="relative pt-6 pb-6">
+                <!-- Floating Excess Callout Pill (Above Bar, No Text Clipping! Contrast > 9:1) -->
+                <div id="week-bar-excess-callout-wrapper" class="absolute top-0 right-0">
+                  <span id="week-bar-excess-callout" class="inline-flex items-center gap-1 text-[11px] font-black text-rose-950 bg-rose-100 border border-rose-300 px-2.5 py-0.5 rounded-full shadow-2xs whitespace-nowrap">
+                    <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-700"></i>
+                    <span>เกินโควตา +2% (5,000 reqs)</span>
+                  </span>
+                </div>
+
+                <!-- The Progress Track (Scale: 0 to 115%) -->
+                <div class="w-full bg-slate-200/90 rounded-full h-4 overflow-hidden flex relative" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="115" aria-label="การใช้โควตา">
+                  <!-- Base bar: Usage up to 100% (Scale 100/115 = 86.96% width) -->
+                  <div id="week-progress-bar-base" class="h-full bg-rose-600 transition-all duration-500" style="width: 86.96%;"></div>
+                  <!-- Excess bar: Overage portion past 100% -->
+                  <div id="week-progress-bar-excess" class="h-full bg-gradient-to-r from-rose-600 to-rose-700 transition-all duration-500" style="width: 1.74%;"></div>
+                </div>
+
+                <!-- 100% Divider Line Marker: Extends above and below track -->
+                <div class="absolute top-5 bottom-5 w-1 bg-slate-950 z-20 shadow-xs rounded-full pointer-events-none" style="left: 86.96%; transform: translateX(-50%);"></div>
+
+                <!-- 100% Ceiling Label: Positioned safely at 86.96% (Shifted left on mobile to prevent any right-edge overflow or collision) -->
+                <div class="absolute bottom-0 text-[10px] sm:text-[11px] font-extrabold text-slate-900 whitespace-nowrap flex items-center gap-1 pointer-events-none -translate-x-[85%] sm:-translate-x-1/2" style="left: 86.96%;">
+                  <i data-lucide="flag" class="w-3.5 h-3.5 text-blue-700"></i>
+                  <span>100% เพดาน (<span id="week-limit-label">250,000</span>)</span>
+                </div>
+
+                <!-- 0 Boundary (No redundant right-end label to prevent mobile collision) -->
+                <span class="absolute bottom-0 left-0 text-[10px] font-bold text-slate-600">0</span>
               </div>
             </div>
 
@@ -537,43 +631,43 @@
             <div class="mt-4 pt-3.5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-700 gap-2">
               <span class="flex items-center gap-1.5 font-medium min-w-0">
                 <i data-lucide="info" class="w-4 h-4 text-blue-700 shrink-0" aria-hidden="true"></i>
-                <span id="card-reset-desc" class="truncate sm:whitespace-normal">ระบบจะรีเซ็ตโควตาอัตโนมัติทุกวันศุกร์ เวลา 11:00 น.</span>
+                <span id="card-reset-desc" class="truncate sm:whitespace-normal text-slate-600 font-medium">บันทึกการเรียกใช้จริงผ่าน API Gateway ประจำสัปดาห์</span>
               </span>
               <span class="font-bold text-slate-900 text-sm whitespace-nowrap self-end sm:self-auto" id="card-remain-quota-text">คงเหลือ: 0 reqs</span>
             </div>
           </div>
-
-          <!-- ========================================================================= -->
-          <!-- 3. สถิติการใช้งานรายวัน (DAILY USAGE)                              -->
-          <!-- ========================================================================= -->
-          <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 lg:p-7 shadow-xs space-y-5">
-            
-            <!-- TAB 1: DAILY USAGE (CHART + TABLE) -->
-            <div id="pane-daily-usage" class="space-y-6">
-              
-              <!-- Chart Header Info & WCAG Non-Color Legend -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <!-- Chart Card (Daily 14-Day Usage) -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 lg:p-7 shadow-xs space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3 border-b border-slate-200/80 pb-3 mb-4">
+                <!-- Title, Threshold Pill & Subtitle -->
                 <div>
-                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">แนวโน้มการเรียกใช้ Exchange API ย้อนหลัง 14 วัน</h3>
-                  <p class="text-slate-700 mt-0.5 font-medium">ชี้ที่แท่งกราฟเพื่อดูจำนวน Request, Success Rate และเส้นระดับโควตา</p>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base tracking-tight whitespace-nowrap">
+                      สถิติการเรียกใช้ API ย้อนหลัง 14 วัน
+                    </h3>
+                    <span id="chart-threshold-legend-container" class="inline-flex items-center gap-1.5 text-rose-950 font-bold bg-rose-50 border border-rose-300 px-2.5 py-0.5 rounded-full text-[11px] whitespace-nowrap shadow-2xs">
+                      <span class="w-3 border-t-2 border-dashed border-rose-500 inline-block"></span>
+                      <span id="chart-threshold-legend">เกณฑ์แนะนำ: 35,714 reqs/วัน</span>
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1 font-medium">ชี้ที่แท่งกราฟเพื่อดูจำนวน Request, Success Rate และสถานะเทียบกับเกณฑ์</p>
                 </div>
-                <!-- Non-Color Legend (Color + Distinct Pattern/Shape Indicator) -->
-                <div class="flex items-center gap-3 flex-wrap">
-                  <span class="flex items-center gap-1.5 text-slate-800 font-semibold">
-                    <span class="w-3 h-3 rounded-sm bg-blue-600 inline-block"></span>
-                    <span>ปกติ</span>
+
+                <!-- Unified Single-Row Legend Box (Fits in 1 line without scrollbar on all screen sizes) -->
+                <div class="flex items-center gap-1 sm:gap-2.5 text-xs shrink-0 bg-slate-50 border border-slate-300 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-2xs flex-nowrap whitespace-nowrap self-start lg:self-start lg:ml-auto max-w-full">
+                  <span class="flex items-center gap-1 sm:gap-1.5 text-slate-800 font-semibold text-[9.5px] sm:text-[11px] whitespace-nowrap shrink-0">
+                    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-xs bg-blue-600 inline-block shadow-2xs shrink-0"></span>
+                    <span>ปกติ (&lt;75%)</span>
                   </span>
-                  <span class="flex items-center gap-1.5 text-slate-800 font-semibold">
-                    <span class="w-3 h-3 rounded-sm bg-amber-500 inline-block"></span>
-                    <span>ใกล้ลิมิต</span>
+                  <span class="text-slate-300 select-none shrink-0 text-[10px]" aria-hidden="true">|</span>
+                  <span class="flex items-center gap-1 sm:gap-1.5 text-slate-800 font-semibold text-[9.5px] sm:text-[11px] whitespace-nowrap shrink-0">
+                    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-xs bg-amber-500 inline-block shadow-2xs shrink-0"></span>
+                    <span>ใกล้ลิมิต (75-100%)</span>
                   </span>
-                  <span class="flex items-center gap-1.5 text-slate-800 font-semibold">
-                    <span class="w-3 h-3 rounded-sm bg-rose-600 inline-block"></span>
-                    <span>เกินลิมิต</span>
-                  </span>
-                  <span class="flex items-center gap-1.5 text-slate-800 font-semibold border-l border-slate-300 pl-3">
-                    <span class="w-4 h-0.5 border-t-2 border-dashed border-rose-500 inline-block"></span>
-                    <span>เส้นจำกัดโควตา</span>
+                  <span class="text-slate-300 select-none shrink-0 text-[10px]" aria-hidden="true">|</span>
+                  <span class="flex items-center gap-1 sm:gap-1.5 text-slate-800 font-semibold text-[9.5px] sm:text-[11px] whitespace-nowrap shrink-0">
+                    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-xs bg-rose-600 inline-block shadow-2xs shrink-0"></span>
+                    <span>เกินลิมิต (&gt;100%)</span>
                   </span>
                 </div>
               </div>
@@ -581,52 +675,122 @@
               <!-- Bar Chart Container (Responsive Scroll on Mobile, No Overflow Bleed) -->
               <div class="bg-slate-50/70 p-3 sm:p-5 rounded-2xl border border-slate-200 overflow-hidden">
                 <div class="overflow-x-auto pb-1 -mx-1 px-1 sm:mx-0 sm:px-0">
-                  <div class="h-64 sm:h-72 min-w-[440px] sm:min-w-full relative flex items-stretch pt-6 pb-2 px-1 sm:px-4" id="daily-chart-wrapper" role="img" aria-label="กราฟแท่งสถิติการใช้งานรายวัน">
+                  <div class="h-72 sm:h-80 min-w-[440px] sm:min-w-full relative flex items-stretch pt-4 pb-2 px-1 sm:px-4" id="daily-chart-wrapper" role="img" aria-label="กราฟแท่งสถิติการใช้งานรายวัน">
                     <!-- Rendered via JavaScript -->
                   </div>
                 </div>
               </div>
+          </div>
+          </div>
 
-              <!-- Daily Summary Table with Icons in Status Column (SC 1.4.1) -->
-              <div class="border border-slate-300 rounded-2xl overflow-hidden shadow-2xs bg-white">
-                <div class="bg-slate-100 px-4 sm:px-5 py-3.5 border-b border-slate-300 flex items-center justify-between gap-2.5">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <i data-lucide="table-2" class="w-4 h-4 text-blue-700 shrink-0" aria-hidden="true"></i>
-                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 tracking-wide truncate">
-                      <span class="sm:hidden">สถิติรายวัน</span>
-                      <span class="hidden sm:inline">สถิติการใช้งานรายวัน (ย้อนหลัง 14 วัน)</span>
-                    </h4>
+          <!-- ========================================================================= -->
+          <!-- TAB 2: สัดส่วนการเรียกใช้งานแยกตาม API & สาเหตุ Error                       -->
+          <!-- ========================================================================= -->
+          <div id="tab-content-endpoints" class="detail-tab-content hidden space-y-6" role="tabpanel" aria-labelledby="tab-btn-endpoints">
+            <!-- Breakdown Card (API Endpoints & Error Diagnostics) -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 lg:p-7 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                      <i data-lucide="layers" class="w-4 h-4 text-blue-700"></i>
+                      <span>สัดส่วนการเรียกใช้งานแยกตาม API Endpoint & สาเหตุข้อผิดพลาด</span>
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-0.5 font-medium">จำแนก API Endpoint ที่เรียกใช้จริง พร้อมวิเคราะห์สาเหตุ Error เชิงลึกเพื่อประกอบการตัดสินใจขยายโควตา</p>
+                  </div>
+                  <span class="text-xs font-semibold text-slate-600 flex items-center gap-1.5 shrink-0 self-start sm:self-auto">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Real-time Telemetry</span>
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <!-- Column 1: Top API Endpoints -->
+                  <div class="bg-slate-50/70 p-3.5 sm:p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                      <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5 min-w-0 truncate">
+                        <i data-lucide="server" class="w-3.5 h-3.5 text-indigo-700 shrink-0"></i>
+                        <span class="truncate">API Endpoints ที่เรียกใช้งานสูงสุด</span>
+                      </span>
+                      <span class="text-[10px] font-bold text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">รอบสัปดาห์นี้ (7 วัน)</span>
+                    </div>
+
+                    <div id="endpoint-breakdown-list" class="space-y-2.5">
+                      <!-- Rendered via JavaScript -->
+                    </div>
                   </div>
 
-                  <!-- Export CSV Button: Contextually placed at table corner -->
-                  <button type="button" onclick="exportCsvDaily()" class="shrink-0 min-h-[34px] text-xs font-bold text-blue-800 hover:text-blue-950 flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 bg-white hover:bg-blue-50 transition-colors shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600" aria-label="ส่งออกข้อมูลสถิติรายวันเป็น CSV">
-                    <i data-lucide="download" class="w-3.5 h-3.5 text-blue-700" aria-hidden="true"></i>
-                    <span>ส่งออก CSV</span>
-                  </button>
-                </div>
+                  <!-- Column 2: Error Breakdown & Causes -->
+                  <div class="bg-slate-50/70 p-3.5 sm:p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                      <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5 min-w-0 truncate">
+                        <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-700 shrink-0"></i>
+                        <span class="truncate">สาเหตุข้อผิดพลาดที่พบ</span>
+                      </span>
+                      <span class="text-[10px] font-bold text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">รอบสัปดาห์นี้ (7 วัน)</span>
+                    </div>
 
-                <div class="overflow-x-auto max-h-80 overflow-y-auto">
-                  <table class="w-full text-xs text-left text-slate-800 border-collapse">
-                    <thead class="text-[11px] uppercase bg-slate-50 text-slate-800 font-bold border-b border-slate-300 sticky top-0 z-10">
-                      <tr>
-                        <th class="py-3 px-4 whitespace-nowrap border-r border-slate-200">วัน / วันที่</th>
-                        <th class="py-3 px-3 text-right whitespace-nowrap border-r border-slate-200">จำนวน Request</th>
-                        <th class="py-3 px-3 text-right whitespace-nowrap border-r border-slate-200">สำเร็จ (Success)</th>
-                        <th class="py-3 px-3 text-right whitespace-nowrap border-r border-slate-200">ผิดพลาด (Errors)</th>
-                        <th class="py-3 px-4 text-center whitespace-nowrap">สถานะ</th>
-                      </tr>
-                    </thead>
-                    <tbody id="daily-table-body" class="divide-y divide-slate-300 bg-white">
+                    <div id="error-breakdown-list" class="space-y-2.5">
                       <!-- Rendered via JavaScript -->
-                    </tbody>
-                  </table>
+                    </div>
+                  </div>
                 </div>
+              </div>
+          </div>
+
+          <!-- ========================================================================= -->
+          <!-- TAB 3: ตารางสถิติรายวัน 14 วัน                                            -->
+          <!-- ========================================================================= -->
+          <div id="tab-content-table" class="detail-tab-content hidden space-y-6" role="tabpanel" aria-labelledby="tab-btn-table">
+            <!-- Daily Summary Table Card (14-Day Detailed Log) -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 lg:p-7 shadow-xs space-y-4">
+            
+            <!-- Table Card Header -->
+            <div class="flex items-center justify-between gap-2.5 pb-3.5 border-b border-slate-200/80">
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="table-2" class="w-4 h-4 text-blue-700 shrink-0" aria-hidden="true"></i>
+                <h3 class="text-xs sm:text-base font-bold text-slate-900 tracking-tight truncate">
+                  <span class="sm:hidden">สถิติรายวัน (14 วัน)</span>
+                  <span class="hidden sm:inline">สถิติการใช้งานรายวัน (ย้อนหลัง 14 วัน)</span>
+                </h3>
+              </div>
+
+              <!-- Export CSV Button -->
+              <button type="button" onclick="exportCsvDaily()" class="shrink-0 min-h-[34px] text-xs font-bold text-blue-800 hover:text-blue-950 flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 bg-white hover:bg-blue-50 transition-colors shadow-2xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>ส่งออก CSV</span>
+              </button>
+            </div>
+
+            <!-- 1. Mobile Cards View (< sm screens, zero clipping, 100% natural mobile UI) -->
+            <div id="daily-cards-mobile" class="sm:hidden space-y-2.5">
+              <!-- Rendered via JavaScript -->
+            </div>
+
+            <!-- 2. Desktop Tabular View (>= sm screens, full-width 5-column table) -->
+            <div class="hidden sm:block border border-slate-300 rounded-2xl overflow-hidden shadow-2xs bg-white">
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left text-slate-800 border-collapse">
+                  <thead class="text-[11px] uppercase bg-slate-50 text-slate-800 font-bold border-b border-slate-300 sticky top-0 z-10">
+                    <tr>
+                      <th class="py-3 px-4 whitespace-nowrap border-r border-slate-200">วัน / วันที่</th>
+                      <th class="py-3 px-3 text-right whitespace-nowrap border-r border-slate-200">จำนวน Request</th>
+                      <th class="py-3 px-3 text-right whitespace-nowrap border-r border-slate-200">สำเร็จ (Success)</th>
+                      <th class="py-3 px-3 text-right whitespace-nowrap border-r border-slate-200">ผิดพลาด (Errors)</th>
+                      <th class="py-3 px-4 text-center whitespace-nowrap">สถานะ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="daily-table-body" class="divide-y divide-slate-300 bg-white">
+                    <!-- Rendered via JavaScript -->
+                  </tbody>
+                  <tfoot id="daily-table-foot" class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300">
+                    <!-- Rendered via JavaScript -->
+                  </tfoot>
+                </table>
               </div>
             </div>
 
-            </div>
-
           </div>
+        </div>
 
         </div>
       </section>
@@ -668,6 +832,34 @@
           <div class="text-right">
             <span class="text-blue-800 font-semibold block">โควตาใหม่หลังปรับ</span>
             <span class="text-blue-900 font-extrabold text-sm" id="modal-new-quota-preview">300,000 reqs</span>
+          </div>
+        </div>
+
+        <!-- Decision Support Metrics (14-Day Average & Peak Usage) -->
+        <div class="bg-blue-50/70 p-3.5 rounded-2xl border border-blue-200 text-xs space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-bold text-blue-900 border-b border-blue-200/80 pb-1.5">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-blue-700"></i>
+              ข้อมูลประกอบการตัดสินใจ (14 วันล่าสุด)
+            </span>
+            <span id="modal-org-plan-badge" class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-semibold text-[10px]">Enterprise</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <div class="bg-white p-2.5 rounded-xl border border-blue-100 shadow-2xs">
+              <span class="text-slate-600 block text-[10px] font-semibold">เฉลี่ยต่อวัน (14 วัน)</span>
+              <span id="modal-metric-avg" class="text-slate-900 font-extrabold text-xs sm:text-sm">18,214 reqs/วัน</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-rose-200 shadow-2xs">
+              <div class="flex items-center justify-between">
+                <span class="text-rose-800 block text-[10px] font-semibold">พีคสูงสุด (Peak)</span>
+                <span id="modal-metric-peak-day" class="text-[9px] text-rose-700 font-bold bg-rose-50 px-1 rounded">อ. 18 พ.ย.</span>
+              </div>
+              <span id="modal-metric-peak" class="text-rose-950 font-extrabold text-xs sm:text-sm">33,400 reqs</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-700 bg-white/80 p-2 rounded-xl border border-blue-100 flex items-center justify-between">
+            <span>คำแนะนำการปรับ:</span>
+            <span id="modal-metric-recommend" class="font-bold text-blue-900">แนะนำเพิ่มอย่างน้อย +50,000 reqs</span>
           </div>
         </div>
 
@@ -809,27 +1001,39 @@
     const organizationsData = [
       {
         id: "ORG-1002",
-
         name: "สำนักการระบายน้ำ (กทม.)",
         shortCode: "สนร",
         status: "exceeded",
+        plan: "Enterprise Exchange",
         thisWeek: { used: 255000, limit: 250000, percent: 102 },
         weeklyReset: "วันศุกร์ 11:00 น.",
         dailySeries: [
-          { day: "อ. 11 พ.ย.", date: "11 พ.ย.", calls: 8450, success: "99.1%", errors: 76 },
-          { day: "พ. 12 พ.ย.", date: "12 พ.ย.", calls: 12300, success: "98.8%", errors: 147 },
-          { day: "พฤ. 13 พ.ย.", date: "13 พ.ย.", calls: 14200, success: "99.0%", errors: 142 },
-          { day: "ศ. 14 พ.ย.", date: "14 พ.ย.", calls: 18900, success: "98.5%", errors: 283 },
-          { day: "ส. 15 พ.ย.", date: "15 พ.ย.", calls: 6400, success: "99.5%", errors: 32 },
-          { day: "อา. 16 พ.ย.", date: "16 พ.ย.", calls: 5800, success: "99.7%", errors: 17 },
-          { day: "จ. 17 พ.ย.", date: "17 พ.ย.", calls: 24100, success: "97.9%", errors: 506 },
-          { day: "อ. 18 พ.ย.", date: "18 พ.ย.", calls: 28900, success: "97.2%", errors: 809 },
-          { day: "พ. 19 พ.ย.", date: "19 พ.ย.", calls: 31200, success: "96.8%", errors: 998 },
-          { day: "พฤ. 20 พ.ย.", date: "20 พ.ย.", calls: 33400, success: "96.5%", errors: 1169 },
-          { day: "ศ. 21 พ.ย.", date: "21 พ.ย.", calls: 29800, success: "97.1%", errors: 864 },
-          { day: "ส. 22 พ.ย.", date: "22 พ.ย.", calls: 7100, success: "99.3%", errors: 49 },
-          { day: "อา. 23 พ.ย.", date: "23 พ.ย.", calls: 6800, success: "99.4%", errors: 40 },
-          { day: "จ. 24 พ.ย.", date: "วันนี้", calls: 27550, success: "97.4%", errors: 716 }
+          { day: "อ.", date: "11 พ.ย.", calls: 8450, success: "99.1%", errors: 76 },
+          { day: "พ.", date: "12 พ.ย.", calls: 12300, success: "98.8%", errors: 147 },
+          { day: "พฤ.", date: "13 พ.ย.", calls: 14200, success: "99.0%", errors: 142 },
+          { day: "ศ.", date: "14 พ.ย.", calls: 18900, success: "98.5%", errors: 283 },
+          { day: "ส.", date: "15 พ.ย.", calls: 6400, success: "99.5%", errors: 32 },
+          { day: "อา.", date: "16 พ.ย.", calls: 5800, success: "99.7%", errors: 17 },
+          { day: "จ.", date: "17 พ.ย.", calls: 24100, success: "97.9%", errors: 506 },
+          { day: "อ.", date: "18 พ.ย.", calls: 28900, success: "97.2%", errors: 809 },
+          { day: "พ.", date: "19 พ.ย.", calls: 31200, success: "96.8%", errors: 998 },
+          { day: "พฤ.", date: "20 พ.ย.", calls: 33400, success: "96.5%", errors: 1169 },
+          { day: "ศ.", date: "21 พ.ย.", calls: 29800, success: "97.1%", errors: 864 },
+          { day: "ส.", date: "22 พ.ย.", calls: 7100, success: "99.3%", errors: 49 },
+          { day: "อา.", date: "23 พ.ย.", calls: 6800, success: "99.4%", errors: 40 },
+          { day: "จ.", date: "24 พ.ย. (วันนี้)", calls: 27550, success: "97.4%", errors: 716 }
+        ],
+        endpointBreakdown: [
+          { method: "GET", path: "/api/v1/sensors/water-level", name: "ดึงข้อมูลเซ็นเซอร์ระดับน้ำ & คลอง", calls: 138500, percent: 54.3, success: "97.8%", latency: "42ms" },
+          { method: "POST", path: "/api/v1/telemetry/pumping-stations", name: "ส่งข้อมูลสถานะสถานีสูบน้ำ", calls: 61200, percent: 24.0, success: "98.1%", latency: "115ms" },
+          { method: "GET", path: "/api/v1/cases/flood-reports", name: "ดึงเรื่องแจ้งเหตุน้ำท่วมขัง (Traffy Fondue)", calls: 36800, percent: 14.4, success: "96.5%", latency: "68ms" },
+          { method: "POST", path: "/api/v1/notifications/flood-alerts", name: "กระจายการแจ้งเตือนประชาชนผ่าน LINE", calls: 18500, percent: 7.3, success: "94.2%", latency: "190ms" }
+        ],
+        errorBreakdown: [
+          { code: "429", name: "Too Many Requests", count: 4820, percent: 69.2, reason: "ปริมาณเรียกใช้เกินเพดานความเร็ว (Rate Limit) ในช่วงมรสุมฝนตกหนัก", action: "แนะนำ: ปรับเพิ่มโควตาสัปดาห์เพื่อขยายเพดาน Rate Limit" },
+          { code: "504", name: "Gateway Timeout", count: 1450, percent: 20.8, reason: "เซิร์ฟเวอร์เซ็นเซอร์ปลายทางประมวลผลตอบกลับช้ากว่า 10 วินาที", action: "แนะนำ: ตรวจสอบประสิทธิภาพและภาระงานของ Server ประตูระบายน้ำ" },
+          { code: "401", name: "Unauthorized", count: 480, percent: 6.9, reason: "Exchange Token หมดอายุระหว่างการเชื่อมโยงระบบกะกลางคืน", action: "แนะนำ: ตรวจสอบ Token Renewal Schedule และตั้งแจ้งเตือนล่วงหน้า" },
+          { code: "400", name: "Bad Request", count: 216, percent: 3.1, reason: "ข้อมูล Payload ขาดฟิลด์พิกัดละติจูด/ลองจิจูดของจุดวัดน้ำ", action: "แนะนำ: ปรับปรุง Validation ที่ Client ให้ตรวจครบทุกฟิลด์ก่อนส่ง" }
         ],
         auditLogs: [
           { date: "2024-11-20 14:30", actor: "แอดมิน กทม. (Somchai)", change: "+50,000", newLimit: "250,000", reason: "รับมือสถานการณ์ฝนตกหนักต่อเนื่อง ต้องดึงข้อมูลเซ็นเซอร์ระดับน้ำแบบ Realtime" },
@@ -838,195 +1042,263 @@
       },
       {
         id: "ORG-1014",
-
         name: "สำนักการโยธา (กทม.)",
         shortCode: "สนย",
         status: "near-limit",
+        plan: "Enterprise Exchange",
         thisWeek: { used: 178000, limit: 200000, percent: 89 },
         weeklyReset: "วันศุกร์ 11:00 น.",
         dailySeries: [
-          { day: "อ. 11 พ.ย.", date: "11 พ.ย.", calls: 11200, success: "99.5%", errors: 56 },
-          { day: "พ. 12 พ.ย.", date: "12 พ.ย.", calls: 12800, success: "99.4%", errors: 76 },
-          { day: "พฤ. 13 พ.ย.", date: "13 พ.ย.", calls: 13400, success: "99.3%", errors: 93 },
-          { day: "ศ. 14 พ.ย.", date: "14 พ.ย.", calls: 14100, success: "99.2%", errors: 112 },
-          { day: "ส. 15 พ.ย.", date: "15 พ.ย.", calls: 4200, success: "99.8%", errors: 8 },
-          { day: "อา. 16 พ.ย.", date: "16 พ.ย.", calls: 3900, success: "99.8%", errors: 7 },
-          { day: "จ. 17 พ.ย.", date: "17 พ.ย.", calls: 18400, success: "99.1%", errors: 165 },
-          { day: "อ. 18 พ.ย.", date: "18 พ.ย.", calls: 19200, success: "99.0%", errors: 192 },
-          { day: "พ. 19 พ.ย.", date: "19 พ.ย.", calls: 21400, success: "98.9%", errors: 235 },
-          { day: "พฤ. 20 พ.ย.", date: "20 พ.ย.", calls: 22100, success: "98.8%", errors: 265 },
-          { day: "ศ. 21 พ.ย.", date: "21 พ.ย.", calls: 19800, success: "99.0%", errors: 198 },
-          { day: "ส. 22 พ.ย.", date: "22 พ.ย.", calls: 4600, success: "99.7%", errors: 13 },
-          { day: "อา. 23 พ.ย.", date: "23 พ.ย.", calls: 4100, success: "99.8%", errors: 8 },
-          { day: "จ. 24 พ.ย.", date: "วันนี้", calls: 18700, success: "99.2%", errors: 149 }
+          { day: "อ.", date: "11 พ.ย.", calls: 11200, success: "99.5%", errors: 56 },
+          { day: "พ.", date: "12 พ.ย.", calls: 12800, success: "99.4%", errors: 76 },
+          { day: "พฤ.", date: "13 พ.ย.", calls: 13500, success: "99.2%", errors: 108 },
+          { day: "ศ.", date: "14 พ.ย.", calls: 14200, success: "99.1%", errors: 127 },
+          { day: "ส.", date: "15 พ.ย.", calls: 4500, success: "99.8%", errors: 9 },
+          { day: "อา.", date: "16 พ.ย.", calls: 4100, success: "99.7%", errors: 12 },
+          { day: "จ.", date: "17 พ.ย.", calls: 18200, success: "98.9%", errors: 200 },
+          { day: "อ.", date: "18 พ.ย.", calls: 19500, success: "98.7%", errors: 253 },
+          { day: "พ.", date: "19 พ.ย.", calls: 20800, success: "98.5%", errors: 312 },
+          { day: "พฤ.", date: "20 พ.ย.", calls: 21500, success: "98.2%", errors: 387 },
+          { day: "ศ.", date: "21 พ.ย.", calls: 19800, success: "98.6%", errors: 277 },
+          { day: "ส.", date: "22 พ.ย.", calls: 4600, success: "99.6%", errors: 18 },
+          { day: "อา.", date: "23 พ.ย.", calls: 4100, success: "99.8%", errors: 8 },
+          { day: "จ.", date: "24 พ.ย. (วันนี้)", calls: 18700, success: "98.8%", errors: 224 }
+        ],
+        endpointBreakdown: [
+          { method: "POST", path: "/api/v1/roads/potholes/sync", name: "ส่งข้อมูลพิกัดผิวจราจรชำรุด", calls: 92400, percent: 51.9, success: "99.2%", latency: "58ms" },
+          { method: "GET", path: "/api/v1/cases/infrastructure", name: "ดึงเคสงานซ่อมสะพานและไฟส่องสว่าง", calls: 48600, percent: 27.3, success: "98.9%", latency: "72ms" },
+          { method: "PUT", path: "/api/v1/contractors/tasks/status", name: "อัปเดตสถานะงานผู้รับเหมา กทม.", calls: 24500, percent: 13.8, success: "97.8%", latency: "95ms" },
+          { method: "GET", path: "/api/v1/gis/road-networks", name: "ดึงเลเยอร์ผังเส้นทางถนนและคลอง", calls: 12500, percent: 7.0, success: "99.5%", latency: "140ms" }
+        ],
+        errorBreakdown: [
+          { code: "429", name: "Too Many Requests", count: 1250, percent: 59.8, reason: "การส่งข้อมูลพร้อมกันจากแอปฯ ผู้รับเหมาช่วง 09:00 น.", action: "แนะนำ: ใช้ระบบคิว (Message Queue) ทยอยส่งข้อมูล" },
+          { code: "504", name: "Gateway Timeout", count: 520, percent: 24.9, reason: "ระบบ GIS ตอบรับข้อมูลพิกัดขนาดใหญ่ช้า", action: "แนะนำ: ลดขนาด Payload หรือแบ่งส่งทีละช่วงพิกัด" },
+          { code: "400", name: "Bad Request", count: 320, percent: 15.3, reason: "รูปแบบรูปภาพแนบในเคสซ่อมถนนเกิน 10MB", action: "แนะนำ: บีบอัดภาพก่อนส่งผ่าน Client" }
         ],
         auditLogs: [
-          { date: "2024-11-05 11:20", actor: "แอดมิน กทม. (Wichai)", change: "+50,000", newLimit: "200,000", reason: "เชื่อมโยง API ตรวจสอบใบอนุญาตก่อสร้างอาคารออนไลน์เข้าสู่ระบบกลาง" }
-        ]
-      },
-      {
-        id: "ORG-1060",
-
-        name: "สำนักงานเขตบางขุนเทียน",
-        shortCode: "ขบท",
-        status: "near-limit",
-        thisWeek: { used: 42500, limit: 50000, percent: 85 },
-        weeklyReset: "วันศุกร์ 11:00 น.",
-        dailySeries: [
-          { day: "อ. 11 พ.ย.", date: "11 พ.ย.", calls: 2800, success: "99.7%", errors: 8 },
-          { day: "พ. 12 พ.ย.", date: "12 พ.ย.", calls: 3100, success: "99.6%", errors: 12 },
-          { day: "พฤ. 13 พ.ย.", date: "13 พ.ย.", calls: 3400, success: "99.5%", errors: 17 },
-          { day: "ศ. 14 พ.ย.", date: "14 พ.ย.", calls: 3900, success: "99.4%", errors: 23 },
-          { day: "ส. 15 พ.ย.", date: "15 พ.ย.", calls: 900, success: "99.9%", errors: 1 },
-          { day: "อา. 16 พ.ย.", date: "16 พ.ย.", calls: 850, success: "99.9%", errors: 1 },
-          { day: "จ. 17 พ.ย.", date: "17 พ.ย.", calls: 4800, success: "99.3%", errors: 33 },
-          { day: "อ. 18 พ.ย.", date: "18 พ.ย.", calls: 5200, success: "99.2%", errors: 41 },
-          { day: "พ. 19 พ.ย.", date: "19 พ.ย.", calls: 5600, success: "99.1%", errors: 50 },
-          { day: "พฤ. 20 พ.ย.", date: "20 พ.ย.", calls: 5900, success: "99.0%", errors: 59 },
-          { day: "ศ. 21 พ.ย.", date: "21 พ.ย.", calls: 4900, success: "99.3%", errors: 34 },
-          { day: "ส. 22 พ.ย.", date: "22 พ.ย.", calls: 1100, success: "99.8%", errors: 2 },
-          { day: "อา. 23 พ.ย.", date: "23 พ.ย.", calls: 950, success: "99.9%", errors: 1 },
-          { day: "จ. 24 พ.ย.", date: "วันนี้", calls: 4100, success: "99.4%", errors: 24 }
-        ],
-        auditLogs: [
-          { date: "2024-10-02 16:00", actor: "แอดมิน กทม. (Somchai)", change: "+20,000", newLimit: "50,000", reason: "โครงการทดสอบระบบรับคำร้องออนไลน์เขตบางขุนเทียน" }
+          { date: "2024-11-10 11:00", actor: "แอดมิน กทม. (Somchai)", change: "+50,000", newLimit: "200,000", reason: "ขยายโครงการบูรณะถนน 50 เขต จึงต้องส่งข้อมูลพิกัดถนนเพิ่มขึ้น" }
         ]
       },
       {
         id: "ORG-1029",
-
         name: "สำนักงานเขตจตุจักร",
-        shortCode: "ขจจ",
+        shortCode: "จจ",
         status: "normal",
+        plan: "Pro Exchange",
         thisWeek: { used: 55000, limit: 100000, percent: 55 },
         weeklyReset: "วันศุกร์ 11:00 น.",
         dailySeries: [
-          { day: "อ. 11 พ.ย.", date: "11 พ.ย.", calls: 3800, success: "99.8%", errors: 7 },
-          { day: "พ. 12 พ.ย.", date: "12 พ.ย.", calls: 4100, success: "99.8%", errors: 8 },
-          { day: "พฤ. 13 พ.ย.", date: "13 พ.ย.", calls: 4300, success: "99.7%", errors: 12 },
-          { day: "ศ. 14 พ.ย.", date: "14 พ.ย.", calls: 4500, success: "99.8%", errors: 9 },
-          { day: "ส. 15 พ.ย.", date: "15 พ.ย.", calls: 1200, success: "99.9%", errors: 1 },
-          { day: "อา. 16 พ.ย.", date: "16 พ.ย.", calls: 1100, success: "99.9%", errors: 1 },
-          { day: "จ. 17 พ.ย.", date: "17 พ.ย.", calls: 6200, success: "99.7%", errors: 18 },
-          { day: "อ. 18 พ.ย.", date: "18 พ.ย.", calls: 6500, success: "99.7%", errors: 19 },
-          { day: "พ. 19 พ.ย.", date: "19 พ.ย.", calls: 6800, success: "99.6%", errors: 27 },
-          { day: "พฤ. 20 พ.ย.", date: "20 พ.ย.", calls: 7100, success: "99.6%", errors: 28 },
-          { day: "ศ. 21 พ.ย.", date: "21 พ.ย.", calls: 6400, success: "99.7%", errors: 19 },
-          { day: "ส. 22 พ.ย.", date: "22 พ.ย.", calls: 1400, success: "99.9%", errors: 1 },
-          { day: "อา. 23 พ.ย.", date: "23 พ.ย.", calls: 1300, success: "99.9%", errors: 1 },
-          { day: "จ. 24 พ.ย.", date: "วันนี้", calls: 5300, success: "99.7%", errors: 15 }
+          { day: "อ.", date: "11 พ.ย.", calls: 3500, success: "99.6%", errors: 14 },
+          { day: "พ.", date: "12 พ.ย.", calls: 3800, success: "99.5%", errors: 19 },
+          { day: "พฤ.", date: "13 พ.ย.", calls: 4100, success: "99.4%", errors: 24 },
+          { day: "ศ.", date: "14 พ.ย.", calls: 4200, success: "99.5%", errors: 21 },
+          { day: "ส.", date: "15 พ.ย.", calls: 1200, success: "99.8%", errors: 2 },
+          { day: "อา.", date: "16 พ.ย.", calls: 1100, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "17 พ.ย.", calls: 5200, success: "99.2%", errors: 41 },
+          { day: "อ.", date: "18 พ.ย.", calls: 5400, success: "99.1%", errors: 48 },
+          { day: "พ.", date: "19 พ.ย.", calls: 5600, success: "99.0%", errors: 56 },
+          { day: "พฤ.", date: "20 พ.ย.", calls: 5800, success: "98.9%", errors: 63 },
+          { day: "ศ.", date: "21 พ.ย.", calls: 5500, success: "99.1%", errors: 49 },
+          { day: "ส.", date: "22 พ.ย.", calls: 1400, success: "99.7%", errors: 4 },
+          { day: "อา.", date: "23 พ.ย.", calls: 1300, success: "99.8%", errors: 2 },
+          { day: "จ.", date: "24 พ.ย. (วันนี้)", calls: 5300, success: "99.3%", errors: 37 }
+        ],
+        endpointBreakdown: [
+          { method: "GET", path: "/api/v1/cases/district/chatuchak", name: "ดึงเรื่องร้องเรียนในพื้นที่เขตจตุจักร", calls: 31200, percent: 56.7, success: "99.5%", latency: "48ms" },
+          { method: "POST", path: "/api/v1/officers/dispatch", name: "จ่ายงานเจ้าหน้าที่เทศกิจและฝ่ายรักษาฯ", calls: 14500, percent: 26.4, success: "99.1%", latency: "82ms" },
+          { method: "PUT", path: "/api/v1/cases/resolution", name: "รายงานผลการแก้ไขปัญหาพร้อมแนบรูป", calls: 9300, percent: 16.9, success: "98.8%", latency: "110ms" }
+        ],
+        errorBreakdown: [
+          { code: "401", name: "Unauthorized", count: 180, percent: 47.4, reason: "Session เจ้าหน้าที่ประจำเขตนิ่งเกิน 2 ชั่วโมง", action: "แนะนำ: ตรวจสอบ Auto-refresh Token" },
+          { code: "504", name: "Gateway Timeout", count: 120, percent: 31.6, reason: "การอัปโหลดรูปภาพความละเอียดสูงผ่านเครือข่ายมือถือ", action: "แนะนำ: บีบอัดรูปก่อนส่ง" },
+          { code: "429", name: "Too Many Requests", count: 80, percent: 21.0, reason: "การกดรีเฟรชตารางงานพร้อมกันในตอนเช้า", action: "แนะนำ: แคชข้อมูล 60 วินาที" }
+        ],
+        auditLogs: []
+      },
+      {
+        id: "ORG-1005",
+        name: "สำนักงานเขตบางขุนเทียน",
+        shortCode: "บขท",
+        status: "near-limit",
+        plan: "Pro Exchange",
+        thisWeek: { used: 85000, limit: 100000, percent: 85 },
+        weeklyReset: "วันศุกร์ 11:00 น.",
+        dailySeries: [
+          { day: "อ.", date: "11 พ.ย.", calls: 2800, success: "99.5%", errors: 14 },
+          { day: "พ.", date: "12 พ.ย.", calls: 3100, success: "99.4%", errors: 18 },
+          { day: "พฤ.", date: "13 พ.ย.", calls: 3400, success: "99.3%", errors: 23 },
+          { day: "ศ.", date: "14 พ.ย.", calls: 3800, success: "99.1%", errors: 34 },
+          { day: "ส.", date: "15 พ.ย.", calls: 1100, success: "99.8%", errors: 2 },
+          { day: "อา.", date: "16 พ.ย.", calls: 950, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "17 พ.ย.", calls: 8200, success: "98.6%", errors: 114 },
+          { day: "อ.", date: "18 พ.ย.", calls: 8900, success: "98.4%", errors: 142 },
+          { day: "พ.", date: "19 พ.ย.", calls: 9400, success: "98.1%", errors: 178 },
+          { day: "พฤ.", date: "20 พ.ย.", calls: 9800, success: "97.9%", errors: 205 },
+          { day: "ศ.", date: "21 พ.ย.", calls: 8900, success: "98.2%", errors: 160 },
+          { day: "ส.", date: "22 พ.ย.", calls: 1100, success: "99.7%", errors: 3 },
+          { day: "อา.", date: "23 พ.ย.", calls: 950, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "24 พ.ย. (วันนี้)", calls: 8100, success: "98.5%", errors: 121 }
+        ],
+        endpointBreakdown: [
+          { method: "GET", path: "/api/v1/sensors/coastal-erosion", name: "ดึงเซ็นเซอร์วัดการกัดเซาะชายฝั่งและน้ำทะเลหนุน", calls: 49500, percent: 58.2, success: "98.2%", latency: "52ms" },
+          { method: "GET", path: "/api/v1/cases/district/bangkhunthian", name: "ดึงเรื่องร้องเรียนเขตบางขุนเทียน", calls: 24200, percent: 28.5, success: "99.1%", latency: "65ms" },
+          { method: "POST", path: "/api/v1/officers/dispatch", name: "จ่ายงานเจ้าหน้าที่ลงพื้นที่", calls: 11300, percent: 13.3, success: "98.8%", latency: "90ms" }
+        ],
+        errorBreakdown: [
+          { code: "429", name: "Too Many Requests", count: 680, percent: 66.7, reason: "การส่งข้อมูลหนาแน่นช่วงน้ำทะเลหนุนสูง", action: "แนะนำ: ปรับเพิ่มโควตาสัปดาห์" },
+          { code: "504", name: "Gateway Timeout", count: 240, percent: 23.5, reason: "เซ็นเซอร์ชายฝั่งสัญญาณอ่อน", action: "แนะนำ: ปรับช่วงเวลา Retry" },
+          { code: "401", name: "Unauthorized", count: 100, percent: 9.8, reason: "Token ประจำจุดตรวจวัดหมดอายุ", action: "แนะนำ: เปลี่ยน Token ถาวร" }
         ],
         auditLogs: [
-          { date: "2024-09-18 10:00", actor: "แอดมิน กทม. (Somchai)", change: "+30,000", newLimit: "100,000", reason: "ขยายโควตารองรับศูนย์บริการประชาชน One Stop Service เขตจตุจักร" }
+          { date: "2024-11-05 10:00", actor: "แอดมิน กทม. (Somchai)", change: "+30,000", newLimit: "100,000", reason: "เข้าสู่ช่วงน้ำทะเลหนุนสูง ต้องเฝ้าระวังพื้นที่ชายฝั่งตลอด 24 ชม." }
         ]
       },
       {
-        id: "ORG-1008",
-
+        id: "ORG-1018",
         name: "สำนักงานเขตคลองเตย",
-        shortCode: "ขคต",
+        shortCode: "คต",
         status: "normal",
-        thisWeek: { used: 38400, limit: 80000, percent: 48 },
+        plan: "Pro Exchange",
+        thisWeek: { used: 42000, limit: 100000, percent: 42 },
         weeklyReset: "วันศุกร์ 11:00 น.",
         dailySeries: [
-          { day: "อ. 11 พ.ย.", date: "11 พ.ย.", calls: 2500, success: "99.8%", errors: 5 },
-          { day: "พ. 12 พ.ย.", date: "12 พ.ย.", calls: 2800, success: "99.7%", errors: 8 },
-          { day: "พฤ. 13 พ.ย.", date: "13 พ.ย.", calls: 3000, success: "99.7%", errors: 9 },
-          { day: "ศ. 14 พ.ย.", date: "14 พ.ย.", calls: 3200, success: "99.6%", errors: 12 },
-          { day: "ส. 15 พ.ย.", date: "15 พ.ย.", calls: 800, success: "99.9%", errors: 1 },
-          { day: "อา. 16 พ.ย.", date: "16 พ.ย.", calls: 750, success: "99.9%", errors: 1 },
-          { day: "จ. 17 พ.ย.", date: "17 พ.ย.", calls: 4500, success: "99.6%", errors: 18 },
-          { day: "อ. 18 พ.ย.", date: "18 พ.ย.", calls: 4800, success: "99.5%", errors: 24 },
-          { day: "พ. 19 พ.ย.", date: "19 พ.ย.", calls: 5100, success: "99.4%", errors: 30 },
-          { day: "พฤ. 20 พ.ย.", date: "20 พ.ย.", calls: 5300, success: "99.4%", errors: 31 },
-          { day: "ศ. 21 พ.ย.", date: "21 พ.ย.", calls: 4600, success: "99.6%", errors: 18 },
-          { day: "ส. 22 พ.ย.", date: "22 พ.ย.", calls: 950, success: "99.9%", errors: 1 },
-          { day: "อา. 23 พ.ย.", date: "23 พ.ย.", calls: 850, success: "99.9%", errors: 1 },
-          { day: "จ. 24 พ.ย.", date: "วันนี้", calls: 3750, success: "99.7%", errors: 11 }
+          { day: "อ.", date: "11 พ.ย.", calls: 2400, success: "99.6%", errors: 9 },
+          { day: "พ.", date: "12 พ.ย.", calls: 2700, success: "99.5%", errors: 13 },
+          { day: "พฤ.", date: "13 พ.ย.", calls: 2900, success: "99.4%", errors: 17 },
+          { day: "ศ.", date: "14 พ.ย.", calls: 3100, success: "99.3%", errors: 21 },
+          { day: "ส.", date: "15 พ.ย.", calls: 900, success: "99.8%", errors: 1 },
+          { day: "อา.", date: "16 พ.ย.", calls: 800, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "17 พ.ย.", calls: 4100, success: "99.1%", errors: 36 },
+          { day: "อ.", date: "18 พ.ย.", calls: 4300, success: "99.0%", errors: 43 },
+          { day: "พ.", date: "19 พ.ย.", calls: 4400, success: "98.9%", errors: 48 },
+          { day: "พฤ.", date: "20 พ.ย.", calls: 4600, success: "98.8%", errors: 55 },
+          { day: "ศ.", date: "21 พ.ย.", calls: 4200, success: "99.1%", errors: 37 },
+          { day: "ส.", date: "22 พ.ย.", calls: 950, success: "99.8%", errors: 2 },
+          { day: "อา.", date: "23 พ.ย.", calls: 850, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "24 พ.ย. (วันนี้)", calls: 3750, success: "99.2%", errors: 30 }
+        ],
+        endpointBreakdown: [
+          { method: "GET", path: "/api/v1/cases/district/khlongtoei", name: "ดึงเรื่องร้องเรียนในพื้นที่เขตคลองเตย", calls: 24500, percent: 58.3, success: "99.4%", latency: "46ms" },
+          { method: "POST", path: "/api/v1/officers/dispatch", name: "จ่ายงานเจ้าหน้าที่ฝ่ายรักษาความสะอาด", calls: 11200, percent: 26.7, success: "99.1%", latency: "80ms" },
+          { method: "PUT", path: "/api/v1/cases/resolution", name: "อัปเดตผลแก้ไขปัญหาทางเท้าและขยะ", calls: 6300, percent: 15.0, success: "98.9%", latency: "95ms" }
+        ],
+        errorBreakdown: [
+          { code: "401", name: "Unauthorized", count: 120, percent: 54.5, reason: "การหมดอายุของ Access Token", action: "แนะนำ: เข้าสู่ระบบใหม่" },
+          { code: "504", name: "Gateway Timeout", count: 65, percent: 29.5, reason: "เครือข่ายอินเทอร์เน็ตสำนักงานขัดข้องชั่วคราว", action: "แนะนำ: ตรวจสอบสัญญาณเครือข่าย" },
+          { code: "429", name: "Too Many Requests", count: 35, percent: 16.0, reason: "การเรียกใช้ซ้ำในช่วงเช้า", action: "แนะนำ: เพิ่มช่วงเว้นระยะการส่ง" }
+        ],
+        auditLogs: []
+      },
+      {
+        id: "ORG-1033",
+        name: "สำนักงานเขตพระนคร",
+        shortCode: "พน",
+        status: "normal",
+        plan: "Standard Exchange",
+        thisWeek: { used: 28000, limit: 50000, percent: 56 },
+        weeklyReset: "วันศุกร์ 11:00 น.",
+        dailySeries: [
+          { day: "อ.", date: "11 พ.ย.", calls: 1800, success: "99.7%", errors: 5 },
+          { day: "พ.", date: "12 พ.ย.", calls: 1900, success: "99.6%", errors: 7 },
+          { day: "พฤ.", date: "13 พ.ย.", calls: 2100, success: "99.5%", errors: 10 },
+          { day: "ศ.", date: "14 พ.ย.", calls: 2200, success: "99.4%", errors: 13 },
+          { day: "ส.", date: "15 พ.ย.", calls: 650, success: "99.8%", errors: 1 },
+          { day: "อา.", date: "16 พ.ย.", calls: 600, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "17 พ.ย.", calls: 2800, success: "99.3%", errors: 19 },
+          { day: "อ.", date: "18 พ.ย.", calls: 2900, success: "99.2%", errors: 23 },
+          { day: "พ.", date: "19 พ.ย.", calls: 3100, success: "99.1%", errors: 27 },
+          { day: "พฤ.", date: "20 พ.ย.", calls: 3200, success: "99.0%", errors: 32 },
+          { day: "ศ.", date: "21 พ.ย.", calls: 2900, success: "99.2%", errors: 23 },
+          { day: "ส.", date: "22 พ.ย.", calls: 700, success: "99.8%", errors: 1 },
+          { day: "อา.", date: "23 พ.ย.", calls: 650, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "24 พ.ย. (วันนี้)", calls: 2450, success: "99.4%", errors: 14 }
+        ],
+        endpointBreakdown: [
+          { method: "GET", path: "/api/v1/cases/district/phranakorn", name: "ดึงเรื่องร้องเรียนเกาะรัตนโกสินทร์และถนนข้าวสาร", calls: 16800, percent: 60.0, success: "99.6%", latency: "40ms" },
+          { method: "POST", path: "/api/v1/tourism/zones/alerts", name: "ส่งข้อมูลแจ้งเตือนพื้นที่ท่องเที่ยวเชิงประวัติศาสตร์", calls: 7200, percent: 25.7, success: "99.3%", latency: "75ms" },
+          { method: "PUT", path: "/api/v1/cases/resolution", name: "รายงานการจัดระเบียบร้านค้าและทางเท้า", calls: 4000, percent: 14.3, success: "99.1%", latency: "88ms" }
+        ],
+        errorBreakdown: [
+          { code: "401", name: "Unauthorized", count: 85, percent: 63.0, reason: "การสลับกะเจ้าหน้าที่โดยไม่ Login ใหม่", action: "แนะนำ: Re-authenticate" },
+          { code: "504", name: "Gateway Timeout", count: 32, percent: 23.7, reason: "สัญญาณมือถือในตรอกซอยแคบ", action: "แนะนำ: บันทึกออฟไลน์แล้วค่อยซิงก์" },
+          { code: "400", name: "Bad Request", count: 18, percent: 13.3, reason: "ข้อมูลหมวดหมู่งานไม่ตรงกับฐานข้อมูลกลาง", action: "แนะนำ: ดึงรหัสหมวดหมู่ล่าสุด" }
         ],
         auditLogs: []
       },
       {
         id: "ORG-1022",
-
-        name: "สำนักงานเขตพระนคร",
-        shortCode: "ขพน",
-        status: "normal",
-        thisWeek: { used: 24600, limit: 60000, percent: 41 },
-        weeklyReset: "วันศุกร์ 11:00 น.",
-        dailySeries: [
-          { day: "อ. 11 พ.ย.", date: "11 พ.ย.", calls: 1800, success: "99.9%", errors: 2 },
-          { day: "พ. 12 พ.ย.", date: "12 พ.ย.", calls: 1950, success: "99.8%", errors: 3 },
-          { day: "พฤ. 13 พ.ย.", date: "13 พ.ย.", calls: 2100, success: "99.8%", errors: 4 },
-          { day: "ศ. 14 พ.ย.", date: "14 พ.ย.", calls: 2200, success: "99.8%", errors: 4 },
-          { day: "ส. 15 พ.ย.", date: "15 พ.ย.", calls: 600, success: "100%", errors: 0 },
-          { day: "อา. 16 พ.ย.", date: "16 พ.ย.", calls: 550, success: "100%", errors: 0 },
-          { day: "จ. 17 พ.ย.", date: "17 พ.ย.", calls: 3100, success: "99.7%", errors: 9 },
-          { day: "อ. 18 พ.ย.", date: "18 พ.ย.", calls: 3300, success: "99.7%", errors: 9 },
-          { day: "พ. 19 พ.ย.", date: "19 พ.ย.", calls: 3500, success: "99.6%", errors: 14 },
-          { day: "พฤ. 20 พ.ย.", date: "20 พ.ย.", calls: 3600, success: "99.6%", errors: 14 },
-          { day: "ศ. 21 พ.ย.", date: "21 พ.ย.", calls: 3100, success: "99.7%", errors: 9 },
-          { day: "ส. 22 พ.ย.", date: "22 พ.ย.", calls: 700, success: "100%", errors: 0 },
-          { day: "อา. 23 พ.ย.", date: "23 พ.ย.", calls: 650, success: "100%", errors: 0 },
-          { day: "จ. 24 พ.ย.", date: "วันนี้", calls: 2450, success: "99.8%", errors: 5 }
-        ],
-        auditLogs: []
-      },
-      {
-        id: "ORG-1045",
-
         name: "สำนักงานเขตบางรัก",
-        shortCode: "ขบร",
+        shortCode: "บร",
         status: "normal",
-        thisWeek: { used: 18500, limit: 50000, percent: 37 },
+        plan: "Standard Exchange",
+        thisWeek: { used: 19500, limit: 50000, percent: 39 },
         weeklyReset: "วันศุกร์ 11:00 น.",
         dailySeries: [
-          { day: "อ. 11 พ.ย.", date: "11 พ.ย.", calls: 1300, success: "99.9%", errors: 1 },
-          { day: "พ. 12 พ.ย.", date: "12 พ.ย.", calls: 1450, success: "99.8%", errors: 2 },
-          { day: "พฤ. 13 พ.ย.", date: "13 พ.ย.", calls: 1600, success: "99.8%", errors: 3 },
-          { day: "ศ. 14 พ.ย.", date: "14 พ.ย.", calls: 1700, success: "99.8%", errors: 3 },
-          { day: "ส. 15 พ.ย.", date: "15 พ.ย.", calls: 450, success: "100%", errors: 0 },
-          { day: "อา. 16 พ.ย.", date: "16 พ.ย.", calls: 400, success: "100%", errors: 0 },
-          { day: "จ. 17 พ.ย.", date: "17 พ.ย.", calls: 2400, success: "99.7%", errors: 7 },
-          { day: "อ. 18 พ.ย.", date: "18 พ.ย.", calls: 2600, success: "99.7%", errors: 7 },
-          { day: "พ. 19 พ.ย.", date: "19 พ.ย.", calls: 2800, success: "99.6%", errors: 11 },
-          { day: "พฤ. 20 พ.ย.", date: "20 พ.ย.", calls: 2900, success: "99.6%", errors: 11 },
-          { day: "ศ. 21 พ.ย.", date: "21 พ.ย.", calls: 2450, success: "99.7%", errors: 7 },
-          { day: "ส. 22 พ.ย.", date: "22 พ.ย.", calls: 500, success: "100%", errors: 0 },
-          { day: "อา. 23 พ.ย.", date: "23 พ.ย.", calls: 450, success: "100%", errors: 0 },
-          { day: "จ. 24 พ.ย.", date: "วันนี้", calls: 1950, success: "99.8%", errors: 3 }
+          { day: "อ.", date: "11 พ.ย.", calls: 1400, success: "99.8%", errors: 3 },
+          { day: "พ.", date: "12 พ.ย.", calls: 1500, success: "99.7%", errors: 4 },
+          { day: "พฤ.", date: "13 พ.ย.", calls: 1600, success: "99.6%", errors: 6 },
+          { day: "ศ.", date: "14 พ.ย.", calls: 1700, success: "99.5%", errors: 8 },
+          { day: "ส.", date: "15 พ.ย.", calls: 450, success: "99.9%", errors: 1 },
+          { day: "อา.", date: "16 พ.ย.", calls: 400, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "17 พ.ย.", calls: 2100, success: "99.4%", errors: 12 },
+          { day: "อ.", date: "18 พ.ย.", calls: 2200, success: "99.3%", errors: 15 },
+          { day: "พ.", date: "19 พ.ย.", calls: 2300, success: "99.2%", errors: 18 },
+          { day: "พฤ.", date: "20 พ.ย.", calls: 2400, success: "99.1%", errors: 21 },
+          { day: "ศ.", date: "21 พ.ย.", calls: 2200, success: "99.3%", errors: 15 },
+          { day: "ส.", date: "22 พ.ย.", calls: 500, success: "99.8%", errors: 1 },
+          { day: "อา.", date: "23 พ.ย.", calls: 450, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "24 พ.ย. (วันนี้)", calls: 1950, success: "99.5%", errors: 9 }
+        ],
+        endpointBreakdown: [
+          { method: "GET", path: "/api/v1/cases/district/bangrak", name: "ดึงเรื่องร้องเรียนย่านธุรกิจสีลม-สาทร-บางรัก", calls: 12100, percent: 62.0, success: "99.7%", latency: "38ms" },
+          { method: "POST", path: "/api/v1/officers/dispatch", name: "ส่งงานหน่วยเคลื่อนที่เร็วฝ่ายเทศกิจ", calls: 4800, percent: 24.6, success: "99.3%", latency: "68ms" },
+          { method: "PUT", path: "/api/v1/cases/resolution", name: "ยืนยันผลการตรวจสอบและปิดเคส", calls: 2600, percent: 13.4, success: "99.2%", latency: "85ms" }
+        ],
+        errorBreakdown: [
+          { code: "401", name: "Unauthorized", count: 62, percent: 68.1, reason: "การหมดอายุของ API Key", action: "แนะนำ: ต่ออายุ Key" },
+          { code: "504", name: "Gateway Timeout", count: 18, percent: 19.8, reason: "ระบบภายนอกหน่วง", action: "แนะนำ: ตรวจสอบ Latency" },
+          { code: "400", name: "Bad Request", count: 11, percent: 12.1, reason: "รูปแบบข้อมูลไม่ถูกต้อง", action: "แนะนำ: ตรวจสอบ Schema" }
         ],
         auditLogs: []
       },
       {
-        id: "ORG-1077",
-
+        id: "ORG-1008",
         name: "สำนักสิ่งแวดล้อม (กทม.)",
         shortCode: "สวล",
         status: "normal",
+        plan: "Enterprise Exchange",
         thisWeek: { used: 48000, limit: 150000, percent: 32 },
         weeklyReset: "วันศุกร์ 11:00 น.",
         dailySeries: [
-          { day: "อ. 11 พ.ย.", date: "11 พ.ย.", calls: 3200, success: "99.9%", errors: 3 },
-          { day: "พ. 12 พ.ย.", date: "12 พ.ย.", calls: 3500, success: "99.9%", errors: 3 },
-          { day: "พฤ. 13 พ.ย.", date: "13 พ.ย.", calls: 3800, success: "99.8%", errors: 7 },
-          { day: "ศ. 14 พ.ย.", date: "14 พ.ย.", calls: 4100, success: "99.8%", errors: 8 },
-          { day: "ส. 15 พ.ย.", date: "15 พ.ย.", calls: 1100, success: "100%", errors: 0 },
-          { day: "อา. 16 พ.ย.", date: "16 พ.ย.", calls: 950, success: "100%", errors: 0 },
-          { day: "จ. 17 พ.ย.", date: "17 พ.ย.", calls: 5600, success: "99.8%", errors: 11 },
-          { day: "อ. 18 พ.ย.", date: "18 พ.ย.", calls: 5900, success: "99.8%", errors: 11 },
-          { day: "พ. 19 พ.ย.", date: "19 พ.ย.", calls: 6200, success: "99.7%", errors: 18 },
-          { day: "พฤ. 20 พ.ย.", date: "20 พ.ย.", calls: 6400, success: "99.7%", errors: 19 },
-          { day: "ศ. 21 พ.ย.", date: "21 พ.ย.", calls: 5800, success: "99.8%", errors: 11 },
-          { day: "ส. 22 พ.ย.", date: "22 พ.ย.", calls: 1300, success: "100%", errors: 0 },
-          { day: "อา. 23 พ.ย.", date: "23 พ.ย.", calls: 1100, success: "100%", errors: 0 },
-          { day: "จ. 24 พ.ย.", date: "วันนี้", calls: 4950, success: "99.9%", errors: 4 }
+          { day: "อ.", date: "11 พ.ย.", calls: 3100, success: "99.6%", errors: 12 },
+          { day: "พ.", date: "12 พ.ย.", calls: 3300, success: "99.5%", errors: 16 },
+          { day: "พฤ.", date: "13 พ.ย.", calls: 3600, success: "99.4%", errors: 21 },
+          { day: "ศ.", date: "14 พ.ย.", calls: 3800, success: "99.3%", errors: 26 },
+          { day: "ส.", date: "15 พ.ย.", calls: 1200, success: "99.8%", errors: 2 },
+          { day: "อา.", date: "16 พ.ย.", calls: 1100, success: "99.9%", errors: 1 },
+          { day: "จ.", date: "17 พ.ย.", calls: 4900, success: "99.1%", errors: 44 },
+          { day: "อ.", date: "18 พ.ย.", calls: 5100, success: "99.0%", errors: 51 },
+          { day: "พ.", date: "19 พ.ย.", calls: 5300, success: "98.9%", errors: 58 },
+          { day: "พฤ.", date: "20 พ.ย.", calls: 5500, success: "98.8%", errors: 66 },
+          { day: "ศ.", date: "21 พ.ย.", calls: 5200, success: "99.0%", errors: 52 },
+          { day: "ส.", date: "22 พ.ย.", calls: 1300, success: "99.7%", errors: 4 },
+          { day: "อา.", date: "23 พ.ย.", calls: 1100, success: "99.8%", errors: 2 },
+          { day: "จ.", date: "24 พ.ย. (วันนี้)", calls: 4950, success: "99.2%", errors: 39 }
+        ],
+        endpointBreakdown: [
+          { method: "GET", path: "/api/v1/sensors/air-quality/pm25", name: "ดึงเซ็นเซอร์วัดคุณภาพอากาศและ PM2.5 แบบ Realtime", calls: 26500, percent: 55.2, success: "99.4%", latency: "44ms" },
+          { method: "POST", path: "/api/v1/waste/collection/trucks", name: "ส่งพิกัด GPS รถเก็บขยะ กทม. ประจำจุด", calls: 14200, percent: 29.6, success: "99.1%", latency: "78ms" },
+          { method: "GET", path: "/api/v1/parks/visitor-density", name: "ดึงสถิติผู้เข้าใช้สวนสาธารณะ กทม.", calls: 7300, percent: 15.2, success: "99.5%", latency: "62ms" }
+        ],
+        errorBreakdown: [
+          { code: "504", name: "Gateway Timeout", count: 180, percent: 53.7, reason: "จุดตรวจวัด PM2.5 ภายนอกตอบกลับช้า", action: "แนะนำ: ตรวจสอบความเสถียรของสถานีตรวจวัด" },
+          { code: "429", name: "Too Many Requests", count: 95, percent: 28.4, reason: "การดึงข้อมูลพร้อมกันช่วงรายงานสภาพอากาศ", action: "แนะนำ: ใช้ Cache" },
+          { code: "401", name: "Unauthorized", count: 60, percent: 17.9, reason: "Token สวนสาธารณะหมดอายุ", action: "แนะนำ: ตรวจสอบอายุ Token" }
         ],
         auditLogs: []
       }
     ];
 
-    // --- 2. GLOBAL STATE ---
     let selectedOrgId = "ORG-1002"; // Default to critical org (สำนักการระบายน้ำ 102%)
     let activeFilter = "all"; // 'all' | 'exceeded' | 'near-limit' | 'normal'
     let searchQuery = "";
@@ -1142,7 +1414,7 @@
                   </h3>
                 </div>
                 <div class="flex items-center gap-2 mt-0.5 text-[11px] text-slate-700">
-                  <span class="${isSelected ? 'font-bold text-slate-900 bg-white border border-blue-300 shadow-2xs px-2 py-0.5 rounded-md' : 'font-bold text-slate-700 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md'}">${org.id}</span>
+                  <span class="${isSelected ? 'font-extrabold text-blue-950 bg-white border border-blue-400 shadow-xs px-2.5 py-0.5 rounded-md' : 'font-bold text-slate-700 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md'}">${org.id}</span>
                   ${isSelected ? `
                     <span class="inline-flex items-center gap-1 text-[10px] font-bold text-blue-950 bg-blue-100/90 px-2 py-0.5 rounded-md border border-blue-300 shadow-2xs">
                       <i data-lucide="check" class="w-3 h-3 text-blue-700"></i>
@@ -1154,10 +1426,10 @@
               ${statusBadge}
             </div>
 
-            <!-- Numbers & Progress Bar -->
-            <div class="space-y-1.5 mt-2.5">
+            <!-- Numbers & Progress Bar (Compact, No Repeated Reset Line) -->
+            <div class="space-y-1 mt-2">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="text-slate-700 font-semibold">โควตารอบนี้:</span>
+                <span class="text-slate-700 font-semibold">โควตาสัปดาห์:</span>
                 <span class="font-extrabold text-slate-950">
                   ${org.thisWeek.used.toLocaleString()} / ${org.thisWeek.limit.toLocaleString()}
                 </span>
@@ -1165,17 +1437,12 @@
               <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden" role="progressbar" aria-valuenow="${Math.min(100, weekPercent)}" aria-valuemin="0" aria-valuemax="100">
                 <div class="${barColor} h-2 rounded-full transition-all duration-300" style="width: ${Math.min(100, weekPercent)}%;"></div>
               </div>
-            </div>
-
-            <!-- Footer Meta -->
-            <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-700">
-              <span class="flex items-center gap-1">
-                <i data-lucide="clock" class="w-3 h-3 text-slate-600"></i>
-                <span>รีเซ็ต: ${org.weeklyReset}</span>
-              </span>
-              <span class="font-bold text-slate-800">
-                คงเหลือ: ${remain.toLocaleString()}
-              </span>
+              <div class="flex items-center justify-between text-[11px] pt-0.5">
+                <span class="text-slate-600 font-medium">ใช้ไป ${weekPercent}%</span>
+                <span class="font-bold ${remain === 0 ? 'text-rose-700' : 'text-slate-800'}">
+                  คงเหลือ: ${remain.toLocaleString()} reqs
+                </span>
+              </div>
             </div>
           </div>
         `;
@@ -1196,8 +1463,91 @@
     }
 
     // --- 5. RENDER DETAIL PANEL (SAFE & ROBUST) ---
+    
+    // --- 6.1 SUB-TABS NAVIGATION (OVERVIEW / ENDPOINTS / TABLE) ---
+    let currentDetailTab = 'overview';
+
+    const detailTabMeta = {
+      overview: { label: 'ภาพรวมโควตา & กราฟ', icon: 'bar-chart-3' },
+      endpoints: { label: 'สัดส่วน API & สาเหตุ Error', icon: 'layers' },
+      table: { label: 'ตารางข้อมูลรายวัน', icon: 'table-2' }
+    };
+
+    function toggleMobileDetailTabDropdown(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('mobile-detail-tab-menu');
+      const chevron = document.getElementById('mobile-detail-tab-chevron');
+      if (menu) {
+        menu.classList.toggle('hidden');
+        if (chevron) chevron.classList.toggle('rotate-180');
+      }
+    }
+
+    function selectMobileDetailTab(tabId) {
+      switchDetailTab(tabId);
+      const menu = document.getElementById('mobile-detail-tab-menu');
+      const chevron = document.getElementById('mobile-detail-tab-chevron');
+      if (menu) menu.classList.add('hidden');
+      if (chevron) chevron.classList.remove('rotate-180');
+    }
+
+    document.addEventListener('click', function (e) {
+      const wrapper = document.getElementById('mobile-detail-tab-dropdown-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        const menu = document.getElementById('mobile-detail-tab-menu');
+        const chevron = document.getElementById('mobile-detail-tab-chevron');
+        if (menu) menu.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+      }
+    });
+
+    function switchDetailTab(tabName) {
+      currentDetailTab = tabName;
+      const tabs = ['overview', 'endpoints', 'table'];
+
+      // 1. Update Desktop Buttons
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const content = document.getElementById(`tab-content-${t}`);
+        const isActive = t === tabName;
+
+        if (btn) {
+          btn.className = isActive
+            ? "detail-tab-btn w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-slate-900 text-white shadow-xs whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-600"
+            : "detail-tab-btn w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer text-slate-700 hover:text-slate-900 hover:bg-white/80 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-600";
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        }
+
+        if (content) {
+          if (isActive) {
+            content.classList.remove("hidden");
+          } else {
+            content.classList.add("hidden");
+          }
+        }
+      });
+
+      // 2. Update Mobile Dropdown Trigger & Options (Exact organizations.html pattern)
+      if (detailTabMeta[tabName]) {
+        const meta = detailTabMeta[tabName];
+        const currentIcon = document.getElementById('mobile-detail-tab-current-icon');
+        const currentLabel = document.getElementById('mobile-detail-tab-current-label');
+        if (currentLabel) currentLabel.textContent = meta.label;
+        if (currentIcon) currentIcon.innerHTML = `<i data-lucide="${meta.icon}" class="w-4 h-4 text-blue-600"></i>`;
+
+        document.querySelectorAll('.mobile-detail-tab-item').forEach(btn => {
+          const isCurrent = btn.getAttribute('data-tab') === tabName;
+          btn.className = isCurrent
+            ? "mobile-detail-tab-item flex items-center gap-2.5 w-full p-2.5 rounded-xl text-xs font-bold text-slate-900 bg-slate-100 text-left cursor-pointer"
+            : "mobile-detail-tab-item flex items-center gap-2.5 w-full p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 text-left cursor-pointer";
+        });
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+    
     function renderSelectedOrgDetails() {
-      const org = organizationsData.find(o => o.id === selectedOrgId) || organizationsData[0];
+      const org = organizationsData.find(o => o.id === selectedOrgId);
       if (!org) return;
 
       selectedOrgId = org.id;
@@ -1214,49 +1564,37 @@
 
       if (elBadge) {
         if (org.status === "exceeded") {
-          elBadge.className = "px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-rose-100 text-rose-950 border border-rose-300 inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0";
+          elBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-rose-100 text-rose-950 border border-rose-300 inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0";
           elBadge.innerHTML = `<i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-700"></i><span>เกินโควตา (${org.thisWeek.percent}%)</span>`;
         } else if (org.status === "near-limit") {
-          elBadge.className = "px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300 inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0";
+          elBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300 inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0";
           elBadge.innerHTML = `<i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-800"></i><span>ใกล้เต็มโควตา (${org.thisWeek.percent}%)</span>`;
         } else {
-          elBadge.className = "px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-100 text-emerald-950 border border-emerald-300 inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0";
+          elBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-100 text-emerald-950 border border-emerald-300 inline-flex items-center gap-1 shadow-2xs whitespace-nowrap shrink-0";
           elBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-700"></i><span>ใช้งานปกติ (${org.thisWeek.percent}%)</span>`;
         }
       }
 
-      // Usage Status Card
-      const elUsageBadge = document.getElementById("usage-status-badge");
+      // Usage Status Card Headline
       const elHeadline = document.getElementById("usage-headline");
       const elHeadlineIcon = document.getElementById("headline-icon");
       const elHeadlineText = document.getElementById("headline-text");
 
       const percent = org.thisWeek.percent;
-
-      if (elUsageBadge) {
-        if (org.status === "exceeded") {
-          elUsageBadge.className = "inline-flex items-center gap-1 text-[11px] sm:text-xs text-rose-950 font-bold bg-rose-100 border border-rose-300 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-2xs shrink-0 whitespace-nowrap";
-          elUsageBadge.innerHTML = `<i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-700 shrink-0"></i><span class="whitespace-nowrap">เกินโควตา (${percent}%)</span>`;
-        } else if (org.status === "near-limit") {
-          elUsageBadge.className = "inline-flex items-center gap-1 text-[11px] sm:text-xs text-amber-950 font-bold bg-amber-100 border border-amber-300 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-2xs shrink-0 whitespace-nowrap";
-          elUsageBadge.innerHTML = `<i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-800 shrink-0"></i><span class="whitespace-nowrap">ใกล้เต็มโควตา (${percent}%)</span>`;
-        } else {
-          elUsageBadge.className = "inline-flex items-center gap-1 text-[11px] sm:text-xs text-emerald-950 font-bold bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-2xs shrink-0 whitespace-nowrap";
-          elUsageBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i><span class="whitespace-nowrap">ใช้งานปกติ (${percent}%)</span>`;
-        }
-      }
+      const used = org.thisWeek.used;
+      const limit = org.thisWeek.limit;
 
       if (elHeadline) {
         if (org.status === "exceeded") {
-          elHeadline.className = "text-xs sm:text-sm text-rose-950 font-semibold mb-6 bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-center gap-3";
+          elHeadline.className = "text-xs sm:text-sm text-rose-950 font-semibold mb-5 bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-center gap-3";
           if (elHeadlineIcon) elHeadlineIcon.setAttribute("data-lucide", "alert-octagon");
           if (elHeadlineText) elHeadlineText.textContent = "เกินโควตา: ปริมาณการเรียกใช้เกินเพดานที่กำหนด ระบบเริ่มจำกัดความเร็วการส่งข้อมูล (Rate Limit) กรุณาปรับเพิ่มโควตาเพื่อให้ระบบกลับมาทำงานด้วยความเร็วปกติ";
         } else if (org.status === "near-limit") {
-          elHeadline.className = "text-xs sm:text-sm text-amber-950 font-semibold mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center gap-3";
+          elHeadline.className = "text-xs sm:text-sm text-amber-950 font-semibold mb-5 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center gap-3";
           if (elHeadlineIcon) elHeadlineIcon.setAttribute("data-lucide", "alert-triangle");
           if (elHeadlineText) elHeadlineText.textContent = "ใกล้เต็มโควตา: ปริมาณการเรียกใช้ใกล้ถึงเพดานรอบสัปดาห์ แนะนำให้พิจารณาปรับเพิ่มก่อนระบบติดขัด";
         } else {
-          elHeadline.className = "text-xs sm:text-sm text-emerald-950 font-semibold mb-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center gap-3";
+          elHeadline.className = "text-xs sm:text-sm text-emerald-950 font-semibold mb-5 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center gap-3";
           if (elHeadlineIcon) elHeadlineIcon.setAttribute("data-lucide", "check-circle-2");
           if (elHeadlineText) elHeadlineText.textContent = "โควตาเพียงพอ: ปริมาณการเรียกใช้อยู่ในเกณฑ์มาตรฐาน พร้อมรองรับการทำงานจนถึงรอบรีเซ็ต";
         }
@@ -1265,70 +1603,112 @@
       // Progress Bar & Quota Numbers
       const elWeekReset = document.getElementById("week-reset-text");
       const elWeekPercent = document.getElementById("week-percent-text");
-      const elWeekNumbers = document.getElementById("week-numbers-text");
-      const elWeekBar = document.getElementById("week-progress-bar");
-      const elWeekProgressbar = document.getElementById("week-progressbar");
-      const elCardResetDesc = document.getElementById("card-reset-desc");
+      const elWeekUsed = document.getElementById("week-used-text");
+      const elWeekLimit = document.getElementById("week-limit-text");
+      const elWeekLimitLabel = document.getElementById("week-limit-label");
 
       if (elWeekReset) elWeekReset.innerHTML = `<i data-lucide="clock" class="w-4 h-4 text-blue-600"></i><span>รีเซ็ต${org.weeklyReset}</span>`;
-      if (elCardResetDesc) elCardResetDesc.textContent = `ระบบจะรีเซ็ตโควตาอัตโนมัติทุก${org.weeklyReset}`;
-      if (elWeekPercent) elWeekPercent.textContent = `${org.thisWeek.percent}%`;
-      if (elWeekNumbers) elWeekNumbers.textContent = `${org.thisWeek.used.toLocaleString()} / ${org.thisWeek.limit.toLocaleString()} reqs`;
-      if (elWeekBar) {
-        elWeekBar.style.width = `${Math.min(100, org.thisWeek.percent)}%`;
-        if (org.thisWeek.percent > 100) {
-          elWeekBar.className = "bg-rose-600 h-3.5 rounded-full transition-all duration-500";
-        } else if (org.thisWeek.percent >= 80) {
-          elWeekBar.className = "bg-amber-500 h-3.5 rounded-full transition-all duration-500";
-        } else {
-          elWeekBar.className = "bg-blue-600 h-3.5 rounded-full transition-all duration-500";
-        }
+      if (elWeekPercent) {
+        elWeekPercent.textContent = `${percent}% ของโควตา`;
+        elWeekPercent.className = percent > 100 ? "text-xs font-bold text-rose-700" : percent >= 75 ? "text-xs font-bold text-amber-700" : "text-xs font-bold text-emerald-700";
       }
-      if (elWeekProgressbar) {
-        elWeekProgressbar.setAttribute("aria-valuenow", Math.min(100, org.thisWeek.percent));
+      if (elWeekUsed) elWeekUsed.textContent = used.toLocaleString();
+      if (elWeekLimit) elWeekLimit.textContent = limit.toLocaleString();
+      if (elWeekLimitLabel) elWeekLimitLabel.textContent = limit.toLocaleString();
+
+      // Dual Progress Bar Math: Scale 0 to 115%
+      // 100% boundary sits at 86.96% of the bar width
+      const elBarBase = document.getElementById("week-progress-bar-base");
+      const elBarExcess = document.getElementById("week-progress-bar-excess");
+      const elCalloutWrap = document.getElementById("week-bar-excess-callout-wrapper");
+      const elCallout = document.getElementById("week-bar-excess-callout");
+
+      const baseScale = 86.9565; // 100 / 115 * 100
+
+      if (percent <= 100) {
+        const baseWidth = Math.min(baseScale, (percent / 100) * baseScale);
+        if (elBarBase) {
+          elBarBase.style.width = `${baseWidth.toFixed(2)}%`;
+          elBarBase.className = percent >= 75 ? "h-full bg-amber-500 transition-all duration-500" : "h-full bg-blue-600 transition-all duration-500";
+        }
+        if (elBarExcess) {
+          elBarExcess.style.width = "0%";
+        }
+        if (elCalloutWrap) elCalloutWrap.classList.add("hidden");
+      } else {
+        // Exceeded: Base bar fills 100% capacity (86.96% width)
+        if (elBarBase) {
+          elBarBase.style.width = `${baseScale}%`;
+          elBarBase.className = "h-full bg-rose-600 transition-all duration-500";
+        }
+        const overagePercent = percent - 100;
+        // Map 0-15% overage into 0-13.04% width
+        const excessWidth = Math.min(13.0435, (overagePercent / 15) * 13.0435);
+        if (elBarExcess) {
+          elBarExcess.style.width = `${Math.max(1.5, excessWidth).toFixed(2)}%`;
+        }
+        if (elCalloutWrap) elCalloutWrap.classList.remove("hidden");
+        if (elCallout) {
+          const overageCalls = used - limit;
+          elCallout.innerHTML = `<i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-700"></i><span>เกินโควตา +${overagePercent}% (${overageCalls.toLocaleString()} reqs)</span>`;
+        }
       }
 
       const elRemain = document.getElementById("card-remain-quota-text");
-      const remainNum = Math.max(0, org.thisWeek.limit - org.thisWeek.used);
+      const remainNum = Math.max(0, limit - used);
       if (elRemain) elRemain.textContent = `คงเหลือ: ${remainNum.toLocaleString()} reqs`;
-
-// Audit logs managed globally in audit-logs.html
 
       // Render Sub-components
       renderDailyChart(org);
       renderDailyTable(org);
+      renderEndpointAndErrorBreakdown(org);
       
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
-    
     // --- 7. RENDER DAILY CHART (ACCESSIBLE, THRESHOLD LINE, CLAMPED TOOLTIP) ---
     function renderDailyChart(org) {
       const wrapper = document.getElementById("daily-chart-wrapper");
       if (!wrapper) return;
 
       const series = org.dailySeries;
-      const maxVal = Math.max(...series.map(s => s.calls), 25000);
+      const peakCalls = Math.max(...series.map(s => s.calls), 0);
+      
+      // Dynamic recommended daily threshold: Weekly limit / 7 days
+      const dailyThreshold = Math.round((org.thisWeek?.limit || 140000) / 7);
+
+      // Update header legend badge with exact dynamic quota threshold
+      const elThreshLegend = document.getElementById("chart-threshold-legend");
+      if (elThreshLegend) {
+        elThreshLegend.textContent = `เกณฑ์แนะนำ: ${dailyThreshold.toLocaleString()} reqs/วัน`;
+      }
+
+      // Headroom 30% above the greater of peak calls or daily threshold (rounded up to nearest 5,000)
+      const maxVal = Math.max(Math.ceil((Math.max(peakCalls, dailyThreshold) * 1.30) / 5000) * 5000, 25000);
       const halfVal = Math.round(maxVal / 2);
 
-      // Recommended daily threshold
-      const dailyThreshold = 20000;
-      const thresholdPercent = Math.min(95, Math.round((dailyThreshold / maxVal) * 100));
+      // Threshold line percentage relative to Plot Area
+      const thresholdPercent = Math.min(95, ((dailyThreshold / maxVal) * 100).toFixed(2));
 
+      // 1. Build Bars (ONLY bar elements & tooltips, zero X-axis labels here!)
       const barsHtml = series.map((item, idx) => {
-        const heightPercent = Math.min(100, Math.round((item.calls / maxVal) * 100));
+        const heightPercent = Math.min(100, Math.max(2, ((item.calls / maxVal) * 100).toFixed(2)));
+        
         let barColor = "from-blue-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800";
-        let statusText = "ปกติ";
+        let statusText = "ปกติ (< 75%)";
         let statusBadgeClass = "text-blue-300";
+        let barBorder = "";
 
-        if (item.calls > 20000) {
+        if (item.calls > dailyThreshold) {
           barColor = "from-rose-600 to-rose-700 hover:from-rose-700 hover:to-red-800";
-          statusText = "เกินลิมิต";
+          statusText = "เกินลิมิต (> 100%)";
           statusBadgeClass = "text-rose-400 font-bold";
-        } else if (item.calls > 15000) {
+          barBorder = "border-t-2 border-rose-300 ring-1 ring-rose-500/40";
+        } else if (item.calls >= Math.round(dailyThreshold * 0.75)) {
           barColor = "from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700";
-          statusText = "ใกล้ลิมิต";
+          statusText = "ใกล้ลิมิต (75%-100%)";
           statusBadgeClass = "text-amber-400 font-bold";
+          barBorder = "border-t-2 border-amber-300 ring-1 ring-amber-500/40";
         }
 
         // Clamp tooltip position so it never overflows left or right boundaries
@@ -1344,15 +1724,15 @@
 
         return `
           <div
-            class="flex-1 flex flex-col items-center justify-end h-full group relative px-1 cursor-pointer focus:outline-none"
+            class="flex-1 flex flex-col items-center justify-end h-full group relative px-0.5 sm:px-1 cursor-pointer focus:outline-none"
             tabindex="0"
-            role="img"
-            aria-label="วันที่ ${item.day} (${item.date}): ${item.calls.toLocaleString()} calls, สถานะ: ${statusText}"
+            role="button"
+            aria-label="วันที่ ${item.day} ${item.date}: ${item.calls.toLocaleString()} calls, สถานะ: ${statusText}"
           >
-            <!-- Accessible Tooltip on hover/focus (Clamped Bounds) -->
-            <div class="absolute bottom-full mb-2.5 hidden group-hover:flex group-focus:flex flex-col z-40 pointer-events-none ${tooltipAlignClass}">
-              <div class="bg-slate-900 text-white text-[11px] rounded-xl px-3 py-2 shadow-2xl whitespace-nowrap border border-white/20 text-center">
-                <span class="font-bold block text-white">${item.day} (${item.date})</span>
+            <!-- Accessible Tooltip inside plot area bounds (top-1) -->
+            <div class="absolute top-1 hidden group-hover:flex group-focus:flex flex-col z-40 pointer-events-none ${tooltipAlignClass}">
+              <div class="bg-slate-900 text-white text-[11px] rounded-xl px-3 py-1.5 shadow-2xl whitespace-nowrap border border-white/20 text-center">
+                <span class="font-bold block text-white">${item.day} ${item.date}</span>
                 <span class="font-mono font-extrabold text-blue-200 text-xs block mt-0.5">${item.calls.toLocaleString()} reqs</span>
                 <div class="flex items-center justify-center gap-2 mt-1 text-[10px]">
                   <span class="text-emerald-400 font-semibold">สำเร็จ: ${item.success}</span>
@@ -1363,102 +1743,363 @@
               <div class="w-2 h-2 bg-slate-900 rotate-45 -mt-1 ${arrowAlignClass}"></div>
             </div>
 
-            <!-- Bar with high-contrast gradient -->
-            <div class="w-full max-w-[28px] rounded-t-lg bg-gradient-to-t ${barColor} transition-all duration-300 shadow-xs group-hover:scale-y-105" style="height: ${Math.max(6, heightPercent)}%;"></div>
+            <!-- Bar with high-contrast gradient, anchored strictly to Line 0 -->
+            <div class="w-full max-w-[28px] rounded-t-lg bg-gradient-to-t ${barColor} ${barBorder} transition-all duration-300 shadow-xs group-hover:scale-y-105 group-focus:ring-2 group-focus:ring-blue-600" style="height: ${heightPercent}%;"></div>
+          </div>
+        `;
+      }).join("");
 
-            <!-- X-axis Label (Day of week + Date number SC 1.3.1) -->
-            <div class="mt-1.5 text-center w-full leading-tight select-none">
-              <div class="text-[10px] sm:text-[11px] font-bold text-slate-800">${item.day.split(" ")[0]}</div>
-              <div class="text-[9px] sm:text-[10px] font-semibold text-slate-600">${item.date === "วันนี้" ? "24" : item.date.split(" ")[0]}</div>
+      // 2. Build Separate X-Axis Labels Row
+      const labelsHtml = series.map((item, idx) => {
+        const isToday = item.date === "วันนี้" || idx === series.length - 1;
+        return `
+          <div class="flex-1 text-center select-none flex flex-col justify-center px-0.5 min-w-0">
+            <div class="text-[10px] sm:text-[11px] ${isToday ? 'font-black text-blue-700' : 'font-bold text-slate-800'} whitespace-nowrap leading-tight">
+              ${item.day}
+            </div>
+            <div class="text-[9px] sm:text-[10px] ${isToday ? 'font-black text-blue-800' : 'font-semibold text-slate-600'} whitespace-nowrap leading-tight mt-0.5 flex items-center justify-center gap-0.5">
+              <span>${item.date}</span>
+              ${isToday ? '<span class="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0 inline-block" title="วันนี้"></span>' : ''}
             </div>
           </div>
         `;
       }).join("");
 
+      // 3. Assemble Complete Chart Component with 100% Separated Plot & Axis
       wrapper.innerHTML = `
-        <!-- Separate Left Y-Axis Labels Column (Zero Overlap with Bars) -->
-        <div class="w-11 sm:w-14 shrink-0 flex flex-col justify-between text-right pr-2.5 pb-6 text-[10px] sm:text-xs font-semibold text-slate-600 select-none">
-          <span>${maxVal.toLocaleString()}</span>
-          <span>${halfVal.toLocaleString()}</span>
-          <span>0</span>
-        </div>
-
-        <!-- Main Chart Plot Area -->
-        <div class="flex-1 h-full relative flex items-end pb-6">
+        <div class="flex flex-col w-full h-full">
           
-          <!-- Pure Horizontal Gridlines (No Text Words) -->
-          <div class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-6 z-0">
-            <div class="border-b border-dashed border-slate-300 w-full"></div>
-            <div class="border-b border-dashed border-slate-300 w-full"></div>
-            <div class="border-b border-slate-300 w-full"></div>
-          </div>
+          <!-- Top Section: Y-Axis Column + Pure Plot Area -->
+          <div class="flex items-stretch flex-1 min-h-[200px] relative">
+            
+            <!-- Y-Axis Scale Column -->
+            <div class="w-11 sm:w-14 shrink-0 flex flex-col justify-between text-right pr-2.5 pb-0 text-[10px] sm:text-xs font-semibold text-slate-600 select-none relative">
+              <span class="-mt-2 font-mono">${maxVal.toLocaleString()}</span>
+              <span class="font-mono">${halfVal.toLocaleString()}</span>
+              <span class="-mb-1.5 font-bold text-slate-900 font-mono">0</span>
+            </div>
 
-          <!-- THRESHOLD LIMIT LINE: Distinct reference line with label strictly ABOVE the line (z-30) -->
-          <div class="absolute left-0 right-0 border-t-2 border-dashed border-rose-500 z-30 pointer-events-none" style="bottom: calc(${thresholdPercent}% + 26px);">
-            <div class="absolute bottom-1 sm:bottom-1.5 left-1.5 sm:left-3 flex items-center gap-1.5">
-              <span class="bg-white text-rose-900 font-bold text-[9px] sm:text-[10px] px-2.5 py-0.5 rounded-md border border-rose-300 shadow-xs whitespace-nowrap">
-                เกณฑ์แนะนำ: ${dailyThreshold.toLocaleString()} reqs/วัน
-              </span>
+            <!-- Pure Plot Area (Bottom is Line 0) -->
+            <div class="flex-1 h-full relative">
+              
+              <!-- Grid Lines (0%, 50%, 100%) -->
+              <div class="absolute inset-0 flex flex-col justify-between pointer-events-none z-0">
+                <div class="border-b border-dashed border-slate-300 w-full"></div>
+                <div class="border-b border-dashed border-slate-300 w-full"></div>
+                <div class="border-b-2 border-slate-400 w-full"></div>
+              </div>
+
+              <!-- Threshold Dashed Line (Mathematically positioned at exact %) -->
+              <div class="absolute left-0 right-0 border-t-2 border-dashed border-rose-500 z-10 pointer-events-none" style="bottom: ${thresholdPercent}%;">
+                <!-- Left Margin Indicator Tag (Outside Bars, zero collision) -->
+                <span class="absolute -left-1 sm:-left-2 -translate-x-full -top-2.5 text-[9px] font-black text-rose-900 bg-white px-1.5 py-0.5 rounded border border-rose-300 whitespace-nowrap shadow-2xs hidden sm:inline-block">
+                  ${dailyThreshold.toLocaleString()}
+                </span>
+              </div>
+
+              <!-- Bars Container (Items end at Line 0!) -->
+              <div class="absolute inset-0 flex items-end justify-between z-20 gap-0.5 sm:gap-1.5">
+                ${barsHtml}
+              </div>
             </div>
           </div>
 
-          <!-- Chart Bars Container -->
-          <div class="flex items-end justify-between w-full h-full relative z-20 gap-0.5 sm:gap-1.5">
-            ${barsHtml}
+          <!-- Bottom Section: Separate X-Axis Labels Row -->
+          <div class="flex items-center pt-2.5 border-t border-slate-200 mt-1">
+            <!-- Spacer matching Y-axis column width -->
+            <div class="w-11 sm:w-14 shrink-0 pr-2.5"></div>
+            <!-- X-Axis Labels aligned 1:1 with bars -->
+            <div class="flex-1 flex items-center justify-between gap-0.5 sm:gap-1.5">
+              ${labelsHtml}
+            </div>
           </div>
         </div>
       `;
     }
 
-    // --- 8. RENDER DAILY TABLE (ICONS IN STATUS COLUMN SC 1.4.1) ---
+    // --- 8. RENDER ENDPOINT & ERROR BREAKDOWN ---
+    function renderEndpointAndErrorBreakdown(org) {
+      const elEndpoints = document.getElementById("endpoint-breakdown-list");
+      const elErrors = document.getElementById("error-breakdown-list");
+      if (!elEndpoints || !elErrors) return;
+
+      const endpoints = org.endpointBreakdown || [];
+      const errors = org.errorBreakdown || [];
+
+      // Render Endpoints List (Full Path, no ellipsis truncation!)
+      if (endpoints.length === 0) {
+        elEndpoints.innerHTML = '<div class="text-xs text-slate-500 text-center py-4">ไม่มีข้อมูลการเรียกใช้ Endpoint</div>';
+      } else {
+        elEndpoints.innerHTML = endpoints.map(ep => {
+          const methodClass = ep.method === "POST" 
+            ? "bg-emerald-100 text-emerald-950 border-emerald-300"
+            : ep.method === "PUT"
+            ? "bg-amber-100 text-amber-950 border-amber-300"
+            : "bg-blue-100 text-blue-950 border-blue-300";
+
+          return `
+            <div class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 mb-1 flex-wrap">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-md border whitespace-nowrap shrink-0 shadow-2xs ${methodClass}">${ep.method}</span>
+                    <span class="text-xs font-semibold text-slate-700 truncate">${ep.name}</span>
+                  </div>
+                  <!-- Full Path: break-all & select-all, never truncated with ... -->
+                  <div class="font-mono text-xs font-bold text-slate-900 break-all select-all leading-tight">${ep.path}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-black text-xs text-slate-900">${ep.calls.toLocaleString()} reqs</div>
+                  <div class="text-[10px] text-slate-600 font-bold">${ep.percent}% ของทั้งหมด</div>
+                </div>
+              </div>
+
+              <!-- Progress bar & metrics with WCAG contrast -->
+              <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-blue-600 h-full rounded-full" style="width: ${ep.percent}%;"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] pt-0.5 text-slate-600">
+                <span class="flex items-center gap-1">
+                  <span>อัตราสำเร็จ:</span>
+                  <span class="text-emerald-950 font-extrabold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">${ep.success}</span>
+                </span>
+                <span class="font-mono font-semibold text-slate-700">Latency: ${ep.latency}ms</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Errors List (Clear 7-day scope & high contrast badges)
+      if (errors.length === 0) {
+        elErrors.innerHTML = '<div class="text-xs text-emerald-700 font-bold text-center py-4 flex items-center justify-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4"></i><span>ไม่พบข้อผิดพลาดในรอบสัปดาห์นี้ (100% Success)</span></div>';
+      } else {
+        elErrors.innerHTML = errors.map(err => {
+          const badgeClass = err.code === "429"
+            ? "bg-rose-100 text-rose-950 border-rose-300"
+            : err.code === "504"
+            ? "bg-amber-100 text-amber-950 border-amber-300 font-bold"
+            : "bg-purple-100 text-purple-950 border-purple-300 font-bold";
+
+          return `
+            <div class="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-nowrap min-w-0 mb-1">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-md border whitespace-nowrap shrink-0 shadow-2xs ${badgeClass}">HTTP ${err.code}</span>
+                    <span class="text-xs font-bold text-slate-900 truncate">${err.name}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-700 leading-snug">${err.reason}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-black text-xs text-rose-700">${err.count.toLocaleString()} ครั้ง</div>
+                  <div class="text-[10px] text-slate-600 font-bold">${err.percent}%</div>
+                </div>
+              </div>
+
+              <!-- Action recommendation tag -->
+              <div class="text-[10px] font-semibold text-blue-950 bg-blue-50/90 px-2.5 py-1 rounded-lg border border-blue-200 flex items-center gap-1.5">
+                <i data-lucide="info" class="w-3.5 h-3.5 text-blue-700 shrink-0"></i>
+                <span>${err.action}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // --- 9. RENDER DAILY TABLE WITH FOOTER SUMMARY & SMART ERROR COLORS ---
     function renderDailyTable(org) {
       const tbody = document.getElementById("daily-table-body");
-      if (!tbody) return;
+      const tfoot = document.getElementById("daily-table-foot");
+      const elMobileCards = document.getElementById("daily-cards-mobile");
 
       const series = [...org.dailySeries].reverse();
-      tbody.innerHTML = series.map(item => {
-        let statusBadge = `
+      const dailyThreshold = Math.round((org.thisWeek?.limit || 140000) / 7);
+
+      const totalCalls = series.reduce((acc, cur) => acc + cur.calls, 0);
+      const totalErrors = series.reduce((acc, cur) => acc + cur.errors, 0);
+      const avgCalls = Math.round(totalCalls / (series.length || 1));
+      const overallSuccessRate = (100 - (totalErrors / totalCalls * 100)).toFixed(1);
+
+      // --- 1. Render Desktop Table Body ---
+      if (tbody) {
+        tbody.innerHTML = series.map(item => {
+          let statusBadge = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-700" aria-hidden="true"></i>
+              <span>ปกติ</span>
+            </span>
+          `;
+          if (item.calls > dailyThreshold) {
+            statusBadge = `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-950 border border-rose-300">
+                <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-700" aria-hidden="true"></i>
+                <span>เกินลิมิต</span>
+              </span>
+            `;
+          } else if (item.calls >= Math.round(dailyThreshold * 0.75)) {
+            statusBadge = `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-800" aria-hidden="true"></i>
+                <span>ใกล้ลิมิต</span>
+              </span>
+            `;
+          }
+
+          let errorClass = "text-slate-500 font-semibold";
+          if (item.errors > 0) {
+            const errorRate = (item.errors / item.calls) * 100;
+            if (errorRate >= 1.5 || item.errors >= 200) {
+              errorClass = "text-rose-700 font-bold flex items-center justify-end gap-1";
+            } else {
+              errorClass = "text-slate-700 font-semibold";
+            }
+          }
+
+          return `
+            <tr class="hover:bg-blue-50/40 even:bg-slate-50/50 transition-colors">
+              <td class="py-3 px-4 font-bold text-slate-900 border-r border-slate-200 whitespace-nowrap">
+                ${item.day} ${item.date}
+              </td>
+              <td class="py-3 px-3 text-right font-extrabold text-slate-900 border-r border-slate-200 whitespace-nowrap font-mono">
+                ${item.calls.toLocaleString()}
+              </td>
+              <td class="py-3 px-3 text-right text-emerald-800 font-bold border-r border-slate-200 whitespace-nowrap font-mono">
+                ${item.success}
+              </td>
+              <td class="py-3 px-3 text-right ${errorClass} border-r border-slate-200 whitespace-nowrap font-mono">
+                ${item.errors > 0 && (item.errors >= 200 || (item.errors / item.calls) >= 0.015) ? '<i data-lucide="alert-circle" class="w-3.5 h-3.5 text-rose-600 inline-block"></i>' : ''}
+                <span>${item.errors.toLocaleString()}</span>
+              </td>
+              <td class="py-3 px-4 text-center whitespace-nowrap">
+                ${statusBadge}
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // --- 2. Render Desktop Table Footer ---
+      if (tfoot) {
+        let overallStatus = `
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">
-            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-700" aria-hidden="true"></i>
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-700"></i>
             <span>ปกติ</span>
           </span>
         `;
-        if (item.calls > 20000) {
-          statusBadge = `
+        if (org.status === "exceeded") {
+          overallStatus = `
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-950 border border-rose-300">
-              <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-700" aria-hidden="true"></i>
-              <span>เกินลิมิต</span>
+              <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-700"></i>
+              <span>เกินโควตา</span>
             </span>
           `;
-        } else if (item.calls > 15000) {
-          statusBadge = `
+        } else if (org.status === "near-limit") {
+          overallStatus = `
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-300">
-              <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-800" aria-hidden="true"></i>
-              <span>ใกล้ลิมิต</span>
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-800"></i>
+              <span>ใกล้เต็ม</span>
             </span>
           `;
         }
 
-        return `
-          <tr class="hover:bg-blue-50/40 even:bg-slate-50/50 transition-colors">
-            <td class="py-3 px-4 font-bold text-slate-900 border-r border-slate-200 whitespace-nowrap">
-              ${item.day} <span class="text-slate-600 font-semibold">(${item.date})</span>
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-3.5 px-4 font-black text-slate-900 border-r border-slate-300 whitespace-nowrap">
+              รวม 14 วัน <span class="text-xs font-semibold text-slate-600 block sm:inline">(เฉลี่ย ${avgCalls.toLocaleString()}/วัน)</span>
             </td>
-            <td class="py-3 px-3 text-right font-extrabold text-slate-900 border-r border-slate-200 whitespace-nowrap">
-              ${item.calls.toLocaleString()}
+            <td class="py-3.5 px-3 text-right font-black text-slate-950 border-r border-slate-300 whitespace-nowrap text-sm font-mono">
+              ${totalCalls.toLocaleString()}
             </td>
-            <td class="py-3 px-3 text-right text-emerald-800 font-bold border-r border-slate-200 whitespace-nowrap">
-              ${item.success}
+            <td class="py-3.5 px-3 text-right text-emerald-900 font-black border-r border-slate-300 whitespace-nowrap text-sm font-mono">
+              ${overallSuccessRate}%
             </td>
-            <td class="py-3 px-3 text-right ${item.errors > 0 ? 'text-rose-700 font-bold' : 'text-slate-500 font-semibold'} border-r border-slate-200 whitespace-nowrap">
-              ${item.errors.toLocaleString()}
+            <td class="py-3.5 px-3 text-right font-black text-rose-800 border-r border-slate-300 whitespace-nowrap text-sm font-mono">
+              ${totalErrors.toLocaleString()}
             </td>
-            <td class="py-3 px-4 text-center whitespace-nowrap">
-              ${statusBadge}
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+              ${overallStatus}
             </td>
           </tr>
         `;
-      }).join("");
+      }
+
+      // --- 3. Render Mobile Cards View (Natural touch layout, zero clipping) ---
+      if (elMobileCards) {
+        const cardsHtml = series.map(item => {
+          let statusBadge = `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-700"></i>
+              <span>ปกติ</span>
+            </span>
+          `;
+          if (item.calls > dailyThreshold) {
+            statusBadge = `
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-950 border border-rose-300">
+                <i data-lucide="alert-octagon" class="w-3 h-3 text-rose-700"></i>
+                <span>เกินลิมิต</span>
+              </span>
+            `;
+          } else if (item.calls >= Math.round(dailyThreshold * 0.75)) {
+            statusBadge = `
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300">
+                <i data-lucide="alert-triangle" class="w-3 h-3 text-amber-800"></i>
+                <span>ใกล้ลิมิต</span>
+              </span>
+            `;
+          }
+
+          let errorText = `${item.errors.toLocaleString()}`;
+          let errorColor = "text-slate-700";
+          if (item.errors > 0 && (item.errors >= 200 || (item.errors / item.calls) >= 0.015)) {
+            errorColor = "text-rose-700 font-bold";
+          }
+
+          return `
+            <div class="p-3.5 bg-slate-50/90 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs text-slate-900">${item.day} ${item.date}</span>
+                ${statusBadge}
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/80 text-[11px]">
+                <div>
+                  <span class="text-slate-500 block text-[10px]">จำนวน Request</span>
+                  <span class="font-mono font-bold text-slate-900">${item.calls.toLocaleString()}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block text-[10px]">อัตราสำเร็จ</span>
+                  <span class="font-mono font-bold text-emerald-800">${item.success}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block text-[10px]">ข้อผิดพลาด</span>
+                  <span class="font-mono font-bold ${errorColor}">${errorText}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        elMobileCards.innerHTML = `
+          <!-- 14-Day Summary Banner on Mobile -->
+          <div class="p-3.5 bg-blue-50/80 rounded-2xl border border-blue-200 text-xs flex items-center justify-between mb-3 shadow-2xs">
+            <div>
+              <span class="font-bold text-slate-900 block text-xs">รวม 14 วันล่าสุด</span>
+              <span class="text-slate-600 text-[11px]">เฉลี่ย ${avgCalls.toLocaleString()} reqs/วัน</span>
+            </div>
+            <div class="text-right">
+              <span class="font-mono font-black text-blue-900 text-sm block">${totalCalls.toLocaleString()} reqs</span>
+              <span class="text-emerald-800 font-bold text-[11px]">สำเร็จ ${overallSuccessRate}%</span>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            ${cardsHtml}
+          </div>
+        `;
+      }
 
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
