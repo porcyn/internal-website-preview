@@ -11,7 +11,7 @@ class BotStudioApiClient {
   }
 
   syncDataVersion() {
-    const currentVersion = 'v6_strictly_4_states_no_cancel';
+    const currentVersion = 'v11_clean_enterprise_icons';
     const stored = localStorage.getItem('traffy_mock_version');
     if (stored !== currentVersion) {
       for (const key of Object.keys(localStorage)) {

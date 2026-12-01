@@ -3,136 +3,197 @@
    Realistic Smartphone Frame, LINE Bubbles, Flex Cards & Inspector
    ============================================================ */
 
-.simulator-layout {
-  display: flex;
-  height: calc(100vh - var(--header-height));
+#tab-simulator {
   width: 100%;
-  overflow: hidden;
-  background: var(--bg-base);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.simulator-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 415px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1180px) {
+  .simulator-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
 }
 
 /* Left/Center: Phone Stage */
 .phone-stage {
-  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* iPhone SE (3rd Gen) Mockup Body (Responsive up to 375px viewport width, flat Midnight bezel) */
+.smartphone-device {
+  width: 100%;
+  max-width: 395px;
+  height: auto;
+  background: #111827;
+  border-radius: 36px;
+  padding: 0 10px;
+  box-shadow: none;
+  border: 2px solid #334155;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.se3-top-bezel {
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  overflow-y: auto;
-  position: relative;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
-/* Smartphone Mockup Body */
-.smartphone-device {
-  width: 380px;
-  height: 740px;
-  max-height: 92vh;
-  background: #000000;
-  border-radius: 44px;
-  padding: 12px;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Phone Screen */
-.phone-screen {
-  flex: 1;
+.se3-camera {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   background: #1e293b;
-  border-radius: 34px;
+  border: 1px solid #475569;
+}
+
+.se3-speaker {
+  width: 48px;
+  height: 4.5px;
+  border-radius: 9999px;
+  background: #334155;
+}
+
+.se3-bottom-bezel {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.se3-home-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0b1120;
+  border: 2px solid #475569;
+  display: block;
+}
+
+/* Phone Screen (iPhone SE 3 Rectangular 16:9 Screen, Authentic LINE Blue Wallpaper) */
+.phone-screen {
+  width: 100%;
+  height: 540px;
+  background: #849ebf;
+  border-radius: 4px;
+  border: 1px solid #000000;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
+  min-height: 0;
 }
 
-/* Dynamic Island / Notch */
-.phone-notch {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 22px;
-  background: #000000;
-  border-radius: 20px;
-  z-index: 100;
-  pointer-events: none;
-}
-
-/* Phone Status Bar */
+/* Classic iPhone SE 3 Status Bar (No Notch, Centered Time) */
 .phone-status-bar {
-  height: 38px;
-  padding: 0 20px;
+  height: 24px;
+  padding: 0 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
   z-index: 90;
-  background: rgba(30, 41, 59, 0.9);
+  background: #ffffff;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+  flex-shrink: 0;
 }
 
-/* LINE Chat Header */
+/* LINE Chat Header (Clean Authentic White) */
 .line-chat-header {
   height: 52px;
-  background: #242f44;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   padding: 0 14px;
-  gap: 12px;
+  gap: 10px;
   z-index: 80;
+  flex-shrink: 0;
 }
 
 .line-bot-avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--traffy-green), var(--traffy-cyan));
+  background: linear-gradient(135deg, #10b981, #059669);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 18px;
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
 }
 
 .line-bot-info {
   flex: 1;
+  min-width: 0;
 }
 
 .line-bot-name {
   font-size: 13.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
 .line-verified-badge {
-  color: var(--line-green);
+  color: #06c755;
   font-size: 14px;
 }
 
 .line-bot-org {
   font-size: 10.5px;
-  color: #94a3b8;
+  color: #64748b;
 }
 
-/* LINE Chat Messages Area */
+/* LINE Chat Messages Area (Authentic LINE Blue Wallpaper) */
 .line-chat-body {
   flex: 1;
+  min-height: 0;
+  flex-shrink: 1;
   padding: 14px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background-color: #1a2233;
+  background-color: #849ebf;
 }
 
 /* Message Rows */
@@ -153,46 +214,80 @@
 }
 
 .msg-avatar {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--traffy-green);
+  background: #059669;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  color: #ffffff;
   flex-shrink: 0;
   margin-top: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.msg-content-wrap {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100% - 40px);
+}
+
+.msg-sender-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 3px;
+  margin-left: 2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .msg-bubble {
-  padding: 9px 13px;
-  border-radius: 16px;
+  padding: 10px 14px;
+  border-radius: 18px;
   font-size: 13px;
   line-height: 1.45;
   word-break: break-word;
   position: relative;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
-.msg-row.user .msg-bubble {
-  background: var(--line-green);
+.msg-row.user .msg-bubble,
+.msg-bubble.msg-user {
+  background: #06c755;
   color: #ffffff;
-  border-bottom-right-radius: 4px;
+  border-bottom-right-radius: 3px;
 }
 
-.msg-row.bot .msg-bubble {
-  background: #28354d;
-  color: #f1f5f9;
-  border-bottom-left-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+.msg-row.bot .msg-bubble,
+.msg-bubble.msg-bot {
+  background: #ffffff;
+  color: #0f172a;
+  border-bottom-left-radius: 3px;
 }
 
 .msg-time {
-  font-size: 9.5px;
-  color: #64748b;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.9);
   align-self: flex-end;
   margin-bottom: 2px;
   white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.msg-meta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin-bottom: 2px;
+  line-height: 1.15;
+}
+
+.msg-read-tag {
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
 }
 
 /* Flex Message Cards */
@@ -267,74 +362,80 @@
   gap: 8px;
   overflow-x: auto;
   padding: 8px 12px;
-  background: rgba(30, 41, 59, 0.95);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(132, 158, 191, 0.7);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
   scrollbar-width: none;
+  flex-shrink: 0;
 }
 
-.quick-reply-pill {
+.quick-reply-pill, .qr-item {
   padding: 6px 14px;
-  border-radius: 18px;
-  background: #2a374f;
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  font-size: 11.5px;
-  font-weight: 600;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #06c755;
+  border: 1.5px solid #06c755;
+  font-size: 12px;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
   transition: all 0.15s;
 }
 
-.quick-reply-pill:hover {
-  background: #38bdf8;
-  color: #0f172a;
+.quick-reply-pill:hover, .qr-item:hover {
+  background: #06c755;
+  color: #ffffff;
 }
 
-/* Chat Input Bar */
+/* Chat Input Bar (Authentic LINE Input Bar) */
 .line-input-bar {
-  padding: 10px 12px;
-  background: #202b3e;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 10px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .input-tool-btn {
   background: none;
   border: none;
-  color: #94a3b8;
-  font-size: 18px;
+  color: #64748b;
+  font-size: 16px;
   cursor: pointer;
-  padding: 4px;
+  padding: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 50%;
+  transition: all 0.15s;
 }
 
 .input-tool-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
+  color: #0f172a;
+  background: #f1f5f9;
 }
 
 .chat-text-input {
   flex: 1;
-  background: #141c2c;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 7px 14px;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 13px;
   outline: none;
 }
 
 .chat-text-input:focus {
-  border-color: var(--line-green);
+  border-color: #06c755;
+  background: #ffffff;
 }
 
 .send-msg-btn {
-  background: var(--line-green);
+  background: #06c755;
   border: none;
   border-radius: 50%;
   width: 32px;
@@ -349,13 +450,13 @@
 
 /* Right Side: Datastore Context Inspector */
 .simulator-inspector {
-  width: 440px;
-  background: var(--bg-surface);
-  border-left: 1px solid var(--border-subtle);
+  width: 100%;
+  background: transparent;
+  border-left: none;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  box-shadow: var(--shadow-lg);
+  height: auto;
+  box-shadow: none;
   z-index: 50;
 }
 
@@ -517,3 +618,878 @@
   color: #94a3b8;
 }
 
+/* ============================================================
+   LEVEL 1, 2, 3: SANDBOX, STEPPER, AUTOTEST & ENGINE STYLES
+   ============================================================ */
+
+/* Stage Stepper Breadcrumb (Balanced Chain Track) */
+.stage-stepper-container {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: none;
+}
+
+.stepper-chain-track {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+}
+
+.stepper-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+}
+
+.stepper-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  color: #64748b;
+}
+
+.stepper-node.completed .stepper-circle {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3);
+}
+
+.stepper-node.active .stepper-circle {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.15);
+  transform: scale(1.06);
+}
+
+.stepper-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.stepper-node.completed .stepper-label {
+  color: #059669;
+  font-weight: 700;
+}
+
+.stepper-node.active .stepper-label {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.stepper-line {
+  flex: 1 1 0%;
+  height: 2px;
+  background: #e2e8f0;
+  margin-top: 11px;
+  margin-left: 4px;
+  margin-right: 4px;
+  transition: background 0.2s ease;
+}
+
+.stepper-line.completed {
+  background: #10b981;
+}
+
+.stage-step-arrow {
+  color: #94a3b8;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Autotest Quality Gate */
+.autotest-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.autotest-card.pass {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.autotest-card.fail {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.autotest-badge-pass {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+
+.autotest-badge-fail {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+
+/* Version Diff Highlighting */
+.diff-line-add {
+  background: #dcfce7;
+  color: #14532d;
+  display: block;
+  padding: 2px 6px;
+  border-left: 3px solid #22c55e;
+}
+
+.diff-line-del {
+  background: #fee2e2;
+  color: #7f1d1d;
+  display: block;
+  padding: 2px 6px;
+  border-left: 3px solid #ef4444;
+  text-decoration: line-through;
+}
+
+.diff-line-normal {
+  display: block;
+  padding: 2px 6px;
+  color: #475569;
+}
+
+/* Architecture Comparison Cards */
+.arch-card {
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.arch-card.legacy {
+  border-color: #fed7aa;
+  background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
+}
+
+.arch-card.modern {
+  border-color: #a7f3d0;
+  background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+}
+
+/* ============================================================
+   HUMAN-FRIENDLY & INTUITIVE UX STYLES (NON-BACKEND DESIGN)
+   ============================================================ */
+
+.friendly-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  background: transparent;
+  height: auto;
+  overflow: visible;
+}
+
+.friendly-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: none;
+  transition: border-color 0.2s ease;
+}
+
+.friendly-card:hover {
+  box-shadow: none;
+}
+
+.timeline-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.timeline-step-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-step-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.timeline-step-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  flex-shrink: 0;
+  z-index: 2;
+  transition: all 0.2s;
+}
+
+.timeline-step-item.completed .timeline-step-icon {
+  background: #dcfce7;
+  color: #15803d;
+  border: 2px solid #86efac;
+}
+
+.timeline-step-item.active .timeline-step-icon {
+  background: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
+}
+
+.timeline-step-item.pending .timeline-step-icon {
+  background: #f1f5f9;
+  color: #94a3b8;
+  border: 2px solid #e2e8f0;
+}
+
+.ticket-data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Authentic LINE Rich Menu View & Bottom Chat Bar
+   ============================================================ */
+.line-richmenu-view {
+  flex-shrink: 0;
+  width: 100%;
+  background: #0f172a;
+  position: relative;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: block;
+  z-index: 70;
+}
+
+.line-richmenu-graphic-container {
+  position: relative;
+  width: 100%;
+  background: #000000;
+  overflow: hidden;
+  user-select: none;
+}
+
+.line-richmenu-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* SVG-based Pixel-Perfect Tap Targets matching LINE Rich Menu JSON coordinates */
+.rm-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  display: block;
+  pointer-events: auto;
+}
+
+.rm-svg-target {
+  cursor: pointer;
+  outline: none;
+  pointer-events: all;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rm-svg-rect {
+  fill: rgba(0, 0, 0, 0.001);
+  stroke: transparent;
+  pointer-events: all;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.rm-svg-target:hover .rm-svg-rect,
+.rm-svg-target:focus-visible .rm-svg-rect {
+  fill: rgba(255, 255, 255, 0.22);
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 5px;
+  stroke-dasharray: none;
+}
+
+.rm-svg-target:active .rm-svg-rect {
+  fill: rgba(255, 255, 255, 0.42);
+}
+
+.rm-tap-target {
+  position: absolute;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  z-index: 10;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.rm-tap-target:hover {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+}
+
+.rm-tap-target:active {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0.97);
+}
+
+.rm-tap-target:focus-visible {
+  box-shadow: inset 0 0 0 2px #2563eb;
+}
+
+/* Authentic LINE Chat Bar (Always docked at the very bottom) */
+.line-chat-bar {
+  height: 40px;
+  flex-shrink: 0;
+  background: #f1f5f9;
+  border-top: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  user-select: none;
+  z-index: 80;
+}
+
+.line-chat-bar-toggle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.line-chat-bar-toggle-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.line-chat-bar-label-btn {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e293b;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.line-chat-bar-label-btn:hover {
+  background: #e2e8f0;
+}
+
+
+
+
+
+
+/* Real LINE Fondue Chat Styling matching actual mobile screenshots */
+.msg-row.bot .msg-bubble {
+  background: #a2e5cb !important;
+  color: #0f172a !important;
+  border-radius: 18px 18px 18px 4px !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+  font-weight: 500 !important;
+}
+
+.msg-row.user .msg-bubble {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 18px 18px 4px 18px !important;
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.msg-avatar.fondue-avatar, .line-bot-avatar {
+  background: #633919 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15) !important;
+  border: 1px solid rgba(255,255,255,0.4) !important;
+}
+
+.qr-item {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 20px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12) !important;
+  transition: all 0.15s ease !important;
+}
+
+.qr-item:hover {
+  background: #059669 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Authentic LINE Flex Message Card (Screenshot 4) */
+.line-flex-card {
+  width: 100%;
+  max-width: 280px;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e2e8f0;
+  margin: 4px 0;
+  font-family: inherit;
+}
+
+.flex-card-header-red {
+  background: #d32f2f;
+  color: #ffffff;
+  padding: 10px 14px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.flex-card-emblem-wrap {
+  background: #faeed3;
+  padding: 16px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #f1e2be;
+}
+
+.flex-card-emblem-img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.flex-card-body {
+  padding: 14px 16px;
+  font-size: 12px;
+  color: #1e293b;
+  space-y: 8px;
+}
+
+.flex-row-label {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.flex-row-val {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.flex-case-id-badge {
+  color: #d32f2f;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.flex-copy-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+}
+
+.flex-status-stepper {
+  margin: 12px 0 8px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #f1f5f9;
+  font-size: 11px;
+}
+
+.flex-btn-red {
+  width: 100%;
+  background: #d32f2f;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 9px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.flex-btn-gray {
+  width: 100%;
+  background: #e2e8f0;
+  color: #1e293b;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.flex-btn-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  color: #1e40af;
+  font-weight: 700;
+  font-size: 13px;
+  min-height: 44px;
+  margin-top: 6px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  text-decoration: underline;
+}
+
+/* ============================================================
+   WCAG 2.2 LEVEL AAA COMPLIANCE STYLES
+   - 1.4.6 Contrast (Enhanced >= 7:1 normal text)
+   - 2.4.13 Focus Appearance (>= 2px solid high-contrast outline)
+   - 2.5.5 Target Size (Enhanced >= 44x44 CSS px)
+   - 2.3.3 Animation from Interactions (prefers-reduced-motion)
+   ============================================================ */
+
+#tab-simulator button:focus-visible,
+#tab-simulator select:focus-visible,
+#tab-simulator input:focus-visible,
+#tab-simulator summary:focus-visible,
+#tab-simulator [tabindex]:focus-visible {
+  outline: 3px solid #1e40af !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px rgba(30, 64, 175, 0.18) !important;
+}
+
+.aaa-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.aaa-btn-primary {
+  background: #065f46 !important;
+  color: #ffffff !important;
+  border: 2px solid #064e3b !important;
+  min-height: 46px;
+}
+
+.aaa-btn-primary:hover {
+  background: #064e3b !important;
+}
+
+.aaa-btn-danger {
+  background: #9f1239 !important;
+  color: #ffffff !important;
+  border: 2px solid #881337 !important;
+  min-height: 44px;
+}
+
+.aaa-btn-danger:hover {
+  background: #881337 !important;
+}
+
+.aaa-btn-locked {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+  border: 2px dashed #475569 !important;
+  min-height: 46px;
+  cursor: not-allowed !important;
+}
+
+.aaa-badge-pass {
+  background: #d1fae5 !important;
+  color: #064e3b !important;
+  border: 1.5px solid #047857 !important;
+}
+
+.aaa-badge-fail {
+  background: #ffe4e6 !important;
+  color: #881337 !important;
+  border: 1.5px solid #be123c !important;
+}
+
+.aaa-badge-warn {
+  background: #fef3c7 !important;
+  color: #78350f !important;
+  border: 1.5px solid #b45309 !important;
+}
+
+/* Quick Replies AAA contrast (7.68:1) & 44px touch height */
+.qr-item {
+  background: #065f46 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #064e3b !important;
+  min-height: 44px !important;
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.qr-item:hover {
+  background: #064e3b !important;
+}
+
+/* Stepper button (keyboard accessible + 44x44px target) */
+.stepper-node-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 10px;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+}
+
+.stepper-node-btn:hover {
+  background: #f1f5f9;
+}
+
+.stepper-node-btn .stepper-label {
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.stepper-node-btn.completed .stepper-circle {
+  background: #065f46;
+  color: #ffffff;
+  border-color: #065f46;
+}
+
+.stepper-node-btn.active .stepper-circle {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.stepper-node-btn.pending .stepper-circle {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1.5px solid #64748b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tab-simulator *,
+  #tab-simulator *::before,
+  #tab-simulator *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   FULL RESPONSIVE RULES (Mobile 320px+, Tablet, Laptop, Desktop)
+   Zero Horizontal Overflow & Preserved 44px AAA Touch Targets
+   ============================================================ */
+
+.stage-stepper-container,
+.simulator-inspector,
+.friendly-panel,
+.friendly-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.msg-row {
+  max-width: 92%;
+  min-width: 0;
+}
+
+.msg-content-wrap {
+  min-width: 0;
+  max-width: calc(100% - 40px);
+}
+
+.line-flex-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .stage-stepper-container {
+    padding: 10px 10px 12px;
+  }
+
+  .stepper-chain-track {
+    gap: 2px;
+  }
+
+  .stepper-node-btn {
+    flex: 1 1 0;
+    min-width: 44px;
+    padding: 2px 1px;
+  }
+
+  .stepper-node-btn .stepper-label {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .stepper-line {
+    display: none;
+  }
+
+  .smartphone-device {
+    max-width: 100%;
+    border-radius: 26px;
+    padding: 0 6px;
+    border-width: 1.5px;
+  }
+
+  .se3-top-bezel {
+    height: 26px;
+  }
+
+  .se3-bottom-bezel {
+    height: 40px;
+  }
+
+  .se3-home-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .phone-screen {
+    height: min(520px, 72dvh);
+  }
+
+  .line-chat-header {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .line-chat-body {
+    padding: 10px;
+  }
+
+  .ticket-data-row {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .friendly-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .stepper-node-btn .stepper-label {
+    font-size: 10px;
+  }
+
+  .phone-screen {
+    height: min(460px, 68dvh);
+  }
+}
+
+/* Modal Flex Safety on Mobile (prevents header/body overlap & clipping) */
+#version-history-modal .modal-header,
+#version-history-modal .modal-footer,
+#migrate-modal .modal-header,
+#migrate-modal .modal-footer {
+  flex-shrink: 0 !important;
+}
+
+#version-history-modal .modal-body,
+#migrate-modal .modal-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}

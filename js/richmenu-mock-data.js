@@ -19,7 +19,7 @@ window.MOCK_DATA.bots = [
     "channel_access_token": "V6++xRgstkEEepheGqpLUQWLA2XdQfhpynwlqF214lFj4I9Oehll89iKT3uVOAvOxJ+ZDEtbzzJiHAYAmPCdI9uTMNqqg2XFpf5bxmGS5k4I/BuoVRVmTJIQopw9MRZV3UTWfrmBlnEiM54tAHh7EwdB04t89/1O/w1cDnyilFU=",
     "webhook_chat_pubsubtopic": "projects/traffy-prod/topics/line-inbound",
     "webhook_chat_params": { "timeout": 30 },
-    "default_rich_menu_id": "richmenu-ed968928b4e21570a6824d3ca93d6ffb",
+    "default_rich_menu_id": "richmenu-4ba46c368494026e569eb58724286eb8",
     "is_primary": true,
     "status": "active"
   },
@@ -40,10 +40,366 @@ window.MOCK_DATA.bots = [
     "default_rich_menu_id": "richmenu-c873fdcb3ed4f7f7ad5e2de735f7eab2",
     "is_primary": false,
     "status": "active"
+  },
+  {
+    "id": 3,
+    "bot_id": "Uec59830c677e158a98f425fdc4ea0575",
+    "nickname": "Traffy EDU (ศธ.)",
+    "bot_name": "Traffy EDU (กระทรวงศึกษาธิการ)",
+    "org_id": "19780",
+    "org_name": "กระทรวงศึกษาธิการ (ศธ.)",
+    "init_state": "standby",
+    "basic_id": "@traffyedu",
+    "premium_id": "@moe_traffy",
+    "picture_url": "https://storage.googleapis.com/traffy_public_bucket/traffy_logo/Image_fondue_logo.png",
+    "channel_access_token": "mock_token_edu_moe_2026",
+    "webhook_chat_pubsubtopic": "projects/traffy-prod/topics/line-inbound-edu",
+    "webhook_chat_params": { "timeout": 30 },
+    "default_rich_menu_id": "richmenu-4ba46c368494026e569eb58724286eb8",
+    "is_primary": false,
+    "status": "active"
   }
 ];
 
 window.MOCK_DATA.richMenus = [
+  {
+  "id": 9993,
+  "bot_id": "Uec59830c677e158a98f425fdc4ea0575",
+  "rich_menu_id": "richmenu-traffy-edu-8categories",
+  "name": "เมนูหลัก ศธ. (8 ประเภทภัย Traffy EDU)",
+  "chat_bar_text": "เมนูหลัก 🏡",
+  "size_width": 450,
+  "size_height": 660,
+  "selected": true,
+  "is_default": true,
+  "is_active": true,
+  "image_url": "./assets/richmenus/richmenu-traffy-edu-live.jpg",
+  "areas": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 225,
+        "height": 150
+      },
+      "action": {
+        "label": "การคุกคามทางเพศ",
+        "type": "postback",
+        "data": "traffy-edu-sexual-harassment",
+        "displayText": "การคุกคามทางเพศ"
+      }
+    },
+    {
+      "bounds": {
+        "x": 225,
+        "y": 0,
+        "width": 225,
+        "height": 150
+      },
+      "action": {
+        "label": "ผู้บริหารกระทำผิด",
+        "type": "postback",
+        "data": "traffy-edu-exec-misconduct",
+        "displayText": "ผู้บริหารกระทำผิด"
+      }
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 150,
+        "width": 225,
+        "height": 150
+      },
+      "action": {
+        "label": "ภัยด้านสิทธิ",
+        "type": "postback",
+        "data": "traffy-edu-rights",
+        "displayText": "ภัยด้านสิทธิ"
+      }
+    },
+    {
+      "bounds": {
+        "x": 225,
+        "y": 150,
+        "width": 225,
+        "height": 150
+      },
+      "action": {
+        "label": "ภัยความรุนแรง",
+        "type": "postback",
+        "data": "traffy-edu-violence",
+        "displayText": "ภัยความรุนแรง"
+      }
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 300,
+        "width": 225,
+        "height": 150
+      },
+      "action": {
+        "label": "ภัยสุขภาพและพฤติกรรมเสี่ยง",
+        "type": "postback",
+        "data": "traffy-edu-health-risk",
+        "displayText": "ภัยสุขภาพและพฤติกรรมเสี่ยง"
+      }
+    },
+    {
+      "bounds": {
+        "x": 225,
+        "y": 300,
+        "width": 225,
+        "height": 150
+      },
+      "action": {
+        "label": "ภัยออนไลน์และไซเบอร์",
+        "type": "postback",
+        "data": "traffy-edu-cyber",
+        "displayText": "ภัยออนไลน์และไซเบอร์"
+      }
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 450,
+        "width": 225,
+        "height": 150
+      },
+      "action": {
+        "label": "ภัยสังคมและสภาพแวดล้อม",
+        "type": "postback",
+        "data": "traffy-edu-social-env",
+        "displayText": "ภัยสังคมและสภาพแวดล้อม"
+      }
+    },
+    {
+      "bounds": {
+        "x": 225,
+        "y": 450,
+        "width": 225,
+        "height": 150
+      },
+      "action": {
+        "label": "ภัยอุบัติเหตุและเหตุฉุกเฉิน",
+        "type": "postback",
+        "data": "traffy-edu-emergency",
+        "displayText": "ภัยอุบัติเหตุและเหตุฉุกเฉิน"
+      }
+    }
+  ],
+  "created_at": "LINE Production Active"
+},
+  {
+  "id": 9992,
+  "bot_id": "Uf8841bc6a36cb709b87582a536150e8d",
+  "rich_menu_id": "richmenu-4ba46c368494026e569eb58724286eb8",
+  "name": "richmenu-pm25-bkk-2-n",
+  "chat_bar_text": "เมนูหลัก 🏡",
+  "size_width": 2500,
+  "size_height": 843,
+  "selected": true,
+  "is_default": true,
+  "is_active": true,
+  "image_url": "./assets/richmenus/richmenu-4ba46c368494026e569eb58724286eb8.png",
+  "areas": [
+    {
+      "bounds": {
+        "x": 29,
+        "y": 8,
+        "width": 330,
+        "height": 380
+      },
+      "action": {
+        "label": "ดูข่าวสารดีล่าสุด",
+        "type": "postback",
+        "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"richmenu-mode-normal\"}}",
+        "displayText": "ดูข่าวสารดีล่าสุด"
+      }
+    },
+    {
+      "bounds": {
+        "x": 367,
+        "y": 21,
+        "width": 2096,
+        "height": 177
+      },
+      "action": {
+        "label": "ขอรับผ้าอ้อมผู้ใหญ่ กทม.",
+        "type": "uri",
+        "uri": "https://liff.line.me/2000158432-95uKB5EW"
+      }
+    },
+    {
+      "bounds": {
+        "x": 367,
+        "y": 215,
+        "width": 994,
+        "height": 160
+      },
+      "action": {
+        "label": "จดทะเบียนสุนัข แมว กทม.",
+        "type": "postback",
+        "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"dog-cat-new-report\"}}",
+        "displayText": "จดทะเบียนสุนัข แมว กทม."
+      }
+    },
+    {
+      "bounds": {
+        "x": 1389,
+        "y": 215,
+        "width": 1070,
+        "height": 160
+      },
+      "action": {
+        "label": "แจ้ง PM 2.5",
+        "type": "postback",
+        "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"pm25-bkk-new-report\"}}",
+        "displayText": "แจ้ง PM 2.5"
+      }
+    },
+    {
+      "bounds": {
+        "x": 33,
+        "y": 396,
+        "width": 458,
+        "height": 429
+      },
+      "action": {
+        "label": "บริการอื่นๆและข่าวสาร",
+        "type": "postback",
+        "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"other-menu\"}}",
+        "displayText": "บริการอื่นๆและข่าวสาร"
+      }
+    },
+    {
+      "bounds": {
+        "x": 525,
+        "y": 396,
+        "width": 461,
+        "height": 429
+      },
+      "action": {
+        "label": "แจ้งแรงงาน",
+        "type": "postback",
+        "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"traffy-workers-new-report\"}}",
+        "displayText": "แจ้งแรงงาน"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1019,
+        "y": 392,
+        "width": 466,
+        "height": 433
+      },
+      "action": {
+        "label": "Traffy EDU",
+        "type": "postback",
+        "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"traffy-edu-new-report\"}}",
+        "displayText": "Traffy EDU"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1514,
+        "y": 396,
+        "width": 462,
+        "height": 429
+      },
+      "action": {
+        "label": "ดูเรื่องแจ้ง",
+        "type": "postback",
+        "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"follow-up-post\"}}",
+        "displayText": "ดูเรื่องแจ้ง"
+      }
+    },
+    {
+      "bounds": {
+        "x": 2009,
+        "y": 396,
+        "width": 462,
+        "height": 425
+      },
+      "action": {
+        "label": "เรื่องแจ้งใหม่",
+        "type": "postback",
+        "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"new-report\"}}",
+        "displayText": "เรื่องแจ้งใหม่",
+        "inputOption": "openKeyboard"
+      }
+    }
+  ],
+  "created_at": "LINE Production Active"
+},
+  {
+    "id": 9991,
+    "bot_id": "Uec59830c677e158a98f425fdc4ea0575",
+    "rich_menu_id": "richmenu-c873fdcb3ed4f7f7ad5e2de735f7eab2",
+    "name": "เมนูหลัก ศธ. (Traffy EDU)",
+    "chat_bar_text": "เมนูหลัก ",
+    "size_width": 2500,
+    "size_height": 1000,
+    "selected": true,
+    "is_default": true,
+    "is_active": true,
+    "image_url": "./assets/richmenus/richmenu-c873fdcb3ed4f7f7ad5e2de735f7eab2.png",
+    "areas": [
+      {
+        "bounds": { "x": 17, "y": 33, "width": 2475, "height": 173 },
+        "action": {
+          "label": "แจ้งเรื่องร้องเรียน ศธ.",
+          "type": "postback",
+          "data": "traffy-edu-report",
+          "displayText": "แจ้งเรื่องร้องเรียน ศธ."
+        }
+      },
+      {
+        "bounds": { "x": 29, "y": 239, "width": 334, "height": 322 },
+        "action": {
+          "label": "ข่าวสาร ศธ.",
+          "type": "postback",
+          "data": "traffy-edu-news",
+          "displayText": "📢 ข่าวสาร ศธ."
+        }
+      },
+      {
+        "bounds": { "x": 388, "y": 223, "width": 1035, "height": 173 },
+        "action": {
+          "label": "แจ้งปัญหาอาคารสถานที่/ความปลอดภัย",
+          "type": "postback",
+          "data": "traffy-edu-report",
+          "displayText": "แจ้งปัญหาอาคารสถานที่"
+        }
+      },
+      {
+        "bounds": { "x": 1440, "y": 219, "width": 1015, "height": 177 },
+        "action": {
+          "label": "ติดตามสถานะเรื่องร้องเรียน",
+          "type": "postback",
+          "data": "traffy-edu-track",
+          "displayText": "ติดตามสถานะ"
+        }
+      },
+      {
+        "bounds": { "x": 384, "y": 405, "width": 1035, "height": 168 },
+        "action": {
+          "label": "สายด่วน ศธ. 1579",
+          "type": "uri",
+          "uri": "tel:1579"
+        }
+      },
+      {
+        "bounds": { "x": 1444, "y": 413, "width": 1006, "height": 156 },
+        "action": {
+          "label": "คู่มือการแจ้งเรื่อง ศธ.",
+          "type": "message",
+          "text": "คู่มือการแจ้งเรื่อง ศธ."
+        }
+      }
+    ],
+    "created_at": "LINE Production"
+  },
   {
     "id": 1,
     "bot_id": "Uf8841bc6a36cb709b87582a536150e8d",
@@ -306,7 +662,7 @@ window.MOCK_DATA.richMenus = [
     "bot_id": "Uf8841bc6a36cb709b87582a536150e8d",
     "rich_menu_id": "richmenu-70ede8332d211637a95bccaad94db21e",
     "name": "richmenu-repair-fight-2026-10-1-n",
-    "chat_bar_text": "เมนูหลัก 🏠",
+    "chat_bar_text": "เมนูหลัก ",
     "size_width": 2500,
     "size_height": 1000,
     "selected": true,
@@ -8387,7 +8743,7 @@ window.MOCK_DATA.richMenus = [
     "bot_id": "Uf8841bc6a36cb709b87582a536150e8d",
     "rich_menu_id": "richmenu-3fbabb70ed87e6f31646ce89532fb06b",
     "name": "richmenu-repair-fight-2026-10-2-a",
-    "chat_bar_text": "เมนูหลัก 🏠",
+    "chat_bar_text": "เมนูหลัก ",
     "size_width": 2500,
     "size_height": 1000,
     "selected": true,
@@ -11301,7 +11657,7 @@ window.MOCK_DATA.richMenus = [
     "bot_id": "Uf8841bc6a36cb709b87582a536150e8d",
     "rich_menu_id": "richmenu-6793079a9fa60f12ac406f73a567a182",
     "name": "richmenu-30-09-2026-n",
-    "chat_bar_text": "เมนูหลัก 🏠",
+    "chat_bar_text": "เมนูหลัก ",
     "size_width": 2500,
     "size_height": 843,
     "selected": true,
@@ -13547,7 +13903,7 @@ window.MOCK_DATA.richMenus = [
     "bot_id": "Uf8841bc6a36cb709b87582a536150e8d",
     "rich_menu_id": "richmenu-33a297685067c900e183712a647c533b",
     "name": "richmenu-30-09-2026-a",
-    "chat_bar_text": "เมนูหลัก 🏠",
+    "chat_bar_text": "เมนูหลัก ",
     "size_width": 2500,
     "size_height": 843,
     "selected": true,
@@ -14894,7 +15250,7 @@ window.MOCK_DATA.richMenus = [
     "bot_id": "U46c89687ac757da1e5fa74ae707fbfa4",
     "rich_menu_id": "richmenu-f1629f234507b02c0856b3d0fef06a09",
     "name": "richmenu-repair-fight-2026-n",
-    "chat_bar_text": "เมนูหลัก 🏠",
+    "chat_bar_text": "เมนูหลัก ",
     "size_width": 2500,
     "size_height": 1686,
     "selected": true,
@@ -15082,71 +15438,16 @@ window.MOCK_DATA.richMenus = [
         },
         "action": {
           "label": "แจ้งอุตฯ",
-          "type": "postback",
-          "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"project-industry\"}}",
-          "displayText": "เข้าสู่เมนู แจ้งอุตฯ"
+          "type": "message",
+          "text": "[tpRqKAvt] แจ้งเรื่องถึง อุตฯ"
         }
       },
       {
         "bounds": {
           "x": 0,
-          "y": 229,
-          "width": 507,
-          "height": 614
-        },
-        "action": {
-          "label": "บริการอื่นๆและข่าวสาร",
-          "type": "postback",
-          "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"other-menu\"}}",
-          "displayText": "บริการอื่นๆและข่าวสาร"
-        }
-      },
-      {
-        "bounds": {
-          "x": 504,
-          "y": 229,
-          "width": 501,
-          "height": 614
-        },
-        "action": {
-          "label": "เรื่องแจ้งจากผู้อื่น",
-          "type": "postback",
-          "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"follow-up-other\"}}",
-          "displayText": "เรื่องแจ้งจากผู้อื่น"
-        }
-      },
-      {
-        "bounds": {
-          "x": 1001,
-          "y": 229,
-          "width": 500,
-          "height": 614
-        },
-        "action": {
-          "label": "แจ้ง รอยร้าว อาคาร",
-          "type": "postback",
-          "data": "{\"para\":\"go-to\",\"selected-value\":{\"stateName\":\"standby\",\"eventType\":\"postback\",\"postbackData\":\"project-earthquake\"}}",
-          "displayText": "แจ้ง รอยร้าว อาคาร"
-        }
-      },
-      {
-        "bounds": {
-          "x": 1496,
-          "y": 229,
-          "width": 500,
-          "height": 614
-        },
-        "action": {
-          "type": "uri",
-          "uri": "https://liff.line.me/2000158432-PGmk65M4?bot_id=Uf8841bc6a36cb709b87582a536150e8d"
-        }
-      },
-      {
-        "bounds": {
-          "x": 1992,
-          "y": 229,
-          "width": 508,
-          "height": 614
+          "y": 233,
+          "width": 2500,
+          "height": 610
         },
         "action": {
           "label": "เรื่องแจ้งใหม่",
@@ -15551,7 +15852,7 @@ window.MOCK_DATA.richMenus = [
     "bot_id": "U46c89687ac757da1e5fa74ae707fbfa4",
     "rich_menu_id": "richmenu-ff790658afbd80ddf0ebf5edac7ffe8e",
     "name": "richmenu-repair-fight-2026-n",
-    "chat_bar_text": "เมนูหลัก 🏠",
+    "chat_bar_text": "เมนูหลัก ",
     "size_width": 2500,
     "size_height": 1686,
     "selected": true,
@@ -18812,7 +19113,7 @@ window.MOCK_DATA.richMenus = [
     "bot_id": "U46c89687ac757da1e5fa74ae707fbfa4",
     "rich_menu_id": "richmenu-6ec605ce9c9e7ef5209cde7f42ab4a9c",
     "name": "richmenu-repair-fight-test",
-    "chat_bar_text": "เมนูหลัก 🏠",
+    "chat_bar_text": "เมนูหลัก ",
     "size_width": 2500,
     "size_height": 1062,
     "selected": true,
@@ -20110,7 +20411,7 @@ window.MOCK_DATA.richMenus = [
     "bot_id": "U46c89687ac757da1e5fa74ae707fbfa4",
     "rich_menu_id": "richmenu-c873fdcb3ed4f7f7ad5e2de735f7eab2",
     "name": "richmenu-repair-fight-2026-n",
-    "chat_bar_text": "เมนูหลัก 🏠",
+    "chat_bar_text": "เมนูหลัก ",
     "size_width": 2500,
     "size_height": 1000,
     "selected": true,
@@ -21164,6 +21465,126 @@ window.MOCK_DATA.richMenuFloodLogs = [
 
 window.MOCK_DATA.states = [
     {
+      stateID: 6244,
+      stateName: "standby",
+      nextStateID: 6236,
+      nextStateName: "traffy-edu-req-img",
+      botID: "Uec59830c677e158a98f425fdc4ea0575",
+      botName: "Traffy EDU (กระทรวงศึกษาธิการ)",
+      orgID: "19780",
+      orgName: "กระทรวงศึกษาธิการ (ศธ.)",
+      eventType: "postback",
+      eventMessageType: null,
+      postbackData: "traffy-edu-report",
+      actionListID: 6236,
+      postBackDataSelectedValue: null,
+      questionName: "กดปุ่มแจ้งเรื่อง ศธ.",
+      note: "เมนูหลักต้อนรับ Traffy EDU",
+      is_active: true,
+      created_at: "2026-11-20 09:00:00",
+      updated_at: "2026-11-30 10:00:00"
+    },
+    {
+      stateID: 6236,
+      stateName: "traffy-edu-req-img",
+      nextStateID: 6237,
+      nextStateName: "traffy-edu-req-location",
+      botID: "Uec59830c677e158a98f425fdc4ea0575",
+      botName: "Traffy EDU (กระทรวงศึกษาธิการ)",
+      orgID: "19780",
+      orgName: "กระทรวงศึกษาธิการ (ศธ.)",
+      eventType: "message",
+      eventMessageType: "image",
+      postbackData: null,
+      actionListID: 6237,
+      postBackDataSelectedValue: null,
+      questionName: "ส่งภาพประกอบปัญหา",
+      note: "ขอภาพถ่ายปัญหา",
+      is_active: true,
+      created_at: "2026-11-20 09:00:00",
+      updated_at: "2026-11-30 10:00:00"
+    },
+    {
+      stateID: 6235,
+      stateName: "traffy-edu-req-img",
+      nextStateID: 6237,
+      nextStateName: "traffy-edu-req-location",
+      botID: "Uec59830c677e158a98f425fdc4ea0575",
+      botName: "Traffy EDU (กระทรวงศึกษาธิการ)",
+      orgID: "19780",
+      orgName: "กระทรวงศึกษาธิการ (ศธ.)",
+      eventType: "postback",
+      eventMessageType: null,
+      postbackData: "traffy-edu-no-attachment",
+      actionListID: 6237,
+      postBackDataSelectedValue: null,
+      questionName: "ข้ามการส่งภาพ",
+      note: "ไม่แนบรูปภาพ",
+      is_active: true,
+      created_at: "2026-11-20 09:00:00",
+      updated_at: "2026-11-30 10:00:00"
+    },
+    {
+      stateID: 6237,
+      stateName: "traffy-edu-req-location",
+      nextStateID: 6238,
+      nextStateName: "traffy-edu-check-type",
+      botID: "Uec59830c677e158a98f425fdc4ea0575",
+      botName: "Traffy EDU (กระทรวงศึกษาธิการ)",
+      orgID: "19780",
+      orgName: "กระทรวงศึกษาธิการ (ศธ.)",
+      eventType: "message",
+      eventMessageType: "location",
+      postbackData: null,
+      actionListID: 6238,
+      postBackDataSelectedValue: null,
+      questionName: "ส่งพิกัดตำแหน่ง",
+      note: "ขอพิกัดโรงเรียน/หน่วยงาน",
+      is_active: true,
+      created_at: "2026-11-20 09:00:00",
+      updated_at: "2026-11-30 10:00:00"
+    },
+    {
+      stateID: 6238,
+      stateName: "traffy-edu-check-type",
+      nextStateID: 6239,
+      nextStateName: "standby",
+      botID: "Uec59830c677e158a98f425fdc4ea0575",
+      botName: "Traffy EDU (กระทรวงศึกษาธิการ)",
+      orgID: "19780",
+      orgName: "กระทรวงศึกษาธิการ (ศธ.)",
+      eventType: "message",
+      eventMessageType: "text",
+      postbackData: null,
+      actionListID: 6240,
+      postBackDataSelectedValue: null,
+      questionName: "ระบุประเภทปัญหา",
+      note: "พิมพ์ประเภทเรื่อง",
+      is_active: true,
+      created_at: "2026-11-20 09:00:00",
+      updated_at: "2026-11-30 10:00:00"
+    },
+    {
+      stateID: 6239,
+      stateName: "traffy-edu-select-org",
+      nextStateID: 6240,
+      nextStateName: "standby",
+      botID: "Uec59830c677e158a98f425fdc4ea0575",
+      botName: "Traffy EDU (กระทรวงศึกษาธิการ)",
+      orgID: "19780",
+      orgName: "กระทรวงศึกษาธิการ (ศธ.)",
+      eventType: "postback",
+      eventMessageType: null,
+      postbackData: "traffy-edu-finish",
+      actionListID: 6240,
+      postBackDataSelectedValue: null,
+      questionName: "ยืนยันการแจ้งเรื่อง",
+      note: "จบกระบวนการแจ้งเรื่อง ศธ.",
+      is_active: true,
+      created_at: "2026-11-20 09:00:00",
+      updated_at: "2026-11-30 10:00:00"
+    },
+    {
       stateID: 5916,
       stateName: "standby",
       nextStateID: 1,
@@ -21266,6 +21687,90 @@ window.MOCK_DATA.states = [
   ];
 
 window.MOCK_DATA.actionLists = {
+    5965: [
+      {
+        actionID: 6201,
+        order: 1,
+        actionType: "text",
+        payload: "สวัสดีครับ ยินดีต้อนรับสู่ Traffy EDU (ศูนย์รับเรื่องร้องเรียน กระทรวงศึกษาธิการ) \n\nท่านสามารถแจ้งปัญหาภายในสถานศึกษา หรือส่งข้อร้องเรียนได้ที่นี่ครับ",
+        action: 5965,
+        quickReplyPayload: JSON.stringify({
+          items: [
+            { type: "action", action: { type: "postback", label: "แจ้งเรื่องร้องเรียน", data: "traffy-edu-report", displayText: "แจ้งเรื่องร้องเรียน" } },
+            { type: "action", action: { type: "postback", label: "ติดตามสถานะ", data: "traffy-edu-track", displayText: "ติดตามสถานะ" } }
+          ]
+        }),
+        flexPayload: null,
+        notification_disabled: false
+      }
+    ],
+    6236: [
+      {
+        actionID: 6202,
+        order: 1,
+        actionType: "text",
+        payload: "กรุณาส่งรูปถ่ายประกอบปัญหา หรือกดปุ่ม 'ไม่แนบรูป' เพื่อดำเนินการต่อครับ",
+        action: 6236,
+        quickReplyPayload: JSON.stringify({
+          items: [
+            { type: "action", action: { type: "camera", label: "ถ่ายภาพ" } },
+            { type: "action", action: { type: "postback", label: "ไม่แนบรูป", data: "traffy-edu-no-attachment", displayText: "ไม่แนบรูป" } }
+          ]
+        }),
+        flexPayload: null,
+        notification_disabled: false
+      }
+    ],
+    6237: [
+      {
+        actionID: 6203,
+        order: 1,
+        actionType: "text",
+        payload: "กรุณาแชร์ตำแหน่งพิกัดโรงเรียน หรือสถานที่เกิดเหตุ เพื่อให้เจ้าหน้าที่เข้าถึงพื้นที่ได้อย่างแม่นยำครับ",
+        action: 6237,
+        quickReplyPayload: JSON.stringify({
+          items: [
+            { type: "action", action: { type: "location", label: "แชร์พิกัดโรงเรียน" } }
+          ]
+        }),
+        flexPayload: null,
+        notification_disabled: false
+      }
+    ],
+    6238: [
+      {
+        actionID: 6204,
+        order: 1,
+        actionType: "text",
+        payload: "บันทึกตำแหน่งเรียบร้อยครับ กรุณาพิมพ์รายละเอียด หรือระบุประเภทปัญหา (เช่น อาคารชำรุด, ความปลอดภัย, หรือกิจกรรมการเรียน) ครับ",
+        action: 6238,
+        quickReplyPayload: JSON.stringify({
+          items: [
+            { type: "action", action: { type: "message", label: "อาคารสถานที่ชำรุด", text: "อาคารสถานที่ชำรุด" } },
+            { type: "action", action: { type: "message", label: "ความปลอดภัยนักเรียน", text: "ความปลอดภัยนักเรียน" } },
+            { type: "action", action: { type: "message", label: "การเรียนการสอน", text: "การเรียนการสอน" } }
+          ]
+        }),
+        flexPayload: null,
+        notification_disabled: false
+      }
+    ],
+    6240: [
+      {
+        actionID: 6205,
+        order: 1,
+        actionType: "text",
+        payload: "ระบบได้รับข้อมูลการแจ้งเรื่องของท่านเรียบร้อยแล้วครับ!\n\nหมายเลขคำร้อง: #EDU-2026-0941\nเจ้าหน้าที่กระทรวงศึกษาธิการจะดำเนินการประสานงานต่อไป ขอบพระคุณครับ ",
+        action: 6240,
+        quickReplyPayload: JSON.stringify({
+          items: [
+            { type: "action", action: { type: "postback", label: "เมนูหลัก", data: "traffy-edu-report", displayText: "เมนูหลัก" } }
+          ]
+        }),
+        flexPayload: null,
+        notification_disabled: false
+      }
+    ],
     5792: [
       {
         actionID: 6724,
@@ -21275,7 +21780,7 @@ window.MOCK_DATA.actionLists = {
         action: 5792,
         quickReplyPayload: JSON.stringify({
           items: [
-            { type: "action", action: { type: "camera", label: "📷 ถ่ายภาพ" } }
+            { type: "action", action: { type: "camera", label: "ถ่ายภาพ" } }
           ]
         }),
         flexPayload: null,
@@ -21291,7 +21796,7 @@ window.MOCK_DATA.actionLists = {
         action: 5793,
         quickReplyPayload: JSON.stringify({
           items: [
-            { type: "action", action: { type: "location", label: "📍 แชร์ตำแหน่ง" } }
+            { type: "action", action: { type: "location", label: "แชร์ตำแหน่ง" } }
           ]
         }),
         flexPayload: null,
@@ -21420,7 +21925,7 @@ window.MOCK_DATA.actionLists = {
         actionID: 6880,
         order: 1,
         actionType: "text",
-        payload: "🎙️ เข้าสู่โหมดบันทึกเสียงสำหรับคนตาบอด\n\nท่านสามารถกดส่งข้อความเสียง (Voice Note) หรือพิมพ์บอกเล่าปัญหาได้เลยครับ เจ้าหน้าที่จะถอดความและประสานงานให้ทันที 🙏",
+        payload: "🎙️ เข้าสู่โหมดบันทึกเสียงสำหรับคนตาบอด\n\nท่านสามารถกดส่งข้อความเสียง (Voice Note) หรือพิมพ์บอกเล่าปัญหาได้เลยครับ เจ้าหน้าที่จะถอดความและประสานงานให้ทันที ",
         action: 5920,
         quickReplyPayload: null,
         flexPayload: null,
@@ -21517,4 +22022,3 @@ window.apiClient = {
     };
   }
 };
-

@@ -53,17 +53,13 @@
     async loadInitialData() {
       try {
         this.bots = await window.apiClient.getBots();
+        const eduBotId = 'Uec59830c677e158a98f425fdc4ea0575';
+        const eduBot = this.bots.find(b => b.bot_id === eduBotId);
         const savedBotId = localStorage.getItem('traffy_selected_bot_id');
-        const testBotId = 'U46c89687ac757da1e5fa74ae707fbfa4';
-        const hasSwitched = sessionStorage.getItem('traffy_session_bot_switched');
-        const prototypeBot = this.bots.find(b => b.bot_id === testBotId);
 
-        if (!hasSwitched && prototypeBot) {
-          this.selectedBot = prototypeBot;
-          localStorage.setItem('traffy_selected_bot_id', testBotId);
-        } else {
-          this.selectedBot = this.bots.find(b => b.bot_id === savedBotId) || prototypeBot || this.bots[0] || null;
-        }
+        // Always default to Traffy EDU (ศธ.) for the simulation brief
+        this.selectedBot = this.bots.find(b => b.bot_id === savedBotId && b.bot_id !== 'U46c89687ac757da1e5fa74ae707fbfa4') || eduBot || this.bots[0];
+        localStorage.setItem('traffy_selected_bot_id', this.selectedBot.bot_id);
 
         if (this.selectedBot) {
           await this.loadBotDetails(this.selectedBot.bot_id);

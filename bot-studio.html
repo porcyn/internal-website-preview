@@ -754,134 +754,289 @@
       </section>
 
       <!-- ==========================================
-           TAB 4: INTERACTIVE LINE SIMULATOR
+           TAB 4: INTERACTIVE LINE SIMULATOR (HUMAN-FRIENDLY & EASY TO USE)
            ========================================== -->
       <section class="tab-pane fullscreen-pane" id="tab-simulator">
-        <!-- LINE Simulator Contextual Quick Guide Banner -->
-        <div class="bg-purple-50/90 border border-purple-200 rounded-2xl p-3.5 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div class="flex items-start sm:items-center gap-2.5 min-w-0">
-            <div class="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-              <i data-lucide="smartphone" class="w-4 h-4"></i>
+        
+        <!-- Clean Friendly Top Header (WCAG 2.2 AAA, Balanced 1-Row Desktop & Responsive Mobile) -->
+        <div class="bg-white rounded-2xl border-[1.5px] border-[#cbd5e1] p-4 mb-3 shadow-2xs max-w-[1280px] mx-auto">
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            
+            <!-- Left: Title & Purpose -->
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-11 h-11 rounded-xl bg-[#065f46] text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+                <i data-lucide="smartphone" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-base sm:text-lg font-bold text-[#0f172a] leading-snug m-0">
+                    ทดลองคุยกับบอท (LINE Chat Simulator)
+                  </h2>
+                  <span class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#d1fae5] text-[#064e3b] border border-[#047857]">
+                    โหมดทดลองเล่น (ปลอดภัย ไม่กระทบของจริง)
+                  </span>
+                </div>
+                <p class="text-[13px] text-[#334155] font-medium mt-0.5 m-0 leading-relaxed">
+                  ลองกดคุยเหมือนแชทใน LINE จริง พร้อมระบบตรวจ Autotest ก่อนนำขึ้นใช้งาน
+                </p>
+              </div>
             </div>
-            <div class="min-w-0">
-              <div class="font-bold text-slate-900 text-xs sm:text-sm">วิธีใช้งานห้องจำลองแชท (LINE Simulator Guide)</div>
-              <p class="text-slate-700 font-medium mt-0.5 leading-relaxed">
-                พิมพ์ข้อความทดสอบ หรือกดปุ่มบน Rich Menu ด้านล่างจอโทรศัพท์ • แถบขวาจะแสดงตัวแปร Context และ Log ตอบกลับของบอทแบบเรียลไทม์
-              </p>
+
+            <!-- Right: Friendly Quick Tools (Aligned 1-row on sm/desktop, stacked on narrow mobile) -->
+            <div class="flex flex-col sm:flex-row sm:items-center xl:justify-end gap-2 w-full xl:w-auto shrink-0 min-w-0">
+              <div class="flex items-center gap-2 flex-1 sm:flex-initial min-w-0">
+                <label for="simulator-bot-select" class="text-[13px] font-bold text-[#0f172a] whitespace-nowrap shrink-0">เลือกบอท:</label>
+                <select id="simulator-bot-select" onchange="window.lineSimulator.switchBot(this.value)" class="min-h-[44px] w-full sm:w-[230px] max-w-full min-w-0 bg-[#f8fafc] border-[1.5px] border-[#475569] text-[#0f172a] rounded-xl px-3 py-2 text-[13px] font-bold cursor-pointer truncate">
+                  <option value="Uec59830c677e158a98f425fdc4ea0575">บอทกระทรวงศึกษาธิการ (ศธ.)</option>
+                  <option value="Uf8841bc6a36cb709b87582a536150e8d">บอท Traffy Fondue (กทม. และทั่วประเทศ)</option>
+                  <option value="U46c89687ac757da1e5fa74ae707fbfa4">บอททดสอบ (fondue prototype)</option>
+                </select>
+              </div>
+
+              <button type="button" class="aaa-target whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-[13px] font-bold bg-white hover:bg-[#f1f5f9] text-[#0f172a] border-[1.5px] border-[#475569] shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors w-full sm:w-auto" onclick="window.lineSimulator.openVersionHistoryModal()" title="ดูประวัติว่าใครแก้เมื่อไหร่ หรือย้อนกลับ">
+                <i data-lucide="history" class="w-4 h-4 text-[#0f172a] shrink-0" aria-hidden="true"></i>
+                <span>ประวัติการแก้ไข</span>
+              </button>
             </div>
+
           </div>
-          <button type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-purple-950 border border-purple-300 hover:bg-purple-50 transition-all shrink-0 cursor-pointer shadow-2xs" onclick="window.app.openGuideModal('simulator')">
-            <span>อ่านวิธีทดสอบแชท →</span>
-          </button>
         </div>
 
         <div class="simulator-layout">
           
-          <!-- Smartphone Stage -->
+          <!-- Smartphone Stage (Left / Center) -->
           <div class="phone-stage">
-            <div class="smartphone-device">
-              <div class="phone-notch"></div>
+            <div class="w-full max-w-[420px] min-w-0 flex flex-col">
               
-              <div class="phone-screen">
-                <!-- Status Bar -->
-                <div class="phone-status-bar">
-                  <span>9:41</span>
-                  <div class="flex items-center gap-1.5 font-bold">
-                <i data-lucide="signal" class="w-3.5 h-3.5"></i>
-                <span>5G 100%</span>
+              <!-- Live Stage Stepper Breadcrumb -->
+              <div id="simulator-stage-stepper" class="stage-stepper-container">
+                <!-- Populated dynamically by line-simulator.js -->
               </div>
-                </div>
 
-                <!-- LINE Chat Header -->
-                <div class="line-chat-header">
-                  <div class="line-bot-avatar"></div>
-                  <div class="line-bot-info">
-                    <div class="line-bot-name">
-                      <span id="sim-bot-display-name">fondue prototype (Bot ทดสอบเบนซ์)</span>
-                      <span class="line-verified-badge"></span>
+              <!-- iPhone SE (3rd Gen) Device Frame (375px Viewport, No Notch, Touch ID) -->
+              <div class="smartphone-device iphone-se3 mx-auto">
+                <!-- Top Bezel: Camera + Speaker Earpiece -->
+                <div class="se3-top-bezel" aria-hidden="true">
+                  <span class="se3-camera"></span>
+                  <span class="se3-speaker"></span>
+                </div>
+                
+                <div class="phone-screen">
+                  <!-- Classic iPhone SE 3 Status Bar (Centered Time, No Notch) -->
+                  <div class="phone-status-bar">
+                    <div class="flex items-center gap-1 font-bold">
+                      <i data-lucide="signal" class="w-3 h-3" aria-hidden="true"></i>
+                      <span>5G</span>
                     </div>
-                    <div class="line-bot-org" id="sim-bot-org-name">Org #1302</div>
-                  </div>
-                  <button class="btn btn-secondary btn-sm" style="padding: 3px 8px; font-size:11px;" onclick="window.lineSimulator.resetSession()">รีเซ็ต</button>
-                </div>
-
-                <!-- Chat Body Messages -->
-                <div class="line-chat-body" id="simulator-chat-body">
-                  <!-- Populated by line-simulator.js -->
-                </div>
-
-                <!-- Quick Reply Scroll Bar -->
-                <div class="quick-reply-bar" id="simulator-quick-reply-bar">
-                  <!-- Populated dynamically -->
-                </div>
-
-                <!-- Chat Input Tool Bar -->
-                <div class="line-input-bar">
-                  <button class="input-tool-btn" onclick="window.lineSimulator.handleUserPhoto()" title="ส่งภาพถ่าย (Camera / Photo)"></button>
-                  <button class="input-tool-btn" onclick="window.app.showLocationPickerModal()" title="ส่งพิกัดตำแหน่ง (Location)"></button>
-                  <input type="text" class="chat-text-input" id="simulator-text-input" placeholder="พิมพ์ข้อความคุยกับบอท...">
-                  <button class="send-msg-btn" id="simulator-send-btn"></button>
-                </div>
-
-                <!-- Interactive LINE Rich Menu Tray (from Datastore Studio) -->
-                <div class="line-richmenu-tray" id="simulator-richmenu-tray">
-                  <div class="line-richmenu-toggle-bar">
-                    <div style="display:flex; align-items:center; gap:6px;">
-                      <span style="font-size:11px;"></span>
-                      <span style="font-weight:700; font-size:10.5px; color:#cbd5e1;" id="simulator-rm-current-title">Rich Menu: เมนูหลัก (Normal)</span>
-                    </div>
-                    <div class="simulator-rm-mode-pills" id="simulator-rm-mode-pills">
-                      <button class="rm-pill active" id="btn-rm-mode-normal" onclick="window.lineSimulator.switchRichMenuMode('normal')">ปกติ</button>
-                      <button class="rm-pill" id="btn-rm-mode-alert" onclick="window.lineSimulator.switchRichMenuMode('alert')">กระดิ่ง </button>
-                      <button class="rm-pill" id="btn-rm-mode-blind" onclick="window.lineSimulator.switchRichMenuMode('blind')">คนตาบอด </button>
+                    <span class="font-bold">9:41</span>
+                    <div class="flex items-center gap-1 font-bold">
+                      <span>100%</span>
+                      <i data-lucide="battery-full" class="w-3.5 h-3.5" aria-hidden="true"></i>
                     </div>
                   </div>
-                  <div class="line-richmenu-graphic-grid" id="simulator-richmenu-grid">
-                    <!-- Populated dynamically by line-simulator.js -->
+
+                  <!-- LINE Chat Header -->
+                  <div class="line-chat-header">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="text-slate-600 font-bold text-xs flex items-center shrink-0">&lt; <span class="text-[10px] font-bold">99+</span></span>
+                      <div class="w-7 h-7 rounded-full bg-[#633919] text-white flex flex-col items-center justify-center shrink-0 shadow-xs border border-white/40">
+                        <i data-lucide="megaphone" class="w-2.5 h-2.5 text-white"></i>
+                        <span class="text-[6px] font-black leading-none">Fondue</span>
+                      </div>
+                      <div class="line-bot-info min-w-0">
+                        <div class="line-bot-name flex items-center gap-1">
+                          <span id="sim-bot-display-name" class="truncate font-bold text-xs text-slate-900">TraffyFondue ฟองดูว์</span>
+                          <span class="w-3.5 h-3.5 rounded-full bg-blue-500 text-white flex items-center justify-center text-[9px] font-bold shrink-0">✓</span>
+                        </div>
+                        <div class="line-bot-org text-[10px] text-pink-500 font-semibold truncate" id="sim-bot-org-name">ผู้รับผิดชอบเป็นผู้ตอบกลับ</div>
+                      </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm shrink-0" style="padding: 3px 8px; font-size:11px;" onclick="window.lineSimulator.resetSession()">เริ่มใหม่</button>
                   </div>
+
+                  <!-- Chat Body Messages -->
+                  <div class="line-chat-body" id="simulator-chat-body">
+                    <div class="msg-row bot">
+                      <div class="msg-avatar">
+                        <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                      </div>
+                      <div class="msg-content-wrap">
+                        <div class="msg-sender-name">Traffy EDU (ศธ.)</div>
+                        <div class="msg-bubble whitespace-pre-line">สวัสดีครับ ยินดีต้อนรับสู่ Traffy EDU (ศูนย์รับเรื่องร้องเรียน กระทรวงศึกษาธิการ) 🎓
+
+ท่านสามารถแจ้งปัญหาภายในสถานศึกษา หรือส่งข้อร้องเรียนได้ที่นี่ครับ กดปุ่มด้านล่างเพื่อเริ่มต้นได้เลยครับ 🙏</div>
+                      </div>
+                      <span class="msg-time">09:41</span>
+                    </div>
+                  </div>
+
+                  <!-- Quick Reply Scroll Bar -->
+                  <div class="quick-reply-bar" id="simulator-quick-reply-bar">
+                    <button type="button" class="qr-item" onclick="window.lineSimulator.handlePostback('traffy-edu-report', 'แจ้งเรื่องร้องเรียน (ศธ.)')">📝 แจ้งเรื่องร้องเรียน (ศธ.)</button>
+                    <button type="button" class="qr-item" onclick="window.lineSimulator.handlePostback('traffy-edu-track', 'ติดตามสถานะ')">🔍 ติดตามสถานะ</button>
+                  </div>
+
+                  <!-- Chat Input Tool Bar (Shown when keyboard toggled) -->
+                  <div class="line-input-bar" id="simulator-input-bar" style="display: none;">
+                    <button type="button" class="input-tool-btn" onclick="window.lineSimulator.handleUserPhoto()" title="ลองส่งรูปภาพ"><i data-lucide="camera" class="w-4 h-4 text-slate-600"></i></button>
+                    <button type="button" class="input-tool-btn" onclick="window.lineSimulator.handleUserLocation()" title="ลองแชร์พิกัด GPS"><i data-lucide="map-pin" class="w-4 h-4 text-slate-600"></i></button>
+                    <input type="text" class="chat-text-input" id="simulator-text-input" placeholder="พิมพ์ข้อความคุยกับบอท...">
+                    <button type="button" class="send-msg-btn flex items-center justify-center cursor-pointer" id="simulator-send-btn" title="ส่งข้อความ"><i data-lucide="send" class="w-3.5 h-3.5 text-white"></i></button>
+                  </div>
+
+                  <!-- Authentic LINE Rich Menu View (With Image & Interactive Tap Targets) -->
+                  <div class="line-richmenu-view" id="simulator-richmenu-view">
+                    <div class="line-richmenu-graphic-container" id="simulator-richmenu-container" style="aspect-ratio: 2500 / 1000;">
+                      <img src="./assets/richmenus/richmenu-4ba46c368494026e569eb58724286eb8.png" alt="Traffy Fondue Rich Menu" class="line-richmenu-img" onerror="this.onerror=null; this.src='./assets/richmenus/richmenu-c873fdcb3ed4f7f7ad5e2de735f7eab2.png';">
+                      <svg viewBox="0 0 2500 1000" preserveAspectRatio="none" class="rm-svg-overlay">
+                        <g class="rm-svg-target" onclick="window.lineSimulator.handleRichMenuAreaClick(0)" role="button" tabindex="0"><title>แจ้งเรื่องร้องเรียน ศธ.</title><rect x="17" y="33" width="2475" height="173" class="rm-svg-rect"></rect></g>
+                        <g class="rm-svg-target" onclick="window.lineSimulator.handleRichMenuAreaClick(1)" role="button" tabindex="0"><title>ข่าวสาร ศธ.</title><rect x="29" y="239" width="334" height="322" class="rm-svg-rect"></rect></g>
+                        <g class="rm-svg-target" onclick="window.lineSimulator.handleRichMenuAreaClick(2)" role="button" tabindex="0"><title>แจ้งปัญหาอาคารสถานที่</title><rect x="388" y="223" width="1035" height="173" class="rm-svg-rect"></rect></g>
+                        <g class="rm-svg-target" onclick="window.lineSimulator.handleRichMenuAreaClick(3)" role="button" tabindex="0"><title>ติดตามสถานะ</title><rect x="1440" y="219" width="1015" height="177" class="rm-svg-rect"></rect></g>
+                        <g class="rm-svg-target" onclick="window.lineSimulator.handleRichMenuAreaClick(4)" role="button" tabindex="0"><title>สายด่วน ศธ. 1579</title><rect x="384" y="405" width="1035" height="168" class="rm-svg-rect"></rect></g>
+                        <g class="rm-svg-target" onclick="window.lineSimulator.handleRichMenuAreaClick(5)" role="button" tabindex="0"><title>คู่มือการแจ้งเรื่อง ศธ.</title><rect x="1444" y="413" width="1006" height="156" class="rm-svg-rect"></rect></g>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Authentic LINE Chat Bar (Always docked at the very bottom) -->
+                  <div class="line-chat-bar" id="simulator-chat-bar">
+                    <button type="button" class="line-chat-bar-toggle-btn" id="simulator-chat-bar-toggle-btn" onclick="window.lineSimulator.toggleKeyboardRichMenu()" title="สลับแป้นพิมพ์ / เมนู">
+                      <i data-lucide="keyboard" id="simulator-chat-bar-icon" class="w-4 h-4 text-slate-700"></i>
+                    </button>
+                    <button type="button" class="line-chat-bar-label-btn" id="simulator-chat-bar-label-btn" onclick="window.lineSimulator.toggleKeyboardRichMenu()" title="กดเพื่อเปิด/ปิดเมนู">
+                      <span id="simulator-chat-bar-text">เมนูหลัก 🏡</span>
+                      <i data-lucide="chevron-down" id="simulator-chat-bar-chevron" class="w-3.5 h-3.5 text-slate-600 transition-transform"></i>
+                    </button>
+                    <!-- Quick Rich Menu Selector for Testing -->
+                    <div class="relative">
+                      <button type="button" class="p-1 hover:bg-slate-200 rounded text-slate-600 cursor-pointer flex items-center gap-1" onclick="document.getElementById('sim-rm-picker-menu')?.classList.toggle('hidden');" title="เลือกริชเมนูทดสอบ">
+                        <i data-lucide="sliders" class="w-3.5 h-3.5 text-slate-600"></i>
+                      </button>
+                      <div id="sim-rm-picker-menu" class="hidden absolute right-0 bottom-full mb-1 w-64 max-h-72 overflow-y-auto bg-white rounded-xl shadow-xl border border-slate-200 p-1.5 z-50 text-xs">
+                        <!-- Dynamically rendered by lineSimulator.renderRichMenuPicker() -->
+                      </div>
+                    </div>
+                  </div>
+
                 </div>
 
+                <!-- Bottom Bezel: Touch ID Home Button -->
+                <div class="se3-bottom-bezel" aria-hidden="true">
+                  <span class="se3-home-btn"></span>
+                </div>
               </div>
+
             </div>
           </div>
 
-          <!-- Datastore Context Inspector Drawer -->
-          <aside class="simulator-inspector">
-            <div class="inspector-header">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-size:16px;"></span>
-                <span style="font-weight:700; font-size:14px;">Datastore Context Inspector</span>
-              </div>
-              <span class="badge badge-green" id="simulator-current-state-badge">hashtag-standby</span>
+          <!-- Human-Friendly Live Summary & Safety Panel (Right Side — Compact & WCAG 2.2 AAA) -->
+          <aside class="simulator-inspector friendly-panel" aria-label="แผงตรวจสอบความปลอดภัยและสรุปคำร้อง">
+            
+            <!-- Card 1: Compact Multi-Rule Autotest Banner (Level 1 & 2) -->
+            <div id="friendly-safety-banner" class="friendly-card border-2 border-[#047857] bg-[#ecfdf5] text-[#022c22] p-3.5">
+              <!-- Populated by line-simulator.js -->
             </div>
 
-            <div class="inspector-body">
-              <!-- Datastore Studio Bot Entity -->
-              <div class="context-section-card" style="border-left: 3px solid var(--traffy-green);">
-                <div class="context-section-title">
-                  <span style="color:var(--traffy-green); font-weight:700;"> Bot Datastore Entity (Datastore Studio)</span>
-                  <button class="btn btn-secondary btn-sm" style="padding:2px 6px; font-size:10px;" onclick="navigator.clipboard.writeText(document.getElementById('inspector-datastore-bot-json').textContent)">Copy</button>
+            <!-- Big Friendly Deploy Button (Level 2 — AAA >=7.68:1) -->
+            <div>
+              <button type="button" id="btn-friendly-migrate" class="w-full aaa-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer shadow-sm transition-colors flex items-center justify-center gap-2" onclick="window.lineSimulator.openMigrateModal()">
+                <i data-lucide="cloud-upload" class="w-4 h-4" aria-hidden="true"></i>
+                <span>บันทึกและนำขึ้นระบบจริง</span>
+              </button>
+              <p class="text-xs text-[#334155] text-center mt-1.5 font-medium m-0 leading-relaxed">
+                ระบบจะสำรองข้อมูลเดิมอัตโนมัติ สามารถกดย้อนกลับได้ทันทีหากมีปัญหา
+              </p>
+            </div>
+
+            <!-- Card 2: Live Ticket Summary (สรุปสิ่งที่ได้จากการคุยกับบอท) -->
+            <div class="friendly-card space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-[#cbd5e1]">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-7 h-7 rounded-lg bg-[#f1f5f9] text-[#0f172a] border border-[#cbd5e1] flex items-center justify-center shrink-0" aria-hidden="true"><i data-lucide="clipboard-list" class="w-4 h-4"></i></div>
+                  <h3 class="text-sm font-bold text-[#0f172a] m-0 leading-snug">สรุปข้อมูลที่ผู้ใช้แจ้ง (Live Ticket)</h3>
                 </div>
-                <pre class="code-editor-area" id="inspector-datastore-bot-json" style="max-height: 160px; overflow-y: auto;">{}</pre>
+                <span id="friendly-ticket-status" class="shrink-0" role="status" aria-live="polite">
+                  <span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-[#eff6ff] text-[#1e3a8a] border border-[#1d4ed8]">กำลังรวบรวมข้อมูล</span>
+                </span>
               </div>
 
-              <div class="context-section-card">
-                <div class="context-section-title">
-                  <span>Context Variables ($redisData)</span>
-                  <button class="btn btn-secondary btn-sm" style="padding:2px 6px; font-size:10px;" onclick="navigator.clipboard.writeText(document.getElementById('inspector-datastore-json').textContent)">Copy</button>
+              <div class="space-y-1.5">
+                <div class="ticket-data-row">
+                  <span class="text-[#334155] font-semibold">รูปภาพประกอบ:</span>
+                  <div id="friendly-ticket-img" class="font-bold text-[#0f172a]">ยังไม่มีรูปภาพ</div>
                 </div>
-                <pre class="code-editor-area" id="inspector-datastore-json" style="max-height: 180px; overflow-y: auto;">{}</pre>
-              </div>
 
-              <div class="context-section-card">
-                <div class="context-section-title">
-                  <span>State Execution Trace (ล่าสุด)</span>
+                <div class="ticket-data-row">
+                  <span class="text-[#334155] font-semibold">สถานที่ / พิกัด:</span>
+                  <div id="friendly-ticket-location" class="font-bold text-[#0f172a]">ยังไม่ได้ระบุพิกัด</div>
                 </div>
-                <div id="inspector-trace-list" style="display:flex; flex-direction:column; gap:4px;">
-                  <!-- Populated by line-simulator.js -->
+
+                <div class="ticket-data-row">
+                  <span class="text-[#334155] font-semibold">ประเภทปัญหา:</span>
+                  <div id="friendly-ticket-type" class="font-bold text-[#0f172a]">ยังไม่ได้เลือกประเภท</div>
+                </div>
+
+                <div class="ticket-data-row">
+                  <span class="text-[#334155] font-semibold">รหัสคำร้อง:</span>
+                  <div id="friendly-ticket-case-id" class="font-mono font-bold text-[#065f46]">รอส่งข้อมูลครบถ้วน</div>
                 </div>
               </div>
             </div>
+
+            <!-- Card 3: Collapsible Bot Flow Explanation (saves vertical space by default) -->
+            <details class="friendly-card p-0 overflow-hidden">
+              <summary class="min-h-[44px] px-3.5 py-2.5 text-[13px] font-bold text-[#0f172a] flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-[#f8fafc]">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="git-commit" class="w-4 h-4 text-[#0f172a]" aria-hidden="true"></i>
+                  <span>เส้นทางของบอท (4 ขั้นตอน)</span>
+                </span>
+                <span class="text-xs text-[#334155] font-semibold">คลิกดูรายละเอียด</span>
+              </summary>
+              <div class="px-3.5 pb-3.5 pt-2 border-t border-[#cbd5e1] space-y-2 text-[13px]">
+                <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-0.5">
+                  <span class="font-bold text-[#0f172a] block">1. กดปุ่ม "Traffy EDU" บนริชเมนู</span>
+                  <p class="text-[#334155] m-0 leading-relaxed">➔ บอทส่งบัตร Flex 8 ประเภทภัยให้ผู้ใช้เลือกหมวดเรื่องที่จะแจ้ง</p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-0.5">
+                  <span class="font-bold text-[#0f172a] block">2. เลือกประเภทเรื่อง ➔ พิมพ์รายละเอียดปัญหา</span>
+                  <p class="text-[#334155] m-0 leading-relaxed">➔ บอทรับข้อความแล้วส่งคำขอภาพประกอบ พร้อมปุ่ม "ไม่ส่งภาพประกอบ"</p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-0.5">
+                  <span class="font-bold text-[#0f172a] block">3. ส่งภาพประกอบ (หรือกดไม่ส่งภาพ)</span>
+                  <p class="text-[#334155] m-0 leading-relaxed">➔ บอทส่งปุ่ม "แชร์ตำแหน่ง" เพื่อให้ระบุพิกัดสถานที่เกิดเหตุ</p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-0.5">
+                  <span class="font-bold text-[#0f172a] block">4. แชร์พิกัด ➔ ส่งเรื่องเข้าระบบ</span>
+                  <p class="text-[#334155] m-0 leading-relaxed">➔ บอทออกบัตร Flex ยืนยันรับเรื่องพร้อมรหัสคำร้อง (#2026-D3V9DG) ทันที</p>
+                </div>
+              </div>
+            </details>
+
+            <!-- Collapsible Dev Section (WCAG 2.2 AAA 44px summary & high contrast) -->
+            <details class="friendly-card p-0 overflow-hidden">
+              <summary class="min-h-[44px] px-3.5 py-2.5 text-[13px] font-bold text-[#0f172a] flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-[#f8fafc]">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="terminal" class="w-4 h-4 text-[#0f172a]" aria-hidden="true"></i>
+                  <span>เครื่องมือโปรแกรมเมอร์ (Dev & JSON)</span>
+                </span>
+                <span class="text-xs text-[#334155] font-semibold">คลิกดูโค้ด</span>
+              </summary>
+              <div class="px-3.5 pb-3.5 pt-2.5 border-t border-[#cbd5e1] space-y-3">
+                <div>
+                  <span class="text-xs font-bold text-[#0f172a] block mb-1">State Context JSON:</span>
+                  <pre class="code-editor-area" id="inspector-datastore-json" style="max-height: 140px; overflow-y: auto; font-size: 12px;">{}</pre>
+                </div>
+                <div>
+                  <span class="text-xs font-bold text-[#0f172a] block mb-1">ประวัติการทำงาน (Trace Log):</span>
+                  <div id="inspector-trace-list" class="space-y-1 max-h-[120px] overflow-y-auto font-mono text-xs"></div>
+                </div>
+              </div>
+            </details>
+
           </aside>
 
         </div>
@@ -1398,6 +1553,235 @@
         </button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- ==========================================
+     MODAL: LEVEL 1 VERSION CONTROL & AUDIT TRAIL
+     ========================================== -->
+<div class="modal-overlay" id="version-history-modal">
+  <div class="modal-card" style="max-width: 720px; width: 94%;">
+    <div class="modal-header shrink-0 flex items-start sm:items-center justify-between gap-3 p-4 sm:p-5 border-b border-[#cbd5e1] bg-white">
+      <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+        <div class="w-10 h-10 rounded-xl bg-[#fef3c7] text-[#78350f] border border-[#b45309] flex items-center justify-center font-bold shrink-0" aria-hidden="true">
+          <i data-lucide="history" class="w-5 h-5 text-[#78350f]"></i>
+        </div>
+        <div class="min-w-0">
+          <h2 class="text-sm sm:text-base font-bold text-[#0f172a] leading-snug m-0">ประวัติเวอร์ชันและ Version Control (Level 1)</h2>
+          <p class="text-xs text-[#334155] font-medium mt-0.5 m-0 leading-relaxed">บันทึกประวัติการแก้ไข ใครแก้ เมื่อไหร่ พร้อมปุ่ม Rollback</p>
+        </div>
+      </div>
+      <button type="button" class="aaa-target flex items-center justify-center rounded-xl text-[#0f172a] hover:bg-[#f1f5f9] transition-colors cursor-pointer shrink-0" onclick="window.lineSimulator.closeVersionHistoryModal()" aria-label="ปิดหน้าต่างประวัติเวอร์ชัน"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="modal-body flex-1 min-h-0 p-4 sm:p-5 space-y-3.5 overflow-y-auto">
+      <div class="p-3.5 rounded-2xl bg-[#f8fafc] border border-[#cbd5e1] text-xs text-[#0f172a] flex items-start gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 text-[#1e3a8a] shrink-0 mt-0.5" aria-hidden="true"></i>
+        <div class="leading-relaxed font-medium text-[#334155]">
+          <strong class="text-[#0f172a]">แนวทางป้องกันปัญหา:</strong> ทุกครั้งที่มีการแก้ Config ใน Sandbox ระบบจะสร้าง Commit Tag พร้อมบันทึก JSON Snapshot ไว้ หากขึ้นระบบจริงแล้วพัง สามารถกดปุ่ม <strong class="text-[#0f172a]">"ย้อนกลับ (Rollback)"</strong> เพื่อคืนค่าสถานะที่ปลอดภัยได้ทันที
+        </div>
+      </div>
+
+      <div id="version-history-list" class="space-y-3">
+        <!-- Populated by line-simulator.js -->
+      </div>
+    </div>
+
+    <div class="modal-footer shrink-0 flex items-center justify-end p-4 bg-white border-t border-[#cbd5e1]">
+      <button type="button" class="aaa-target px-5 py-2 rounded-xl text-[13px] font-bold bg-[#0f172a] text-white hover:bg-[#1e293b] cursor-pointer" onclick="window.lineSimulator.closeVersionHistoryModal()">
+        ปิดหน้าต่าง
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     MODAL: LEVEL 2 AUTO-SYNC DATABASE DEPLOYMENT
+     ========================================== -->
+<div class="modal-overlay" id="migrate-modal">
+  <div class="modal-card" style="max-width: 640px; width: 94%;">
+    <div class="modal-header shrink-0 flex items-start sm:items-center justify-between gap-3 p-4 sm:p-5 border-b border-[#cbd5e1] bg-white">
+      <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+        <div class="w-10 h-10 rounded-xl bg-[#d1fae5] text-[#064e3b] border border-[#047857] flex items-center justify-center font-bold shrink-0" aria-hidden="true">
+          <i data-lucide="cloud-upload" class="w-5 h-5 text-[#064e3b]"></i>
+        </div>
+        <div class="min-w-0">
+          <h2 class="text-sm sm:text-base font-bold text-[#0f172a] leading-snug m-0">Migrate ขึ้นระบบจริง (Level 2: Auto-sync Database)</h2>
+          <p class="text-xs text-[#334155] font-medium mt-0.5 m-0 leading-relaxed">นำชุด Config จาก Sandbox อัปเดตลงตาราง Production โดยอัตโนมัติอย่างปลอดภัย</p>
+        </div>
+      </div>
+      <button type="button" class="aaa-target flex items-center justify-center rounded-xl text-[#0f172a] hover:bg-[#f1f5f9] transition-colors cursor-pointer shrink-0" onclick="window.lineSimulator.closeMigrateModal()" aria-label="ปิดหน้าต่าง Migrate"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="modal-body flex-1 min-h-0 p-4 sm:p-5 space-y-4 overflow-y-auto">
+      
+      <!-- Safe Pipeline Steps Card -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">กระบวนการ Safe Deployment Pipeline</h3>
+        
+        <div class="space-y-2 text-xs text-slate-700">
+          <div id="migrate-step-1" class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center justify-center shrink-0">1</span>
+            <span><strong>Pre-flight Autotest:</strong> ตรวจสอบไม่พบ State ID ซ้ำ (Passed 4/4)</span>
+          </div>
+          <div id="migrate-step-2" class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200">
+            <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold flex items-center justify-center shrink-0">2</span>
+            <span><strong>Database Snapshot:</strong> สร้างจุด Backup ตารางเดิมไว้ล่วงหน้าก่อนเริ่มเขียน</span>
+          </div>
+          <div id="migrate-step-3" class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200">
+            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold flex items-center justify-center shrink-0">3</span>
+            <span><strong>Transactional Write:</strong> อัปเดตตาราง <code class="font-mono text-indigo-800">public.state</code> & <code class="font-mono text-indigo-800">public.action-list</code> แบบ All-or-Nothing</span>
+          </div>
+          <div id="migrate-step-4" class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200">
+            <span class="w-5 h-5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold flex items-center justify-center shrink-0">4</span>
+            <span><strong>Cache Invalidation:</strong> ส่งสัญญาณ Pub/Sub ให้ Core Bot โหลด Config ใหม่ทันที</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mt-3">
+          <div id="migrate-progress-bar" class="bg-emerald-600 h-full w-[25%] transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Warning Callout -->
+      <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-start gap-2.5">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+        <div class="leading-relaxed">
+          <strong>ระบบความปลอดภัยขั้นสูง:</strong> หากเกิดข้อผิดพลาดระหว่างทาง ระบบจะสั่ง Rollback Database กลับสู่สภาพเดิม 100% โดยไม่มีผลกระทบต่อประชาชนที่กำลังใช้งานแชทบอท
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-footer flex items-center justify-between p-4 bg-white border-t border-slate-200">
+      <button type="button" class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 cursor-pointer" onclick="window.lineSimulator.closeMigrateModal()">
+        ยกเลิก
+      </button>
+      <button type="button" id="migrate-btn-confirm" class="min-h-[44px] px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-2xs transition-all" onclick="window.lineSimulator.executeMigration()">
+        ยืนยันการ Migrate ขึ้นระบบจริง (Auto-Sync)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     MODAL: LEVEL 3 ENGINE ARCHITECTURE (BENZ)
+     ========================================== -->
+<div class="modal-overlay" id="engine-architecture-modal">
+  <div class="modal-card" style="max-width: 840px; width: 94%;">
+    <div class="modal-header flex items-center justify-between p-4 sm:p-5 border-b border-slate-200 bg-white">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-900 flex items-center justify-center font-bold">
+          <i data-lucide="cpu" class="w-5 h-5 text-purple-800"></i>
+        </div>
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">สถาปัตยกรรม Bot Core Engine V2 แบบ Asynchronous (งานของเบ้นซ์)</h2>
+          <p class="text-xs text-slate-700 font-medium">แก้ปัญหาความหน่วงของ Synchronous Engine เดิม พร้อมบทวิเคราะห์เปรียบเทียบการขึ้นเมนูใหม่</p>
+        </div>
+      </div>
+      <button type="button" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer" onclick="window.lineSimulator.closeEngineModal()" aria-label="ปิด"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+
+    <div class="modal-body p-4 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+      
+      <!-- Architectural Comparison Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Legacy Sync Card -->
+        <div class="arch-card legacy space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">ENGINE V1 (LEGACY 2021)</span>
+            <span class="text-xs text-rose-700 font-bold">Synchronous (บล็อกคิว)</span>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 m-0">โครงสร้างเดิม (ใช้งานมา 4-5 ปี)</h4>
+          <p class="text-xs text-slate-700 leading-relaxed font-medium m-0">
+            เมื่อรับ Webhook จาก LINE $\rightarrow$ ต้องรอ Query DB $\rightarrow$ รอ AI จัดหมวดหมู่ $\rightarrow$ รอสร้าง Ticket $\rightarrow$ แล้วค่อยยิง Reply
+          </p>
+          <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-900 space-y-1">
+            <div>• <strong>ความเสี่ยง:</strong> หาก AI ช้าเกิน 3 วินาที LINE จะ Timeout ทันที</div>
+            <div>• <strong>ผลกระทบ:</strong> ข้อความเบิ้ล หรือบอทหยุดตอบสนองเมื่อคนแจ้งพร้อมกัน</div>
+          </div>
+        </div>
+
+        <!-- Modern Async Card -->
+        <div class="arch-card modern space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-900">ENGINE V2 (NEXT-GEN 2025)</span>
+            <span class="text-xs text-emerald-700 font-bold">Asynchronous (Event Queue)</span>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 m-0">โครงสร้างใหม่ของเบ้นซ์ (Queue Worker)</h4>
+          <p class="text-xs text-slate-700 leading-relaxed font-medium m-0">
+            Webhook ตอบ HTTP 200 OK กลับหา LINE ทันทีภายใน <strong>&lt; 150ms</strong> แล้วส่ง Event ลง Cloud Tasks / Redis Queue ให้ Worker Pool ประมวลผลเบื้องหลัง
+          </p>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 space-y-1">
+            <div>• <strong>ไร้ Timeout:</strong> LINE ไม่มีการตัดการเชื่อมต่อ 0% Timeout Rate</div>
+            <div>• <strong>รองรับโหลดสูง:</strong> ขยาย Worker แบบ Auto-scaling รองรับเหตุวิกฤตได้</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Performance Metrics Benchmark -->
+      <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+        <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">เปรียบเทียบประสิทธิภาพเชิงเทคนิค (Benchmark)</h4>
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-medium">Webhook Latency</div>
+            <div class="text-base sm:text-lg font-bold text-emerald-700 mt-0.5">120 ms</div>
+            <div class="text-[10px] text-slate-400">ลดลงจาก 2,800 ms</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-medium">Webhook Timeout</div>
+            <div class="text-base sm:text-lg font-bold text-emerald-700 mt-0.5">0.00%</div>
+            <div class="text-[10px] text-slate-400">จากเดิม 4.2% ในชั่วโมงเร่งด่วน</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-medium">Concurrency Throughput</div>
+            <div class="text-base sm:text-lg font-bold text-emerald-700 mt-0.5">10,000+</div>
+            <div class="text-[10px] text-slate-400">Requests / นาที</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Straightforward Answer (ไม่อวย ใช้หลักการและเหตุผล) -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">?</span>
+          <h4 class="text-sm font-bold text-white m-0">วิเคราะห์คำถาม: "ขึ้นเมนูใหม่เลยดีมั้ยหรือยังไง?" (แบบไม่อวย)</h4>
+        </div>
+        
+        <p class="text-xs text-slate-300 leading-relaxed font-normal m-0">
+          <strong>คำตอบเชิงสถาปัตยกรรม (Strangler Fig Pattern):</strong>
+        </p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
+            <div class="font-bold text-rose-300">❌ ถ้าขึ้นเมนูใหม่บน Sidebar:</div>
+            <p class="text-slate-300 m-0 leading-relaxed text-[11px]">
+              ทีมงาน Admin จะสับสนว่าบอทตัวไหนต้องเข้าเมนูเก่าหรือเมนูใหม่ เกิดการแยกส่วนของข้อมูล (Data Drift) และระบบเก่าจะปิดไม่ลง กลายเป็นต้องดูแล 2 หน้าคู่ขนาน
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300">✅ แนวทางที่แนะนำ (ระดับสากล):</div>
+            <p class="text-slate-300 m-0 leading-relaxed text-[11px]">
+              <strong>หน้าเว็บ UI รวมที่เดิม (Single Portal):</strong> เพื่อให้คนทำงานไม่ต้องเรียนรู้ใหม่ แต่<strong>เบ้นซ์แยก Core Engine ข้างหลังเป็น Microservice ใหม่ 100%</strong> แล้วใช้ Webhook Router สลับส่ง Traffic ตาม Bot ID
+            </p>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-indigo-950/80 border border-indigo-800 text-[11.5px] text-indigo-200">
+          💡 <strong>สรุป:</strong> เบ้นซ์สามารถขึ้น Service ใหม่ได้อย่างอิสระเต็มที่โดยไม่ต้องแก้โค้ด 4 ปีก่อน และหน้าเว็บยังคงเป็นหนึ่งเดียว ไม่สร้างความสับสนให้ทีมงานครับ
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-footer flex items-center justify-end p-4 bg-white border-t border-slate-200">
+      <button type="button" class="min-h-[44px] px-5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer shadow-2xs" onclick="window.lineSimulator.closeEngineModal()">
+        เข้าใจแล้ว / ปิดหน้าต่าง
+      </button>
+    </div>
   </div>
 </div>
 
