@@ -388,48 +388,62 @@ class LineChatSimulator {
 
     const hasConfirmStep = this.doesCurrentFlowHaveConfirmStep();
     const eduSteps = [
-      { id: 'traffy-edu-selected-type', aliases: ['standby'], label: 'ประเภท', full: '1. เลือกประเภทเรื่องที่จะแจ้ง' },
-      { id: 'traffy-edu-req-desc', aliases: [], label: 'ปัญหา', full: '2. พิมพ์รายละเอียดปัญหา' },
-      { id: 'traffy-edu-req-img', aliases: [], label: 'ภาพ', full: '3. ส่งภาพประกอบ' },
-      { id: 'traffy-edu-req-location', aliases: ['traffy-edu-req-location-no-img'], label: 'พิกัด', full: '4. แชร์ตำแหน่งสถานที่' }
+      { id: 'traffy-edu-selected-type', aliases: ['standby'], label: 'ประเภท', full: 'เลือกประเภทเรื่องที่จะแจ้ง' },
+      { id: 'traffy-edu-req-desc', aliases: [], label: 'ปัญหา', full: 'พิมพ์รายละเอียดปัญหา' },
+      { id: 'traffy-edu-req-img', aliases: [], label: 'ภาพ', full: 'ส่งภาพประกอบ' },
+      { id: 'traffy-edu-req-location', aliases: ['traffy-edu-req-location-no-img'], label: 'พิกัด', full: 'แชร์ตำแหน่งสถานที่' }
     ];
     if (hasConfirmStep) {
-      eduSteps.push({ id: 'traffy-edu-flex-waring', aliases: ['traffy-edu-flex-waring-no-img'], label: 'ยืนยัน', full: '5. แจ้งเตือน & ยืนยันส่งเรื่อง' });
-      eduSteps.push({ id: 'completed', aliases: ['traffy-edu-select-org', 'traffy-edu-select-org-no-img', 'traffy-edu-standby'], label: 'เข้าระบบ', full: '6. ส่งเรื่องเข้าระบบสำเร็จ' });
+      eduSteps.push({ id: 'traffy-edu-flex-waring', aliases: ['traffy-edu-flex-waring-no-img'], label: 'ยืนยัน', full: 'แจ้งเตือน & ยืนยันส่งเรื่อง' });
+      eduSteps.push({ id: 'completed', aliases: ['traffy-edu-select-org', 'traffy-edu-select-org-no-img', 'traffy-edu-standby'], label: 'เข้าระบบ', full: 'ส่งเรื่องเข้าระบบสำเร็จ' });
     } else {
-      eduSteps.push({ id: 'completed', aliases: ['traffy-edu-select-org', 'traffy-edu-select-org-no-img', 'traffy-edu-standby'], label: 'เข้าระบบ', full: '5. ส่งเรื่องเข้าระบบสำเร็จ' });
+      eduSteps.push({ id: 'completed', aliases: ['traffy-edu-select-org', 'traffy-edu-select-org-no-img', 'traffy-edu-standby'], label: 'เข้าระบบ', full: 'ส่งเรื่องเข้าระบบสำเร็จ' });
     }
 
     const steps = isEdu ? eduSteps : [
-      { id: 'standby', aliases: ['traffy-edu-selected-type'], label: 'ทักทาย', full: '1. ทักทาย' },
-      { id: 'floodwaste-req-desc', aliases: ['traffy-edu-req-desc'], label: 'รายละเอียด', full: '2. รายละเอียด' },
-      { id: 'floodwaste-req-img', aliases: ['traffy-edu-req-img'], label: 'ขอรูปถ่าย', full: '3. ขอรูปถ่าย' },
-      { id: 'completed', aliases: [], label: 'เสร็จสิ้น', full: '4. เสร็จสิ้น' }
+      { id: 'standby', aliases: ['traffy-edu-selected-type'], label: 'ทักทาย', full: 'ทักทาย' },
+      { id: 'floodwaste-req-desc', aliases: ['traffy-edu-req-desc'], label: 'รายละเอียด', full: 'รายละเอียด' },
+      { id: 'floodwaste-req-img', aliases: ['traffy-edu-req-img'], label: 'ขอรูปถ่าย', full: 'ขอรูปถ่าย' },
+      { id: 'completed', aliases: [], label: 'เสร็จสิ้น', full: 'เสร็จสิ้น' }
     ];
 
     let currentIdx = steps.findIndex(s => s.id === this.context.currentState || (s.aliases && s.aliases.includes(this.context.currentState)));
     if (currentIdx === -1) currentIdx = 0;
     const activeStep = steps[currentIdx];
+    const meta = this.resolveStateActionMeta(this.context.currentState);
+    const displayStateId = this.context.currentStateId || meta.stateID;
+    const displayActionId = this.context.currentActionListId || meta.actionListID;
+
     const stateHasConflict = this.simulatedBugs.has('duplicate_state') && (this.context.currentState === 'traffy-edu-req-desc' || this.context.currentState === 'traffy-edu-selected-type' || this.context.currentState === 'standby');
     const actionIsBroken = this.simulatedBugs.has('broken_ref') && (this.context.currentState === 'traffy-edu-req-location' || this.context.currentState === 'traffy-edu-req-location-no-img');
     const hasStepIssue = stateHasConflict || actionIsBroken;
+
+    const stateBadgeCls = stateHasConflict
+      ? 'aaa-badge-fail'
+      : 'bg-[#f1f5f9] text-[#0f172a] border border-[#64748b]';
+    const actionBadgeCls = actionIsBroken
+      ? 'aaa-badge-fail'
+      : 'bg-[#eff6ff] text-[#1e3a8a] border border-[#1d4ed8]';
 
     let html = `
       <div class="flex items-center justify-between gap-2 mb-1.5">
         <div class="flex items-center gap-1.5 min-w-0">
           <span class="w-2.5 h-2.5 rounded-full ${hasStepIssue ? 'bg-[#be123c]' : 'bg-[#065f46]'} shrink-0" aria-hidden="true"></span>
+          <span class="text-[13px] font-semibold text-[#334155] shrink-0">ขั้นตอน:</span>
           <span class="text-[13px] font-bold text-[#0f172a] truncate">${activeStep.full}</span>
         </div>
         <span class="text-xs font-bold ${hasStepIssue ? 'aaa-badge-fail' : 'text-[#064e3b] bg-[#d1fae5] border border-[#047857]'} px-2.5 py-0.5 rounded-full shrink-0">
           ${currentIdx + 1} / ${steps.length}
         </span>
       </div>
-      ${hasStepIssue ? `
-        <button type="button" class="w-full mb-2 px-2.5 py-1.5 rounded-lg text-xs font-bold aaa-badge-fail text-left cursor-pointer flex items-center justify-between gap-2" onclick="window.lineSimulator.switchInspectorTab('autotest')">
-          <span>${stateHasConflict ? 'พบ State ชนกันในขั้นตอนนี้' : 'พบปลายทาง Action หายในขั้นตอนนี้'}</span>
-          <span class="underline shrink-0">ดูผลตรวจ</span>
-        </button>
-      ` : ''}
+      <div class="flex items-center gap-1.5 flex-wrap mb-2" aria-label="รหัส State และ Action List ปัจจุบันในฐานข้อมูล">
+        <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold ${stateBadgeCls}" title="State ID และ State Name ปัจจุบันในฐานข้อมูล">
+          state ${stateHasConflict ? `${displayStateId} ชน 6299` : displayStateId} · ${this.escapeHtml(this.context.currentState)}
+        </span>
+        <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold ${actionBadgeCls}" title="Action List ID ที่ทำงานในขั้นตอนนี้">
+          action_list ${actionIsBroken ? '9999 (ไม่พบ)' : displayActionId}
+        </span>
+      </div>
       <nav aria-label="ขั้นตอนการจำลองบอท" class="stepper-chain-track">
     `;
 
