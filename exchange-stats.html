@@ -522,31 +522,29 @@
 
           <!-- Sub-Tabs Navigation (Dual-mode: Desktop Full-Width Grid & Mobile Dropdown like organizations.html) -->
 
-          <!-- 1. Desktop Tab Bar (Matching organizations.html Tab Navigation Bar) -->
-          <div class="hidden sm:flex items-center">
-            <div
-              class="inline-flex items-center gap-1 sm:gap-1.5 p-1 bg-slate-50/90 rounded-xl border border-slate-200/70 overflow-x-auto no-scrollbar">
-              <button type="button" onclick="switchDetailTab('overview')" id="tab-btn-overview"
-                class="detail-tab-btn py-2 px-3 sm:px-3.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                role="tab" aria-selected="true" aria-controls="tab-content-overview">
-                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 shrink-0"></i>
-                <span>โควตา & สถิติการใช้งาน</span>
-              </button>
-              <button type="button" onclick="switchDetailTab('endpoints')" id="tab-btn-endpoints"
-                class="detail-tab-btn py-2 px-3 sm:px-3.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                role="tab" aria-selected="false" aria-controls="tab-content-endpoints">
-                <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
-                <span>API & Error</span>
-              </button>
-              <button type="button" onclick="switchDetailTab('webhooks')" id="tab-btn-webhooks"
-                class="detail-tab-btn py-2 px-3 sm:px-3.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                role="tab" aria-selected="false" aria-controls="tab-content-webhooks">
-                <i data-lucide="webhook" class="w-3.5 h-3.5 shrink-0"></i>
-                <span>Webhook</span>
-                <span id="tab-webhook-alert-badge"
-                  class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 leading-none"></span>
-              </button>
-            </div>
+          <!-- 1. Desktop Tab Bar (Full-width with organizations.html color style) -->
+          <div
+            class="hidden sm:grid grid-cols-3 gap-1 sm:gap-1.5 p-1 bg-slate-50/90 rounded-xl border border-slate-200/70 w-full">
+            <button type="button" onclick="switchDetailTab('overview')" id="tab-btn-overview"
+              class="detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              role="tab" aria-selected="true" aria-controls="tab-content-overview">
+              <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>โควตา & สถิติการใช้งาน</span>
+            </button>
+            <button type="button" onclick="switchDetailTab('endpoints')" id="tab-btn-endpoints"
+              class="detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              role="tab" aria-selected="false" aria-controls="tab-content-endpoints">
+              <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>API & Error</span>
+            </button>
+            <button type="button" onclick="switchDetailTab('webhooks')" id="tab-btn-webhooks"
+              class="detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              role="tab" aria-selected="false" aria-controls="tab-content-webhooks">
+              <i data-lucide="webhook" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Webhook</span>
+              <span id="tab-webhook-alert-badge"
+                class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 leading-none"></span>
+            </button>
           </div>
 
           <!-- 2. Mobile Responsive Dropdown -->
@@ -2161,8 +2159,8 @@
 
         if (btn) {
           btn.className = isActive
-            ? "detail-tab-btn py-2 px-3 sm:px-3.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-            : "detail-tab-btn py-2 px-3 sm:px-3.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600";
+            ? "detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            : "detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600";
           btn.setAttribute("aria-selected", isActive ? "true" : "false");
         }
 
