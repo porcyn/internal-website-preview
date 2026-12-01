@@ -754,82 +754,79 @@
       </section>
 
       <!-- ==========================================
-           TAB 4: INTERACTIVE LINE SIMULATOR (HUMAN-FRIENDLY & EASY TO USE)
+           TAB 4: INTERACTIVE LINE SIMULATOR (CLEAN 3-ZONE STUDIO LAYOUT)
            ========================================== -->
       <section class="tab-pane fullscreen-pane" id="tab-simulator">
-        
-        <!-- Clean Friendly Top Header (WCAG 2.2 AAA, Balanced 1-Row Desktop & Responsive Mobile) -->
-        <div class="bg-white rounded-2xl border-[1.5px] border-[#cbd5e1] p-4 mb-3 shadow-2xs max-w-[1280px] mx-auto">
-          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-            
-            <!-- Left: Title & Purpose -->
-            <div class="flex items-center gap-3 min-w-0 flex-1">
-              <div class="w-11 h-11 rounded-xl bg-[#065f46] text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
-                <i data-lucide="smartphone" class="w-5 h-5"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h2 class="text-base sm:text-lg font-bold text-[#0f172a] leading-snug m-0">
-                    ทดลองคุยกับบอท (LINE Chat Simulator)
-                  </h2>
-                  <span class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#d1fae5] text-[#064e3b] border border-[#047857]">
-                    โหมดทดลองเล่น (ปลอดภัย ไม่กระทบของจริง)
-                  </span>
-                </div>
-                <p class="text-[13px] text-[#334155] font-medium mt-0.5 m-0 leading-relaxed">
-                  ลองกดคุยเหมือนแชทใน LINE จริง พร้อมระบบตรวจ Autotest ก่อนนำขึ้นใช้งาน
-                </p>
-              </div>
+
+        <!-- Zone 1: Compact Intro Header + Integrated Workspace Toolbar (WCAG 2.2 AAA) -->
+        <div class="sim-workspace-bar bg-white rounded-2xl border-[1.5px] border-[#cbd5e1] px-4 py-3 mb-3.5 shadow-2xs max-w-[1280px] mx-auto space-y-2.5">
+          <!-- Compact Intro Heading -->
+          <div class="flex flex-col min-[980px]:flex-row min-[980px]:items-center justify-between gap-1.5 pb-2.5 border-b border-[#e2e8f0]">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+              <h2 class="text-[15px] font-bold text-[#0f172a] leading-snug m-0">
+                จำลองแชท LINE (Simulator)
+              </h2>
+              <span class="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#d1fae5] text-[#064e3b] border border-[#047857]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#065f46]" aria-hidden="true"></span>
+                โหมดทดลอง (ไม่กระทบของจริง)
+              </span>
+            </div>
+            <p class="text-xs text-[#334155] font-medium m-0 leading-relaxed">
+              ลองกดคุยบนจอมือถือทางซ้าย แล้วตรวจผลและ Autotest ทางขวาก่อนนำขึ้นระบบจริง
+            </p>
+          </div>
+
+          <!-- Controls Row: Bot Selector (Left) | Autotest + History + Deploy CTA (Right) -->
+          <div class="flex flex-col min-[980px]:flex-row min-[980px]:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial">
+              <label for="simulator-bot-select" class="text-[13px] font-bold text-[#0f172a] whitespace-nowrap shrink-0">เลือกบอท:</label>
+              <select id="simulator-bot-select" onchange="window.lineSimulator.switchBot(this.value)" class="min-h-[44px] w-full sm:w-[250px] max-w-full min-w-0 bg-[#f8fafc] border-[1.5px] border-[#475569] text-[#0f172a] rounded-xl px-3 py-2 text-[13px] font-bold cursor-pointer truncate">
+                <option value="Uec59830c677e158a98f425fdc4ea0575">บอทกระทรวงศึกษาธิการ (ศธ.)</option>
+                <option value="Uf8841bc6a36cb709b87582a536150e8d">บอท Traffy Fondue (กทม. และทั่วประเทศ)</option>
+                <option value="U46c89687ac757da1e5fa74ae707fbfa4">บอททดสอบ (fondue prototype)</option>
+              </select>
             </div>
 
-            <!-- Right: Friendly Quick Tools (Aligned 1-row on sm/desktop, stacked on narrow mobile) -->
-            <div class="flex flex-col sm:flex-row sm:items-center xl:justify-end gap-2 w-full xl:w-auto shrink-0 min-w-0">
-              <div class="flex items-center gap-2 flex-1 sm:flex-initial min-w-0">
-                <label for="simulator-bot-select" class="text-[13px] font-bold text-[#0f172a] whitespace-nowrap shrink-0">เลือกบอท:</label>
-                <select id="simulator-bot-select" onchange="window.lineSimulator.switchBot(this.value)" class="min-h-[44px] w-full sm:w-[230px] max-w-full min-w-0 bg-[#f8fafc] border-[1.5px] border-[#475569] text-[#0f172a] rounded-xl px-3 py-2 text-[13px] font-bold cursor-pointer truncate">
-                  <option value="Uec59830c677e158a98f425fdc4ea0575">บอทกระทรวงศึกษาธิการ (ศธ.)</option>
-                  <option value="Uf8841bc6a36cb709b87582a536150e8d">บอท Traffy Fondue (กทม. และทั่วประเทศ)</option>
-                  <option value="U46c89687ac757da1e5fa74ae707fbfa4">บอททดสอบ (fondue prototype)</option>
-                </select>
-              </div>
+            <!-- Right: Autotest Status Pill + Version History + Primary Deploy CTA -->
+            <div class="flex items-center gap-2 flex-wrap min-[980px]:justify-end">
+              <button type="button" id="sim-toolbar-autotest-pill" class="aaa-target px-3 rounded-xl text-[13px] font-bold aaa-badge-pass cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap transition-colors" onclick="window.lineSimulator.switchInspectorTab('autotest')" title="คลิกเพื่อดูรายละเอียดผลตรวจ Autotest">
+                <i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span>Autotest 8/8</span>
+              </button>
 
-              <button type="button" class="aaa-target whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl text-[13px] font-bold bg-white hover:bg-[#f1f5f9] text-[#0f172a] border-[1.5px] border-[#475569] shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors w-full sm:w-auto" onclick="window.lineSimulator.openVersionHistoryModal()" title="ดูประวัติว่าใครแก้เมื่อไหร่ หรือย้อนกลับ">
+              <button type="button" class="aaa-target whitespace-nowrap shrink-0 px-3 rounded-xl text-[13px] font-bold bg-white hover:bg-[#f1f5f9] text-[#0f172a] border-[1.5px] border-[#475569] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors" onclick="window.lineSimulator.openVersionHistoryModal()" title="ดูประวัติการแก้ไขและ Rollback">
                 <i data-lucide="history" class="w-4 h-4 text-[#0f172a] shrink-0" aria-hidden="true"></i>
-                <span>ประวัติการแก้ไข</span>
+                <span>ประวัติ</span>
+              </button>
+
+              <button type="button" id="btn-friendly-migrate" class="aaa-target aaa-btn-primary whitespace-nowrap shrink-0 px-4 rounded-xl text-[13px] font-bold cursor-pointer shadow-2xs transition-colors inline-flex items-center justify-center gap-1.5" onclick="window.lineSimulator.openMigrateModal()" title="สำรองข้อมูลเดิมอัตโนมัติและนำขึ้นระบบจริง">
+                <i data-lucide="cloud-upload" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span>นำขึ้นระบบจริง</span>
               </button>
             </div>
-
           </div>
         </div>
 
         <div class="simulator-layout">
           
-          <!-- Smartphone Stage (Left / Center) -->
+          <!-- Zone 2 (Left): Clean Human Stepper + Standard 375×740 Smartphone -->
           <div class="phone-stage">
-            <div class="w-full max-w-[420px] min-w-0 flex flex-col">
+            <div class="w-full max-w-[400px] min-w-0 flex flex-col">
               
-              <!-- Live Stage Stepper Breadcrumb -->
+              <!-- Slim Human-Readable Progress Stepper (No redundant DB ID clutter) -->
               <div id="simulator-stage-stepper" class="stage-stepper-container">
                 <!-- Populated dynamically by line-simulator.js -->
               </div>
 
-              <!-- iPhone SE (3rd Gen) Device Frame (375px Viewport, No Notch, Touch ID) -->
-              <div class="smartphone-device iphone-se3 mx-auto">
-                <!-- Top Bezel: Camera + Speaker Earpiece -->
-                <div class="se3-top-bezel" aria-hidden="true">
-                  <span class="se3-camera"></span>
-                  <span class="se3-speaker"></span>
-                </div>
-                
+              <!-- Clean Modern Standard Smartphone Frame -->
+              <div class="smartphone-device mx-auto">
                 <div class="phone-screen">
-                  <!-- Classic iPhone SE 3 Status Bar (Centered Time, No Notch) -->
+                  <!-- Clean Modern Status Bar -->
                   <div class="phone-status-bar">
-                    <div class="flex items-center gap-1 font-bold">
+                    <span class="font-bold">9:41</span>
+                    <div class="flex items-center gap-1.5 font-bold">
                       <i data-lucide="signal" class="w-3 h-3" aria-hidden="true"></i>
                       <span>5G</span>
-                    </div>
-                    <span class="font-bold">9:41</span>
-                    <div class="flex items-center gap-1 font-bold">
                       <span>100%</span>
                       <i data-lucide="battery-full" class="w-3.5 h-3.5" aria-hidden="true"></i>
                     </div>
@@ -919,124 +916,127 @@
                     </div>
                   </div>
 
-                </div>
-
-                <!-- Bottom Bezel: Touch ID Home Button -->
-                <div class="se3-bottom-bezel" aria-hidden="true">
-                  <span class="se3-home-btn"></span>
+                  <!-- Subtle Modern Gesture Home Indicator -->
+                  <div class="phone-home-indicator-bar" aria-hidden="true">
+                    <span class="phone-home-indicator"></span>
+                  </div>
                 </div>
               </div>
 
             </div>
           </div>
 
-          <!-- Human-Friendly Live Summary & Safety Panel (Right Side — Compact & WCAG 2.2 AAA) -->
-          <aside class="simulator-inspector friendly-panel" aria-label="แผงตรวจสอบความปลอดภัยและสรุปคำร้อง">
-            
-            <!-- Card 1: Compact Multi-Rule Autotest Banner (Level 1 & 2) -->
-            <div id="friendly-safety-banner" class="friendly-card border-2 border-[#047857] bg-[#ecfdf5] text-[#022c22] p-3.5">
-              <!-- Populated by line-simulator.js -->
+          <!-- Zone 3 (Right): ONE Unified Tabbed Inspector Panel (Clean, Zero Card-in-Card Clutter) -->
+          <aside class="simulator-inspector friendly-panel" aria-label="แผงตรวจสอบผลจำลองและการตรวจระบบ">
+            <div class="sim-inspector-shell bg-white rounded-2xl border-[1.5px] border-[#cbd5e1] overflow-hidden shadow-2xs">
+
+              <!-- 3-Tab Header Bar (WCAG 2.2 AAA 44px targets) -->
+              <div class="sim-inspector-tabs flex items-center gap-1 p-2 bg-[#f8fafc] border-b border-[#cbd5e1] overflow-x-auto" role="tablist" aria-label="มุมมองข้อมูลจำลองบอท">
+                <button type="button" role="tab" id="inspector-tab-btn-live" aria-selected="true" aria-controls="inspector-panel-live" class="sim-inspector-tab active aaa-target flex-1 px-3 rounded-xl text-[13px] font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors" onclick="window.lineSimulator.switchInspectorTab('live')">
+                  <i data-lucide="activity" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span>ผลจำลอง (Live)</span>
+                </button>
+
+                <button type="button" role="tab" id="inspector-tab-btn-autotest" aria-selected="false" aria-controls="inspector-panel-autotest" class="sim-inspector-tab aaa-target flex-1 px-3 rounded-xl text-[13px] font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors" onclick="window.lineSimulator.switchInspectorTab('autotest')">
+                  <i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span>ตรวจระบบ</span>
+                  <span id="inspector-tab-autotest-badge" class="px-1.5 py-0.5 rounded-full text-xs font-bold aaa-badge-pass">8/8</span>
+                </button>
+
+                <button type="button" role="tab" id="inspector-tab-btn-dev" aria-selected="false" aria-controls="inspector-panel-dev" class="sim-inspector-tab aaa-target flex-1 px-3 rounded-xl text-[13px] font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors" onclick="window.lineSimulator.switchInspectorTab('dev')">
+                  <i data-lucide="terminal" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span>สำหรับ Dev</span>
+                  <span id="dev-summary-var-count" class="px-1.5 py-0.5 rounded-full text-xs font-bold bg-[#e2e8f0] text-[#0f172a]">0</span>
+                </button>
+              </div>
+
+              <!-- TAB 1: LIVE SIMULATION (Clean Ticket List + Live Execution Path) -->
+              <div id="inspector-panel-live" role="tabpanel" aria-labelledby="inspector-tab-btn-live" class="p-4 sm:p-5 space-y-5">
+
+                <!-- Section A: Live Ticket (Clean borderless rows with subtle dividers, zero box-in-box) -->
+                <section aria-label="ข้อมูลที่ผู้ใช้แจ้ง">
+                  <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+                    <h3 class="text-sm font-bold text-[#0f172a] m-0 flex items-center gap-2">
+                      <i data-lucide="clipboard-list" class="w-4 h-4 text-[#0f172a] shrink-0" aria-hidden="true"></i>
+                      <span>ข้อมูลที่ผู้ใช้แจ้ง (Live Ticket)</span>
+                    </h3>
+                    <span id="friendly-ticket-status" role="status" aria-live="polite">
+                      <span class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#eff6ff] text-[#1e3a8a] border border-[#1d4ed8]">กำลังรวบรวมข้อมูล</span>
+                    </span>
+                  </div>
+
+                  <dl class="sim-clean-kv divide-y divide-[#e2e8f0] border-y border-[#e2e8f0] m-0">
+                    <div class="sim-clean-kv-row">
+                      <dt>ประเภทปัญหา</dt>
+                      <dd id="friendly-ticket-type">ยังไม่ได้เลือกประเภท</dd>
+                    </div>
+                    <div class="sim-clean-kv-row">
+                      <dt>สถานที่ / พิกัด</dt>
+                      <dd id="friendly-ticket-location">ยังไม่มีพิกัดตำแหน่ง</dd>
+                    </div>
+                    <div class="sim-clean-kv-row">
+                      <dt>รูปภาพประกอบ</dt>
+                      <dd id="friendly-ticket-img">ยังไม่มีรูปภาพ</dd>
+                    </div>
+                    <div class="sim-clean-kv-row">
+                      <dt>รหัสคำร้อง</dt>
+                      <dd id="friendly-ticket-case-id" class="font-mono text-[#065f46]">รอส่งข้อมูลครบถ้วน</dd>
+                    </div>
+                  </dl>
+                </section>
+
+                <!-- Section B: Live Execution Path (Pops in step-by-step) -->
+                <section aria-label="เส้นทางที่บอทวิ่งผ่าน">
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <h3 class="text-sm font-bold text-[#0f172a] m-0 flex items-center gap-2">
+                      <i data-lucide="git-commit" class="w-4 h-4 text-[#0f172a] shrink-0" aria-hidden="true"></i>
+                      <span>เส้นทางที่บอทวิ่งผ่าน (Live Path)</span>
+                    </h3>
+                    <span id="live-path-count" class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f1f5f9] text-[#0f172a] border border-[#64748b]">1 ขั้น</span>
+                  </div>
+
+                  <div id="live-execution-path-list" class="space-y-2 text-[13px]" role="log" aria-live="polite" aria-label="ลำดับขั้นตอนที่บอทวิ่งผ่านจริง">
+                    <!-- Populated live step-by-step by line-simulator.js -->
+                  </div>
+                </section>
+
+              </div>
+
+              <!-- TAB 2: AUTOTEST & QA BUG SIMULATOR (Dedicated tab, clean progressive disclosure) -->
+              <div id="inspector-panel-autotest" role="tabpanel" aria-labelledby="inspector-tab-btn-autotest" class="hidden p-4 sm:p-5 space-y-4">
+                <div id="friendly-safety-banner">
+                  <!-- Populated live by line-simulator.js -->
+                </div>
+              </div>
+
+              <!-- TAB 3: DEV & JSON INSPECTOR (Clean Summary + Popup Trigger) -->
+              <div id="inspector-panel-dev" role="tabpanel" aria-labelledby="inspector-tab-btn-dev" class="hidden p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <h3 class="text-sm font-bold text-[#0f172a] m-0">ข้อมูลเทคนิค (Dev &amp; JSON)</h3>
+                    <p class="text-xs text-[#334155] font-medium m-0 mt-0.5">สรุป Routing, ตัวแปร และ Log ล่าสุด — กดเปิด Popup เพื่อดูแบบเต็มจอ</p>
+                  </div>
+                </div>
+
+                <!-- Clean At-a-Glance Summary -->
+                <div id="dev-quick-summary" class="space-y-2.5 text-[13px]">
+                  <!-- Populated live by line-simulator.js -->
+                </div>
+
+                <!-- Action Bar (44px AAA targets) -->
+                <div class="flex items-center gap-2 pt-1 flex-wrap">
+                  <button type="button" class="flex-1 aaa-target px-3.5 rounded-xl text-[13px] font-bold bg-[#0f172a] hover:bg-[#1e293b] text-white border border-[#0f172a] cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors" onclick="window.lineSimulator.openDevInspectorModal('overview')">
+                    <i data-lucide="maximize-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                    <span>เปิดหน้าต่างเต็ม (Popup)</span>
+                  </button>
+                  <button type="button" id="btn-dev-copy-inline" class="aaa-target px-3.5 rounded-xl text-[13px] font-bold bg-white hover:bg-[#f1f5f9] text-[#0f172a] border-[1.5px] border-[#475569] cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors shrink-0" onclick="window.lineSimulator.copyDevContextJson('btn-dev-copy-inline')" aria-label="คัดลอก State Context JSON">
+                    <i data-lucide="copy" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                    <span>คัดลอก JSON</span>
+                  </button>
+                </div>
+              </div>
+
             </div>
-
-            <!-- Big Friendly Deploy Button (Level 2 — AAA >=7.68:1) -->
-            <div>
-              <button type="button" id="btn-friendly-migrate" class="w-full aaa-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer shadow-sm transition-colors flex items-center justify-center gap-2" onclick="window.lineSimulator.openMigrateModal()">
-                <i data-lucide="cloud-upload" class="w-4 h-4" aria-hidden="true"></i>
-                <span>บันทึกและนำขึ้นระบบจริง</span>
-              </button>
-              <p class="text-xs text-[#334155] text-center mt-1.5 font-medium m-0 leading-relaxed">
-                ระบบจะสำรองข้อมูลเดิมอัตโนมัติ สามารถกดย้อนกลับได้ทันทีหากมีปัญหา
-              </p>
-            </div>
-
-            <!-- Card 2: Live Ticket Summary (สรุปสิ่งที่ได้จากการคุยกับบอท) -->
-            <div class="friendly-card space-y-2.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-[#cbd5e1]">
-                <div class="flex items-center gap-2 min-w-0">
-                  <div class="w-7 h-7 rounded-lg bg-[#f1f5f9] text-[#0f172a] border border-[#cbd5e1] flex items-center justify-center shrink-0" aria-hidden="true"><i data-lucide="clipboard-list" class="w-4 h-4"></i></div>
-                  <h3 class="text-sm font-bold text-[#0f172a] m-0 leading-snug">สรุปข้อมูลที่ผู้ใช้แจ้ง (Live Ticket)</h3>
-                </div>
-                <span id="friendly-ticket-status" class="shrink-0" role="status" aria-live="polite">
-                  <span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-[#eff6ff] text-[#1e3a8a] border border-[#1d4ed8]">กำลังรวบรวมข้อมูล</span>
-                </span>
-              </div>
-
-              <div class="space-y-1.5">
-                <div class="ticket-data-row">
-                  <span class="text-[#334155] font-semibold">รูปภาพประกอบ:</span>
-                  <div id="friendly-ticket-img" class="font-bold text-[#0f172a]">ยังไม่มีรูปภาพ</div>
-                </div>
-
-                <div class="ticket-data-row">
-                  <span class="text-[#334155] font-semibold">สถานที่ / พิกัด:</span>
-                  <div id="friendly-ticket-location" class="font-bold text-[#0f172a]">ยังไม่ได้ระบุพิกัด</div>
-                </div>
-
-                <div class="ticket-data-row">
-                  <span class="text-[#334155] font-semibold">ประเภทปัญหา:</span>
-                  <div id="friendly-ticket-type" class="font-bold text-[#0f172a]">ยังไม่ได้เลือกประเภท</div>
-                </div>
-
-                <div class="ticket-data-row">
-                  <span class="text-[#334155] font-semibold">รหัสคำร้อง:</span>
-                  <div id="friendly-ticket-case-id" class="font-mono font-bold text-[#065f46]">รอส่งข้อมูลครบถ้วน</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 3: Collapsible Bot Flow Explanation (saves vertical space by default) -->
-            <details class="friendly-card p-0 overflow-hidden">
-              <summary class="min-h-[44px] px-3.5 py-2.5 text-[13px] font-bold text-[#0f172a] flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-[#f8fafc]">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="git-commit" class="w-4 h-4 text-[#0f172a]" aria-hidden="true"></i>
-                  <span>เส้นทางของบอท (4 ขั้นตอน)</span>
-                </span>
-                <span class="text-xs text-[#334155] font-semibold">คลิกดูรายละเอียด</span>
-              </summary>
-              <div class="px-3.5 pb-3.5 pt-2 border-t border-[#cbd5e1] space-y-2 text-[13px]">
-                <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-0.5">
-                  <span class="font-bold text-[#0f172a] block">1. กดปุ่ม "Traffy EDU" บนริชเมนู</span>
-                  <p class="text-[#334155] m-0 leading-relaxed">➔ บอทส่งบัตร Flex 8 ประเภทภัยให้ผู้ใช้เลือกหมวดเรื่องที่จะแจ้ง</p>
-                </div>
-
-                <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-0.5">
-                  <span class="font-bold text-[#0f172a] block">2. เลือกประเภทเรื่อง ➔ พิมพ์รายละเอียดปัญหา</span>
-                  <p class="text-[#334155] m-0 leading-relaxed">➔ บอทรับข้อความแล้วส่งคำขอภาพประกอบ พร้อมปุ่ม "ไม่ส่งภาพประกอบ"</p>
-                </div>
-
-                <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-0.5">
-                  <span class="font-bold text-[#0f172a] block">3. ส่งภาพประกอบ (หรือกดไม่ส่งภาพ)</span>
-                  <p class="text-[#334155] m-0 leading-relaxed">➔ บอทส่งปุ่ม "แชร์ตำแหน่ง" เพื่อให้ระบุพิกัดสถานที่เกิดเหตุ</p>
-                </div>
-
-                <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-0.5">
-                  <span class="font-bold text-[#0f172a] block">4. แชร์พิกัด ➔ ส่งเรื่องเข้าระบบ</span>
-                  <p class="text-[#334155] m-0 leading-relaxed">➔ บอทออกบัตร Flex ยืนยันรับเรื่องพร้อมรหัสคำร้อง (#2026-D3V9DG) ทันที</p>
-                </div>
-              </div>
-            </details>
-
-            <!-- Collapsible Dev Section (WCAG 2.2 AAA 44px summary & high contrast) -->
-            <details class="friendly-card p-0 overflow-hidden">
-              <summary class="min-h-[44px] px-3.5 py-2.5 text-[13px] font-bold text-[#0f172a] flex items-center justify-between gap-2 cursor-pointer select-none hover:bg-[#f8fafc]">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="terminal" class="w-4 h-4 text-[#0f172a]" aria-hidden="true"></i>
-                  <span>เครื่องมือโปรแกรมเมอร์ (Dev & JSON)</span>
-                </span>
-                <span class="text-xs text-[#334155] font-semibold">คลิกดูโค้ด</span>
-              </summary>
-              <div class="px-3.5 pb-3.5 pt-2.5 border-t border-[#cbd5e1] space-y-3">
-                <div>
-                  <span class="text-xs font-bold text-[#0f172a] block mb-1">State Context JSON:</span>
-                  <pre class="code-editor-area" id="inspector-datastore-json" style="max-height: 140px; overflow-y: auto; font-size: 12px;">{}</pre>
-                </div>
-                <div>
-                  <span class="text-xs font-bold text-[#0f172a] block mb-1">ประวัติการทำงาน (Trace Log):</span>
-                  <div id="inspector-trace-list" class="space-y-1 max-h-[120px] overflow-y-auto font-mono text-xs"></div>
-                </div>
-              </div>
-            </details>
-
           </aside>
 
         </div>
@@ -1328,57 +1328,59 @@
   </div>
 </div>
 
-<!-- 5. Interactive How-To Guide Modal (Comprehensive & Easy to Read) -->
-<div class="modal-overlay" id="guide-modal">
+<!-- 5. Interactive How-To Guide Modal (Unified Single Source of Truth) -->
+<div class="modal-overlay" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" onclick="if (event.target === this) window.app.closeModal('guide-modal')">
   <div class="modal-card" style="max-width: 880px; width: 94%;">
-    <div class="modal-header flex items-center justify-between p-4 sm:p-5 border-b border-slate-200 bg-white">
+    <div class="modal-header shrink-0 flex items-center justify-between p-4 sm:p-5 border-b border-slate-200 bg-white">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center shrink-0">
           <i data-lucide="book-open" class="w-5 h-5 text-blue-800"></i>
         </div>
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-slate-900">คู่มือการใช้งานระบบจัดการ Line Bot</h2>
-          <p class="text-xs text-slate-700 font-medium">ขั้นตอนและวิธีใช้งานอย่างละเอียดสำหรับแอดมินและผู้เริ่มต้น</p>
+          <h2 id="guide-modal-title" class="text-sm sm:text-base font-bold text-slate-900 m-0">คู่มือการใช้งานระบบจัดการ Line Bot</h2>
+          <p class="text-xs text-slate-700 font-medium m-0 mt-0.5">ขั้นตอนและวิธีใช้งานอย่างละเอียดสำหรับแอดมินและผู้เริ่มต้น</p>
         </div>
       </div>
       <button type="button" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900" onclick="window.app.closeModal('guide-modal')" aria-label="ปิดคู่มือ"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
+
+    <!-- Sticky Guide Section Navigation (Always visible + live active indicator) -->
+    <nav class="guide-modal-nav shrink-0 flex items-center gap-1.5 px-4 sm:px-6 py-2.5 bg-[#f8fafc] border-b border-[#cbd5e1] overflow-x-auto no-scrollbar" aria-label="หัวข้อในคู่มือการใช้งาน">
+      <button type="button" class="guide-nav-pill active aaa-target px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors" data-guide-sec="bot-select" onclick="window.app.scrollToGuideSection('bot-select')">1. การสลับบอท</button>
+      <button type="button" class="guide-nav-pill aaa-target px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors" data-guide-sec="richmenu" onclick="window.app.scrollToGuideSection('richmenu')">2. จัดการ Rich Menu</button>
+      <button type="button" class="guide-nav-pill aaa-target px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors" data-guide-sec="flow" onclick="window.app.scrollToGuideSection('flow')">3. ผังคำตอบ &amp; ข้อความ</button>
+      <button type="button" class="guide-nav-pill aaa-target px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors" data-guide-sec="simulator" onclick="window.app.scrollToGuideSection('simulator')">4. จำลองแชท LINE (Simulator)</button>
+      <button type="button" class="guide-nav-pill aaa-target px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors" data-guide-sec="dev" onclick="window.app.scrollToGuideSection('dev')">5. เครื่องมือเทคนิค</button>
+    </nav>
     
-    <div class="modal-body p-4 sm:p-6 space-y-6 max-h-[72vh] overflow-y-auto bg-slate-50/60">
-      
-      <!-- Quick Nav Pills inside Modal -->
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-        <a href="#guide-sec-bot-select" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-50 text-slate-800 border border-slate-200 shrink-0">1. การสลับบอท</a>
-        <a href="#guide-sec-richmenu" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-50 text-slate-800 border border-slate-200 shrink-0">2. จัดการ Rich Menu</a>
-        <a href="#guide-sec-flow" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-50 text-slate-800 border border-slate-200 shrink-0">3. ผังคำตอบ & ข้อความ</a>
-        <a href="#guide-sec-simulator" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-50 text-slate-800 border border-slate-200 shrink-0">4. ทดลองบน Simulator</a>
-        <a href="#guide-sec-dev" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-blue-50 text-slate-800 border border-slate-200 shrink-0">5. เครื่องมือเทคนิค</a>
-      </div>
+    <div id="guide-modal-body" class="modal-body flex-1 min-h-0 p-4 sm:p-6 space-y-6 overflow-y-auto bg-slate-50/60">
 
       <!-- Section 1: Bot Selector -->
       <section id="guide-sec-bot-select" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
         <div class="flex items-center gap-2 mb-2">
           <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-900 font-bold text-xs flex items-center justify-center">1</span>
-          <h3 class="font-bold text-slate-900 text-sm">การเลือกและสลับบัญชีบอท (Bot Selector)</h3>
+          <h3 class="font-bold text-slate-900 text-sm m-0">การเลือกและสลับบัญชีบอท (Bot Selector)</h3>
         </div>
         <p class="text-xs text-slate-700 leading-relaxed font-medium mb-3">
-          ระบบมีปุ่มสลับบอทอยู่ที่แถบมุมบนขวาของหน้าจอเสมอ เพื่อความปลอดภัยในการทำงาน:
+          สามารถเลือกบัญชีบอทได้จากแถบ <strong>เลือกบอท</strong> เพื่อทดสอบในโหมด Sandbox อย่างปลอดภัยก่อนนำขึ้นระบบจริง:
         </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div class="font-bold text-emerald-950 mb-1">บอทกระทรวงศึกษาธิการ (ศธ.)</div>
+            <p class="text-slate-700 font-medium m-0 leading-relaxed">
+              บอท Traffy EDU สำหรับรับเรื่องร้องเรียนสถานศึกษา รองรับบัตรเลือก 8 ประเภทภัยและขั้นตอนยืนยัน PDPA
+            </p>
+          </div>
           <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200">
-            <div class="font-bold text-blue-950 mb-1 flex items-center gap-1.5">
-              <span>บอทหลัก (@traffyfondue)</span>
-            </div>
-            <p class="text-slate-700 font-medium">
-              เป็นบัญชีทางการ (Production) ที่ประชาชนทั่วประเทศใช้งานจริง หากแก้ไขจะมีผลทันที ควรตรวจสอบให้รอบคอบก่อนบันทึก
+            <div class="font-bold text-blue-950 mb-1">บอท Traffy Fondue (กทม./ทั่วประเทศ)</div>
+            <p class="text-slate-700 font-medium m-0 leading-relaxed">
+              บัญชีหลัก (Production) ที่ประชาชนทั่วประเทศใช้งานจริง ควรทดสอบผ่าน Autotest ก่อนกดนำขึ้นระบบจริง
             </p>
           </div>
           <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
-            <div class="font-bold text-amber-950 mb-1 flex items-center gap-1.5">
-              <span>บอททดสอบ (@583mbpbd)</span>
-            </div>
-            <p class="text-slate-700 font-medium">
-              เป็นบัญชี Prototype สำหรับฝ่ายพัฒนาและแอดมินทดลองเพิ่มเมนู หรือฟังก์ชันใหม่ โดยไม่รบกวนผู้ใช้งานจริง
+            <div class="font-bold text-amber-950 mb-1">บอททดสอบ (fondue prototype)</div>
+            <p class="text-slate-700 font-medium m-0 leading-relaxed">
+              บัญชี Prototype สำหรับฝ่ายพัฒนาและแอดมินทดลองเมนูหรือฟังก์ชันใหม่โดยไม่กระทบผู้ใช้งานจริง
             </p>
           </div>
         </div>
@@ -1388,7 +1390,7 @@
       <section id="guide-sec-richmenu" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
         <div class="flex items-center gap-2 mb-2">
           <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-900 font-bold text-xs flex items-center justify-center">2</span>
-          <h3 class="font-bold text-slate-900 text-sm">การจัดการ LINE Rich Menu (เมนูกดบนมือถือ)</h3>
+          <h3 class="font-bold text-slate-900 text-sm m-0">การจัดการ LINE Rich Menu (เมนูกดบนมือถือ)</h3>
         </div>
         <p class="text-xs text-slate-700 leading-relaxed font-medium mb-3">
           Rich Menu คือแถบเมนูลัดที่ตรึงอยู่ด้านล่างจอแชท LINE มี 4 ขั้นตอนในการสร้างและแก้ไข:
@@ -1396,19 +1398,19 @@
         <div class="space-y-2.5 text-xs text-slate-700 font-medium">
           <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
             <span class="font-bold text-blue-900 shrink-0">ขั้นตอนที่ 1:</span>
-            <span><strong>เลือกเทมเพลตปุ่ม:</strong> กำหนดจำนวนช่อง เช่น แบบ 6 ช่องยอดนิยม (แจ้งเรื่อง, ติดตามสถานะ, เบอร์ฉุกเฉิน ฯลฯ) หรือแบบ 4 ช่อง</span>
+            <span><strong>เลือกเทมเพลตปุ่ม:</strong> กำหนดจำนวนช่อง เช่น แบบ 6 ช่อง, 9 ช่อง หรือแบบ 4 ช่อง</span>
           </div>
           <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
             <span class="font-bold text-blue-900 shrink-0">ขั้นตอนที่ 2:</span>
-            <span><strong>ใส่รูปภาพและสี:</strong> อัปโหลดภาพแบนเนอร์ขนาดมาตรฐาน 2500×1686 หรือใช้เครื่องมือจัดวางไอคอนและสีปุ่มของระบบ</span>
+            <span><strong>ใส่รูปภาพและสี:</strong> อัปโหลดภาพแบนเนอร์ขนาดมาตรฐาน 2500×1686 (เต็ม) หรือ 2500×843 (ครึ่งจอ)</span>
           </div>
           <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
             <span class="font-bold text-blue-900 shrink-0">ขั้นตอนที่ 3:</span>
-            <span><strong>กำหนดคำสั่งกดปุ่ม (Actions):</strong> เลือกว่ากดช่องไหนให้เปิดลิงก์ (URL เช่น หน้าแจ้งเรื่อง Traffy) หรือให้พิมพ์ข้อความ (Text คำสั่ง) ส่งให้บอท</span>
+            <span><strong>กำหนดคำสั่งกดปุ่ม (Actions):</strong> เลือกว่ากดช่องไหนให้เปิดลิงก์ (URL), ส่งข้อความ (Message) หรือส่ง Postback ให้บอท</span>
           </div>
           <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
             <span class="font-bold text-blue-900 shrink-0">ขั้นตอนที่ 4:</span>
-            <span><strong>บันทึก & เผยแพร่:</strong> กดปุ่ม "ตั้งเป็นเมนูหลัก (Default)" เพื่อให้แสดงผลในแอป LINE ของประชาชนทันที</span>
+            <span><strong>บันทึก &amp; ทดสอบ:</strong> ตั้งเป็นเมนูหลัก (Default) แล้วลองกดทดสอบจริงในแท็บ Simulator</span>
           </div>
         </div>
       </section>
@@ -1417,15 +1419,15 @@
       <section id="guide-sec-flow" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
         <div class="flex items-center gap-2 mb-2">
           <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-950 font-bold text-xs flex items-center justify-center">3</span>
-          <h3 class="font-bold text-slate-900 text-sm">การตั้งค่าผังคำตอบ & ข้อความ (Dialogue Flow)</h3>
+          <h3 class="font-bold text-slate-900 text-sm m-0">การตั้งค่าผังคำตอบ &amp; ข้อความ (Dialogue Flow)</h3>
         </div>
         <p class="text-xs text-slate-700 leading-relaxed font-medium mb-3">
-          ผังคำตอบใช้ควบคุมว่าเมื่อผู้ใช้ส่งข้อความอะไรมา บอทจะตอบกลับอย่างไร:
+          ผังคำตอบใช้ควบคุมว่าเมื่อผู้ใช้ส่งข้อความหรือกดปุ่มอะไรมา บอทจะตอบกลับอย่างไร:
         </p>
         <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-700 font-medium leading-relaxed">
-          <li><strong>State (กล่องสถานะ):</strong> แทนเงื่อนไข เช่น เมื่อผู้ใช้พิมพ์ว่า "แจ้งเรื่อง" หรือกดปุ่มเมนูหลัก</li>
-          <li><strong>Action (คำสั่งตอบกลับ):</strong> สิ่งที่บอทจะส่งตอบกลับ เช่น ข้อความตัวอักษร (Text), หรือการ์ดปุ่มกด (Flex Message)</li>
-          <li><strong>การตรวจคำสั่งชนกัน (Conflict Detection):</strong> หากมี State ซ้ำกันระบบจะเตือนด้วยสีส้มทันที เพื่อป้องกันไม่ให้บอทส่งคำตอบผิด</li>
+          <li><strong>State (กล่องสถานะ):</strong> แทนเงื่อนไข เช่น เมื่อผู้ใช้เลือกประเภทปัญหาหรือกดปุ่มเมนูหลัก</li>
+          <li><strong>Action (คำสั่งตอบกลับ):</strong> สิ่งที่บอทจะส่งตอบกลับ เช่น ข้อความตัวอักษร (Text), การ์ดปุ่มกด (Flex Message) หรือคำสั่ง API</li>
+          <li><strong>การตรวจคำสั่งชนกัน (Conflict Detection):</strong> หากมี State ซ้ำกันระบบจะเตือนทันที เพื่อป้องกันไม่ให้บอทค้างหรือตอบผิด</li>
         </ul>
       </section>
 
@@ -1433,16 +1435,28 @@
       <section id="guide-sec-simulator" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
         <div class="flex items-center gap-2 mb-2">
           <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-950 font-bold text-xs flex items-center justify-center">4</span>
-          <h3 class="font-bold text-slate-900 text-sm">การทดสอบในห้องจำลองแชท (LINE Simulator)</h3>
+          <h3 class="font-bold text-slate-900 text-sm m-0">จำลองแชท LINE (Simulator)</h3>
         </div>
         <p class="text-xs text-slate-700 leading-relaxed font-medium mb-3">
-          เป็นเครื่องมือทดลองคุยกับบอทเสมือนจริงบนหน้าจอมือถือก่อนนำไปเผยแพร่จริง:
+          ทดลองคุยกับบอทเสมือนจริงในโหมด Sandbox (ปลอดภัย ไม่กระทบของจริง) ครบจบใน 4 ขั้นตอน:
         </p>
-        <div class="space-y-2 text-xs text-slate-700 font-medium">
-          <p>• <strong>ทดสอบพิมพ์คุย:</strong> พิมพ์ข้อความในช่องแชทด้านล่างจอมือถือ แล้วกดส่งเพื่อดูการตอบกลับ</p>
-          <p>• <strong>ทดสอบปุ่ม Rich Menu:</strong> คลิกปุ่มบนเมนูด้านล่างจอโทรศัพท์ เพื่อตรวจดูว่าเปิดลิงก์หรือส่งข้อความถูกต้องหรือไม่</p>
-          <p>• <strong>ทดสอบส่งพิกัด GPS:</strong> กดปุ่มหมุด เพื่อจำลองส่งพิกัดตำแหน่ง เช่น เสาชิงช้า หรือสยามสแควร์</p>
-          <p>• <strong>แถบ Context ด้านขวา:</strong> แสดงตัวแปรของระบบและขั้นตอนที่บอทรันในขณะนั้นแบบเรียลไทม์</p>
+        <div class="space-y-2.5 text-xs text-slate-700 font-medium">
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-bold text-purple-900 shrink-0">ขั้นตอนที่ 1:</span>
+            <span><strong>ทดลองคุยบนจอมือถือ (ฝั่งซ้าย):</strong> เลือกบอทจากแถบด้านบน แล้วแตะบัตร Flex, กดปุ่ม Rich Menu, สลับไปแป้นพิมพ์เพื่อพิมพ์ข้อความ/แนบรูป/แชร์พิกัด หรือคลิกตัวเลข Stepper เหนือจอมือถือเพื่อข้ามทดสอบแต่ละขั้นได้ทันที</span>
+          </div>
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-bold text-purple-900 shrink-0">ขั้นตอนที่ 2:</span>
+            <span><strong>ดูผลจำลอง (แท็บ ผลจำลอง Live):</strong> ตรวจ <strong>ข้อมูลที่ผู้ใช้แจ้ง (Live Ticket)</strong> และ <strong>เส้นทางที่บอทวิ่งผ่าน (Live Path)</strong> ทีละขั้นพร้อมรหัส <code>state</code> และ <code>action_list</code> จริง (ปรับ 5 หรือ 6 ขั้นอัตโนมัติตาม Flow)</span>
+          </div>
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-bold text-purple-900 shrink-0">ขั้นตอนที่ 3:</span>
+            <span><strong>ตรวจระบบอัตโนมัติ (แท็บ ตรวจระบบ / Autotest):</strong> คลิกป้าย <strong>Autotest 8/8</strong> ด้านบนหรือแท็บ <strong>ตรวจระบบ</strong> เพื่อตรวจ 8 กฎมาตรฐาน Core Bot (1:1 Architecture, Entry State จาก Rich Menu, State Chaining/ไม่ชน/ไม่วนลูป, แปลงตัวแปร AI ก่อน getTopicValue_v2, ห้าม clearRedis กลาง Flow, Fail-Safe switch-v2 &amp; Quick Reply, สเปก LINE 48KB และ E2E ทั้งสายส่งรูป/ไม่ส่งรูป)</span>
+          </div>
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-bold text-purple-900 shrink-0">ขั้นตอนที่ 4:</span>
+            <span><strong>ดูข้อมูล Dev &amp; นำขึ้นระบบจริง:</strong> เปิดแท็บ <strong>สำหรับ Dev</strong> แล้วกด <strong>เปิดหน้าต่างเต็ม (Popup)</strong> เพื่อดูตัวแปร, Context JSON และ Trace Log เมื่อ Autotest ผ่าน กด <strong>นำขึ้นระบบจริง</strong> (ระบบสำรอง Snapshot อัตโนมัติ และกดย้อนกลับได้จากปุ่ม <strong>ประวัติ</strong>)</span>
+          </div>
         </div>
       </section>
 
@@ -1589,6 +1603,60 @@
 
     <div class="modal-footer shrink-0 flex items-center justify-end p-4 bg-white border-t border-[#cbd5e1]">
       <button type="button" class="aaa-target px-5 py-2 rounded-xl text-[13px] font-bold bg-[#0f172a] text-white hover:bg-[#1e293b] cursor-pointer" onclick="window.lineSimulator.closeVersionHistoryModal()">
+        ปิดหน้าต่าง
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     MODAL: DEV INSPECTOR POPUP (Readable Variables, Clean JSON & Trace Log)
+     ========================================== -->
+<div class="modal-overlay" id="dev-inspector-modal" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title" onclick="if (event.target === this) window.lineSimulator.closeDevInspectorModal()">
+  <div class="modal-card" style="max-width: 820px; width: 94%;">
+    <div class="modal-header shrink-0 flex items-start sm:items-center justify-between gap-3 p-4 sm:p-5 border-b border-[#cbd5e1] bg-white">
+      <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+        <div class="w-10 h-10 rounded-xl bg-[#f1f5f9] text-[#0f172a] border border-[#475569] flex items-center justify-center shrink-0" aria-hidden="true">
+          <i data-lucide="terminal" class="w-5 h-5 text-[#0f172a]"></i>
+        </div>
+        <div class="min-w-0">
+          <h2 id="dev-modal-title" class="text-sm sm:text-base font-bold text-[#0f172a] leading-snug m-0">ข้อมูลเทคนิคสำหรับนักพัฒนา (Dev Inspector)</h2>
+          <p id="dev-modal-subtitle" class="text-xs text-[#334155] font-medium mt-0.5 m-0 leading-relaxed truncate">state 6226 · action_list 6226</p>
+        </div>
+      </div>
+      <button type="button" class="aaa-target flex items-center justify-center rounded-xl text-[#0f172a] hover:bg-[#f1f5f9] transition-colors cursor-pointer shrink-0" onclick="window.lineSimulator.closeDevInspectorModal()" aria-label="ปิดหน้าต่าง Dev Inspector">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- 3-Tab Navigation Bar (WCAG 2.2 AAA 44px height) -->
+    <div class="dev-modal-tabs shrink-0 flex items-center gap-1.5 px-4 sm:px-5 py-2.5 bg-[#f8fafc] border-b border-[#cbd5e1] overflow-x-auto" role="tablist" aria-label="หมวดหมู่ข้อมูลสำหรับนักพัฒนา">
+      <button type="button" role="tab" id="dev-tab-btn-overview" aria-selected="true" aria-controls="dev-inspector-modal-body" class="dev-modal-tab aaa-target active px-3.5 rounded-xl text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors" onclick="window.lineSimulator.switchDevModalTab('overview')">
+        <i data-lucide="table-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        <span>ตัวแปร &amp; สถานะ</span>
+      </button>
+      <button type="button" role="tab" id="dev-tab-btn-json" aria-selected="false" aria-controls="dev-inspector-modal-body" class="dev-modal-tab aaa-target px-3.5 rounded-xl text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors" onclick="window.lineSimulator.switchDevModalTab('json')">
+        <i data-lucide="braces" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        <span>Context JSON</span>
+      </button>
+      <button type="button" role="tab" id="dev-tab-btn-trace" aria-selected="false" aria-controls="dev-inspector-modal-body" class="dev-modal-tab aaa-target px-3.5 rounded-xl text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors" onclick="window.lineSimulator.switchDevModalTab('trace')">
+        <i data-lucide="scroll-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        <span>ประวัติการทำงาน</span>
+        <span id="dev-tab-trace-count" class="px-1.5 py-0.5 rounded-full text-xs font-bold bg-[#e2e8f0] text-[#0f172a]">0</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Modal Body -->
+    <div id="dev-inspector-modal-body" role="tabpanel" class="modal-body flex-1 min-h-0 p-4 sm:p-5 space-y-4 overflow-y-auto bg-white">
+      <!-- Populated dynamically by line-simulator.js -->
+    </div>
+
+    <div class="modal-footer shrink-0 flex items-center justify-between gap-2 p-4 bg-[#f8fafc] border-t border-[#cbd5e1] flex-wrap">
+      <button type="button" id="btn-dev-copy-modal" class="aaa-target px-4 py-2 rounded-xl text-[13px] font-bold bg-white hover:bg-[#f1f5f9] text-[#0f172a] border-[1.5px] border-[#475569] cursor-pointer inline-flex items-center gap-1.5 transition-colors" onclick="window.lineSimulator.copyDevContextJson('btn-dev-copy-modal')">
+        <i data-lucide="copy" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        <span>คัดลอก JSON</span>
+      </button>
+      <button type="button" class="aaa-target px-5 py-2 rounded-xl text-[13px] font-bold bg-[#0f172a] text-white hover:bg-[#1e293b] cursor-pointer transition-colors" onclick="window.lineSimulator.closeDevInspectorModal()">
         ปิดหน้าต่าง
       </button>
     </div>

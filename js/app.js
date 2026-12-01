@@ -1032,11 +1032,20 @@
     }
 
     jumpToAction(actionId) {
+      this.currentSelectedActionId = parseInt(actionId, 10);
       this.switchTab('action-pipeline');
-      const select = document.getElementById('action-list-picker-select');
-      if (select) {
-        select.value = actionId;
-        this.onActionListSelectChange(actionId);
+      if (this.currentSelectedActionId) {
+        this.selectActionListInPicker(this.currentSelectedActionId);
+      }
+    }
+
+    openActionListModal(actionId) {
+      const id = parseInt(actionId, 10) || this.currentSelectedActionId;
+      const steps = this.actionLists[id] || [];
+      if (steps.length > 0 && typeof this.editAction === 'function') {
+        this.editAction(steps[0].actionID, id);
+      } else if (typeof this.showNewActionModal === 'function') {
+        this.showNewActionModal(id);
       }
     }
 
@@ -1075,21 +1084,206 @@
       this.showToast('รีเซ็ตข้อมูล Mockup กลับสู่ชุดเริ่มต้นจาก table.sql เรียบร้อยแล้ว! ', 'success');
     }
 
-    // --- Action Pipeline View ---
+    // --- Action Pipeline View (Waterfall + Real-time Search Combobox) ---
     renderActionPipelineTab() {
       const select = document.getElementById('action-list-picker-select');
+      const allActionIds = new Set([
+        ...this.states.map(s => s.actionListID).filter(id => id != null),
+        ...Object.keys(this.actionLists || {}).map(k => parseInt(k, 10)).filter(n => !Number.isNaN(n))
+      ]);
+      const uniqueActions = Array.from(allActionIds).sort((a, b) => a - b);
+
       if (select) {
-        const uniqueActions = [...new Set(this.states.map(s => s.actionListID))];
         select.innerHTML = uniqueActions.map(id => {
           const matchState = this.states.find(s => s.actionListID === id);
           return `<option value="${id}">${id} — ${matchState?.questionName || matchState?.stateName || 'Action List'}</option>`;
         }).join('');
-
-        const currentVal = parseInt(select.value, 10) || uniqueActions[0];
-        if (currentVal && window.actionPipeline) {
-          window.actionPipeline.renderPipeline(currentVal, this.actionLists[currentVal] || [], 'action-pipeline-container');
-        }
       }
+
+      this.actionPickerList = uniqueActions.map(id => {
+        const matchedStates = this.states.filter(s => s.actionListID === id);
+        const primaryName = matchedStates[0]?.questionName || matchedStates[0]?.stateName || `Action List ${id}`;
+        const steps = this.actionLists[id] || [];
+        const actionTypes = [...new Set(steps.map(step => step.actionType))];
+        return {
+          id,
+          primaryName,
+          matchedStates,
+          stepCount: steps.length,
+          actionTypes,
+          searchKey: `${id} ${primaryName} ${matchedStates.map(s => (s.stateName || '') + ' ' + (s.questionName || '') + ' ' + (s.postbackData || '')).join(' ')} ${steps.map(s => (s.actionType || '') + ' ' + (s.payload || '')).join(' ')}`.toLowerCase()
+        };
+      });
+
+      this.initActionPipelineSearch();
+
+      const currentVal = this.currentSelectedActionId || parseInt(select?.value, 10) || uniqueActions[0];
+      if (currentVal) {
+        this.selectActionListInPicker(currentVal);
+      }
+    }
+
+    initActionPipelineSearch() {
+      const input = document.getElementById('action-pipeline-search-input');
+      const dropdown = document.getElementById('action-pipeline-search-dropdown');
+      const clearBtn = document.getElementById('action-pipeline-search-clear-btn');
+      const wrapper = document.getElementById('action-search-combobox-wrapper');
+      if (!input || !dropdown || input.dataset.initialized === 'true') return;
+      input.dataset.initialized = 'true';
+
+      const showDropdown = (query = '') => {
+        this.renderActionSearchDropdown(query);
+        dropdown.classList.remove('hidden');
+      };
+
+      const hideDropdown = () => {
+        dropdown.classList.add('hidden');
+      };
+
+      input.addEventListener('focus', () => showDropdown(input.value.trim()));
+      input.addEventListener('click', () => showDropdown(input.value.trim()));
+
+      input.addEventListener('input', () => {
+        const val = input.value.trim();
+        if (clearBtn) clearBtn.classList.toggle('hidden', val.length === 0);
+        showDropdown(val);
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (dropdown.classList.contains('hidden')) {
+          if (e.key === 'ArrowDown' || e.key === 'Enter') {
+            showDropdown(input.value.trim());
+            return;
+          }
+        }
+        const items = dropdown.querySelectorAll('[data-action-id]');
+        if (!items.length) return;
+
+        let activeIdx = -1;
+        items.forEach((item, idx) => {
+          if (item.classList.contains('bg-slate-100') || item.classList.contains('bg-blue-50/70')) {
+            activeIdx = idx;
+          }
+        });
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const nextIdx = (activeIdx + 1) % items.length;
+          items.forEach(el => el.classList.remove('bg-slate-100'));
+          items[nextIdx].classList.add('bg-slate-100');
+          items[nextIdx].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prevIdx = (activeIdx - 1 + items.length) % items.length;
+          items.forEach(el => el.classList.remove('bg-slate-100'));
+          items[prevIdx].classList.add('bg-slate-100');
+          items[prevIdx].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const target = activeIdx >= 0 ? items[activeIdx] : items[0];
+          if (target) {
+            const actId = parseInt(target.dataset.actionId, 10);
+            this.selectActionListInPicker(actId);
+            hideDropdown();
+          }
+        } else if (e.key === 'Escape') {
+          hideDropdown();
+        }
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          clearBtn.classList.add('hidden');
+          input.focus();
+          showDropdown('');
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (wrapper && !wrapper.contains(e.target)) {
+          hideDropdown();
+        }
+      });
+    }
+
+    renderActionSearchDropdown(filterQuery = '') {
+      const dropdown = document.getElementById('action-pipeline-search-dropdown');
+      if (!dropdown || !this.actionPickerList) return;
+
+      const q = filterQuery.toLowerCase().trim();
+      const currentSelected = this.currentSelectedActionId;
+
+      let matches = this.actionPickerList;
+      if (q) {
+        matches = this.actionPickerList.filter(item => {
+          if (String(item.id).includes(q)) return true;
+          return item.searchKey.includes(q);
+        });
+      }
+
+      if (!matches.length) {
+        dropdown.innerHTML = `
+          <div class="p-4 text-center text-slate-500 text-xs">
+            <i data-lucide="search-x" class="w-5 h-5 mx-auto mb-1 text-slate-400"></i>
+            <div>ไม่พบชุดคำสั่งที่ตรงกับ "<strong>${this.escapeHtml(filterQuery)}</strong>"</div>
+          </div>
+        `;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      dropdown.innerHTML = `
+        <div class="px-2 py-1 text-[10.5px] font-bold text-slate-500 flex items-center justify-between border-b border-slate-100 mb-1">
+          <span>พบ ${matches.length} ชุดคำสั่ง</span>
+          <span class="text-slate-400 font-normal">คลิกหรือใช้ลูกศรเลือก</span>
+        </div>
+        ${matches.map(item => {
+          const isSelected = item.id === currentSelected;
+          return `
+            <div class="p-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+              isSelected ? 'bg-blue-50/70 border-blue-500 shadow-2xs font-bold' : 'bg-white hover:bg-slate-50 border-slate-200'
+            }" data-action-id="${item.id}" onclick="window.app.selectActionListInPicker(${item.id}); document.getElementById('action-pipeline-search-dropdown').classList.add('hidden');">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <span class="font-mono text-xs font-bold text-amber-950 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-lg shrink-0">${item.id}</span>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold text-slate-900 truncate">${this.escapeHtml(item.primaryName)}</div>
+                  <div class="text-[11px] text-slate-500 truncate flex items-center gap-1.5 mt-0.5">
+                    <span>${item.stepCount} คำสั่ง</span>
+                    ${item.actionTypes.length ? `
+                      <span class="text-slate-300">•</span>
+                      <span class="font-mono text-[9.5px] uppercase font-bold text-slate-600 truncate">${item.actionTypes.slice(0, 3).join(', ')}</span>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+              ${isSelected ? '<i data-lucide="check" class="w-4 h-4 text-blue-800 shrink-0"></i>' : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    selectActionListInPicker(actionId) {
+      const id = parseInt(actionId, 10);
+      if (!id) return;
+      this.currentSelectedActionId = id;
+
+      const input = document.getElementById('action-pipeline-search-input');
+      const clearBtn = document.getElementById('action-pipeline-search-clear-btn');
+      const select = document.getElementById('action-list-picker-select');
+
+      const found = (this.actionPickerList || []).find(item => item.id === id);
+      const matchedState = this.states.find(s => s.actionListID === id)
+        || (window.MOCK_DATA?.states || []).find(s => s.actionListID === id);
+      const title = found?.primaryName || matchedState?.questionName || matchedState?.stateName || `Action List ${id}`;
+
+      if (input) input.value = `${id} — ${title}`;
+      if (clearBtn) clearBtn.classList.remove('hidden');
+      if (select) select.value = id;
+
+      this.onActionListSelectChange(id);
     }
 
     onActionListSelectChange(actionId) {
@@ -1450,6 +1644,9 @@
       // Refresh Action List view
       const updatedList = await window.apiClient.getActionList(actionGroup);
       this.actionLists[actionGroup] = updatedList;
+      if (window.lineSimulator && window.lineSimulator.actionLists) {
+        window.lineSimulator.actionLists[actionGroup] = updatedList;
+      }
       if (window.actionPipeline) {
         window.actionPipeline.renderPipeline(actionGroup, updatedList, 'action-pipeline-container');
       }
@@ -1469,14 +1666,70 @@
       }
     }
 
+    setActiveGuideNav(secKey) {
+      const pills = document.querySelectorAll('#guide-modal .guide-nav-pill');
+      pills.forEach(btn => {
+        const isActive = btn.getAttribute('data-guide-sec') === secKey;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-current', isActive ? 'location' : 'false');
+        if (isActive && typeof btn.scrollIntoView === 'function') {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+      });
+    }
+
+    scrollToGuideSection(secKey) {
+      this.setActiveGuideNav(secKey);
+      const body = document.getElementById('guide-modal-body');
+      const target = document.getElementById(`guide-sec-${secKey}`);
+      if (body && target) {
+        this._guideScrollLockUntil = Date.now() + 500;
+        const offsetTop = target.offsetTop - body.offsetTop - 16;
+        body.scrollTo({ top: Math.max(0, offsetTop), behavior: 'smooth' });
+      }
+    }
+
+    bindGuideScrollSpy() {
+      const body = document.getElementById('guide-modal-body');
+      if (!body || body.dataset.scrollSpyBound) return;
+      body.dataset.scrollSpyBound = '1';
+      const sectionKeys = ['bot-select', 'richmenu', 'flow', 'simulator', 'dev'];
+      body.addEventListener('scroll', () => {
+        if (this._guideScrollLockUntil && Date.now() < this._guideScrollLockUntil) return;
+        const scrollTop = body.scrollTop + 48;
+        let current = sectionKeys[0];
+        for (const key of sectionKeys) {
+          const el = document.getElementById(`guide-sec-${key}`);
+          if (el && (el.offsetTop - body.offsetTop) <= scrollTop) {
+            current = key;
+          }
+        }
+        // If scrolled all the way to bottom, highlight last section
+        if (body.scrollHeight - body.clientHeight - body.scrollTop < 16) {
+          current = sectionKeys[sectionKeys.length - 1];
+        }
+        this.setActiveGuideNav(current);
+      }, { passive: true });
+    }
+
+    detectCurrentTabGuideSection() {
+      if (document.getElementById('tab-simulator')?.classList.contains('active')) return 'simulator';
+      if (document.getElementById('tab-richmenu')?.classList.contains('active')) return 'richmenu';
+      if (document.getElementById('tab-flow-graph')?.classList.contains('active')) return 'flow';
+      if (
+        document.getElementById('tab-action-pipeline')?.classList.contains('active')
+        || document.getElementById('tab-database')?.classList.contains('active')
+        || document.getElementById('tab-diagnostics')?.classList.contains('active')
+        || document.getElementById('tab-settings')?.classList.contains('active')
+      ) return 'dev';
+      return 'bot-select';
+    }
+
     openGuideModal(section) {
       this.openModal('guide-modal');
-      if (section) {
-        const el = document.getElementById(`guide-sec-${section}`);
-        if (el) {
-          setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-        }
-      }
+      this.bindGuideScrollSpy();
+      const targetSec = section || this.detectCurrentTabGuideSection();
+      setTimeout(() => this.scrollToGuideSection(targetSec), 80);
     }
 
     closeModal(modalId) {

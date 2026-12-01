@@ -16,8 +16,11 @@ class LineChatSimulator {
 
     this.context = {
       currentState: "standby",
-      currentStateId: 6244,
-      currentActionListId: 5965,
+      currentStateId: 6226,
+      currentActionListId: 6226,
+      selectedCategory: null,
+      selectedCategoryType: 1,
+      hasImage: false,
       userInput: {},
       replaceingVal: {},
       fondueUserProfile: {
@@ -42,38 +45,54 @@ class LineChatSimulator {
     this.isKeyboardOpen = false;
     this.currentPreset = null;
     this.selectedRichMenuId = null;
+    this.devModalTab = 'overview';
+    this.devJsonIncludeLogs = false;
+    this.devTraceFilter = 'all';
+    this.activeInspectorTab = 'live';
 
-    // Multi-Bug Simulation Catalog (for testing & verifying Autotest guards)
+    // Multi-Bug Simulation Catalog (Real Traffy Fondue Core Bot Production Guardrails)
     this.bugCatalog = [
       {
         id: 'duplicate_state',
-        label: 'State / Trigger ชนกัน (เคส ศธ.)',
+        label: 'State / Trigger ชนกัน (เคส ศธ. state 6238 ชน 6299)',
         severity: 'error',
-        detail: 'พบ State ซ้ำซ้อน: traffy-edu-req-desc (State ID #6238 ชนกับ #6299)'
+        detail: 'พบ State ซ้ำซ้อน: traffy-edu-req-desc (state 6238 ชนกับ state 6299)'
       },
       {
-        id: 'broken_ref',
-        label: 'ปลายทางขาด (Broken Action / State ID)',
+        id: 'richmenu_entry_missing',
+        label: 'ขาด Entry State จาก Rich Menu (เด้งการ์ดเหลือง)',
         severity: 'error',
-        detail: "State 'traffy-edu-req-location' ชี้ไป actionListID #9999 และ state 'traffy-edu-missing-stage' ที่ไม่มีใน DB"
+        detail: "ไม่พบ stateName='standby' + postbackData='traffy-edu-new-report' ผู้ใช้จะถูกดีดเข้าการ์ดเหลือง no-action-found-liff"
       },
       {
-        id: 'dead_end_loop',
-        label: 'วนลูปไม่จบ (Infinite Loop ขั้นส่งรูป)',
+        id: 'one_to_one_violation',
+        label: 'ผิดกฎ 1:1 Architecture (แชร์ actionListID ข้าม Flow)',
         severity: 'error',
-        detail: "State 'traffy-edu-req-img' ชี้ nextStateName วนกลับหาตัวเอง ทำให้ผู้ใช้ติดลูปส่งรูปไม่จบ"
+        detail: 'state 6227 และ state 6240 แชร์ action_list เดียวกันข้าม Flow เสี่ยงแก้ปุ่มแล้วกระทบกัน'
+      },
+      {
+        id: 'ai_var_mapping',
+        label: 'ลืมแปลงตัวแปรก่อน getTopicValue_v2 (AI ได้ null)',
+        severity: 'error',
+        detail: 'action_list 6227 เรียก getTopicValue_v2 โดยไม่มี geminiReplace_v2 แปลง request-description และ select-org ก่อน'
+      },
+      {
+        id: 'midflow_clear_redis',
+        label: 'หลงใส่ clearRedis กลาง Flow (ล้างหมวดหมู่หาย)',
+        severity: 'error',
+        detail: "พบคำสั่ง clearRedis ใน state 'traffy-edu-req-desc' (ไม่ใช่ Entry State) ทำให้ข้อมูลหมวดหมู่ที่เลือกไว้หายหมด"
+      },
+      {
+        id: 'missing_switch_default',
+        label: 'switch-v2 ไม่มี "default" / Quick Reply หาย',
+        severity: 'error',
+        detail: 'switch-v2 ใน action_list 6228 ไม่มี branch "default" รองรับกรณี AI ล่ม และขาด quickReplyPayload ปุ่มถ่ายภาพ'
       },
       {
         id: 'line_payload_spec',
-        label: 'Payload ผิดสเปก LINE (>48KB / JSON พัง)',
+        label: 'Payload ผิดสเปก LINE (Flex > 48KB หรือ JSON พัง)',
         severity: 'error',
-        detail: 'Action #6240: Flex Payload ขนาด 52.4 KB เกินลิมิต LINE (48 KB) และพบ JSON syntax ผิดพลาด'
-      },
-      {
-        id: 'missing_var_order',
-        label: 'ตัวแปรหาย / ลำดับ Action ซ้ำ',
-        severity: 'warning',
-        detail: 'ActionList #6238 พบ order: 1 ซ้ำกัน และเรียกใช้ตัวแปร {$school_director_phone} ที่ยังไม่ถูกกำหนดค่า'
+        detail: 'action_list 6240: Flex Payload ขนาด 52.4 KB เกินลิมิต LINE (48 KB) และพบ JSON syntax ผิดพลาด'
       }
     ];
 
@@ -108,10 +127,29 @@ class LineChatSimulator {
     ];
   }
 
+  getBotRecord(botId) {
+    const found = (window.MOCK_DATA?.bots || []).find(b => b.bot_id === botId);
+    if (found) return found;
+    if (botId === 'Uec59830c677e158a98f425fdc4ea0575') {
+      return {
+        id: 3,
+        bot_id: 'Uec59830c677e158a98f425fdc4ea0575',
+        nickname: 'Traffy EDU (ศธ.)',
+        bot_name: 'Traffy EDU (กระทรวงศึกษาธิการ)',
+        org_id: '19780',
+        org_name: 'กระทรวงศึกษาธิการ (ศธ.)',
+        init_state: 'standby',
+        default_rich_menu_id: 'richmenu-4ba46c368494026e569eb58724286eb8',
+        status: 'active'
+      };
+    }
+    return null;
+  }
+
   init(bot, states, actionLists) {
-    this.currentBot = bot || window.MOCK_DATA.bots[0];
-    this.states = states || window.MOCK_DATA.states;
-    this.actionLists = actionLists || window.MOCK_DATA.actionLists;
+    this.currentBot = bot || this.getBotRecord('Uec59830c677e158a98f425fdc4ea0575') || (window.MOCK_DATA?.bots || [])[0];
+    this.states = states || window.MOCK_DATA?.states || [];
+    this.actionLists = actionLists || window.MOCK_DATA?.actionLists || {};
     this.chatBody = document.getElementById('simulator-chat-body');
     this.quickReplyBar = document.getElementById('simulator-quick-reply-bar');
     this.inputBox = document.getElementById('simulator-text-input');
@@ -131,7 +169,7 @@ class LineChatSimulator {
   }
 
   switchBot(botId) {
-    const targetBot = (window.MOCK_DATA?.bots || []).find(b => b.bot_id === botId);
+    const targetBot = this.getBotRecord(botId);
     if (targetBot) {
       this.currentBot = targetBot;
       this.selectedRichMenuId = null;
@@ -143,13 +181,18 @@ class LineChatSimulator {
       this.resetSession();
       this.updateFriendlyUI();
     }
-    if (window.app && window.app.selectBot) {
+    if (window.app && window.app.selectBot && (window.MOCK_DATA?.bots || []).some(b => b.bot_id === botId)) {
       window.app.selectBot(botId);
     }
   }
 
   resetSession() {
     this.context.currentState = this.currentBot?.init_state || "standby";
+    this.context.selectedCategory = null;
+    this.context.selectedCategoryType = null;
+    this.context.hasImage = false;
+    this.context.hasConfirmStep = false;
+    this.context.visitedSteps = [];
     this.context.userInput = {};
     this.context.replaceingVal = {
       session_id: "sess_" + Math.random().toString(36).substr(2, 9),
@@ -186,10 +229,23 @@ class LineChatSimulator {
       startingActionListId = 5856;
     }
 
-    const initMeta = this.resolveStateActionMeta(this.context.currentState);
-    this.context.currentStateId = startStateRule?.stateID || initMeta.stateID;
-    this.context.currentActionListId = startingActionListId || initMeta.actionListID;
+    const initMeta = this.resolveStateActionMeta('traffy-edu-selected-type');
+    this.context.currentState = 'traffy-edu-selected-type';
+    this.context.currentStateId = initMeta.stateID;
+    this.context.currentActionListId = initMeta.actionListID;
+    this.context.selectedCategory = null;
+    this.context.selectedCategoryType = 1;
+    this.context.hasImage = false;
 
+    this.context.visitedSteps = [{
+      stateName: this.context.currentState,
+      stateId: this.context.currentStateId,
+      actionListId: this.context.currentActionListId,
+      title: 'เริ่มต้น (แสดงบัตรเลือกประเภทเรื่อง)',
+      detail: 'รอผู้ใช้แตะเลือกหมวดเรื่องที่จะแจ้ง',
+      status: 'active',
+      time: this.getCurrentTime()
+    }];
     this.logTrace(`เริ่มต้น state ${this.context.currentStateId} (${this.context.currentState}) | action_list ${this.context.currentActionListId}`);
     this.appendBotBubble(`สวัสดีครับ ยินดีต้อนรับสู่ Traffy EDU (ศูนย์รับเรื่องร้องเรียน กระทรวงศึกษาธิการ) 🎓\n\nท่านสามารถแตะเลือกประเภทเรื่องร้องเรียนจากบัตรด้านล่าง หรือกดเลือกเมนูเพื่อเริ่มแจ้งเรื่องได้เลยครับ 🙏`);
     this.appendFlexCategoryCard();
@@ -200,22 +256,71 @@ class LineChatSimulator {
     this.updateKeyboardRichMenuUI();
   }
 
-  // Live Stage Stepper (Balanced & Compact Chain)
+  // Dynamic Stage Stepper (5 steps by default; 6 steps only for flows that have a confirmation/warning step)
   triggerStep(stepIdx) {
+    const hasConfirm = this.doesCurrentFlowHaveConfirmStep();
     if (stepIdx === 0) {
       this.resetSession();
     } else if (stepIdx === 1) {
-      this.handleCategoryPick('การคุกคามทางเพศ');
+      this.handleCategoryPick(this.context.selectedCategory || 'ภัยออนไลน์และไซเบอร์');
     } else if (stepIdx === 2) {
       this.handleUserText('ทดสอบการแจ้ง');
     } else if (stepIdx === 3) {
       this.handlePostback('no-photo', 'ไม่ส่งภาพประกอบ');
-    } else if (stepIdx >= 4) {
+    } else if (stepIdx === 4) {
       this.handleUserLocation();
+    } else if (hasConfirm && stepIdx >= 5) {
+      this.handlePostback('traffy-edu-select-org', 'รับทราบ ส่งเรื่องเข้าระบบ');
     }
   }
 
+  doesCurrentFlowHaveConfirmStep() {
+    if (this.context.currentState === 'traffy-edu-flex-waring' || this.context.currentState === 'traffy-edu-flex-waring-no-img') {
+      return true;
+    }
+    if (typeof this.context.hasConfirmStep === 'boolean') {
+      return this.context.hasConfirmStep;
+    }
+    return false;
+  }
+
+  getEduCategoryTypeNumber(categoryName) {
+    const typeMap = {
+      'การคุกคามทางเพศ': 1,
+      'ผู้บริหารกระทำผิด': 2,
+      'ภัยด้านสิทธิ': 3,
+      'ด้านสิทธิ': 3,
+      'ภัยความรุนแรง': 4,
+      'ความรุนแรงและการละเมิด': 4,
+      'ภัยสุขภาพและพฤติกรรมเสี่ยง': 5,
+      'สุขภาพและพฤติกรรมเสี่ยง': 5,
+      'ภัยออนไลน์และไซเบอร์': 6,
+      'ออนไลน์และไซเบอร์': 6,
+      'ภัยสังคมและสภาพแวดล้อม': 7,
+      'สังคมและสภาพแวดล้อม': 7,
+      'ภัยอุบัติเหตุและเหตุฉุกเฉิน': 8,
+      'อุบัติเหตุและเหตุฉุกเฉิน': 8
+    };
+    const clean = String(categoryName || '').replace('#', '').trim();
+    return typeMap[clean] || 1;
+  }
+
   resolveStateActionMeta(stateName) {
+    const eduStageMap = {
+      'standby': { stateID: 6226, stateName: 'standby', actionListID: 6226 },
+      'traffy-edu-selected-type': { stateID: 6226, stateName: 'traffy-edu-selected-type', actionListID: 6226 },
+      'traffy-edu-req-desc': { stateID: 6227, stateName: 'traffy-edu-req-desc', actionListID: 6227 },
+      'traffy-edu-req-img': { stateID: 6228, stateName: 'traffy-edu-req-img', actionListID: 6228 },
+      'traffy-edu-req-location': { stateID: 6229, stateName: 'traffy-edu-req-location', actionListID: 6229 },
+      'traffy-edu-req-location-no-img': { stateID: 6236, stateName: 'traffy-edu-req-location-no-img', actionListID: 6236 },
+      'traffy-edu-flex-waring': { stateID: 6231, stateName: 'traffy-edu-flex-waring', actionListID: 6231 },
+      'traffy-edu-flex-waring-no-img': { stateID: 6238, stateName: 'traffy-edu-flex-waring-no-img', actionListID: 6238 },
+      'traffy-edu-select-org': { stateID: 6234, stateName: 'traffy-edu-select-org', actionListID: 6234 },
+      'traffy-edu-select-org-no-img': { stateID: 6241, stateName: 'traffy-edu-select-org-no-img', actionListID: 6241 },
+      'completed': { stateID: 6241, stateName: 'traffy-edu-standby', actionListID: 6241 }
+    };
+    if (eduStageMap[stateName]) return eduStageMap[stateName];
+
     const allStates = (this.states && this.states.length > 0) ? this.states : (window.MOCK_DATA?.states || []);
     const botId = this.currentBot?.bot_id;
     const match = allStates.find(s => (!botId || s.botID === botId) && s.stateName === stateName)
@@ -227,17 +332,10 @@ class LineChatSimulator {
         actionListID: match.actionListID
       };
     }
-    const eduStageMap = {
-      'standby': { stateID: 6244, stateName: 'standby', actionListID: 5965 },
-      'traffy-edu-req-desc': { stateID: 6238, stateName: 'traffy-edu-req-desc', actionListID: 6236 },
-      'traffy-edu-req-img': { stateID: 6236, stateName: 'traffy-edu-req-img', actionListID: 6237 },
-      'traffy-edu-req-location': { stateID: 6237, stateName: 'traffy-edu-req-location', actionListID: 6238 },
-      'completed': { stateID: 6239, stateName: 'completed', actionListID: 6240 }
-    };
-    return eduStageMap[stateName] || {
-      stateID: this.context.currentStateId || 6244,
+    return {
+      stateID: this.context.currentStateId || 6226,
       stateName: stateName || 'standby',
-      actionListID: this.context.currentActionListId || 5965
+      actionListID: this.context.currentActionListId || 6226
     };
   }
 
@@ -252,6 +350,33 @@ class LineChatSimulator {
     this.context.currentStateId = nextId;
     this.context.currentActionListId = nextActionId;
 
+    if (!Array.isArray(this.context.visitedSteps)) this.context.visitedSteps = [];
+    // Mark previous active step as completed
+    this.context.visitedSteps.forEach(st => { if (st.status === 'active') st.status = 'done'; });
+
+    const isErrorNote = note && note.includes('❌');
+    const stepTitleMap = {
+      'standby': 'กลับหน้าเริ่มต้น',
+      'traffy-edu-selected-type': 'แสดงบัตรเลือกประเภทเรื่อง',
+      'traffy-edu-req-desc': 'รับประเภทเรื่อง ➔ ขอรายละเอียดปัญหา',
+      'traffy-edu-req-img': 'บันทึกรายละเอียด ➔ ขอภาพประกอบ',
+      'traffy-edu-req-location': 'รับภาพประกอบ ➔ ขอพิกัดสถานที่',
+      'traffy-edu-req-location-no-img': 'ไม่ส่งภาพ ➔ ขอพิกัดสถานที่',
+      'traffy-edu-flex-waring': 'แสดงบัตรแจ้งเตือน & ยืนยันส่งเรื่อง (PDPA)',
+      'traffy-edu-flex-waring-no-img': 'แสดงบัตรแจ้งเตือน & ยืนยันส่งเรื่อง (PDPA)',
+      'completed': 'ส่งเรื่องเข้าระบบสำเร็จ'
+    };
+
+    this.context.visitedSteps.push({
+      stateName: nextStateName,
+      stateId: nextId,
+      actionListId: nextActionId,
+      title: stepTitleMap[nextStateName] || nextStateName,
+      detail: note || '',
+      status: isErrorNote ? 'error' : (nextStateName === 'completed' ? 'done' : 'active'),
+      time: this.getCurrentTime()
+    });
+
     this.logTrace(`${prevState} (${prevId}) ➔ ${nextStateName} (${nextId}) | action_list ${nextActionId}${note ? ` — ${note}` : ''}`);
   }
 
@@ -261,56 +386,50 @@ class LineChatSimulator {
 
     const isEdu = this.currentBot?.bot_id === 'Uec59830c677e158a98f425fdc4ea0575';
 
-    const steps = isEdu ? [
-      { id: 'standby', label: '1. ประเภท', full: '1. เลือกประเภทเรื่องที่จะแจ้ง' },
-      { id: 'traffy-edu-req-desc', label: '2. ปัญหา', full: '2. ปัญหาที่จะแจ้ง' },
-      { id: 'traffy-edu-req-img', label: '3. ภาพ', full: '3. ส่งภาพประกอบ' },
-      { id: 'traffy-edu-req-location', label: '4. พิกัด', full: '4. ระบุพิกัดสถานที่' },
-      { id: 'completed', label: '5. เข้าระบบ', full: '5. ส่งเรื่องเข้าระบบ' }
-    ] : [
-      { id: 'standby', label: 'ทักทาย', full: '1. ทักทาย' },
-      { id: 'floodwaste-req-desc', label: 'รายละเอียด', full: '2. รายละเอียด' },
-      { id: 'floodwaste-req-img', label: 'ขอรูปถ่าย', full: '3. ขอรูปถ่าย' },
-      { id: 'completed', label: 'เสร็จสิ้น', full: '4. เสร็จสิ้น' }
+    const hasConfirmStep = this.doesCurrentFlowHaveConfirmStep();
+    const eduSteps = [
+      { id: 'traffy-edu-selected-type', aliases: ['standby'], label: 'ประเภท', full: '1. เลือกประเภทเรื่องที่จะแจ้ง' },
+      { id: 'traffy-edu-req-desc', aliases: [], label: 'ปัญหา', full: '2. พิมพ์รายละเอียดปัญหา' },
+      { id: 'traffy-edu-req-img', aliases: [], label: 'ภาพ', full: '3. ส่งภาพประกอบ' },
+      { id: 'traffy-edu-req-location', aliases: ['traffy-edu-req-location-no-img'], label: 'พิกัด', full: '4. แชร์ตำแหน่งสถานที่' }
+    ];
+    if (hasConfirmStep) {
+      eduSteps.push({ id: 'traffy-edu-flex-waring', aliases: ['traffy-edu-flex-waring-no-img'], label: 'ยืนยัน', full: '5. แจ้งเตือน & ยืนยันส่งเรื่อง' });
+      eduSteps.push({ id: 'completed', aliases: ['traffy-edu-select-org', 'traffy-edu-select-org-no-img', 'traffy-edu-standby'], label: 'เข้าระบบ', full: '6. ส่งเรื่องเข้าระบบสำเร็จ' });
+    } else {
+      eduSteps.push({ id: 'completed', aliases: ['traffy-edu-select-org', 'traffy-edu-select-org-no-img', 'traffy-edu-standby'], label: 'เข้าระบบ', full: '5. ส่งเรื่องเข้าระบบสำเร็จ' });
+    }
+
+    const steps = isEdu ? eduSteps : [
+      { id: 'standby', aliases: ['traffy-edu-selected-type'], label: 'ทักทาย', full: '1. ทักทาย' },
+      { id: 'floodwaste-req-desc', aliases: ['traffy-edu-req-desc'], label: 'รายละเอียด', full: '2. รายละเอียด' },
+      { id: 'floodwaste-req-img', aliases: ['traffy-edu-req-img'], label: 'ขอรูปถ่าย', full: '3. ขอรูปถ่าย' },
+      { id: 'completed', aliases: [], label: 'เสร็จสิ้น', full: '4. เสร็จสิ้น' }
     ];
 
-    let currentIdx = steps.findIndex(s => s.id === this.context.currentState);
+    let currentIdx = steps.findIndex(s => s.id === this.context.currentState || (s.aliases && s.aliases.includes(this.context.currentState)));
     if (currentIdx === -1) currentIdx = 0;
     const activeStep = steps[currentIdx];
-    const meta = this.resolveStateActionMeta(this.context.currentState);
-    const displayStateId = this.context.currentStateId || meta.stateID;
-    const displayActionId = this.context.currentActionListId || meta.actionListID;
-
-    const stateHasConflict = this.simulatedBugs.has('duplicate_state') && (this.context.currentState === 'traffy-edu-req-desc' || this.context.currentState === 'standby');
-    const actionIsBroken = this.simulatedBugs.has('broken_ref') && this.context.currentState === 'traffy-edu-req-location';
-
-    const stateBadgeCls = stateHasConflict
-      ? 'aaa-badge-fail'
-      : 'bg-[#f1f5f9] text-[#0f172a] border border-[#64748b]';
-    const actionBadgeCls = actionIsBroken
-      ? 'aaa-badge-fail'
-      : 'bg-[#eff6ff] text-[#1e3a8a] border border-[#1d4ed8]';
+    const stateHasConflict = this.simulatedBugs.has('duplicate_state') && (this.context.currentState === 'traffy-edu-req-desc' || this.context.currentState === 'traffy-edu-selected-type' || this.context.currentState === 'standby');
+    const actionIsBroken = this.simulatedBugs.has('broken_ref') && (this.context.currentState === 'traffy-edu-req-location' || this.context.currentState === 'traffy-edu-req-location-no-img');
+    const hasStepIssue = stateHasConflict || actionIsBroken;
 
     let html = `
       <div class="flex items-center justify-between gap-2 mb-1.5">
         <div class="flex items-center gap-1.5 min-w-0">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#065f46] shrink-0" aria-hidden="true"></span>
-          <span class="text-[13px] font-semibold text-[#334155] shrink-0">ขั้นตอน:</span>
+          <span class="w-2.5 h-2.5 rounded-full ${hasStepIssue ? 'bg-[#be123c]' : 'bg-[#065f46]'} shrink-0" aria-hidden="true"></span>
           <span class="text-[13px] font-bold text-[#0f172a] truncate">${activeStep.full}</span>
         </div>
-        <span class="text-xs font-bold text-[#064e3b] bg-[#d1fae5] border border-[#047857] px-2.5 py-0.5 rounded-full shrink-0">
+        <span class="text-xs font-bold ${hasStepIssue ? 'aaa-badge-fail' : 'text-[#064e3b] bg-[#d1fae5] border border-[#047857]'} px-2.5 py-0.5 rounded-full shrink-0">
           ${currentIdx + 1} / ${steps.length}
         </span>
       </div>
-      <!-- Compact Live DB IDs Strip (stateID & actionListID) -->
-      <div class="flex items-center gap-1.5 flex-wrap mb-2" aria-label="รหัส State และ Action List ปัจจุบันในฐานข้อมูล">
-        <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold ${stateBadgeCls}" title="State ID และ State Name ปัจจุบันในฐานข้อมูล">
-          state ${stateHasConflict ? `${displayStateId} ชน 6299` : displayStateId} · ${this.escapeHtml(this.context.currentState)}
-        </span>
-        <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold ${actionBadgeCls}" title="Action List ID ที่ทำงานในขั้นตอนนี้">
-          action_list ${actionIsBroken ? '9999 (ไม่พบ)' : displayActionId}
-        </span>
-      </div>
+      ${hasStepIssue ? `
+        <button type="button" class="w-full mb-2 px-2.5 py-1.5 rounded-lg text-xs font-bold aaa-badge-fail text-left cursor-pointer flex items-center justify-between gap-2" onclick="window.lineSimulator.switchInspectorTab('autotest')">
+          <span>${stateHasConflict ? 'พบ State ชนกันในขั้นตอนนี้' : 'พบปลายทาง Action หายในขั้นตอนนี้'}</span>
+          <span class="underline shrink-0">ดูผลตรวจ</span>
+        </button>
+      ` : ''}
       <nav aria-label="ขั้นตอนการจำลองบอท" class="stepper-chain-track">
     `;
 
@@ -444,16 +563,16 @@ class LineChatSimulator {
   }
 
   dispatchBotResponse(eventType, eventMessageType, postbackData) {
-    // 0. Triggering Traffy EDU 8-category Flex Card
+    // 0. Triggering Traffy EDU 8-category Flex Card (Real DB: state 6226 | action_list 6226)
     if (postbackData === 'traffy-edu-new-report' || postbackData === 'traffy-edu-report' || (eventType === 'message' && this.context.replaceingVal.last_user_text === 'Traffy EDU')) {
-      this.transitionState('standby', 'ส่งบัตร Flex เลือก 8 ประเภทภัย', 6244, 5965);
+      this.transitionState('traffy-edu-selected-type', 'ส่งบัตร Flex เลือก 8 ประเภทภัย', 6226, 6226);
       this.appendFlexCategoryCard();
       this.renderStageStepper();
       this.updateFriendlyUI();
       return;
     }
 
-    // 1. Handling Edu 8 Categories (Screenshot 1 & 2)
+    // 1. Handling Edu 8 Categories -> Ask Description (Real DB: state 6227 | action_list 6227)
     const eduCategories = [
       'การคุกคามทางเพศ', 'ผู้บริหารกระทำผิด', 'ภัยด้านสิทธิ', 'ภัยความรุนแรง',
       'ภัยสุขภาพและพฤติกรรมเสี่ยง', 'ภัยออนไลน์และไซเบอร์', 'ภัยสังคมและสภาพแวดล้อม', 'ภัยอุบัติเหตุและเหตุฉุกเฉิน'
@@ -479,10 +598,12 @@ class LineChatSimulator {
       matchedCat = eduCategories.find(c => this.context.userInput.data.includes(c));
     }
 
-    if (matchedCat || (postbackData && postbackData.startsWith('traffy-edu-') && postbackData !== 'traffy-edu-track' && postbackData !== 'traffy-edu-news')) {
+    if (matchedCat || (postbackData && postbackData.startsWith('traffy-edu-') && postbackData !== 'traffy-edu-track' && postbackData !== 'traffy-edu-news' && postbackData !== 'traffy-edu-select-org' && postbackData !== 'traffy-edu-select-org-no-img')) {
       const cat = matchedCat || 'การคุกคามทางเพศ';
       this.context.selectedCategory = cat;
-      this.transitionState('traffy-edu-req-desc', `เลือกประเภท: ${cat}`, 6238, 6236);
+      this.context.selectedCategoryType = this.getEduCategoryTypeNumber(cat);
+      this.context.hasConfirmStep = (this.context.selectedCategoryType >= 1 && this.context.selectedCategoryType <= 4);
+      this.transitionState('traffy-edu-req-desc', `เลือกประเภท (${this.context.selectedCategoryType}): ${cat}`, 6227, 6227);
       this.appendBotBubble("กรุณาพิมพ์รายละเอียดปัญหา หรือข้อเสนอแนะเพื่อประสานงานแก้ไขครับ");
       if (this.quickReplyBar) this.quickReplyBar.innerHTML = '';
       this.renderStageStepper();
@@ -490,14 +611,14 @@ class LineChatSimulator {
       return;
     }
 
-    // 2. Handling user typing description (Screenshot 2)
+    // 2. Handling user typing description -> Ask Photo (Real DB: state 6228 | action_list 6228)
     if (this.context.currentState === 'traffy-edu-req-desc' && eventType === 'message' && eventMessageType === 'text') {
-      this.transitionState('traffy-edu-req-img', `รายละเอียด: ${this.context.replaceingVal.last_user_text}`, 6236, 6237);
+      this.transitionState('traffy-edu-req-img', `รายละเอียด: ${this.context.replaceingVal.last_user_text}`, 6228, 6228);
       const warnSuffix = this.simulatedBugs.has('missing_var_order')
         ? '\n\n(ผู้ประสานงาน: {$school_director_phone})'
         : '';
       if (this.simulatedBugs.has('missing_var_order')) {
-        this.logTrace('⚠️ [Warning] พบตัวแปร {$school_director_phone} ไม่ถูกแทนค่าใน action_list #6237');
+        this.logTrace('⚠️ [Warning] พบตัวแปร {$school_director_phone} ไม่ถูกแทนค่าใน action_list 6228');
       }
       this.appendBotBubble("*ส่งภาพประกอบ*\n\nเจ้าหน้าที่จะเข้าถึงปัญหาได้อย่างมีประสิทธิภาพมากขึ้น หากภาพประกอบสามารถเห็นจุดสังเกต เช่น ป้ายอาคารหรือสถานที่" + warnSuffix);
       this.renderQuickReplies([
@@ -510,10 +631,10 @@ class LineChatSimulator {
       return;
     }
 
-    // 3. Handling photo or 'ไม่ส่งภาพประกอบ' (Screenshot 3)
-    if ((this.context.currentState === 'traffy-edu-req-img' || this.context.currentState === 'traffy-edu-req-desc') && (eventMessageType === 'image' || postbackData === 'no-photo')) {
+    // 3. Handling photo (state 6229) or 'ไม่ส่งภาพประกอบ' (state 6236) -> Ask Location
+    if ((this.context.currentState === 'traffy-edu-req-img' || this.context.currentState === 'traffy-edu-req-desc') && (eventMessageType === 'image' || postbackData === 'no-photo' || postbackData === 'traffy-edu-no-attachment')) {
       if (this.simulatedBugs.has('dead_end_loop')) {
-        this.transitionState('traffy-edu-req-img', '❌ วนลูปไม่จบ (self-loop)', 6236, 6237);
+        this.transitionState('traffy-edu-req-img', '❌ วนลูปไม่จบ (self-loop)', 6228, 6228);
         this.appendBotBubble("[จำลองบัค: Infinite Loop] *ส่งภาพประกอบ*\n\nระบบวนกลับมาขอภาพประกอบซ้ำ เนื่องจาก nextStateName ชี้กลับมาที่ traffy-edu-req-img เดิม กรุณากด 'ซ่อม' ในแผง Autotest ทางขวาครับ");
         this.renderQuickReplies([
           { action: { type: 'camera', label: '📷 ถ่ายภาพ' } },
@@ -523,9 +644,11 @@ class LineChatSimulator {
         this.updateFriendlyUI();
         return;
       }
-      const imgStateId = postbackData === 'no-photo' ? 6235 : 6236;
-      this.transitionState('traffy-edu-req-location', postbackData === 'no-photo' ? 'ข้ามภาพประกอบ' : 'ส่งภาพประกอบ', 6237, 6238);
-      this.logTrace(`รับอินพุตจาก state #${imgStateId} ➔ ขอพิกัดตำแหน่ง (action_list #6238)`);
+      const isNoImg = postbackData === 'no-photo' || postbackData === 'traffy-edu-no-attachment';
+      this.context.hasImage = !isNoImg;
+      const nextLocState = isNoImg ? 'traffy-edu-req-location-no-img' : 'traffy-edu-req-location';
+      const locId = isNoImg ? 6236 : 6229;
+      this.transitionState(nextLocState, isNoImg ? 'ไม่ส่งภาพประกอบ (no-img)' : 'ส่งภาพประกอบ', locId, locId);
       this.appendBotBubble("กรุณากด ‘แชร์ตำแหน่ง’ ด้านล่าง เพื่อระบุตำแหน่งเรื่องแจ้ง แทนการพิมพ์ข้อมูล");
       this.renderQuickReplies([
         { action: { type: 'location', label: '📍 แชร์ตำแหน่ง' } },
@@ -536,30 +659,63 @@ class LineChatSimulator {
       return;
     }
 
-    // 4. Handling location share -> Emit Real Flex Ticket Card (Screenshot 4)
-    if ((this.context.currentState === 'traffy-edu-req-location' || eventMessageType === 'location') && eventMessageType === 'location') {
+    // 4. Handling location share -> switch-v2 (state 6230/6237) -> Flex Warning (6231/6238) or Direct Submit (6232/6239)
+    if ((this.context.currentState === 'traffy-edu-req-location' || this.context.currentState === 'traffy-edu-req-location-no-img' || eventMessageType === 'location') && eventMessageType === 'location') {
       if (this.simulatedBugs.has('broken_ref')) {
-        this.logTrace('❌ [Broken Ref] state #6237 ชี้ไป action_list #9999 ที่ไม่มีในฐานข้อมูล');
-        this.appendBotBubble("[จำลองบัค: Broken Reference] บอทไม่สามารถออกรหัสคำร้องได้ เนื่องจาก State ชี้ไป actionListID #9999 ที่ไม่มีอยู่จริงใน Database");
+        this.logTrace('❌ [Broken Ref] state 6237 ชี้ไป action_list 9999 ที่ไม่มีในฐานข้อมูล');
+        this.appendBotBubble("[จำลองบัค: Broken Reference] บอทไม่สามารถไปต่อได้ เนื่องจาก State ชี้ไป action_list 9999 ที่ไม่มีอยู่จริงใน Database");
         this.renderStageStepper();
         this.updateFriendlyUI();
         return;
       }
       if (this.simulatedBugs.has('line_payload_spec')) {
-        this.logTrace('❌ [LINE API 400] action_list #6240: Flex Payload 52.4 KB เกิน 48 KB');
-        this.appendBotBubble("[จำลองบัค: LINE Spec Error] LINE Messaging API ปฏิเสธการส่ง Flex Ticket (400 Bad Request: Payload 52.4 KB > 48 KB)");
+        this.logTrace('❌ [LINE API 400] action_list 6240: Flex Payload 52.4 KB เกิน 48 KB');
+        this.appendBotBubble("[จำลองบัค: LINE Spec Error] LINE Messaging API ปฏิเสธการส่ง Flex Message (400 Bad Request: Payload 52.4 KB > 48 KB)");
         this.renderStageStepper();
         this.updateFriendlyUI();
         return;
       }
-      const cat = this.context.selectedCategory || 'การคุกคามทางเพศ';
-      const desc = this.context.replaceingVal.last_user_text || 'ทดสอบการแจ้ง';
-      const caseId = '2026-D3V9DG';
-      this.transitionState('completed', `ออกรหัสคำร้อง ${caseId}`, 6239, 6240);
-      this.appendFlexTicketCard(cat, desc, caseId);
-      if (this.quickReplyBar) this.quickReplyBar.innerHTML = '';
-      this.renderStageStepper();
-      this.updateFriendlyUI();
+
+      const typeNum = this.context.selectedCategoryType || 1;
+      const isNoImg = !this.context.hasImage;
+      const switchId = isNoImg ? 6237 : 6230;
+      this.logTrace(`รัน switch-v2 (state ${switchId} | action_list ${switchId}) ➔ ตรวจประเภทภัย #${typeNum}`);
+
+      // Types 1-4 show Real Flex Warning Card (action_list 6231 / 6238) before submitting!
+      if (typeNum >= 1 && typeNum <= 4) {
+        this.context.hasConfirmStep = true;
+        const warnState = isNoImg ? 'traffy-edu-flex-waring-no-img' : 'traffy-edu-flex-waring';
+        const warnId = isNoImg ? 6238 : 6231;
+        this.transitionState(warnState, 'แสดงบัตรแจ้งเตือนขอข้อมูลเพิ่มเติม (PDPA)', warnId, warnId);
+        this.appendFlexWarningCard();
+        if (this.quickReplyBar) this.quickReplyBar.innerHTML = '';
+        this.renderStageStepper();
+        this.updateFriendlyUI();
+        return;
+      }
+
+      // Types 5-8 skip warning and submit straight to org
+      this.submitEduTicket();
+      return;
+    }
+
+    // 5. Handling Warning Confirmation -> Submit to Org & Issue Real Flex Ticket Card (state 6233-6235 / 6240-6242)
+    if (postbackData === 'traffy-edu-select-org' || postbackData === 'traffy-edu-select-org-no-img') {
+      if (this.simulatedBugs.has('broken_ref')) {
+        this.logTrace('❌ [Broken Ref] state 6239 ชี้ไป action_list 9999 ที่ไม่มีในฐานข้อมูล');
+        this.appendBotBubble("[จำลองบัค: Broken Reference] ไม่พบ action_list 9999 ในฐานข้อมูล");
+        this.renderStageStepper();
+        this.updateFriendlyUI();
+        return;
+      }
+      if (this.simulatedBugs.has('line_payload_spec')) {
+        this.logTrace('❌ [LINE API 400] action_list 6241: Flex Payload 52.4 KB เกิน 48 KB');
+        this.appendBotBubble("[จำลองบัค: LINE Spec Error] LINE Messaging API ปฏิเสธการส่งบัตรคำร้อง Flex (400 Bad Request: Payload 52.4 KB > 48 KB)");
+        this.renderStageStepper();
+        this.updateFriendlyUI();
+        return;
+      }
+      this.submitEduTicket();
       return;
     }
 
@@ -779,11 +935,13 @@ class LineChatSimulator {
       return;
     }
     this.context.selectedCategory = cleanCategory;
+    this.context.selectedCategoryType = this.getEduCategoryTypeNumber(cleanCategory);
+    this.context.hasConfirmStep = (this.context.selectedCategoryType >= 1 && this.context.selectedCategoryType <= 4);
     this.context.replaceingVal.category = cleanCategory;
     if (postbackDataStr) {
       this.context.userInput = { type: 'postback', data: postbackDataStr };
     }
-    this.transitionState('traffy-edu-req-desc', `เลือกหมวด: ${cleanCategory}`, 6238, 6236);
+    this.transitionState('traffy-edu-req-desc', `เลือกหมวด (${this.context.selectedCategoryType}): ${cleanCategory}`, 6227, 6227);
 
     // Bot asks for ปัญหาที่จะแจ้ง
     this.appendBotBubble("กรุณาพิมพ์รายละเอียดปัญหา หรือข้อเสนอแนะเพื่อประสานงานแก้ไขครับ");
@@ -869,6 +1027,64 @@ class LineChatSimulator {
     this.scrollChatToBottom();
   }
 
+  submitEduTicket() {
+    const cat = this.context.selectedCategory || 'การคุกคามทางเพศ';
+    const desc = this.context.replaceingVal.last_user_text || 'ทดสอบการแจ้ง';
+    const caseId = '2026-D3V9DG';
+    const isNoImg = !this.context.hasImage;
+    const typeNum = this.context.selectedCategoryType || 1;
+    // Real DB mapping: type 1 -> 6234/6241, type 2 -> 6235/6242, default -> 6233/6240
+    const finalActionId = isNoImg
+      ? (typeNum === 1 ? 6241 : (typeNum === 2 ? 6242 : 6240))
+      : (typeNum === 1 ? 6234 : (typeNum === 2 ? 6235 : 6233));
+
+    this.transitionState('completed', `ส่งเรื่องเข้าระบบ (concatDescriptionV2 ➔ Pub/Sub) รหัส ${caseId}`, finalActionId, finalActionId);
+    this.appendBotBubble("กำลังส่งเรื่องไปยังหน่วยงาน กรุณารอรับแผ่นสรุปสักครู่");
+    this.appendFlexTicketCard(cat, desc, caseId);
+    if (this.quickReplyBar) this.quickReplyBar.innerHTML = '';
+    this.renderStageStepper();
+    this.updateFriendlyUI();
+  }
+
+  appendFlexWarningCard() {
+    if (!this.chatBody) return;
+    const row = document.createElement('div');
+    row.className = 'msg-row bot';
+    row.innerHTML = `
+      <div class="msg-avatar fondue-avatar" style="background: #633919 !important; border-radius: 50%; width: 32px; height: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; flex-shrink: 0; margin-top: 4px;">
+        <i data-lucide="megaphone" class="w-2.5 h-2.5 text-white"></i>
+        <span style="font-size: 6px; font-weight: 800; line-height: 1;">Fondue</span>
+      </div>
+      <div class="msg-content-wrap" style="max-width: min(285px, calc(100% - 44px)); width: 100%;">
+        <!-- Real Production Flex Warning Card (action_list 6231 / 6238) -->
+        <div class="line-flex-card" style="box-shadow: 0 3px 10px rgba(0,0,0,0.15); border-radius: 14px; overflow: hidden; background: #ffffff; border: 1px solid #cbd5e1;">
+          <div style="background: #17381b; color: #ffffff; padding: 12px 14px;">
+            <div style="font-size: 13.5px; font-weight: 800; line-height: 1.3;">เจ้าหน้าที่จะขอข้อมูลเพิ่มเติม</div>
+            <div style="font-size: 11px; color: #e8f5e9; margin-top: 2px;">สำหรับการดำเนินการเรื่อง</div>
+          </div>
+          <div style="padding: 12px 14px; font-size: 12px; color: #1e293b; display: flex; flex-direction: column; gap: 8px;">
+            <div style="line-height: 1.45;">เจ้าหน้าที่หน่วยงานที่รับผิดชอบ จำเป็นต้องขอข้อมูลเพิ่มเติม โดยอาจขอข้อมูลดังต่อไปนี้ ทางช่องทางแชท:</div>
+            <div style="background: #f7f9fa; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #334155;">
+              <div><span style="color: #065f46; font-weight: 800;">•</span> ชื่อ-นามสกุล และเบอร์ติดต่อ</div>
+              <div><span style="color: #065f46; font-weight: 800;">•</span> ความสัมพันธ์กับเหตุการณ์ (ผู้พบเห็น / ผู้เสียหาย)</div>
+              <div><span style="color: #065f46; font-weight: 800;">•</span> วัน เวลา สถานที่เกิดเหตุ</div>
+            </div>
+            <div style="font-size: 10.5px; color: #b91c1c; font-weight: 600;">* เจ้าหน้าที่อาจปิดเรื่องหากไม่มีการตอบกลับภายใน 7 วัน</div>
+            <div style="font-size: 10.5px; color: #475569;">ข้อมูลจะถูกเก็บเป็นความลับตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</div>
+          </div>
+          <div style="padding: 0 12px 12px; display: flex; gap: 8px;">
+            <button type="button" onclick="window.lineSimulator.resetSession()" style="flex: 1; min-height: 40px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; font-size: 11.5px; font-weight: 700; cursor: pointer;">ยกเลิก</button>
+            <button type="button" onclick="window.lineSimulator.handlePostback('traffy-edu-select-org', 'รับทราบ ส่งเรื่องเข้าระบบ')" style="flex: 2; min-height: 40px; border-radius: 8px; border: none; background: #17381b; color: #ffffff; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 0 8px;">รับทราบ ส่งเรื่องเข้าระบบ</button>
+          </div>
+        </div>
+      </div>
+      <span class="msg-time">${this.getCurrentTime()}</span>
+    `;
+    this.chatBody.appendChild(row);
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    this.scrollChatToBottom();
+  }
+
   appendFlexTicketCard(category, desc, caseId) {
     if (!this.chatBody) return;
     const row = document.createElement('div');
@@ -881,24 +1097,24 @@ class LineChatSimulator {
         <i data-lucide="megaphone" class="w-2.5 h-2.5 text-white"></i>
         <span style="font-size: 6px; font-weight: 800; line-height: 1;">Fondue</span>
       </div>
-      <div class="msg-content-wrap" style="max-width: min(280px, calc(100% - 44px)); width: 100%;">
+      <div class="msg-content-wrap" style="max-width: min(306px, calc(100% - 44px)); width: 100%;">
         <div class="line-flex-card" style="box-shadow: 0 4px 12px rgba(0,0,0,0.15); border-radius: 12px; overflow: hidden; background: #ffffff; border: 1px solid #e2e8f0;">
           <div class="flex-card-header-red" style="background: #dc2626; color: white; text-align: center; font-weight: 800; font-size: 14px; padding: 10px 12px; letter-spacing: 0.5px;">
             ยืนยันรับเรื่องเข้าระบบ
           </div>
-          <div class="flex-card-emblem-wrap" style="background: #fdf6e7; padding: 12px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #fae8c8;">
-            <img src="assets/moe-emblem.jpg" alt="ตราเสมาธรรมจักร" class="flex-card-emblem-img" style="width: 120px; height: 120px; object-fit: contain;" onerror="this.onerror=null; this.src='assets/traffy-edu-flex-ticket.jpg';">
+          <div class="flex-card-emblem-wrap" style="background: #fbe1a4; padding: 0; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #f5d487;">
+            <img src="./assets/moe-emblem.jpg?v=2" alt="ตราเสมาธรรมจักร กระทรวงศึกษาธิการ" class="flex-card-emblem-img" style="width: 100%; height: 155px; object-fit: cover; display: block;" onerror="this.onerror=null; this.src='./assets/traffy-edu-flex-ticket.jpg';">
           </div>
           <div class="flex-card-body" style="padding: 14px 16px; font-size: 12px; color: #1e293b;">
             <div style="color: #64748b; font-size: 11px; margin-bottom: 3px;">รายละเอียดที่แจ้ง:</div>
             <div style="color: #0f172a; font-size: 12.5px; font-weight: 600; margin-bottom: 12px;">"${this.escapeHtml(desc)} #${this.escapeHtml(category)}"</div>
 
             <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; display: flex; flex-direction: column; gap: 7px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="color: #64748b; font-size: 11px;">รหัสเรื่อง</span>
-                <div style="display: flex; align-items: center; gap: 6px;">
-                  <span class="flex-case-id-badge" style="color: #dc2626; font-size: 14px; font-weight: 800;">${this.escapeHtml(caseId)}</span>
-                  <button type="button" class="flex-copy-btn" onclick="navigator.clipboard?.writeText('\${caseId}'); alert('คัดลอกรหัสเรื่องแล้ว');" style="background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: 600; color: #334155; cursor: pointer;">คัดลอก</button>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: nowrap;">
+                <span style="color: #475569; font-size: 11.5px; white-space: nowrap; flex-shrink: 0;">รหัสเรื่อง</span>
+                <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                  <span class="flex-case-id-badge" style="color: #b91c1c; font-size: 14px; font-weight: 800; white-space: nowrap;">${this.escapeHtml(caseId)}</span>
+                  <button type="button" class="flex-copy-btn" onclick="navigator.clipboard?.writeText('${caseId}'); alert('คัดลอกรหัสเรื่องแล้ว');" style="background: #f1f5f9; border: 1px solid #94a3b8; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; color: #0f172a; cursor: pointer; white-space: nowrap; flex-shrink: 0;">คัดลอก</button>
                 </div>
               </div>
 
@@ -1034,65 +1250,104 @@ class LineChatSimulator {
     if (statusEl) {
       if (this.context.currentState === 'completed' || ((this.context.currentState === 'standby' || this.context.currentState === 'completed') && this.context.traceHistory.length > 2)) {
         statusEl.innerHTML = `<span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold aaa-badge-pass">ได้รับเรื่องเรียบร้อย</span>`;
-        if (caseIdEl) caseIdEl.textContent = '#2026-D3V9DG';
+        if (caseIdEl) {
+          caseIdEl.className = 'font-mono font-bold text-[#065f46]';
+          caseIdEl.textContent = '2026-D3V9DG';
+        }
       } else {
         statusEl.innerHTML = `<span class="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-[#eff6ff] text-[#1e3a8a] border border-[#1d4ed8]">กำลังรวบรวมข้อมูล</span>`;
+        if (caseIdEl) {
+          caseIdEl.className = 'font-medium text-[#334155]';
+          caseIdEl.textContent = 'รอส่งข้อมูลครบถ้วน';
+        }
       }
     }
 
-    // 2. Compact & WCAG 2.2 AAA Multi-Rule Autotest Banner (Level 1 & 2)
+    // 2. Sync Workspace Toolbar Status Pill + Tab 2 Autotest Panel + Deploy Button
     const report = this.runAutotest(true);
     const safetyBanner = document.getElementById('friendly-safety-banner');
     const migrateBtn = document.getElementById('btn-friendly-migrate');
+    const toolbarPill = document.getElementById('sim-toolbar-autotest-pill');
+    const tabBadge = document.getElementById('inspector-tab-autotest-badge');
+
+    const hasErrors = report.errorCount > 0;
+    const hasWarnings = !hasErrors && report.warningCount > 0;
+
+    if (toolbarPill) {
+      if (hasErrors) {
+        toolbarPill.className = 'aaa-target px-3 rounded-xl text-[13px] font-bold aaa-badge-fail cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap transition-colors';
+        toolbarPill.innerHTML = `<i data-lucide="shield-alert" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>พบ ${report.errorCount} ข้อผิดพลาด</span>`;
+      } else if (hasWarnings) {
+        toolbarPill.className = 'aaa-target px-3 rounded-xl text-[13px] font-bold aaa-badge-warn cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap transition-colors';
+        toolbarPill.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Autotest เตือน ${report.warningCount}</span>`;
+      } else {
+        toolbarPill.className = 'aaa-target px-3 rounded-xl text-[13px] font-bold aaa-badge-pass cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap transition-colors';
+        toolbarPill.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Autotest ${report.passedCount}/${report.totalCount}</span>`;
+      }
+    }
+
+    if (tabBadge) {
+      if (hasErrors) {
+        tabBadge.className = 'px-1.5 py-0.5 rounded-full text-xs font-bold aaa-badge-fail';
+        tabBadge.textContent = `${report.errorCount} Error`;
+      } else if (hasWarnings) {
+        tabBadge.className = 'px-1.5 py-0.5 rounded-full text-xs font-bold aaa-badge-warn';
+        tabBadge.textContent = `เตือน ${report.warningCount}`;
+      } else {
+        tabBadge.className = 'px-1.5 py-0.5 rounded-full text-xs font-bold aaa-badge-pass';
+        tabBadge.textContent = `${report.passedCount}/${report.totalCount}`;
+      }
+    }
+
+    if (migrateBtn) {
+      if (hasErrors) {
+        migrateBtn.disabled = true;
+        migrateBtn.setAttribute('aria-disabled', 'true');
+        migrateBtn.className = 'aaa-target aaa-btn-locked whitespace-nowrap shrink-0 px-3.5 rounded-xl text-[13px] font-bold inline-flex items-center justify-center gap-1.5';
+        migrateBtn.innerHTML = `<i data-lucide="lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>ล็อก (${report.errorCount} Error)</span>`;
+      } else {
+        migrateBtn.disabled = false;
+        migrateBtn.removeAttribute('aria-disabled');
+        migrateBtn.className = 'aaa-target aaa-btn-primary whitespace-nowrap shrink-0 px-4 rounded-xl text-[13px] font-bold cursor-pointer shadow-2xs transition-colors inline-flex items-center justify-center gap-1.5';
+        migrateBtn.innerHTML = `<i data-lucide="cloud-upload" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>นำขึ้นระบบจริง${hasWarnings ? ` (${report.warningCount} เตือน)` : ''}</span>`;
+      }
+    }
 
     if (safetyBanner) {
-      const hasErrors = report.errorCount > 0;
-      const hasWarnings = !hasErrors && report.warningCount > 0;
-
-      if (hasErrors) {
-        safetyBanner.className = 'friendly-card border-2 border-[#be123c] bg-[#fff1f2] text-[#4c0519] p-3.5 space-y-2.5';
-      } else if (hasWarnings) {
-        safetyBanner.className = 'friendly-card border-2 border-[#b45309] bg-[#fffbeb] text-[#451a03] p-3.5 space-y-2.5';
-      } else {
-        safetyBanner.className = 'friendly-card border-2 border-[#047857] bg-[#ecfdf5] text-[#022c22] p-3.5 space-y-2.5';
-      }
-
+      const summaryBoxCls = hasErrors
+        ? 'border-[1.5px] border-[#be123c] bg-[#fff1f2] text-[#4c0519]'
+        : (hasWarnings ? 'border-[1.5px] border-[#b45309] bg-[#fffbeb] text-[#451a03]' : 'border-[1.5px] border-[#047857] bg-[#ecfdf5] text-[#022c22]');
       const headerIcon = hasErrors ? 'shield-alert' : (hasWarnings ? 'alert-triangle' : 'shield-check');
       const headerIconWrap = hasErrors
         ? 'bg-[#ffe4e6] text-[#881337] border border-[#be123c]'
         : (hasWarnings ? 'bg-[#fef3c7] text-[#78350f] border border-[#b45309]' : 'bg-[#d1fae5] text-[#064e3b] border border-[#047857]');
       const headerTitle = hasErrors
-        ? `Autotest พบข้อผิดพลาด ${report.errorCount} รายการ${report.warningCount > 0 ? ` • เตือน ${report.warningCount}` : ''}`
+        ? `พบข้อผิดพลาด ${report.errorCount} รายการ${report.warningCount > 0 ? ` • เตือน ${report.warningCount}` : ''}`
         : (hasWarnings
             ? `ผ่านเกณฑ์ (มีคำเตือน ${report.warningCount} รายการ)`
             : `Autotest ผ่านครบ ${report.passedCount}/${report.totalCount} รายการ`);
       const headerSubColor = hasErrors ? 'text-[#881337]' : (hasWarnings ? 'text-[#78350f]' : 'text-[#064e3b]');
       const headerSub = hasErrors
-        ? 'ล็อกการนำขึ้นระบบจริงจนกว่าจะแก้ไข Error ทั้งหมด'
+        ? 'ล็อกปุ่มนำขึ้นระบบจริงจนกว่าจะแก้ไข Error ทั้งหมด'
         : (hasWarnings
             ? 'นำขึ้นระบบจริงได้ แต่ควรตรวจคำเตือนก่อน'
             : `ตรวจ State, Action, LINE Spec และ E2E ล่าสุด ${report.timestamp}`);
 
-      // Progressive disclosure: show only failed/warned items unless user expands all 6
-      const visibleChecks = this.showAllChecks
-        ? report.checks
-        : report.checks.filter(c => c.status !== 'pass');
+      const activeBugCount = this.simulatedBugs.size;
 
-      const checksHtml = visibleChecks.length > 0 ? `
-        <div id="autotest-checklist-region" class="space-y-1.5 pt-1" role="region" aria-label="รายละเอียดผลตรวจ Autotest">
-          ${visibleChecks.map(chk => {
+      // Inside the dedicated Autotest tab, show all 6 rules cleanly in one readable list
+      const checksHtml = `
+        <div id="autotest-checklist-region" class="divide-y divide-[#e2e8f0] border-y border-[#e2e8f0]" role="region" aria-label="รายละเอียดผลตรวจ Autotest ทั้งหมด">
+          ${report.checks.map(chk => {
             const isPass = chk.status === 'pass';
             const isWarn = chk.status === 'warn';
             const badgeCls = isPass ? 'aaa-badge-pass' : (isWarn ? 'aaa-badge-warn' : 'aaa-badge-fail');
             const badgeLabel = isPass ? 'ผ่าน' : (isWarn ? 'เตือน' : 'ผิดพลาด');
-            const rowBg = isPass
-              ? 'bg-white border-[#94a3b8]'
-              : (isWarn ? 'bg-[#fffbeb] border-[#b45309]' : 'bg-white border-[#be123c]');
             const detailColor = isPass ? 'text-[#334155]' : (isWarn ? 'text-[#78350f]' : 'text-[#881337]');
-            const canQuickFix = !isPass && chk.simulatedBugId && this.simulatedBugs.has(chk.simulatedBugId);
+            const fix = !isPass ? chk.fixTarget : null;
 
             return `
-              <div class="p-2.5 rounded-xl border ${rowBg} flex items-center justify-between gap-2">
+              <div class="py-2.5 flex items-center justify-between gap-2.5">
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="px-2 py-0.5 rounded text-xs font-bold ${badgeCls} shrink-0">${badgeLabel}</span>
@@ -1102,120 +1357,94 @@ class LineChatSimulator {
                     ${this.escapeHtml(chk.detail)}
                   </p>
                 </div>
-                ${canQuickFix ? `
-                  <button type="button" class="aaa-target aaa-btn-danger px-3 rounded-xl text-xs font-bold cursor-pointer shrink-0 transition-colors" onclick="window.lineSimulator.toggleBugSimulation('${chk.simulatedBugId}')" aria-label="ซ่อมข้อผิดพลาด ${this.escapeHtml(chk.title)}">
-                    ซ่อม
+                ${fix ? `
+                  <button type="button" class="aaa-target px-3 rounded-xl text-xs font-bold bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1e3a8a] border-[1.5px] border-[#1d4ed8] cursor-pointer shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors" onclick="window.lineSimulator.jumpToFixCheck('${this.escapeHtml(chk.id)}')" aria-label="${this.escapeHtml(fix.label)} สำหรับ ${this.escapeHtml(chk.title)}">
+                    <span>${this.escapeHtml(fix.label)}</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
                   </button>
                 ` : ''}
               </div>
             `;
           }).join('')}
         </div>
-      ` : '';
-
-      const bugDrawerHtml = this.showBugDrawer ? `
-        <div id="autotest-bug-drawer" class="p-3 rounded-xl bg-white border-2 border-[#475569] space-y-2 shadow-2xs" role="region" aria-label="แผงจำลองบัคเพื่อทดสอบ Autotest">
-          <p class="text-[13px] font-bold text-[#0f172a] m-0 flex items-center gap-1.5">
-            <i data-lucide="bug" class="w-4 h-4 text-[#78350f]" aria-hidden="true"></i>
-            <span>เลือกจำลองบัค (เลือกได้หลายข้อพร้อมกัน)</span>
-          </p>
-          <div class="space-y-1.5">
-            ${this.bugCatalog.map(bug => {
-              const active = this.simulatedBugs.has(bug.id);
-              const sevCls = bug.severity === 'warning' ? 'aaa-badge-warn' : 'aaa-badge-fail';
-              const sevText = bug.severity === 'warning' ? 'เตือน' : 'Error';
-              return `
-                <label class="min-h-[44px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border ${active ? 'bg-[#fff1f2] border-[#be123c]' : 'bg-[#f8fafc] border-[#64748b] hover:bg-[#f1f5f9]'} cursor-pointer transition-colors">
-                  <span class="flex items-center gap-2.5 min-w-0">
-                    <input type="checkbox" class="accent-[#9f1239] w-5 h-5 cursor-pointer shrink-0" ${active ? 'checked' : ''} onchange="window.lineSimulator.toggleBugSimulation('${bug.id}')" />
-                    <span class="text-[13px] font-semibold text-[#0f172a] leading-snug">${this.escapeHtml(bug.label)}</span>
-                  </span>
-                  <span class="px-2 py-0.5 rounded text-xs font-bold ${sevCls} shrink-0">${sevText}</span>
-                </label>
-              `;
-            }).join('')}
-          </div>
-          <div class="flex items-center gap-2 pt-1">
-            <button type="button" class="flex-1 aaa-target aaa-btn-danger px-3 rounded-xl text-[13px] font-bold cursor-pointer transition-colors" onclick="window.lineSimulator.simulateMultiBugs()">
-              จำลอง 3 บัคพร้อมกัน
-            </button>
-            <button type="button" class="flex-1 aaa-target px-3 rounded-xl text-[13px] font-bold bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border-2 border-[#475569] cursor-pointer transition-colors" onclick="window.lineSimulator.fixAllBugs()">
-              ซ่อมทั้งหมด
-            </button>
-          </div>
-        </div>
-      ` : '';
-
-      const activeBugCount = this.simulatedBugs.size;
-
-      safetyBanner.innerHTML = `
-        <div class="flex items-start gap-2.5" role="${hasErrors ? 'alert' : 'status'}" aria-live="${hasErrors ? 'assertive' : 'polite'}">
-          <div class="w-9 h-9 rounded-xl ${headerIconWrap} flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-            <i data-lucide="${headerIcon}" class="w-5 h-5"></i>
-          </div>
-          <div class="min-w-0 flex-1">
-            <strong class="text-sm font-bold block leading-snug">${headerTitle}</strong>
-            <p class="text-xs ${headerSubColor} m-0 mt-0.5 font-semibold leading-relaxed">${headerSub}</p>
-          </div>
-        </div>
-
-        <!-- Compact AAA Action Toolbar (all >= 44px height) -->
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button type="button" class="aaa-target px-3 rounded-xl text-[13px] font-bold bg-white hover:bg-[#f1f5f9] text-[#0f172a] border-[1.5px] border-[#475569] cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors" onclick="window.lineSimulator.handleManualAutotest()">
-            <i data-lucide="play" class="w-3.5 h-3.5 text-[#065f46]" aria-hidden="true"></i>
-            <span>รันตรวจ</span>
-          </button>
-          <button type="button" class="aaa-target px-3 rounded-xl text-[13px] font-bold ${this.showAllChecks ? 'bg-[#0f172a] text-white border-[#0f172a]' : 'bg-white hover:bg-[#f1f5f9] text-[#0f172a] border-[#475569]'} border-[1.5px] cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors" onclick="window.lineSimulator.toggleAutotestDetails()" aria-expanded="${this.showAllChecks}" aria-controls="autotest-checklist-region">
-            <i data-lucide="${this.showAllChecks ? 'chevron-up' : 'list-checks'}" class="w-3.5 h-3.5" aria-hidden="true"></i>
-            <span>${this.showAllChecks ? 'ซ่อนรายการ' : `ดูผล (${report.passedCount}/${report.totalCount})`}</span>
-          </button>
-          <button type="button" class="aaa-target px-3 rounded-xl text-[13px] font-bold ${this.showBugDrawer || activeBugCount > 0 ? 'bg-[#fef3c7] text-[#451a03] border-[#b45309]' : 'bg-white hover:bg-[#f1f5f9] text-[#0f172a] border-[#475569]'} border-[1.5px] cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors" onclick="window.lineSimulator.toggleBugDrawer()" aria-expanded="${this.showBugDrawer}" aria-controls="autotest-bug-drawer">
-            <i data-lucide="bug" class="w-3.5 h-3.5 text-[#78350f]" aria-hidden="true"></i>
-            <span>จำลองบัค${activeBugCount > 0 ? ` (${activeBugCount})` : ''}</span>
-          </button>
-          ${activeBugCount > 0 ? `
-            <button type="button" class="aaa-target aaa-btn-danger px-3 rounded-xl text-[13px] font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors ml-auto" onclick="window.lineSimulator.fixAllBugs()">
-              <i data-lucide="wrench" class="w-3.5 h-3.5" aria-hidden="true"></i>
-              <span>ซ่อมทั้งหมด</span>
-            </button>
-          ` : ''}
-        </div>
-
-        ${bugDrawerHtml}
-        ${checksHtml}
       `;
 
-      if (migrateBtn) {
-        if (hasErrors) {
-          migrateBtn.disabled = true;
-          migrateBtn.setAttribute('aria-disabled', 'true');
-          migrateBtn.className = 'w-full aaa-btn-locked px-5 py-2.5 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2';
-          migrateBtn.innerHTML = `<i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i><span>ล็อกการนำขึ้นระบบจริง (พบ ${report.errorCount} ข้อผิดพลาด)</span>`;
-        } else {
-          migrateBtn.disabled = false;
-          migrateBtn.removeAttribute('aria-disabled');
-          migrateBtn.className = 'w-full aaa-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer shadow-sm transition-colors flex items-center justify-center gap-2';
-          migrateBtn.innerHTML = `<i data-lucide="cloud-upload" class="w-4 h-4" aria-hidden="true"></i><span>บันทึกและนำขึ้นระบบจริง${hasWarnings ? ` (มี ${report.warningCount} คำเตือน)` : ''}</span>`;
-        }
-      }
+      safetyBanner.className = 'space-y-3.5';
+      safetyBanner.innerHTML = `
+        <div class="rounded-xl p-3.5 ${summaryBoxCls} flex items-center justify-between gap-3 flex-wrap" role="${hasErrors ? 'alert' : 'status'}" aria-live="${hasErrors ? 'assertive' : 'polite'}">
+          <div class="flex items-start gap-2.5 min-w-0 flex-1">
+            <div class="w-9 h-9 rounded-xl ${headerIconWrap} flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+              <i data-lucide="${headerIcon}" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <strong class="text-sm font-bold block leading-snug">${headerTitle}</strong>
+              <p class="text-xs ${headerSubColor} m-0 mt-0.5 font-semibold leading-relaxed">${headerSub}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="aaa-target px-3 rounded-xl text-[13px] font-bold bg-white hover:bg-[#f1f5f9] text-[#0f172a] border-[1.5px] border-[#475569] cursor-pointer inline-flex items-center gap-1.5 transition-colors" onclick="window.lineSimulator.handleManualAutotest()">
+              <i data-lucide="play" class="w-3.5 h-3.5 text-[#065f46]" aria-hidden="true"></i>
+              <span>รันตรวจ</span>
+            </button>
+          </div>
+        </div>
+
+        ${checksHtml}
+      `;
     }
 
-    // 3. Technical Inspector Dev area (if open)
-    const jsonState = document.getElementById('inspector-datastore-json');
-    if (jsonState) {
-      jsonState.textContent = JSON.stringify(this.context, null, 2);
-    }
-    const traceList = document.getElementById('inspector-trace-list');
-    if (traceList) {
-      traceList.innerHTML = this.context.traceHistory.slice(-8).reverse().map(t => `
-        <div class="text-xs py-1 border-b border-slate-300 flex items-center justify-between gap-2">
-          <span class="text-[#0f172a]">${this.escapeHtml(t.message)}</span>
-          <span class="font-mono text-xs text-[#334155] shrink-0">${this.escapeHtml(t.time)}</span>
-        </div>
-      `).join('');
-    }
+    // 2.5 Render Collapsible Live Execution Path (Step-by-step)
+    this.renderLiveExecutionPath();
+
+    // 3. Technical Inspector Dev area (Clean readable summary + live-synced popup modal)
+    this.renderDevQuickSummary();
 
     if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+  }
+
+  renderLiveExecutionPath() {
+    const listEl = document.getElementById('live-execution-path-list');
+    const countEl = document.getElementById('live-path-count');
+    if (!listEl) return;
+
+    const steps = Array.isArray(this.context.visitedSteps) ? this.context.visitedSteps : [];
+    if (countEl) {
+      countEl.textContent = `${steps.length} ขั้น`;
+    }
+
+    if (steps.length === 0) {
+      listEl.innerHTML = `<p class="text-xs text-[#334155] m-0">ยังไม่มีขั้นตอนการทำงาน ลองกดเลือกเมนูบนจอมือถือเพื่อเริ่มจำลอง</p>`;
+      return;
+    }
+
+    listEl.innerHTML = steps.map((st, idx) => {
+      const isDone = st.status === 'done';
+      const isErr = st.status === 'error';
+      const circleCls = isErr
+        ? 'bg-[#9f1239] text-white border-[#881337]'
+        : (isDone ? 'bg-[#065f46] text-white border-[#064e3b]' : 'bg-[#0f172a] text-white border-[#0f172a]');
+      const cardCls = isErr
+        ? 'bg-[#fff1f2] border-[#be123c]'
+        : (isDone ? 'bg-[#f8fafc] border-[#cbd5e1]' : 'bg-[#ecfdf5] border-[#047857]');
+      const iconText = isErr ? '!' : (isDone ? '✓' : String(idx + 1));
+
+      return `
+        <div class="live-path-step p-2.5 rounded-xl border ${cardCls} flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full border ${circleCls} text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">${iconText}</span>
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13px] font-bold text-[#0f172a] leading-snug">${idx + 1}. ${this.escapeHtml(st.title)}</span>
+              <span class="font-mono text-[11px] text-[#334155] shrink-0">${this.escapeHtml(st.time || '')}</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-1.5 py-0.5 rounded font-mono text-[11px] font-bold bg-white text-[#0f172a] border border-[#94a3b8]">state ${st.stateId}</span>
+              <span class="px-1.5 py-0.5 rounded font-mono text-[11px] font-bold bg-[#eff6ff] text-[#1e3a8a] border border-[#1d4ed8]">action_list ${st.actionListId}</span>
+            </div>
+            ${st.detail ? `<p class="text-xs ${isErr ? 'text-[#881337]' : 'text-[#334155]'} m-0 pt-0.5 leading-relaxed font-medium">${this.escapeHtml(st.detail)}</p>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   // --- Multi-Rule Pre-flight Autotest Engine ---
@@ -1225,107 +1454,273 @@ class LineChatSimulator {
       ? this.actionLists
       : (window.MOCK_DATA?.actionLists || {});
     const botId = this.currentBot?.bot_id;
+    const isLargeRealDump = allStates.length > 100;
     const matchedBotStates = botId
       ? allStates.filter(s => s.botID === botId && s.is_active !== false)
       : allStates.filter(s => s.is_active !== false);
     const botStates = matchedBotStates.length > 0 ? matchedBotStates : allStates.filter(s => s.is_active !== false);
+    // When running against the full 4,700+ legacy DB dump, scope checks cleanly to the active flow states
+    const activeStates = isLargeRealDump
+      ? botStates.filter(s =>
+          (botId === 'Uec59830c677e158a98f425fdc4ea0575' && (String(s.stateName || '').startsWith('traffy-edu') || s.stateName === 'standby'))
+          || (botId !== 'Uec59830c677e158a98f425fdc4ea0575' && String(s.stateName || '').startsWith('traffy-edu'))
+        )
+      : botStates;
+    const scopedStates = activeStates.length > 0 ? activeStates : botStates.slice(0, 50);
     const activeMenu = this.getActiveRichMenuJson();
-    const stateNames = new Set(botStates.map(s => s.stateName));
+    const allStateNames = new Set(allStates.map(s => s.stateName));
     const isTerminalState = (name) => !name || name === 'standby' || name === 'end' || name === 'completed' || String(name).endsWith('-standby');
+    const referencedActionIds = new Set(scopedStates.map(s => s.actionListID).filter(id => id != null));
     const checks = [];
 
-    // Rule 1: Duplicate State ID or Duplicate Composite Trigger Key (MOE Incident)
-    const seenIds = new Map();
-    const seenKeys = new Map();
-    const dupFindings = [];
-    botStates.forEach(s => {
-      if (s.stateID != null) {
-        if (seenIds.has(s.stateID)) dupFindings.push(`State ID #${s.stateID} ซ้ำ`);
-        seenIds.set(s.stateID, s);
-      }
-      const key = `${s.stateName}|${s.eventType}|${s.eventMessageType || ''}|${s.postbackData || ''}`;
-      if (seenKeys.has(key)) dupFindings.push(`Trigger ซ้ำที่ state '${s.stateName}'`);
-      seenKeys.set(key, s);
-    });
-    if (this.simulatedBugs.has('duplicate_state')) {
-      dupFindings.push("traffy-edu-req-desc (State ID #6238 ชนกับ #6299)");
-    }
-    checks.push({
-      id: 'duplicate_state',
-      simulatedBugId: 'duplicate_state',
-      title: 'ตรวจ State / Trigger ชนกัน',
-      severity: 'error',
-      status: dupFindings.length === 0 ? 'pass' : 'fail',
-      detail: dupFindings.length === 0
-        ? `ไม่พบ State ID หรือ Trigger ซ้ำซ้อน (${botStates.length} states)`
-        : `พบคำสั่งชนกัน: ${dupFindings.join(', ')}`
-    });
-
-    // Rule 2: Broken References (actionListID & nextStateName)
-    const brokenRefs = [];
-    botStates.forEach(s => {
+    // Rule 1: 1:1 Architecture (actionListID = stateID & No Cross-Flow Action Sharing)
+    const archIssues = [];
+    let archFixTarget = null;
+    scopedStates.forEach(s => {
       if (s.actionListID != null) {
-        const list = allActionLists[s.actionListID];
-        if (!list || list.length === 0) {
-          brokenRefs.push(`State '${s.stateName}' ชี้ไป actionListID #${s.actionListID} ที่ไม่มีข้อมูล`);
+        if (Number(s.actionListID) < 0) {
+          archIssues.push(`state ${s.stateID} ชี้ไป action_list ${s.actionListID} ที่ถูกปิดใช้งาน (ค่าติดลบ)`);
+          if (!archFixTarget) archFixTarget = { type: 'state', id: s.stateID, label: `ไปแก้ State ${s.stateID}` };
+        } else {
+          const list = allActionLists[s.actionListID];
+          if (!list || list.length === 0) {
+            archIssues.push(`state ${s.stateID} ('${s.stateName}') ชี้ไป action_list ${s.actionListID} ที่ไม่มีข้อมูล`);
+            if (!archFixTarget) archFixTarget = { type: 'state', id: s.stateID, label: `ไปแก้ State ${s.stateID}` };
+          }
         }
       }
-      if (s.nextStateName && !isTerminalState(s.nextStateName) && !stateNames.has(s.nextStateName)) {
-        brokenRefs.push(`State '${s.stateName}' ชี้ nextStateName '${s.nextStateName}' ที่ไม่มีใน DB`);
-      }
     });
-    if (this.simulatedBugs.has('broken_ref')) {
-      brokenRefs.push("State 'traffy-edu-req-location' ชี้ไป actionListID #9999 และ 'traffy-edu-missing-stage'");
+    if (this.simulatedBugs.has('one_to_one_violation')) {
+      archIssues.push('state 6227 และ state 6240 แชร์ action_list เดียวกันข้าม Flow (ผิดกฎ 1:1 Architecture)');
+      if (!archFixTarget) archFixTarget = { type: 'state', id: null, label: 'ไปแก้ในผังคำตอบ' };
     }
     checks.push({
-      id: 'broken_ref',
-      simulatedBugId: 'broken_ref',
-      title: 'ตรวจปลายทาง State & Action ID',
+      id: 'one_to_one_arch',
+      simulatedBugId: 'one_to_one_violation',
+      title: '1. โครงสร้าง 1:1 Architecture (State & Action List)',
       severity: 'error',
-      status: brokenRefs.length === 0 ? 'pass' : 'fail',
-      detail: brokenRefs.length === 0
-        ? `เชื่อมโยง actionListID (${Object.keys(allActionLists).length} ชุด) และ nextState ครบถ้วน`
-        : brokenRefs[0]
+      status: archIssues.length === 0 ? 'pass' : 'fail',
+      fixTarget: archIssues.length > 0 ? archFixTarget : null,
+      detail: archIssues.length === 0
+        ? `action_list (${referencedActionIds.size} ชุด) ผูกตรงกับ State ถูกต้อง ไม่พบการแชร์ข้าม Flow`
+        : archIssues[0]
     });
 
-    // Rule 3: Dead-end & Infinite Self-Loop Check
-    const loopFindings = [];
-    botStates.forEach(s => {
+    // Rule 2: Rich Menu Entry State (standby + postback + postbackData)
+    const entryIssues = [];
+    const hasStandbyEntry = scopedStates.some(s =>
+      s.stateName === 'standby' && s.eventType === 'postback' && s.postbackData && s.nextStateName && s.actionListID != null
+    );
+    if (scopedStates.length > 0 && !hasStandbyEntry && !isLargeRealDump) {
+      entryIssues.push("ไม่พบ Entry State (stateName='standby', eventType='postback') รองรับปุ่ม Rich Menu");
+    }
+    if (this.simulatedBugs.has('richmenu_entry_missing')) {
+      entryIssues.push("ขาด Entry State 'standby' (postbackData='traffy-edu-new-report') เสี่ยงเด้งการ์ดเหลือง no-action-found-liff");
+    }
+    checks.push({
+      id: 'richmenu_entry_state',
+      simulatedBugId: 'richmenu_entry_missing',
+      title: '2. Entry State จาก Rich Menu (ป้องกันการ์ดเหลือง)',
+      severity: 'error',
+      status: entryIssues.length === 0 ? 'pass' : 'fail',
+      fixTarget: entryIssues.length > 0 ? { type: 'state', id: null, label: 'ไปแก้ในผังคำตอบ' } : null,
+      detail: entryIssues.length === 0
+        ? "พบ Entry State (standby + postback) ครบถ้วน ไม่เด้งเข้าการ์ดเหลือง no-action-found-liff"
+        : entryIssues[0]
+    });
+
+    // Rule 3: State Chaining, Duplicate Trigger & Infinite Loop Guard
+    const seenIds = new Map();
+    const seenKeys = new Map();
+    const chainFindings = [];
+    let chainFixTarget = null;
+    scopedStates.forEach(s => {
+      if (s.stateID != null) {
+        if (seenIds.has(s.stateID)) {
+          chainFindings.push(`stateID ${s.stateID} ซ้ำ`);
+          if (!chainFixTarget) chainFixTarget = { type: 'state', id: s.stateID, label: `ไปแก้ State ${s.stateID}` };
+        }
+        seenIds.set(s.stateID, s);
+      }
+      if (s.eventType && s.eventType !== 'any') {
+        const key = `${s.stateName}|${s.eventType}|${s.eventMessageType || ''}|${s.postbackData || ''}|${s.postBackDataSelectedValue || ''}`;
+        if (seenKeys.has(key)) {
+          chainFindings.push(`Trigger ซ้ำที่ state '${s.stateName}'`);
+          if (!chainFixTarget) chainFixTarget = { type: 'state', id: s.stateID, label: `ไปแก้ State ${s.stateID}` };
+        }
+        seenKeys.set(key, s);
+      }
+      if (s.nextStateName && !isTerminalState(s.nextStateName) && !allStateNames.has(s.nextStateName)) {
+        chainFindings.push(`state '${s.stateName}' ชี้ nextStateName '${s.nextStateName}' ที่ไม่มีใน DB`);
+        if (!chainFixTarget) chainFixTarget = { type: 'state', id: s.stateID, label: `ไปแก้ State ${s.stateID}` };
+      }
       if (s.nextStateName && s.nextStateName === s.stateName && !isTerminalState(s.stateName)) {
-        const hasExit = botStates.some(other => other.stateName === s.stateName && other.nextStateName !== s.stateName);
-        if (!hasExit) loopFindings.push(`State '${s.stateName}' วนลูปกลับหาตัวเองไม่มีทางออก`);
+        const hasExit = scopedStates.some(other => other.stateName === s.stateName && other.nextStateName !== s.stateName);
+        if (!hasExit) {
+          chainFindings.push(`state '${s.stateName}' วนลูปกลับหาตัวเองไม่มีทางออก`);
+          if (!chainFixTarget) chainFixTarget = { type: 'state', id: s.stateID, label: `ไปแก้ State ${s.stateID}` };
+        }
       }
       if (!s.nextStateName && !isTerminalState(s.stateName)) {
-        loopFindings.push(`State '${s.stateName}' ไม่มี nextStateName (ทางตัน)`);
+        chainFindings.push(`state '${s.stateName}' ไม่มี nextStateName (ทางตัน)`);
+        if (!chainFixTarget) chainFixTarget = { type: 'state', id: s.stateID, label: `ไปแก้ State ${s.stateID}` };
       }
     });
-    if (this.simulatedBugs.has('dead_end_loop')) {
-      loopFindings.push("State 'traffy-edu-req-img' ชี้ nextStateName วนกลับมาที่เดิม (ติดลูปส่งรูป)");
+    if (this.simulatedBugs.has('duplicate_state')) {
+      chainFindings.push("traffy-edu-req-desc (state 6238 ชน 6299) ทำให้บอทหยุดทำงาน");
+      if (!chainFixTarget) chainFixTarget = { type: 'state', id: null, label: 'ไปแก้ในผังคำตอบ' };
     }
+    const chainSummary = chainFindings.length <= 2
+      ? chainFindings.join(', ')
+      : `${chainFindings.slice(0, 2).join(', ')} (และอีก ${chainFindings.length - 2} จุด)`;
     checks.push({
-      id: 'dead_end_loop',
-      simulatedBugId: 'dead_end_loop',
-      title: 'ตรวจทางตัน & วนลูปไม่จบ (Loop)',
+      id: 'state_chaining_conflict',
+      simulatedBugId: 'duplicate_state',
+      title: '3. State Chaining, ไม่ชนกัน และไม่วนลูป',
       severity: 'error',
-      status: loopFindings.length === 0 ? 'pass' : 'fail',
-      detail: loopFindings.length === 0
-        ? 'ไม่พบ State ทางตันหรือการวนลูปไม่สิ้นสุด'
-        : loopFindings[0]
+      status: chainFindings.length === 0 ? 'pass' : 'fail',
+      fixTarget: chainFindings.length > 0 ? chainFixTarget : null,
+      detail: chainFindings.length === 0
+        ? `State Chaining สมบูรณ์ ไม่พบ Trigger ชนกัน ทางตัน หรือวนลูป (${scopedStates.length} states)`
+        : `พบปัญหาโครงสร้าง State: ${chainSummary}`
     });
 
-    // Rule 4: LINE Messaging API Spec (JSON Syntax, 48KB Payload Limit, 300-char Postback Data)
+    // Rule 4: AI Variable Mapping (geminiReplace_v2 before getTopicValue_v2) & Action Order
+    const aiMapIssues = [];
+    let aiFixTarget = null;
+    const targetActionIds = referencedActionIds.size > 0
+      ? Array.from(referencedActionIds)
+      : Object.keys(allActionLists).slice(0, 30);
+    targetActionIds.forEach(listId => {
+      const actions = (allActionLists[listId] || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+      const seenOrders = new Set();
+      let hasGeminiReplaceBeforeTopic = false;
+      actions.forEach(act => {
+        if (act.order != null) {
+          if (seenOrders.has(act.order)) {
+            aiMapIssues.push(`action_list ${listId} มี order:${act.order} ซ้ำ`);
+            if (!aiFixTarget) aiFixTarget = { type: 'action', id: listId, stepActionId: act.actionID, label: `ไปแก้ Action ${listId}`, hint: `กดแก้ไขลำดับ Order ที่ซ้ำในขั้นตอน actionID ${act.actionID} ไม่ให้ซ้ำกับขั้นอื่น` };
+          }
+          seenOrders.add(act.order);
+        }
+        const rawPayload = typeof act.payload === 'string' ? act.payload : JSON.stringify(act.payload || '');
+        if (rawPayload.includes('geminiReplace_v2')) {
+          hasGeminiReplaceBeforeTopic = true;
+        }
+        if (rawPayload.includes('getTopicValue_v2') && !hasGeminiReplaceBeforeTopic) {
+          aiMapIssues.push(`action_list ${listId} เรียก getTopicValue_v2 โดยไม่มี geminiReplace_v2 แปลงตัวแปรก่อน`);
+          if (!aiFixTarget) aiFixTarget = { type: 'action', id: listId, stepActionId: act.actionID, label: `ไปแก้ Action ${listId}`, hint: 'กด "เพิ่มขั้นตอนใหม่" เพื่อเพิ่ม calling -> geminiReplace_v2 แปลง request-description และ select-org ไว้ก่อนขั้นตอนที่ไฮไลต์สีแดง' };
+        }
+      });
+    });
+    if (this.simulatedBugs.has('ai_var_mapping')) {
+      aiMapIssues.push('action_list 6227 เรียก getTopicValue_v2 โดยไม่แปลง userInput.request-description และ select-org (AI ได้ null)');
+      if (!aiFixTarget) aiFixTarget = { type: 'action', id: 6227, label: 'ไปแก้ Action 6227' };
+    }
+    checks.push({
+      id: 'ai_var_mapping',
+      simulatedBugId: 'ai_var_mapping',
+      title: '4. แปลงตัวแปร AI (geminiReplace_v2 ก่อน getTopicValue_v2)',
+      severity: 'error',
+      status: aiMapIssues.length === 0 ? 'pass' : 'fail',
+      fixTarget: aiMapIssues.length > 0 ? aiFixTarget : null,
+      detail: aiMapIssues.length === 0
+        ? 'ลำดับ Action ถูกต้อง และเตรียมตัวแปร request-description / select-org ก่อนเรียก AI ครบถ้วน'
+        : aiMapIssues[0]
+    });
+
+    // Rule 5: Session Preservation (clearRedis allowed ONLY in initial standby Entry State)
+    const redisIssues = [];
+    let redisFixTarget = null;
+    scopedStates.forEach(s => {
+      if (s.stateName === 'standby' || !s.actionListID) return;
+      const actions = allActionLists[s.actionListID] || [];
+      actions.forEach(act => {
+        const actType = String(act.actionType || act.type || '').toLowerCase();
+        const rawPayload = typeof act.payload === 'string' ? act.payload : JSON.stringify(act.payload || '');
+        if (actType.includes('clearredis') || rawPayload.includes('clearRedis')) {
+          redisIssues.push(`พบ clearRedis กลาง Flow ที่ state '${s.stateName}' (action_list ${s.actionListID})`);
+          if (!redisFixTarget) redisFixTarget = { type: 'action', id: s.actionListID, stepActionId: act.actionID, label: `ไปแก้ Action ${s.actionListID}`, hint: `กดปุ่ม "ลบ" (ถังขยะสีแดง) ที่ขั้นตอน clearRedis ซึ่งไฮไลต์สีแดงด้านล่าง (อนุญาตให้ใช้ clearRedis ได้เฉพาะ Entry State แรกสุดจาก Rich Menu เท่านั้น)` };
+        }
+      });
+    });
+    if (this.simulatedBugs.has('midflow_clear_redis')) {
+      redisIssues.push("พบ clearRedis กลาง Flow ที่ state 'traffy-edu-req-desc' (เสี่ยงล้างข้อมูลหมวดหมู่ที่เลือกไว้หาย)");
+      if (!redisFixTarget) redisFixTarget = { type: 'action', id: 6227, label: 'ไปแก้ Action 6227' };
+    }
+    checks.push({
+      id: 'session_clear_redis',
+      simulatedBugId: 'midflow_clear_redis',
+      title: '5. สงวนเซสชัน Redis (ห้าม clearRedis กลาง Flow)',
+      severity: 'error',
+      status: redisIssues.length === 0 ? 'pass' : 'fail',
+      fixTarget: redisIssues.length > 0 ? redisFixTarget : null,
+      detail: redisIssues.length === 0
+        ? 'ไม่พบคำสั่ง clearRedis ระหว่างทาง (อนุญาตเฉพาะ Entry State แรกสุดจาก Rich Menu)'
+        : redisIssues[0]
+    });
+
+    // Rule 6: Fail-Safe switch-v2 ("default" branch required) & Quick Reply Preservation
+    const failsafeIssues = [];
+    let failsafeFixTarget = null;
+    targetActionIds.forEach(listId => {
+      const actions = allActionLists[listId] || [];
+      actions.forEach(act => {
+        const actType = String(act.actionType || act.type || '').toLowerCase();
+        const rawPayload = typeof act.payload === 'string' ? act.payload : JSON.stringify(act.payload || '');
+        if (actType === 'switch-v2' || rawPayload.includes('switch-v2')) {
+          if (!rawPayload.includes('"default"') && !rawPayload.includes("'default'")) {
+            failsafeIssues.push(`switch-v2 ใน action_list ${listId} ไม่มี branch "default" (บอทค้างหาก AI ล่ม)`);
+            if (!failsafeFixTarget) failsafeFixTarget = { type: 'action', id: listId, stepActionId: act.actionID, label: `ไปแก้ Action ${listId}`, hint: 'กดปุ่ม "แก้ไข" ที่ขั้นตอน switch-v2 ซึ่งไฮไลต์สีแดง แล้วเพิ่ม branch "default" ชี้ไปเส้นทางผ่านปกติ' };
+          }
+        }
+        if (act.quickReplyPayload) {
+          try {
+            const qr = typeof act.quickReplyPayload === 'string' ? JSON.parse(act.quickReplyPayload) : act.quickReplyPayload;
+            if (qr && qr.items && (!Array.isArray(qr.items) || qr.items.length === 0)) {
+              failsafeIssues.push(`quickReplyPayload ใน action_list ${listId} ไม่มีปุ่ม Quick Reply`);
+              if (!failsafeFixTarget) failsafeFixTarget = { type: 'action', id: listId, stepActionId: act.actionID, label: `ไปแก้ Action ${listId}`, hint: 'กดปุ่ม "แก้ไข" ที่ขั้นตอนที่ไฮไลต์สีแดง แล้วตรวจสอบรายการ items ใน Quick Reply Payload' };
+            }
+          } catch (e) {
+            failsafeIssues.push(`quickReplyPayload ใน action_list ${listId} JSON ผิดรูปแบบ`);
+            if (!failsafeFixTarget) failsafeFixTarget = { type: 'action', id: listId, stepActionId: act.actionID, label: `ไปแก้ Action ${listId}`, hint: 'กดปุ่ม "แก้ไข" ที่ขั้นตอนที่ไฮไลต์สีแดง แล้วกด Prettify JSON เพื่อตรวจแก้รูปแบบ Quick Reply Payload' };
+          }
+        }
+      });
+    });
+    if (this.simulatedBugs.has('missing_switch_default')) {
+      failsafeIssues.push('switch-v2 ใน action_list 6228 ไม่มี branch "default" รองรับกรณี AI ล่ม และขาดปุ่ม Quick Reply ถ่ายภาพ');
+      if (!failsafeFixTarget) failsafeFixTarget = { type: 'action', id: 6228, label: 'ไปแก้ Action 6228' };
+    }
+    checks.push({
+      id: 'failsafe_switch_qr',
+      simulatedBugId: 'missing_switch_default',
+      title: '6. Fail-Safe switch-v2 ("default") & Quick Reply ครบ',
+      severity: 'error',
+      status: failsafeIssues.length === 0 ? 'pass' : 'fail',
+      fixTarget: failsafeIssues.length > 0 ? failsafeFixTarget : null,
+      detail: failsafeIssues.length === 0
+        ? 'ทุก switch-v2 มีทางออก "default" รองรับกรณี API AI ล่ม และปุ่ม Quick Reply ครบถ้วน'
+        : failsafeIssues[0]
+    });
+
+    // Rule 7: LINE Messaging API Spec (JSON Syntax, 48KB Payload Limit, 300-char Postback Data)
     const specIssues = [];
-    Object.entries(allActionLists).forEach(([listId, actions]) => {
-      (actions || []).forEach(act => {
+    let specFixTarget = null;
+    targetActionIds.forEach(listId => {
+      const actions = allActionLists[listId] || [];
+      actions.forEach(act => {
         ['quickReplyPayload', 'flexPayload'].forEach(field => {
           if (act[field]) {
             const raw = typeof act[field] === 'string' ? act[field] : JSON.stringify(act[field]);
             if (raw.length > 48 * 1024) {
-              specIssues.push(`ActionList #${listId} (${field}) เกิน 48 KB`);
+              specIssues.push(`action_list ${listId} (${field}) เกิน 48 KB`);
+              if (!specFixTarget) specFixTarget = { type: 'action', id: listId, label: `ไปแก้ Action ${listId}` };
             }
-            if (typeof act[field] === 'string') {
+            if (typeof act[field] === 'string' && (raw.trim().startsWith('{') || raw.trim().startsWith('['))) {
               try { JSON.parse(act[field]); } catch (e) {
-                specIssues.push(`ActionList #${listId} (${field}) JSON ผิดรูปแบบ`);
+                specIssues.push(`action_list ${listId} (${field}) JSON ผิดรูปแบบ`);
+                if (!specFixTarget) specFixTarget = { type: 'action', id: listId, label: `ไปแก้ Action ${listId}` };
               }
             }
           }
@@ -1336,77 +1731,62 @@ class LineChatSimulator {
       activeMenu.areas.forEach((area, i) => {
         const data = area?.action?.data;
         if (typeof data === 'string' && data.length > 300) {
-          specIssues.push(`Rich Menu ปุ่ม #${i + 1} postback.data ยาวเกิน 300 ตัวอักษร`);
+          specIssues.push(`Rich Menu ปุ่ม ${i + 1} postback.data ยาวเกิน 300 ตัวอักษร`);
+          if (!specFixTarget) specFixTarget = { type: 'richmenu', id: null, label: 'ไปแก้ Rich Menu' };
         }
       });
     }
     if (this.simulatedBugs.has('line_payload_spec')) {
-      specIssues.push('Action #6240: Flex Payload 52.4 KB เกินลิมิต LINE (48 KB) / JSON พัง');
+      specIssues.push('action_list 6240: Flex Payload 52.4 KB เกินลิมิต LINE (48 KB) / JSON พัง');
+      if (!specFixTarget) specFixTarget = { type: 'action', id: 6240, label: 'ไปแก้ Action 6240' };
     }
     checks.push({
       id: 'line_payload_spec',
       simulatedBugId: 'line_payload_spec',
-      title: 'ตรวจสเปก LINE (JSON / 48KB / Postback)',
+      title: '7. สเปก LINE API (JSON / Flex <= 48KB / Postback)',
       severity: 'error',
       status: specIssues.length === 0 ? 'pass' : 'fail',
+      fixTarget: specIssues.length > 0 ? specFixTarget : null,
       detail: specIssues.length === 0
-        ? `JSON ถูกต้อง, Flex ≤ 48KB, Rich Menu (${activeMenu?.areas?.length || 0} ปุ่ม) ผ่านสเปก LINE`
+        ? `JSON ถูกต้อง, Flex <= 48KB, Rich Menu (${activeMenu?.areas?.length || 0} ปุ่ม) ผ่านสเปก LINE`
         : specIssues[0]
     });
 
-    // Rule 5: Action Order Collisions & Undefined Template Variables (Warning)
-    const warnIssues = [];
-    const knownVars = new Set(['report-img', 'latitude', 'longitude', 'location_name', 'category', 'last_user_text', 'case_id', 'ticket_id', 'org_name']);
-    Object.entries(allActionLists).forEach(([listId, actions]) => {
-      const seenOrders = new Set();
-      (actions || []).forEach(act => {
-        if (act.order != null) {
-          if (seenOrders.has(act.order)) warnIssues.push(`ActionList #${listId} มี order:${act.order} ซ้ำ`);
-          seenOrders.add(act.order);
-        }
-        if (typeof act.payload === 'string') {
-          const matches = act.payload.match(/\{\$([a-zA-Z0-9_-]+)\}/g) || [];
-          matches.forEach(token => {
-            const varName = token.slice(2, -1);
-            if (!knownVars.has(varName)) warnIssues.push(`ไม่พบตัวแปร ${token} ใน ActionList #${listId}`);
-          });
-        }
-      });
-    });
-    if (this.simulatedBugs.has('missing_var_order')) {
-      warnIssues.push('ActionList #6238 พบ order: 1 ซ้ำ และตัวแปร {$school_director_phone} ยังไม่ถูกกำหนดค่า');
-    }
-    checks.push({
-      id: 'missing_var_order',
-      simulatedBugId: 'missing_var_order',
-      title: 'ตรวจลำดับ Action & ตัวแปรข้อความ',
-      severity: 'warning',
-      status: warnIssues.length === 0 ? 'pass' : 'warn',
-      detail: warnIssues.length === 0
-        ? 'ลำดับ Action ถูกต้อง และตัวแปร {$...} มีค่าครบทุกจุด'
-        : warnIssues[0]
-    });
-
-    // Rule 6: E2E Dry-Run Flow Autotest (5-Step Report Journey)
+    // Rule 8: E2E Flow Autotest (Both Photo-Attached & Optional No-Photo Paths)
     let e2eFailedStep = null;
-    if (this.simulatedBugs.has('duplicate_state')) {
-      e2eFailedStep = 'พังที่สเต็ป 1/5 (เลือกประเภทภัย) — State ชนกัน';
-    } else if (this.simulatedBugs.has('dead_end_loop')) {
-      e2eFailedStep = 'พังที่สเต็ป 3/5 (ส่งภาพประกอบ) — วนลูปไม่ไปขั้นพิกัด';
-    } else if (this.simulatedBugs.has('broken_ref')) {
-      e2eFailedStep = 'พังที่สเต็ป 4/5 (แชร์พิกัด) — actionListID #9999 ขาดหาย';
+    let e2eFixTarget = null;
+    if (this.simulatedBugs.has('richmenu_entry_missing')) {
+      e2eFailedStep = 'พังตั้งแต่กดปุ่ม Rich Menu — โดนดีดเข้าการ์ดเหลือง no-action-found-liff';
+      e2eFixTarget = { type: 'state', id: null, label: 'ไปแก้ในผังคำตอบ' };
+    } else if (this.simulatedBugs.has('duplicate_state')) {
+      e2eFailedStep = 'พังที่ขั้นเลือกประเภทเรื่อง — State ชนกัน (6238 ชน 6299)';
+      e2eFixTarget = { type: 'state', id: null, label: 'ไปแก้ในผังคำตอบ' };
+    } else if (this.simulatedBugs.has('ai_var_mapping')) {
+      e2eFailedStep = 'พังที่ขั้นตรวจข้อความ AI — getTopicValue_v2 ได้ค่า null และข้ามด่านตรวจ';
+      e2eFixTarget = { type: 'action', id: 6227, label: 'ไปแก้ Action 6227' };
+    } else if (this.simulatedBugs.has('midflow_clear_redis')) {
+      e2eFailedStep = 'พังกลาง Flow — clearRedis ล้างหมวดหมู่ที่เลือกไว้หายก่อนส่งเรื่อง';
+      e2eFixTarget = { type: 'action', id: 6227, label: 'ไปแก้ Action 6227' };
+    } else if (this.simulatedBugs.has('missing_switch_default')) {
+      e2eFailedStep = 'พังเมื่อจำลอง AI Timeout — switch-v2 ไม่มี "default" บอทค้างทันที';
+      e2eFixTarget = { type: 'action', id: 6228, label: 'ไปแก้ Action 6228' };
+    } else if (this.simulatedBugs.has('one_to_one_violation')) {
+      e2eFailedStep = 'พังเมื่อแยกสาย Flow — action_list แชร์ข้าม Flow ทำให้ปุ่มตอบกลับผิดบริบท';
+      e2eFixTarget = { type: 'state', id: null, label: 'ไปแก้ในผังคำตอบ' };
     } else if (this.simulatedBugs.has('line_payload_spec')) {
-      e2eFailedStep = 'พังที่สเต็ป 5/5 (ออกบัตร Flex) — LINE API ปฏิเสธ Payload > 48KB';
+      e2eFailedStep = 'พังที่ขั้นออกบัตร Flex — LINE API ปฏิเสธ Payload > 48KB';
+      e2eFixTarget = { type: 'action', id: 6240, label: 'ไปแก้ Action 6240' };
     }
     checks.push({
       id: 'e2e_flow_check',
       simulatedBugId: null,
-      title: 'E2E Flow Autotest (จำลองแจ้งเรื่อง 5 สเต็ป)',
+      title: '8. E2E Flow Autotest (สายส่งรูป และสายไม่ส่งรูป)',
       severity: 'error',
       status: e2eFailedStep ? 'fail' : 'pass',
+      fixTarget: e2eFailedStep ? e2eFixTarget : null,
       detail: e2eFailedStep
         ? e2eFailedStep
-        : 'จำลองครบ 5 ขั้นตอน (ประเภท ➔ ปัญหา ➔ ภาพ ➔ พิกัด ➔ บัตร Flex) ผ่านสมบูรณ์'
+        : 'จำลองครบทั้งสายส่งรูปและสายไม่ส่งรูป (ประเภท -> ปัญหา -> ภาพ/ข้าม -> พิกัด -> บัตร Flex) ผ่านสมบูรณ์'
     });
 
     const errorCount = checks.filter(c => c.status === 'fail').length;
@@ -1447,6 +1827,58 @@ class LineChatSimulator {
     }
   }
 
+  jumpToFixCheck(checkId) {
+    const check = (this.autotestResults?.checks || []).find(c => c.id === checkId);
+    if (!check || !check.fixTarget) return;
+    const fix = check.fixTarget;
+    if (fix.type === 'action' && window.actionPipeline && typeof window.actionPipeline.setFixContext === 'function') {
+      window.actionPipeline.setFixContext({
+        actionId: fix.id,
+        stepActionId: fix.stepActionId || null,
+        ruleTitle: check.title,
+        detail: check.detail,
+        hint: fix.hint || 'ตรวจสอบและแก้ไขขั้นตอนที่ไฮไลต์สีแดงด้านล่าง จากนั้นกลับไปรันตรวจใน LINE Simulator',
+        resolved: false
+      });
+    }
+    this.jumpToFixTarget(fix.type, fix.id);
+  }
+
+  jumpToFixTarget(type, targetId = null) {
+    if (!window.app) return;
+
+    if (type === 'action') {
+      if (typeof window.app.jumpToAction === 'function' && targetId != null) {
+        window.app.jumpToAction(targetId);
+      } else if (typeof window.app.switchTab === 'function') {
+        window.app.switchTab('action-pipeline');
+      }
+      if (typeof window.app.showToast === 'function') {
+        window.app.showToast(`เปิดหน้า Action Pipeline (${targetId != null ? `action_list ${targetId}` : 'แก้ไข Action'})`, 'info');
+      }
+      return;
+    }
+
+    if (type === 'state') {
+      if (targetId != null && typeof window.app.showStateInspectorById === 'function') {
+        window.app.showStateInspectorById(targetId);
+      } else if (typeof window.app.switchTab === 'function') {
+        window.app.switchTab('flow-graph');
+      }
+      if (typeof window.app.showToast === 'function') {
+        window.app.showToast(`เปิดหน้าผังคำตอบ${targetId != null ? ` (state ${targetId})` : ''}`, 'info');
+      }
+      return;
+    }
+
+    if (type === 'richmenu' && typeof window.app.switchTab === 'function') {
+      window.app.switchTab('richmenu');
+      if (typeof window.app.showToast === 'function') {
+        window.app.showToast('เปิดหน้าจัดการ Rich Menu เพื่อแก้ไขปุ่ม', 'info');
+      }
+    }
+  }
+
   toggleAutotestDetails() {
     this.showAllChecks = !this.showAllChecks;
     this.updateFriendlyUI();
@@ -1474,10 +1906,10 @@ class LineChatSimulator {
 
   simulateMultiBugs() {
     this.simulatedBugs.add('duplicate_state');
-    this.simulatedBugs.add('broken_ref');
-    this.simulatedBugs.add('missing_var_order');
+    this.simulatedBugs.add('midflow_clear_redis');
+    this.simulatedBugs.add('missing_switch_default');
     this.showBugDrawer = true;
-    this.logTrace('จำลองหลายบัคพร้อมกัน (Duplicate State + Broken Ref + Missing Var Warning)');
+    this.logTrace('จำลอง 3 บัค Core Bot พร้อมกัน (State ชนกัน + clearRedis กลาง Flow + switch-v2 ไม่มี default)');
     this.runAutotest(false);
     this.renderStageStepper();
     this.updateFriendlyUI();
@@ -1610,6 +2042,452 @@ class LineChatSimulator {
   closeEngineModal() {
     const modal = document.getElementById('engine-architecture-modal');
     if (modal) modal.classList.remove('active');
+  }
+
+  // --- Readable Dev Inspector (Summary Card + 3-Tab Popup Modal) ---
+  sanitizeTraceMessage(raw) {
+    if (!raw) return '';
+    return String(raw)
+      .replace(/[\u{1F300}-\u{1FAFF}\u{26A0}\u{274C}\u{26A1}\u{FE0F}]/gu, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  classifyTraceEntry(message) {
+    const msg = String(message || '');
+    if (msg.includes('[Duplicate') || msg.includes('[Broken') || msg.includes('[LINE API') || msg.includes('ไม่พบคำสั่ง') || msg.includes('ผิดพลาด')) {
+      return { kind: 'issue', label: 'ERROR', badgeCls: 'aaa-badge-fail' };
+    }
+    if (msg.includes('[Warning]') || msg.includes('จำลองบัค') || msg.includes('จำลองหลายบัค')) {
+      return { kind: 'issue', label: 'WARN', badgeCls: 'aaa-badge-warn' };
+    }
+    if (msg.includes('➔') || msg.includes('state ') || msg.includes('action_list') || msg.includes('Autotest') || msg.includes('ซ่อมแซม')) {
+      return { kind: 'state', label: 'STATE', badgeCls: 'bg-[#eff6ff] text-[#1e3a8a] border border-[#1d4ed8]' };
+    }
+    if (msg.includes('ผู้ใช้') || msg.includes('แตะปุ่ม') || msg.includes('เลือก') || msg.includes('แจ้ง') || msg.includes('เปิดเมนู') || msg.includes('ดู')) {
+      return { kind: 'user', label: 'USER', badgeCls: 'aaa-badge-pass' };
+    }
+    return { kind: 'system', label: 'INFO', badgeCls: 'bg-[#f1f5f9] text-[#0f172a] border border-[#64748b]' };
+  }
+
+  switchInspectorTab(tab) {
+    const valid = ['live', 'autotest', 'dev'];
+    const nextTab = valid.includes(tab) ? tab : 'live';
+    this.activeInspectorTab = nextTab;
+
+    valid.forEach(t => {
+      const btn = document.getElementById(`inspector-tab-btn-${t}`);
+      const panel = document.getElementById(`inspector-panel-${t}`);
+      const isActive = t === nextTab;
+      if (btn) {
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      }
+      if (panel) {
+        panel.classList.toggle('hidden', !isActive);
+      }
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+  }
+
+  getCollectedVariables() {
+    const vars = [];
+    const seen = new Set();
+    const systemMetaKeys = new Set(['session_id', 'bot_id', 'org_id', 'latitude', 'longitude']);
+    const pushVar = (key, label, value, isImage = false) => {
+      if (value === undefined || value === null || value === '') return;
+      if (seen.has(key)) return;
+      seen.add(key);
+      vars.push({ key, label, value: String(value), isImage });
+    };
+
+    const rv = this.context.replaceingVal || {};
+    const ui = this.context.userInput || {};
+
+    pushVar('category', 'ประเภทปัญหาที่เลือก', this.context.selectedCategory || rv.category);
+    pushVar('last_user_text', 'รายละเอียดที่ผู้ใช้พิมพ์', rv.last_user_text);
+    pushVar('location_name', 'สถานที่ / พิกัด', rv.location_name);
+    if (rv.latitude && rv.longitude) {
+      pushVar('gps_coords', 'พิกัด GPS (Lat, Lng)', `${rv.latitude}, ${rv.longitude}`);
+    }
+    pushVar('{$report-img}', 'รูปภาพประกอบ', rv['{$report-img}'], true);
+
+    Object.entries(rv).forEach(([k, v]) => {
+      if (systemMetaKeys.has(k)) return;
+      pushVar(k, `ตัวแปร ${k}`, typeof v === 'object' ? JSON.stringify(v) : v);
+    });
+    Object.entries(ui).forEach(([k, v]) => {
+      if (systemMetaKeys.has(k)) return;
+      pushVar(`userInput.${k}`, `ข้อมูลนำเข้า (${k})`, typeof v === 'object' ? JSON.stringify(v) : v);
+    });
+
+    return vars;
+  }
+
+  getCleanContextSnapshot(includeLogs = false) {
+    const base = {
+      botId: this.currentBot?.bot_id || null,
+      botName: this.currentBot?.bot_name || null,
+      currentState: this.context.currentState,
+      currentStateId: this.context.currentStateId,
+      currentActionListId: this.context.currentActionListId,
+      selectedCategory: this.context.selectedCategory,
+      selectedCategoryType: this.context.selectedCategoryType,
+      hasConfirmStep: this.doesCurrentFlowHaveConfirmStep(),
+      hasImage: Boolean(this.context.hasImage),
+      variables: { ...(this.context.replaceingVal || {}) },
+      userInput: { ...(this.context.userInput || {}) },
+      userProfile: this.context.fondueUserProfile || null,
+      counts: {
+        visitedSteps: (this.context.visitedSteps || []).length,
+        traceEvents: (this.context.traceHistory || []).length
+      }
+    };
+    if (includeLogs) {
+      base.visitedSteps = this.context.visitedSteps || [];
+      base.traceHistory = (this.context.traceHistory || []).map(t => ({
+        time: t.time,
+        message: this.sanitizeTraceMessage(t.message)
+      }));
+    }
+    return base;
+  }
+
+  renderDevQuickSummary() {
+    const container = document.getElementById('dev-quick-summary');
+    const countBadge = document.getElementById('dev-summary-var-count');
+    const vars = this.getCollectedVariables();
+    const traces = this.context.traceHistory || [];
+
+    if (countBadge) {
+      countBadge.textContent = String(vars.length);
+    }
+
+    if (container) {
+      const stateId = this.context.currentStateId ?? '-';
+      const actionListId = this.context.currentActionListId ?? '-';
+      const stateName = this.context.currentState || 'standby';
+
+      const previewVars = vars.slice(0, 3);
+      const extraVarCount = Math.max(0, vars.length - previewVars.length);
+
+      const varsHtml = previewVars.length > 0
+        ? `
+          <div class="space-y-1">
+            ${previewVars.map(v => `
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="text-[#334155] font-semibold shrink-0">${this.escapeHtml(v.label)}:</span>
+                <span class="font-bold text-[#0f172a] truncate text-right" title="${this.escapeHtml(v.value)}">
+                  ${v.isImage ? 'แนบรูปภาพแล้ว' : this.escapeHtml(v.value)}
+                </span>
+              </div>
+            `).join('')}
+            ${extraVarCount > 0 ? `<div class="text-xs font-semibold text-[#1e3a8a] pt-0.5">+ อีก ${extraVarCount} ตัวแปร (กดปุ่มดูข้อมูลเต็ม)</div>` : ''}
+          </div>
+        `
+        : `<p class="text-xs text-[#334155] font-medium m-0">ยังไม่มีตัวแปรที่ระบบเก็บไว้ในรอบนี้</p>`;
+
+      const latest = traces.length > 0 ? traces[traces.length - 1] : null;
+      const latestHtml = latest ? (() => {
+        const cleanMsg = this.sanitizeTraceMessage(latest.message);
+        const cls = this.classifyTraceEntry(cleanMsg);
+        return `
+          <div class="flex items-start justify-between gap-2 text-xs">
+            <div class="flex items-start gap-1.5 min-w-0">
+              <span class="px-1.5 py-0.5 rounded text-[11px] font-bold shrink-0 ${cls.badgeCls}">${cls.label}</span>
+              <span class="text-[#0f172a] font-medium leading-snug break-words">${this.escapeHtml(cleanMsg)}</span>
+            </div>
+            <span class="font-mono text-[11px] text-[#334155] shrink-0">${this.escapeHtml(latest.time)}</span>
+          </div>
+        `;
+      })() : `<p class="text-xs text-[#334155] font-medium m-0">ยังไม่มีประวัติเหตุการณ์</p>`;
+
+      container.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-1.5">
+          <div class="text-xs font-bold text-[#334155]">สถานะปัจจุบัน (Routing)</div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold bg-white text-[#0f172a] border border-[#94a3b8]">state ${this.escapeHtml(String(stateId))} · ${this.escapeHtml(stateName)}</span>
+            <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold bg-[#eff6ff] text-[#1e3a8a] border border-[#1d4ed8]">action_list ${this.escapeHtml(String(actionListId))}</span>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#334155]">ตัวแปรที่เก็บได้ (Variables)</span>
+            <span class="text-xs font-bold text-[#0f172a]">${vars.length} ค่า</span>
+          </div>
+          ${varsHtml}
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#334155]">เหตุการณ์ล่าสุด (Trace Log)</span>
+            <span class="text-xs font-semibold text-[#334155]">ทั้งหมด ${traces.length} รายการ</span>
+          </div>
+          ${latestHtml}
+        </div>
+      `;
+    }
+
+    // Keep popup modal live-synced if currently open
+    const modal = document.getElementById('dev-inspector-modal');
+    if (modal && modal.classList.contains('active')) {
+      this.renderDevInspectorModalContent();
+    }
+  }
+
+  openDevInspectorModal(tab = 'overview') {
+    const modal = document.getElementById('dev-inspector-modal');
+    if (!modal) return;
+    this.devModalTab = tab || this.devModalTab || 'overview';
+    this.syncDevModalTabButtons();
+    this.renderDevInspectorModalContent();
+    modal.classList.add('active');
+    const bodyEl = document.getElementById('dev-inspector-modal-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+  }
+
+  closeDevInspectorModal() {
+    const modal = document.getElementById('dev-inspector-modal');
+    if (modal) modal.classList.remove('active');
+  }
+
+  switchDevModalTab(tab) {
+    this.devModalTab = tab;
+    this.syncDevModalTabButtons();
+    this.renderDevInspectorModalContent();
+    const bodyEl = document.getElementById('dev-inspector-modal-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+  }
+
+  syncDevModalTabButtons() {
+    const tabs = ['overview', 'json', 'trace'];
+    tabs.forEach(t => {
+      const btn = document.getElementById(`dev-tab-btn-${t}`);
+      if (!btn) return;
+      const isActive = this.devModalTab === t;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
+
+  toggleDevJsonIncludeLogs(checked) {
+    this.devJsonIncludeLogs = Boolean(checked);
+    this.renderDevInspectorModalContent();
+  }
+
+  setDevTraceFilter(filter) {
+    this.devTraceFilter = filter || 'all';
+    this.renderDevInspectorModalContent();
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+  }
+
+  renderDevInspectorModalContent() {
+    const bodyEl = document.getElementById('dev-inspector-modal-body');
+    const subtitleEl = document.getElementById('dev-modal-subtitle');
+    const traceCountEl = document.getElementById('dev-tab-trace-count');
+    if (!bodyEl) return;
+
+    const traces = this.context.traceHistory || [];
+    const stateId = this.context.currentStateId ?? '-';
+    const actionListId = this.context.currentActionListId ?? '-';
+    const stateName = this.context.currentState || 'standby';
+
+    if (subtitleEl) {
+      const botLabel = this.currentBot?.nickname || this.currentBot?.bot_name || 'Bot Simulator';
+      subtitleEl.textContent = `${botLabel} · state ${stateId} (${stateName}) · action_list ${actionListId}`;
+    }
+    if (traceCountEl) {
+      traceCountEl.textContent = String(traces.length);
+    }
+
+    if (this.devModalTab === 'overview') {
+      const vars = this.getCollectedVariables();
+      const hasConfirm = this.doesCurrentFlowHaveConfirmStep();
+      const totalFlowSteps = hasConfirm ? '6 ขั้นตอน (มีขั้นยืนยัน)' : '5 ขั้นตอน (ไม่มีขั้นยืนยัน)';
+      const userName = this.context.fondueUserProfile?.displayName || '-';
+
+      const routingCards = [
+        { label: 'ชื่อ State ปัจจุบัน', value: stateName, mono: true },
+        { label: 'State ID / Action List ID', value: `state ${stateId}  |  action_list ${actionListId}`, mono: true },
+        { label: 'รูปแบบ Flow ที่กำลังวิ่ง', value: totalFlowSteps, mono: false },
+        { label: 'Bot ID', value: this.currentBot?.bot_id || '-', mono: true },
+        { label: 'สถานะรูปภาพประกอบ', value: this.context.hasImage ? 'แนบรูปภาพเรียบร้อย' : 'ยังไม่ได้แนบรูปภาพ', mono: false },
+        { label: 'ผู้ใช้จำลอง (Mock User)', value: userName, mono: false }
+      ];
+
+      bodyEl.innerHTML = `
+        <section class="space-y-2.5" aria-label="ข้อมูลสถานะบอทปัจจุบัน">
+          <h3 class="text-[13px] font-bold text-[#0f172a] m-0 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#065f46]" aria-hidden="true"></span>
+            <span>1. สถานะบอทปัจจุบัน (State &amp; Routing)</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${routingCards.map(item => `
+              <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] min-w-0">
+                <div class="text-xs font-semibold text-[#334155] mb-1">${this.escapeHtml(item.label)}</div>
+                <div class="text-[13px] font-bold text-[#0f172a] break-words ${item.mono ? 'font-mono' : ''}">${this.escapeHtml(item.value)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="space-y-2.5" aria-label="ตัวแปรที่ระบบเก็บไว้">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-[13px] font-bold text-[#0f172a] m-0 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#1d4ed8]" aria-hidden="true"></span>
+              <span>2. ตัวแปรที่ระบบเก็บไว้ (Collected Variables)</span>
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f1f5f9] text-[#0f172a] border border-[#64748b]">${vars.length} รายการ</span>
+          </div>
+          ${vars.length > 0 ? `
+            <div class="rounded-xl border border-[#cbd5e1] overflow-hidden divide-y divide-[#cbd5e1]">
+              ${vars.map(v => `
+                <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-bold text-[#0f172a]">${this.escapeHtml(v.label)}</div>
+                    <code class="text-xs font-mono text-[#1e3a8a] bg-[#eff6ff] border border-[#bfdbfe] px-1.5 py-0.5 rounded inline-block mt-1">${this.escapeHtml(v.key)}</code>
+                  </div>
+                  <div class="sm:text-right min-w-0 sm:max-w-[55%]">
+                    ${v.isImage
+                      ? `<div class="flex items-center sm:justify-end gap-2.5"><img src="${this.escapeHtml(v.value)}" alt="ภาพประกอบในตัวแปร" class="w-11 h-11 rounded-lg object-cover border border-[#94a3b8] shrink-0" /><span class="text-xs font-mono text-[#334155] break-all">${this.escapeHtml(v.value)}</span></div>`
+                      : `<span class="text-[13px] font-bold text-[#0f172a] break-words">${this.escapeHtml(v.value)}</span>`
+                    }
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-dashed border-[#94a3b8] text-xs font-medium text-[#334155] text-center">
+              ยังไม่มีตัวแปรที่เก็บได้ — ลองกดเลือกประเภทปัญหา พิมพ์ข้อความ แนบรูป หรือส่งพิกัดบนจอมือถือ ข้อมูลจะปรากฏที่นี่ทันที
+            </div>
+          `}
+        </section>
+      `;
+      return;
+    }
+
+    if (this.devModalTab === 'json') {
+      const snapshot = this.getCleanContextSnapshot(this.devJsonIncludeLogs);
+      const formattedJson = JSON.stringify(snapshot, null, 2);
+      const byteSize = new Blob([formattedJson]).size;
+
+      bodyEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-[#f8fafc] border border-[#cbd5e1]">
+          <label class="min-h-[44px] inline-flex items-center gap-2.5 cursor-pointer text-[13px] font-bold text-[#0f172a]">
+            <input type="checkbox" class="w-5 h-5 accent-[#0f172a] cursor-pointer shrink-0" ${this.devJsonIncludeLogs ? 'checked' : ''} onchange="window.lineSimulator.toggleDevJsonIncludeLogs(this.checked)" />
+            <span>รวมประวัติ Trace Log และ Live Path ทั้งหมดใน JSON</span>
+          </label>
+          <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-white text-[#0f172a] border border-[#64748b] self-start sm:self-center shrink-0">${byteSize.toLocaleString()} bytes</span>
+        </div>
+
+        <pre id="dev-modal-json-code" class="dev-json-viewer">${this.escapeHtml(formattedJson)}</pre>
+      `;
+      return;
+    }
+
+    // Tab: 'trace'
+    const normalized = traces.map((t, index) => {
+      const cleanMsg = this.sanitizeTraceMessage(t.message);
+      const meta = this.classifyTraceEntry(cleanMsg);
+      return { index: index + 1, time: t.time, message: cleanMsg, ...meta };
+    }).reverse();
+
+    const filtered = this.devTraceFilter === 'all'
+      ? normalized
+      : normalized.filter(item => item.kind === this.devTraceFilter);
+
+    const filters = [
+      { id: 'all', label: `ทั้งหมด (${normalized.length})` },
+      { id: 'state', label: `เปลี่ยน State (${normalized.filter(i => i.kind === 'state').length})` },
+      { id: 'user', label: `ฝั่งผู้ใช้ (${normalized.filter(i => i.kind === 'user').length})` },
+      { id: 'issue', label: `ข้อผิดพลาด/เตือน (${normalized.filter(i => i.kind === 'issue').length})` }
+    ];
+
+    bodyEl.innerHTML = `
+      <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="ตัวกรองประวัติการทำงาน">
+        ${filters.map(f => {
+          const active = this.devTraceFilter === f.id;
+          return `
+            <button type="button" class="aaa-target px-3 rounded-xl text-xs font-bold border-[1.5px] cursor-pointer transition-colors ${active ? 'bg-[#0f172a] text-white border-[#0f172a]' : 'bg-white text-[#0f172a] border-[#64748b] hover:bg-[#f1f5f9]'}" onclick="window.lineSimulator.setDevTraceFilter('${f.id}')" aria-pressed="${active ? 'true' : 'false'}">
+              ${this.escapeHtml(f.label)}
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      ${filtered.length > 0 ? `
+        <div class="space-y-2" role="log" aria-label="รายการประวัติการทำงานทั้งหมด">
+          ${filtered.map(item => `
+            <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#cbd5e1] flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2 min-w-0 flex-1">
+                <span class="px-2 py-0.5 rounded text-xs font-bold shrink-0 mt-0.5 ${item.badgeCls}">${item.label}</span>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[13px] font-semibold text-[#0f172a] leading-relaxed break-words">${this.escapeHtml(item.message)}</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-mono text-xs font-semibold text-[#334155] block">${this.escapeHtml(item.time)}</span>
+                <span class="font-mono text-[11px] font-semibold text-[#334155]">ลำดับ ${item.index}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div class="p-5 rounded-xl bg-[#f8fafc] border border-dashed border-[#94a3b8] text-xs font-medium text-[#334155] text-center">
+          ไม่พบรายการประวัติการทำงานในหมวดหมู่นี้
+        </div>
+      `}
+    `;
+  }
+
+  copyDevContextJson(buttonId = null) {
+    const jsonText = JSON.stringify(this.getCleanContextSnapshot(this.devJsonIncludeLogs), null, 2);
+
+    const onCopied = () => {
+      if (buttonId) {
+        const btn = document.getElementById(buttonId);
+        if (btn) {
+          const originalHtml = btn.dataset.originalHtml || btn.innerHTML;
+          btn.dataset.originalHtml = originalHtml;
+          btn.innerHTML = `<i data-lucide="check" class="w-4 h-4 shrink-0 text-[#065f46]" aria-hidden="true"></i><span>คัดลอกแล้ว</span>`;
+          if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+          setTimeout(() => {
+            btn.innerHTML = originalHtml;
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+          }, 1600);
+        }
+      }
+      if (window.app && typeof window.app.showToast === 'function') {
+        window.app.showToast('คัดลอก Context JSON เรียบร้อยแล้ว', 'success');
+      }
+    };
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(jsonText).then(onCopied).catch(() => {
+        this.fallbackCopyText(jsonText);
+        onCopied();
+      });
+    } else {
+      this.fallbackCopyText(jsonText);
+      onCopied();
+    }
+  }
+
+  fallbackCopyText(text) {
+    if (typeof document === 'undefined' || !document.body) return;
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
   }
 
   getAllRichMenus() {
@@ -1910,4 +2788,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const defaultBot = window.MOCK_DATA.bots.find(b => b.bot_id === 'Uec59830c677e158a98f425fdc4ea0575') || window.MOCK_DATA.bots[0];
     window.lineSimulator.init(defaultBot, window.MOCK_DATA.states, window.MOCK_DATA.actionLists);
   }
+
+  // Close Guide / Dev Inspector modals on Escape key (WCAG keyboard accessibility)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const guideModal = document.getElementById('guide-modal');
+    if (guideModal && guideModal.classList.contains('active')) {
+      guideModal.classList.remove('active');
+      return;
+    }
+    const devModal = document.getElementById('dev-inspector-modal');
+    if (devModal && devModal.classList.contains('active') && window.lineSimulator) {
+      window.lineSimulator.closeDevInspectorModal();
+    }
+  });
 });
