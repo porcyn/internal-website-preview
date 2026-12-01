@@ -399,7 +399,12 @@
               <span id="org-total-count"
                 class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 text-xs font-bold">50</span>
             </div>
-            <span class="text-xs text-slate-600 font-semibold">เรียงจาก % ใช้สูงสุด</span>
+            <button type="button" onclick="toggleSortDirection()" id="sort-direction-btn"
+              class="inline-flex items-center gap-1 text-[11px] text-slate-600 hover:text-slate-900 font-semibold px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+              title="สลับการเรียงลำดับ % การใช้โควตา">
+              <span id="sort-direction-label">มาก → น้อย</span>
+              <i data-lucide="arrow-up-down" class="w-3 h-3 text-slate-400"></i>
+            </button>
           </div>
 
           <!-- Search Input with High-Contrast Text & Clear Target -->
@@ -418,25 +423,30 @@
             </button>
           </div>
 
-          <!-- Compact Filter Pills with High Contrast & Adequate Target Size (SC 2.5.8 & SC 1.4.3) -->
-          <div class="grid grid-cols-4 gap-1.5 text-center" role="tablist" aria-label="ตัวกรองสถานะโควตา">
+          <!-- Compact Filter Pills (All / Exceeded / Near-Limit / Normal / Unused <15%) -->
+          <div class="grid grid-cols-5 gap-1 text-center" role="tablist" aria-label="ตัวกรองสถานะโควตา">
             <button type="button" onclick="setFilter('all')" id="filter-pill-all" role="tab" aria-selected="true"
-              class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-xs transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
-              ทั้งหมด <span id="count-all">(8)</span>
+              class="filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-slate-900 text-white shadow-xs transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              ทั้งหมด <span id="count-all">(50)</span>
             </button>
             <button type="button" onclick="setFilter('exceeded')" id="filter-pill-exceeded" role="tab"
               aria-selected="false"
-              class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-rose-900 border border-rose-400 hover:bg-rose-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-600">
-              เกิน <span id="count-exceeded" class="font-extrabold">(1)</span>
+              class="filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-white text-rose-900 border border-rose-300 hover:bg-rose-50 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600">
+              เกิน <span id="count-exceeded" class="font-extrabold">(0)</span>
             </button>
             <button type="button" onclick="setFilter('near-limit')" id="filter-pill-near-limit" role="tab"
               aria-selected="false"
-              class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-amber-950 border border-amber-400 hover:bg-amber-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-600">
-              ใกล้เต็ม <span id="count-near" class="font-extrabold">(2)</span>
+              class="filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600">
+              ใกล้ <span id="count-near" class="font-extrabold">(0)</span>
             </button>
             <button type="button" onclick="setFilter('normal')" id="filter-pill-normal" role="tab" aria-selected="false"
-              class="filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-emerald-950 border border-emerald-400 hover:bg-emerald-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600">
-              ปกติ <span id="count-normal" class="font-extrabold">(5)</span>
+              class="filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-white text-emerald-950 border border-emerald-300 hover:bg-emerald-50 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+              ปกติ <span id="count-normal" class="font-extrabold">(0)</span>
+            </button>
+            <button type="button" onclick="setFilter('unused')" id="filter-pill-unused" role="tab" aria-selected="false"
+              class="filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
+              title="ใช้ไม่ถึง 15% ของโควตาที่ขอไว้">
+              ใช้น้อย <span id="count-unused" class="font-extrabold">(0)</span>
             </button>
           </div>
         </div>
@@ -458,7 +468,7 @@
 
           <!-- 1. ORGANIZATION HEADER: Minimal & Clean -->
           <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3.5">
               <!-- Org Identity -->
               <div class="flex items-center gap-3.5 min-w-0">
                 <div id="org-avatar"
@@ -490,31 +500,18 @@
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                       <span>ล่าสุด <strong class="font-semibold text-slate-700">2 นาทีที่แล้ว</strong></span>
                     </span>
-                    <button type="button" onclick="toggleAccountDetailsMeta()" id="account-details-toggle-btn"
-                      aria-expanded="false" aria-controls="account-detail-meta-grid"
-                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-600 hover:text-slate-900 font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap">
-                      <span>รายละเอียดบัญชี</span>
-                      <i data-lucide="chevron-down" id="account-details-chevron"
-                        class="w-3 h-3 transition-transform duration-200"></i>
-                    </button>
                   </div>
                 </div>
               </div>
 
-              <!-- Primary CTA -->
-              <div class="flex items-center self-stretch md:self-center shrink-0">
+              <!-- Primary CTA: แก้จำนวนโควตา (Top-right) -->
+              <div class="flex items-center self-stretch md:self-start shrink-0">
                 <button type="button" onclick="openAddQuotaModal()"
-                  class="w-full md:w-auto min-h-[40px] px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-2xs transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
-                  <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
-                  <span>เพิ่มโควตา</span>
+                  class="w-full md:w-auto min-h-[38px] px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs sm:text-[13px] font-bold shadow-2xs transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
+                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true"></i>
+                  <span>แก้จำนวนโควตา</span>
                 </button>
               </div>
-            </div>
-
-            <!-- Compact Org Mapping & Note Strip (Collapsed by default for minimal header) -->
-            <div id="account-detail-meta-grid"
-              class="hidden mt-3 pt-3 border-t border-slate-100 flex flex-col gap-1.5 text-[11px] text-slate-600">
-              <!-- Rendered via renderSelectedOrgDetails() -->
             </div>
           </div>
 
@@ -522,28 +519,34 @@
 
           <!-- Sub-Tabs Navigation (Dual-mode: Desktop Full-Width Grid & Mobile Dropdown like organizations.html) -->
 
-          <!-- 1. Desktop Tab Bar (Full-width with organizations.html color style) -->
+          <!-- 1. Desktop Tab Bar (4 Focused Tabs: Crisp white surface distinct from #f8fafc background) -->
           <div
-            class="hidden sm:grid grid-cols-3 gap-1 sm:gap-1.5 p-1 bg-slate-50/90 rounded-xl border border-slate-200/70 w-full">
+            class="hidden sm:grid grid-cols-4 gap-1 sm:gap-1.5 p-1.5 bg-white rounded-2xl border border-slate-200/90 shadow-2xs w-full">
             <button type="button" onclick="switchDetailTab('overview')" id="tab-btn-overview"
-              class="detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              class="detail-tab-btn w-full py-2 px-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               role="tab" aria-selected="true" aria-controls="tab-content-overview">
               <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 shrink-0"></i>
-              <span>โควตา & สถิติการใช้งาน</span>
+              <span>โควตา & สถิติ</span>
             </button>
             <button type="button" onclick="switchDetailTab('endpoints')" id="tab-btn-endpoints"
-              class="detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              class="detail-tab-btn w-full py-2 px-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               role="tab" aria-selected="false" aria-controls="tab-content-endpoints">
               <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
               <span>API & Error</span>
             </button>
             <button type="button" onclick="switchDetailTab('webhooks')" id="tab-btn-webhooks"
-              class="detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              class="detail-tab-btn w-full py-2 px-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               role="tab" aria-selected="false" aria-controls="tab-content-webhooks">
               <i data-lucide="webhook" class="w-3.5 h-3.5 shrink-0"></i>
               <span>Webhook</span>
               <span id="tab-webhook-alert-badge"
                 class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 leading-none"></span>
+            </button>
+            <button type="button" onclick="switchDetailTab('account')" id="tab-btn-account"
+              class="detail-tab-btn w-full py-2 px-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              role="tab" aria-selected="false" aria-controls="tab-content-account">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>ข้อมูลบัญชี</span>
             </button>
           </div>
 
@@ -588,6 +591,12 @@
                 <span id="mobile-tab-webhook-alert-badge"
                   class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200 leading-none"></span>
               </button>
+              <button type="button" onclick="selectMobileDetailTab('account')"
+                class="mobile-detail-tab-item flex items-center gap-2.5 w-full p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 text-left cursor-pointer"
+                data-tab="account">
+                <i data-lucide="file-text" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                <span>ข้อมูลบัญชี</span>
+              </button>
             </div>
           </div>
 
@@ -623,7 +632,8 @@
                     <span id="week-percent-desktop"
                       class="hidden sm:inline font-bold text-rose-600 whitespace-nowrap">ใช้ไป 102%</span>
                     <span id="card-remain-quota-sep" class="text-slate-300 hidden">•</span>
-                    <span id="card-remain-quota-text" class="hidden font-semibold text-slate-600 whitespace-nowrap">เหลือ 0
+                    <span id="card-remain-quota-text"
+                      class="hidden font-semibold text-slate-600 whitespace-nowrap">เหลือ 0
                       reqs</span>
                   </div>
                 </div>
@@ -678,6 +688,12 @@
                     </div>
                   </div>
                 </div>
+              </div>
+
+              <!-- Billing & Utilization Strip (1 clean line) -->
+              <div id="quota-billing-strip"
+                class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] text-slate-600">
+                <!-- Rendered via renderSelectedOrgDetails() -->
               </div>
             </div>
             <!-- Chart Card: Minimal & Clean -->
@@ -746,7 +762,7 @@
                 class="bg-slate-50/60 p-3 sm:p-4 rounded-xl border border-slate-200/80 overflow-hidden">
                 <div class="overflow-x-auto pb-1 -mx-1 px-1 sm:mx-0 sm:px-0">
                   <div
-                    class="h-64 sm:h-72 min-w-[440px] sm:min-w-full relative flex items-stretch pt-4 pb-2 px-1 sm:px-4"
+                    class="h-64 sm:h-72 min-w-[540px] sm:min-w-full relative flex items-stretch pt-4 pb-2 px-1 sm:px-4"
                     id="daily-chart-wrapper" role="img" aria-label="กราฟแท่งสถิติการใช้งานรายวัน">
                     <!-- Rendered via JavaScript -->
                   </div>
@@ -789,7 +805,7 @@
               <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                 <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
                   <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
-                  <span>การใช้งานแยกตาม API & Error</span>
+                  <span>API ที่เรียกใช้ & Error</span>
                 </h3>
                 <span class="text-[11px] font-semibold text-slate-500 flex items-center gap-1.5 shrink-0">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -868,6 +884,16 @@
             </div>
           </div>
 
+          <!-- ========================================================================= -->
+          <!-- TAB 4: ข้อมูลบัญชี (ผู้ติดต่อ, หน่วยงานดึง/สร้างเคส, สิทธิ์, ประวัติขอโควตา) -->
+          <!-- ========================================================================= -->
+          <div id="tab-content-account" class="detail-tab-content hidden space-y-4" role="tabpanel"
+            aria-labelledby="tab-btn-account">
+            <div id="account-detail-meta-grid" class="space-y-4">
+              <!-- Rendered via renderSelectedOrgDetails() -->
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -878,20 +904,20 @@
   <!-- MODAL: ปรับเพิ่มโควตา (Accessible Focusable Modal with Labeling)            -->
   <!-- ========================================================================= -->
   <div id="add-quota-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4" role="dialog"
-    aria-modal="true" aria-labelledby="modal-title">
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto"
+    role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div
-      class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 animate-in fade-in zoom-in-95 duration-200">
+      class="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 shadow-2xl border border-slate-200 space-y-3.5 animate-in fade-in zoom-in-95 duration-200 my-auto">
 
       <!-- Modal Header -->
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+      <div class="flex items-center justify-between pb-2.5 border-b border-slate-200">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold"
             aria-hidden="true">
             <i data-lucide="plus" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-slate-900" id="modal-title">เพิ่มโควตา Exchange API</h3>
+            <h3 class="text-base font-bold text-slate-900" id="modal-title">แก้จำนวนโควตารายเดือน</h3>
             <p class="text-xs text-slate-700 font-medium" id="modal-org-target-label">สำนักการระบายน้ำ (กทม.)</p>
           </div>
         </div>
@@ -903,17 +929,35 @@
       </div>
 
       <!-- Modal Body -->
-      <form onsubmit="handleQuotaSubmit(event)" class="space-y-4">
+      <form onsubmit="handleQuotaSubmit(event)" class="space-y-3">
+        <!-- Mode Switcher: Add vs Set New Limit -->
+        <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-bold">
+          <button type="button" onclick="setQuotaEditMode('add')" id="quota-mode-btn-add"
+            class="py-1.5 px-2 rounded-lg bg-slate-900 text-white shadow-2xs transition-all cursor-pointer">
+            + เพิ่มโควตา
+          </button>
+          <button type="button" onclick="setQuotaEditMode('set')" id="quota-mode-btn-set"
+            class="py-1.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+            ตั้งยอดใหม่
+          </button>
+        </div>
+
         <!-- Current Quota Info Box -->
-        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-between text-xs">
-          <div>
-            <span class="text-slate-700 font-semibold block">โควตาสัปดาห์นี้</span>
-            <span class="text-slate-950 font-extrabold text-sm" id="modal-current-quota">250,000 reqs</span>
+        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-slate-600 font-semibold block">โควตาเดิม</span>
+              <span class="text-slate-950 font-extrabold text-sm" id="modal-current-quota">1,000,000 reqs</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400" aria-hidden="true"></i>
+            <div class="text-right">
+              <span class="text-blue-800 font-semibold block">โควตาใหม่</span>
+              <span class="text-blue-900 font-extrabold text-sm" id="modal-new-quota-preview">1,050,000 reqs</span>
+            </div>
           </div>
-          <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400" aria-hidden="true"></i>
-          <div class="text-right">
-            <span class="text-blue-800 font-semibold block">โควตาใหม่</span>
-            <span class="text-blue-900 font-extrabold text-sm" id="modal-new-quota-preview">300,000 reqs</span>
+          <div class="pt-1.5 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
+            <span>ใช้ไปแล้วเดือนนี้ (Counter เดิม):</span>
+            <strong id="modal-current-counter" class="font-mono text-slate-800">1,020,000 reqs</strong>
           </div>
         </div>
 
@@ -951,12 +995,16 @@
         </div>
 
         <!-- Increment Preset Buttons -->
-        <div>
+        <div id="modal-presets-wrapper">
           <label class="block text-xs font-bold text-slate-900 mb-2">เพิ่มแบบเร็ว</label>
           <div class="grid grid-cols-4 gap-2">
-            <button type="button" onclick="setPresetIncrement(25000)"
+            <button type="button" onclick="setPresetIncrement(1000)"
               class="preset-btn min-h-[36px] py-1.5 px-2 rounded-xl text-xs font-bold border border-slate-300 hover:border-blue-600 hover:bg-blue-50 text-slate-800 hover:text-blue-900 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
-              +25k
+              +1k
+            </button>
+            <button type="button" onclick="setPresetIncrement(10000)"
+              class="preset-btn min-h-[36px] py-1.5 px-2 rounded-xl text-xs font-bold border border-slate-300 hover:border-blue-600 hover:bg-blue-50 text-slate-800 hover:text-blue-900 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
+              +10k
             </button>
             <button type="button" onclick="setPresetIncrement(50000)"
               class="preset-btn min-h-[36px] py-1.5 px-2 rounded-xl text-xs font-bold border border-blue-600 bg-blue-100 text-blue-950 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
@@ -966,33 +1014,29 @@
               class="preset-btn min-h-[36px] py-1.5 px-2 rounded-xl text-xs font-bold border border-slate-300 hover:border-blue-600 hover:bg-blue-50 text-slate-800 hover:text-blue-900 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
               +100k
             </button>
-            <button type="button" onclick="setPresetIncrement(200000)"
-              class="preset-btn min-h-[36px] py-1.5 px-2 rounded-xl text-xs font-bold border border-slate-300 hover:border-blue-600 hover:bg-blue-50 text-slate-800 hover:text-blue-900 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
-              +200k
-            </button>
           </div>
         </div>
 
-        <!-- Custom Increment Input -->
+        <!-- Custom Increment / Limit Input -->
         <div>
-          <label for="increment-input" class="block text-xs font-bold text-slate-900 mb-1.5">หรือกรอกจำนวนเอง
-            (reqs)</label>
+          <label for="increment-input" id="increment-input-label"
+            class="block text-xs font-bold text-slate-900 mb-1">จำนวนที่ต้องการเพิ่ม (reqs)</label>
           <div class="relative">
-            <input type="number" id="increment-input" value="50000" step="5000" min="5000"
-              oninput="updateModalPreview()" required
-              class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 shadow-2xs">
+            <input type="number" id="increment-input" value="50000" step="1" min="1" oninput="updateModalPreview()"
+              required
+              class="w-full pl-3.5 pr-14 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 shadow-2xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
             <span
-              class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-600 font-semibold pointer-events-none">reqs</span>
+              class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 font-semibold pointer-events-none">reqs</span>
           </div>
         </div>
 
         <!-- Reason Input -->
         <div>
-          <label for="quota-reason-input" class="block text-xs font-bold text-slate-900 mb-1.5">เหตุผลในการเพิ่มโควตา
+          <label for="quota-reason-input" class="block text-xs font-bold text-slate-900 mb-1">เหตุผลในการแก้โควตา
             <span class="text-rose-600">*</span></label>
-          <textarea id="quota-reason-input" rows="2" required
+          <textarea id="quota-reason-input" rows="1" required
             placeholder="เช่น ช่วงฝนตกหนัก ยิง API ถี่ขึ้น / เชื่อมระบบใหม่..."
-            class="w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 shadow-2xs"></textarea>
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 shadow-2xs"></textarea>
         </div>
 
         <!-- Modal Actions -->
@@ -1838,10 +1882,11 @@
       const id = `ORG-${num}`;
       const limits = [100000, 150000, 200000, 300000, 500000];
       const quota_limit = limits[(idx * 3) % limits.length];
-      // Mix of exceeded (>100%), near-limit (75-99%), and normal (<75%)
-      const pctPool = [108, 104, 96, 91, 84, 78, 72, 68, 63, 58, 52, 47, 41, 35, 29, 24, 18, 12];
+      // Mix of exceeded (>100%), near-limit (75-99%), normal (15-74%), and unused/wasted (<15%)
+      const pctPool = [108, 104, 96, 91, 84, 78, 72, 68, 63, 58, 52, 47, 41, 35, 29, 24, 12, 7, 3, 0];
       const targetPct = pctPool[(idx * 5 + 2) % pctPool.length];
-      const quota_count = Math.round((quota_limit * targetPct) / 100);
+      const finalLimit = (idx === 41) ? 1000 : quota_limit;
+      const quota_count = (idx === 41) ? 1050 : Math.round((finalLimit * targetPct) / 100);
       const hasWebhook = (idx % 3 !== 0);
       const shortName = orgName.replace("สำนักงานเขต", "").replace("สำนัก", "");
       const permPool = ["read, write, webhook", "read, write", "read only", "read, webhook"];
@@ -1853,12 +1898,12 @@
       organizationsData.push({
         id,
         name: orgName,
-        shortCode: shortName.slice(0, 3),
+        shortCode: shortName === "การจราจรและขนส่ง" ? "สจส" : shortName.slice(0, 3),
         hashtag: `#${shortName.replace(/\s+/g, "")}`,
         permission: perm,
         created: `2024-${month}-${day}`,
         quota_count,
-        quota_limit,
+        quota_limit: finalLimit,
         get_issue_org: orgName,
         new_issue_org: idx % 2 === 0 ? `ฝ่ายโยธา ${shortName}` : `ศูนย์รับเรื่อง ${shortName}`,
         webhook: hasWebhook,
@@ -1910,7 +1955,37 @@
       });
     });
 
-    // Auto-enrich and normalize all 50 accounts (Monthly Quota + 30-day series)
+    // Contact directory for 50 accounts (for quick lookup / phone call)
+    const contactDirectory = [
+      { name: "คุณสมชาย วัฒนากูล", phone: "081-452-8891" },
+      { name: "คุณวิภาดา ศรีสุข", phone: "089-714-3320" },
+      { name: "คุณณัฐพล อินทร์แก้ว", phone: "086-309-4412" },
+      { name: "คุณกัญญาณัฐ ทองดี", phone: "084-991-2045" },
+      { name: "คุณธนากร เจริญสุข", phone: "092-518-7734" },
+      { name: "คุณปิยะนุช วงศ์สวัสดิ์", phone: "081-883-6109" },
+      { name: "คุณอรรถพล บุญมา", phone: "085-620-1198" },
+      { name: "คุณสุนิสา รัตนากร", phone: "091-407-5582" }
+    ];
+
+    function calculateMonthlyBilling(org) {
+      const limit = org.quota_limit || 100000;
+      const used = org.quota_count || 0;
+      const baseFee = Math.max(150, Math.round(limit * 0.015)); // ฿15 per 1,000 reqs
+      const overReqs = Math.max(0, used - limit);
+      const overFee = Math.round(overReqs * 0.02);
+      const totalFee = baseFee + overFee;
+      const pct = org.exactPercent ?? 0;
+      const valueLabel = pct > 100
+        ? "เกินโควตา (มีค่าส่วนเกิน)"
+        : pct >= 75
+          ? "ใช้คุ้ม"
+          : pct >= 15
+            ? "ใช้ปานกลาง"
+            : "ใช้น้อย (< 15%)";
+      return { baseFee, overFee, totalFee, valueLabel };
+    }
+
+    // Auto-enrich and normalize all 50 accounts (Monthly Quota + 30-day series + Contact)
     organizationsData.forEach((org, idx) => {
       if (orgJourneyData[org.id]) {
         Object.assign(org, orgJourneyData[org.id]);
@@ -1922,7 +1997,11 @@
       if (orgWebhookData[org.id]) {
         org.webhooks = orgWebhookData[org.id];
       }
+      const contact = contactDirectory[idx % contactDirectory.length];
+      org.contact_name = org.contact_name || contact.name;
+      org.contact_phone = org.contact_phone || contact.phone;
       org.webhooks = org.webhooks || [];
+      org.auditLogs = org.auditLogs || [];
       org.exactPercent = Number((100 * (org.quota_count / (org.quota_limit || 1))).toFixed(1));
       org.thisWeek = {
         used: org.quota_count,
@@ -1940,17 +2019,20 @@
     });
 
     let selectedOrgId = "ORG-1002"; // Default to highest % account
-    let activeFilter = "all"; // 'all' | 'exceeded' | 'near-limit' | 'normal'
+    let activeFilter = "all"; // 'all' | 'exceeded' | 'near-limit' | 'normal' | 'unused'
+    let sortDirection = "desc"; // 'desc' (มาก -> น้อย) | 'asc' (น้อย -> มาก)
     let searchQuery = "";
 
 
-    // Helper: get filtered and sorted accounts (by % quota desc)
+    // Helper: get filtered and sorted accounts (by % quota desc or asc)
     function getFilteredOrganizations() {
       const q = searchQuery.toLowerCase();
       return organizationsData.filter(org => {
         const matchSearch = org.name.toLowerCase().includes(q) ||
           org.id.toLowerCase().includes(q) ||
           (org.hashtag && org.hashtag.toLowerCase().includes(q)) ||
+          (org.contact_name && org.contact_name.toLowerCase().includes(q)) ||
+          (org.contact_phone && org.contact_phone.toLowerCase().includes(q)) ||
           (org.get_issue_org && org.get_issue_org.toLowerCase().includes(q)) ||
           (org.new_issue_org && org.new_issue_org.toLowerCase().includes(q)) ||
           org.shortCode.toLowerCase().includes(q);
@@ -1958,9 +2040,19 @@
 
         if (activeFilter === "near-limit") return org.status === "near-limit";
         if (activeFilter === "exceeded") return org.status === "exceeded";
-        if (activeFilter === "normal") return org.status === "normal";
+        if (activeFilter === "unused") return (org.exactPercent ?? 0) < 15;
+        if (activeFilter === "normal") return org.status === "normal" && (org.exactPercent ?? 0) >= 15;
         return true;
-      }).sort((a, b) => b.exactPercent - a.exactPercent);
+      }).sort((a, b) => sortDirection === "asc"
+        ? a.exactPercent - b.exactPercent
+        : b.exactPercent - a.exactPercent);
+    }
+
+    function toggleSortDirection() {
+      sortDirection = sortDirection === "desc" ? "asc" : "desc";
+      const lbl = document.getElementById("sort-direction-label");
+      if (lbl) lbl.textContent = sortDirection === "desc" ? "มาก → น้อย" : "น้อย → มาก";
+      renderOrgList();
     }
 
     // --- 3. RENDER LEFT SIDEBAR ORG LIST ---
@@ -1974,18 +2066,21 @@
       const countAll = organizationsData.length;
       const countNear = organizationsData.filter(o => o.status === "near-limit").length;
       const countExceeded = organizationsData.filter(o => o.status === "exceeded").length;
-      const countNormal = organizationsData.filter(o => o.status === "normal").length;
+      const countUnused = organizationsData.filter(o => (o.exactPercent ?? 0) < 15).length;
+      const countNormal = organizationsData.filter(o => o.status === "normal" && (o.exactPercent ?? 0) >= 15).length;
 
       const elCountAll = document.getElementById("count-all");
       const elCountNear = document.getElementById("count-near");
       const elCountExceeded = document.getElementById("count-exceeded");
       const elCountNormal = document.getElementById("count-normal");
+      const elCountUnused = document.getElementById("count-unused");
       const elTotal = document.getElementById("org-total-count");
 
       if (elCountAll) elCountAll.textContent = `(${countAll})`;
       if (elCountNear) elCountNear.textContent = `(${countNear})`;
       if (elCountExceeded) elCountExceeded.textContent = `(${countExceeded})`;
       if (elCountNormal) elCountNormal.textContent = `(${countNormal})`;
+      if (elCountUnused) elCountUnused.textContent = `(${countUnused})`;
       if (elTotal) elTotal.textContent = filtered.length;
 
       if (filtered.length === 0) {
@@ -2109,9 +2204,10 @@
     let currentDetailTab = 'overview';
 
     const detailTabMeta = {
-      overview: { label: 'โควตา & สถิติการใช้งาน', icon: 'bar-chart-3' },
+      overview: { label: 'โควตา & สถิติ', icon: 'bar-chart-3' },
       endpoints: { label: 'API & Error', icon: 'layers' },
-      webhooks: { label: 'Webhook', icon: 'webhook' }
+      webhooks: { label: 'Webhook', icon: 'webhook' },
+      account: { label: 'ข้อมูลบัญชี', icon: 'file-text' }
     };
 
     function toggleMobileDetailTabDropdown(e) {
@@ -2149,7 +2245,7 @@
         return;
       }
       currentDetailTab = tabName;
-      const tabs = ['overview', 'endpoints', 'webhooks'];
+      const tabs = ['overview', 'endpoints', 'webhooks', 'account'];
 
       // 1. Update Desktop Buttons
       tabs.forEach(t => {
@@ -2159,8 +2255,8 @@
 
         if (btn) {
           btn.className = isActive
-            ? "detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-            : "detail-tab-btn w-full py-2 px-3 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600";
+            ? "detail-tab-btn w-full py-2 px-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            : "detail-tab-btn w-full py-2 px-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600";
           btn.setAttribute("aria-selected", isActive ? "true" : "false");
         }
 
@@ -2200,8 +2296,14 @@
       const chevron = document.getElementById("account-details-chevron");
       if (!grid) return;
       const isHidden = grid.classList.toggle("hidden");
-      if (btn) btn.setAttribute("aria-expanded", String(!isHidden));
-      if (chevron) chevron.classList.toggle("rotate-180", !isHidden);
+      const isOpen = !isHidden;
+      if (btn) {
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.className = isOpen
+          ? "min-h-[38px] px-2.5 sm:px-3.5 py-2 bg-blue-50 text-blue-800 border border-blue-300 rounded-xl text-xs sm:text-[13px] font-bold shadow-2xs transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          : "min-h-[38px] px-2.5 sm:px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 rounded-xl text-xs sm:text-[13px] font-bold shadow-2xs transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500";
+      }
+      if (chevron) chevron.classList.toggle("rotate-180", isOpen);
     }
 
     function renderSelectedOrgDetails() {
@@ -2253,78 +2355,107 @@
             </button>`
           : `<span class="text-slate-500 font-semibold">ไม่ใช้</span>`;
 
+        const permChips = (org.permission || '—').split(',').map(p => {
+          const tag = p.trim();
+          const cls = tag.includes('webhook')
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : tag.includes('write')
+              ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+              : 'bg-slate-100 text-slate-700 border-slate-200';
+          return `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border ${cls}">${tag}</span>`;
+        }).join('');
+
+        const logs = org.auditLogs || [];
+        const timelineHtml = logs.length > 0
+          ? `<div class="divide-y divide-slate-100">
+              ${logs.slice(0, 5).map((log, i) => `
+                <div class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                  <div class="flex items-start gap-2.5 min-w-0">
+                    <span class="mt-0.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold shrink-0 ${String(log.change).startsWith('-') ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-blue-50 text-blue-700 border border-blue-200'}">${log.change}</span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-slate-900 leading-snug">${log.reason}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">
+                        ปรับเป็น <strong class="font-mono text-slate-700">${log.newLimit}</strong> reqs • ${log.actor}
+                      </div>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-mono text-slate-400 shrink-0 sm:text-right">${log.date}</span>
+                </div>
+              `).join('')}
+            </div>`
+          : `<div class="py-6 text-center text-xs text-slate-400">ยังไม่เคยขอแก้โควตา</div>`;
+
         elMetaGrid.innerHTML = `
-          <div class="bg-slate-50/80 border border-slate-200/70 rounded-xl p-2.5 sm:p-3 space-y-2">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <div class="bg-white border border-slate-200/70 rounded-lg px-2.5 py-2 flex items-start gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
-                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                </span>
+          <!-- Card 1: Contact + Org Mapping + Permissions (Clean White Card) -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
+            <!-- Top Row: Contact Person & Phone -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="user-check" class="w-5 h-5"></i>
+                </div>
                 <div class="min-w-0">
-                  <div class="text-[10px] font-semibold text-slate-400">ดึงเคส (get_issue_org)</div>
-                  <div class="text-xs font-bold text-slate-800 truncate">${org.get_issue_org || org.name}</div>
+                  <div class="text-[11px] font-medium text-slate-400">ผู้ประสานงานหลัก</div>
+                  <div class="text-sm font-bold text-slate-900 truncate">${org.contact_name || '—'}</div>
                 </div>
               </div>
-
-              <div class="bg-white border border-slate-200/70 rounded-lg px-2.5 py-2 flex items-start gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-md bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
-                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                </span>
-                <div class="min-w-0">
-                  <div class="text-[10px] font-semibold text-slate-400">สร้างเคส (new_issue_org)</div>
-                  <div class="text-xs font-bold text-slate-800 truncate">${org.new_issue_org || org.name}</div>
-                </div>
-              </div>
-
-              <div class="bg-white border border-slate-200/70 rounded-lg px-2.5 py-2 flex items-start gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-md ${org.webhook ? (brokenWh > 0 ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-600') : 'bg-slate-100 text-slate-500'} flex items-center justify-center shrink-0 mt-0.5">
-                  <i data-lucide="webhook" class="w-3.5 h-3.5"></i>
-                </span>
-                <div class="min-w-0">
-                  <div class="text-[10px] font-semibold text-slate-400">Webhook</div>
-                  <div class="text-xs truncate">${webhookBadge}</div>
-                </div>
-              </div>
+              ${org.contact_phone ? `
+                <a href="tel:${org.contact_phone.replace(/[^0-9]/g, '')}"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200/80 font-mono font-bold text-xs transition-colors shrink-0">
+                  <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                  <span>${org.contact_phone}</span>
+                </a>
+              ` : ''}
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div class="bg-white border border-slate-200/70 rounded-lg px-2.5 py-2 flex items-start gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-md bg-violet-50 text-violet-600 flex items-center justify-center shrink-0 mt-0.5">
-                  <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                </span>
-                <div class="min-w-0">
-                  <div class="text-[10px] font-semibold text-slate-400">สิทธิ์ (Permission)</div>
-                  <div class="flex flex-wrap items-center gap-1 mt-0.5">
-                    ${(org.permission || '—').split(',').map(p => {
-                      const tag = p.trim();
-                      const cls = tag.includes('webhook')
-                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                        : tag.includes('write')
-                          ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                          : 'bg-slate-100 text-slate-700 border-slate-200';
-                      return `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border ${cls}">${tag}</span>`;
-                    }).join('')}
-                  </div>
+            <!-- Middle Grid: Org Mapping & Access -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50/70 border border-slate-100 space-y-1">
+                <div class="text-[10px] font-semibold text-slate-400 flex items-center gap-1">
+                  <i data-lucide="download" class="w-3 h-3 text-blue-500"></i>
+                  <span>ดึงเคส (get_issue_org)</span>
                 </div>
+                <div class="font-bold text-slate-800 leading-snug">${org.get_issue_org || org.name}</div>
               </div>
 
-              <div class="bg-white border border-slate-200/70 rounded-lg px-2.5 py-2 flex items-start gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-0.5">
-                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-                </span>
-                <div class="min-w-0">
-                  <div class="text-[10px] font-semibold text-slate-400">สร้างเมื่อ (Created)</div>
-                  <div class="text-xs font-mono font-bold text-slate-800 mt-0.5">${org.created || '—'}</div>
+              <div class="p-3 rounded-xl bg-slate-50/70 border border-slate-100 space-y-1">
+                <div class="text-[10px] font-semibold text-slate-400 flex items-center gap-1">
+                  <i data-lucide="send" class="w-3 h-3 text-indigo-500"></i>
+                  <span>สร้างเคส (new_issue_org)</span>
                 </div>
+                <div class="font-bold text-slate-800 leading-snug">${org.new_issue_org || org.name}</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-50/70 border border-slate-100 space-y-1.5">
+                <div class="text-[10px] font-semibold text-slate-400">สิทธิ์ & วันที่สร้าง</div>
+                <div class="flex flex-wrap items-center gap-1">${permChips}</div>
+                <div class="text-[10px] font-mono text-slate-400">สร้าง ${org.created || '—'}</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-50/70 border border-slate-100 space-y-1">
+                <div class="text-[10px] font-semibold text-slate-400">Webhook</div>
+                <div class="pt-0.5">${webhookBadge}</div>
               </div>
             </div>
 
             ${org.note ? `
-              <div class="flex items-start gap-2 px-2.5 py-1.5 rounded-lg bg-white/70 border border-slate-200/50 text-[11px] text-slate-600">
-                <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5"></i>
-                <span class="leading-snug">${org.note}</span>
+              <div class="flex items-start gap-2 px-3 py-2 rounded-xl bg-amber-50/50 border border-amber-200/60 text-xs text-slate-700">
+                <i data-lucide="sticky-note" class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5"></i>
+                <span class="leading-relaxed">${org.note}</span>
               </div>
             ` : ''}
+          </div>
+
+          <!-- Card 2: Quota Request History (Clean White Card) -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="history" class="w-4 h-4 text-blue-600"></i>
+                <span>ประวัติขอแก้โควตา</span>
+              </h3>
+              ${logs.length > 0 ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">เคยขอแล้ว ${logs.length} ครั้ง</span>` : ''}
+            </div>
+            ${timelineHtml}
           </div>
         `;
       }
@@ -2391,6 +2522,23 @@
           elRemain.classList.add("hidden");
           if (elRemainSep) elRemainSep.className = "text-slate-300 hidden";
         }
+      }
+
+      // Render Billing & Utilization Strip
+      const elBilling = document.getElementById("quota-billing-strip");
+      if (elBilling && typeof calculateMonthlyBilling === "function") {
+        const bill = calculateMonthlyBilling(org);
+        const valueColor = percent > 100
+          ? "text-rose-700"
+          : percent >= 75
+            ? "text-emerald-700"
+            : percent < 15
+              ? "text-amber-700"
+              : "text-slate-700";
+        elBilling.innerHTML = `
+          <span>การใช้งาน: <strong class="${valueColor}">${bill.valueLabel}</strong></span>
+          <span>ค่าบริการเดือนนี้: <strong class="font-mono text-slate-900">~฿${bill.totalFee.toLocaleString()}</strong>${bill.overFee > 0 ? ` <span class="text-rose-600">(รวมส่วนเกิน ฿${bill.overFee.toLocaleString()})</span>` : ''}</span>
+        `;
       }
 
       // --- Update Last Active & Endpoint in Header (Minimal quiet line) ---
@@ -3055,8 +3203,10 @@
           : `เฉลี่ยต่อวัน: ${thresholdVal.toLocaleString()} reqs`;
       }
 
-      const step = isAll ? 50000 : 5000;
-      const maxVal = Math.max(Math.ceil((Math.max(peakCalls, thresholdVal) * 1.30) / step) * step, isAll ? 200000 : 25000);
+      const rawTop = Math.max(peakCalls, thresholdVal, 10);
+      const step = rawTop < 300 ? 50 : rawTop < 3000 ? 500 : rawTop < 30000 ? 5000 : 50000;
+      const minCeiling = rawTop < 300 ? 100 : rawTop < 3000 ? 1000 : rawTop < 30000 ? 10000 : 100000;
+      const maxVal = Math.max(Math.ceil((rawTop * 1.25) / step) * step, minCeiling);
       const halfVal = Math.round(maxVal / 2);
       const thresholdPercent = Math.min(95, ((thresholdVal / maxVal) * 100).toFixed(2));
 
@@ -3120,7 +3270,7 @@
         `;
       }).join("");
 
-      // Build Labels
+      // Build Labels (Clean: 1..30 for month view, ม.ค...ธ.ค. for 12-month view)
       const labelsHtml = series.map((item, idx) => {
         const isCurrentDay = item.date.includes('(วันนี้)');
         const isSelected = selectedHeatDay && (
@@ -3130,11 +3280,8 @@
         const isHighlighted = isCurrentDay || isSelected;
         return `
           <div class="flex-1 flex flex-col items-center justify-start text-center min-w-0 px-0.5 cursor-pointer" onclick="inspectBarItem(${idx})">
-            <span class="text-[10px] sm:text-xs font-semibold truncate w-full ${isHighlighted ? 'text-blue-700 font-bold' : 'text-slate-600'}">
-              ${item.day}
-            </span>
-            <span class="text-[9px] sm:text-[10.5px] font-mono leading-none mt-0.5 truncate w-full ${isHighlighted ? 'text-blue-800 font-black' : 'text-slate-400'}">
-              ${isAll ? item.date : item.date.replace(' (วันนี้)', '')}
+            <span class="text-[9.5px] sm:text-[11px] font-mono leading-none mt-0.5 ${isHighlighted ? 'text-blue-700 font-black' : 'text-slate-500 font-semibold'}">
+              ${isAll ? item.day : (item.dayNumber ?? (idx + 1))}
             </span>
           </div>
         `;
@@ -3238,16 +3385,21 @@
 
     function previewPieSlice(idx) {
       if (!activeEndpointsData || !activeEndpointsData[idx]) return;
-      updatePieVisuals(idx);
+      updatePieVisuals(idx, false, false);
     }
 
     function selectPieSlice(idx) {
       if (!activeEndpointsData || !activeEndpointsData[idx]) return;
+      if (selectedPieIndex === idx) {
+        selectedPieIndex = null;
+        resetPieSlice();
+        return;
+      }
       selectedPieIndex = idx;
-      updatePieVisuals(idx);
+      updatePieVisuals(idx, true, true);
     }
 
-    function updatePieVisuals(idx) {
+    function updatePieVisuals(idx, shouldReorder = true, shouldPop = (selectedPieIndex === idx)) {
       const ep = activeEndpointsData[idx];
       const color = pieSliceColors[idx % pieSliceColors.length];
 
@@ -3276,17 +3428,21 @@
       const latencyLabel = String(ep.latency).endsWith('ms') ? ep.latency : `${ep.latency}ms`;
 
       if (cardEl) {
-        cardEl.className = "w-full p-2.5 sm:p-3 rounded-xl bg-slate-50/90 border border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs transition-all";
+        cardEl.className = `w-full p-2.5 sm:p-3 rounded-xl ${color.lightBg} border ${color.border} border-l-4 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs transition-all`;
+        cardEl.style.borderLeftColor = color.fill;
+        cardEl.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="active-card-method" class="px-2 py-0.5 rounded font-mono font-black text-[10px] shrink-0 bg-white ${color.text} ${color.border} border">${ep.method}</span>
+            <span id="active-card-name" class="font-bold text-slate-900 truncate">${ep.name}</span>
+          </div>
+          <div class="flex items-center gap-2.5 font-mono text-xs shrink-0">
+            <span id="active-card-success" class="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">สำเร็จ ${ep.success}</span>
+            <span id="active-card-latency" class="text-slate-500">${latencyLabel}</span>
+          </div>
+        `;
       }
-      if (methodEl) {
-        methodEl.className = `px-2 py-0.5 rounded font-mono font-black text-[10px] shrink-0 ${color.lightBg} ${color.text} ${color.border} border`;
-        methodEl.textContent = ep.method;
-      }
-      if (nameEl) nameEl.textContent = ep.name;
-      if (successEl) successEl.textContent = `สำเร็จ ${ep.success}`;
-      if (latencyEl) latencyEl.textContent = latencyLabel;
 
-      // Update Slices & Legends (Crisp colors + gentle pop-out + clear active highlight)
+      // Update Slices & Legends (Prominent pop-out + colored glow + clear contrast on unselected)
       let activeSliceEl = null;
       activeEndpointsData.forEach((_, i) => {
         const slice = document.getElementById(`pie-slice-${i}`);
@@ -3295,40 +3451,42 @@
         if (i === idx) {
           if (slice) {
             slice.setAttribute("stroke", "#ffffff");
-            slice.setAttribute("stroke-width", "2.5");
+            slice.setAttribute("stroke-width", "3");
             slice.style.opacity = "1";
-            slice.style.transform = "scale(1.035)";
-            slice.style.filter = "drop-shadow(0 6px 12px rgba(15, 23, 42, 0.14))";
+            slice.style.transform = shouldPop ? "scale(1.055)" : "scale(1)";
+            slice.style.filter = `drop-shadow(0 6px 14px ${itemColor.fill}66)`;
             activeSliceEl = slice;
           }
           if (legend) {
-            legend.className = `px-3 py-2 rounded-xl ${itemColor.lightBg} border ${itemColor.border} transition-all cursor-pointer text-xs space-y-1 shadow-2xs`;
+            legend.className = `px-3 py-2 rounded-xl ${itemColor.lightBg} border ${itemColor.border} border-l-4 transition-all cursor-pointer text-xs space-y-1 shadow-xs`;
             legend.style.borderColor = itemColor.fill;
+            legend.style.borderLeftColor = itemColor.fill;
           }
         } else {
           if (slice) {
             slice.setAttribute("stroke", "#ffffff");
-            slice.setAttribute("stroke-width", "2.5");
-            slice.style.opacity = "0.78";
+            slice.setAttribute("stroke-width", "2");
+            slice.style.opacity = "0.45";
             slice.style.transform = "scale(1)";
             slice.style.filter = "none";
           }
           if (legend) {
-            legend.className = "px-3 py-2 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all cursor-pointer text-xs space-y-1";
+            legend.className = "px-3 py-2 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 opacity-75 hover:opacity-100 transition-all cursor-pointer text-xs space-y-1";
             legend.style.borderColor = "";
+            legend.style.borderLeftColor = "";
           }
         }
       });
 
-      // Bring active slice to front so its edges are never clipped by neighboring slices
-      if (activeSliceEl && activeSliceEl.parentNode) {
+      // Bring active slice to front only on explicit click/init (never during hover, so click isn't interrupted)
+      if (shouldReorder && activeSliceEl && activeSliceEl.parentNode && activeSliceEl.parentNode.lastElementChild !== activeSliceEl) {
         activeSliceEl.parentNode.appendChild(activeSliceEl);
       }
     }
 
     function resetPieSlice() {
       if (selectedPieIndex !== null) {
-        updatePieVisuals(selectedPieIndex);
+        updatePieVisuals(selectedPieIndex, false, true);
         return;
       }
 
@@ -3347,6 +3505,13 @@
         subEl.textContent = "รวม 7 วันล่าสุด";
       }
 
+      const cardEl = document.getElementById("endpoint-active-card");
+      if (cardEl) {
+        cardEl.className = "w-full p-2.5 sm:p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-center text-xs text-slate-500 transition-all";
+        cardEl.style.borderLeftColor = "";
+        cardEl.innerHTML = `<span>ชี้หรือคลิกที่กราฟเพื่อดูรายละเอียดแต่ละ API (${activeEndpointsData?.length || 0} รายการ)</span>`;
+      }
+
       if (activeEndpointsData) {
         activeEndpointsData.forEach((_, i) => {
           const slice = document.getElementById(`pie-slice-${i}`);
@@ -3361,6 +3526,7 @@
           if (legend) {
             legend.className = "px-3 py-2 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all cursor-pointer text-xs space-y-1";
             legend.style.borderColor = "";
+            legend.style.borderLeftColor = "";
           }
         });
       }
@@ -3372,7 +3538,7 @@
 
       activeEndpointsData = endpoints || [];
       activeEndpointTotalCalls = activeEndpointsData.reduce((sum, ep) => sum + ep.calls, 0);
-      selectedPieIndex = 0; // Default select top endpoint
+      selectedPieIndex = null; // Balanced overview by default until hovered/clicked
 
       if (activeEndpointsData.length === 0) {
         wrapper.innerHTML = '<div class="text-xs text-slate-500 text-center py-8 bg-white rounded-2xl border border-slate-200">ยังไม่มีข้อมูลการเรียกใช้ API</div>';
@@ -3413,35 +3579,24 @@
               </g>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-7 text-center">
-              <span id="donut-center-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${topColor.lightBg} ${topColor.text} ${topColor.border} mb-1 transition-all duration-200">
-                <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${topColor.fill}"></span>
-                <span>${topEp.method} • ${topEp.percent}%</span>
+              <span id="donut-center-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200 mb-1 transition-all duration-200">
+                รวมทั้งหมด
               </span>
-              <div id="donut-center-value" class="text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight tabular-nums leading-tight">${topEp.calls.toLocaleString()}</div>
-              <div id="donut-center-sub" class="text-[11px] font-medium text-slate-500 mt-0.5">reqs (7 วันล่าสุด)</div>
+              <div id="donut-center-value" class="text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight tabular-nums leading-tight">${activeEndpointTotalCalls.toLocaleString()}</div>
+              <div id="donut-center-sub" class="text-[11px] font-medium text-slate-500 mt-0.5">รวม 7 วันล่าสุด</div>
             </div>
           </div>
 
-          <!-- Active Selected Endpoint Banner (Clear details upon click/hover) -->
-          <div id="endpoint-active-card" class="w-full p-2.5 sm:p-3 rounded-xl bg-slate-50/90 border border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs transition-all">
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="active-card-method" class="px-2 py-0.5 rounded font-mono font-black text-[10px] ${topColor.lightBg} ${topColor.text} ${topColor.border} border">${topEp.method}</span>
-              <span id="active-card-name" class="font-bold text-slate-900 truncate">${topEp.name}</span>
-            </div>
-            <div class="flex items-center gap-2.5 font-mono text-xs shrink-0">
-              <span id="active-card-success" class="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">สำเร็จ ${topEp.success}</span>
-              <span id="active-card-latency" class="text-slate-500">${topLatency}</span>
-            </div>
+          <!-- Active Selected Endpoint Banner -->
+          <div id="endpoint-active-card" class="w-full p-2.5 sm:p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-center text-xs text-slate-500 transition-all">
+            <span>ชี้หรือคลิกที่กราฟเพื่อดูรายละเอียดแต่ละ API (${activeEndpointsData.length} รายการ)</span>
           </div>
 
           <!-- Minimal Legend List -->
           <div class="w-full pt-3 border-t border-slate-100 space-y-1.5 text-left">
             ${activeEndpointsData.map((ep, idx) => {
         const color = pieSliceColors[idx % pieSliceColors.length];
-        const isSelected = (idx === 0);
-        const activeClass = isSelected
-          ? "bg-blue-50/70 border border-blue-400"
-          : "bg-white border border-slate-200/80 hover:border-slate-300";
+        const activeClass = "bg-white border border-slate-200/80 hover:border-slate-300";
 
         return `
                 <div id="pie-legend-item-${idx}" 
@@ -3469,11 +3624,6 @@
           </div>
         </div>
       `;
-
-      // Initialize visual selection for first item
-      setTimeout(() => {
-        selectPieSlice(0);
-      }, 50);
     }
 
     // --- RENDER ERROR BREAKDOWN (VISUAL HORIZONTAL PROGRESS BARS) ---
@@ -3675,7 +3825,7 @@
         }
         if (toolbar) toolbar.innerHTML = "";
         if (listEl) {
-          listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200">บัญชีนี้ไม่ได้เปิดใช้งาน Webhook</div>`;
+          listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200">บัญชีนี้ไม่ได้ใช้ Webhook</div>`;
         }
         return;
       }
@@ -3739,7 +3889,7 @@
         .sort((a, b) => (rank[a.status] ?? 9) - (rank[b.status] ?? 9));
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200">ไม่พบสาย Webhook ในหมวดนี้</div>`;
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200">ไม่มีสาย Webhook ในหมวดนี้</div>`;
         return;
       }
 
@@ -4070,20 +4220,24 @@
     // --- 11. FILTER & SEARCH WITH AUTOMATIC DETAIL SYNCHRONIZATION ---
     const filterPillStyles = {
       all: {
-        active: "filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-xs border border-slate-900 transition-all truncate cursor-pointer ring-2 ring-slate-900/20 focus:outline-none focus:ring-2 focus:ring-blue-600",
-        inactive: "filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600"
+        active: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-slate-900 text-white shadow-xs border border-slate-900 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600",
+        inactive: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-white text-slate-800 border border-slate-300 hover:bg-slate-100 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       },
       exceeded: {
-        active: "filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-xs border border-rose-600 transition-all truncate cursor-pointer ring-2 ring-rose-500/30 focus:outline-none focus:ring-2 focus:ring-rose-600",
-        inactive: "filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-rose-900 border border-rose-300 hover:bg-rose-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-600"
+        active: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-rose-600 text-white shadow-xs border border-rose-600 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
+        inactive: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-white text-rose-900 border border-rose-300 hover:bg-rose-50 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
       },
       "near-limit": {
-        active: "filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-amber-500 text-white shadow-xs border border-amber-600 transition-all truncate cursor-pointer ring-2 ring-amber-500/30 focus:outline-none focus:ring-2 focus:ring-amber-600",
-        inactive: "filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-600"
+        active: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-amber-500 text-white shadow-xs border border-amber-600 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600",
+        inactive: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-white text-amber-950 border border-amber-300 hover:bg-amber-50 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
       },
       normal: {
-        active: "filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-xs border border-emerald-600 transition-all truncate cursor-pointer ring-2 ring-emerald-500/30 focus:outline-none focus:ring-2 focus:ring-emerald-600",
-        inactive: "filter-pill min-h-[36px] py-1.5 px-1 rounded-xl text-xs font-bold bg-white text-emerald-950 border border-emerald-300 hover:bg-emerald-50 transition-all truncate cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600"
+        active: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-emerald-600 text-white shadow-xs border border-emerald-600 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600",
+        inactive: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-white text-emerald-950 border border-emerald-300 hover:bg-emerald-50 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+      },
+      unused: {
+        active: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-slate-700 text-white shadow-xs border border-slate-700 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-600",
+        inactive: "filter-pill min-h-[34px] py-1 px-0.5 rounded-xl text-[10.5px] font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all truncate cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
       }
     };
 
@@ -4133,13 +4287,48 @@
       handleOrgSearch("");
     }
 
-    // --- 12. MODAL: ปรับเพิ่ม QUOTA ---
+    // --- 12. MODAL: แก้จำนวน QUOTA (ปรับ quota_limit โดยไม่แก้ quota_count) ---
+    let quotaEditMode = "add"; // 'add' | 'set'
+
+    function setQuotaEditMode(mode) {
+      quotaEditMode = mode;
+      const org = organizationsData.find(o => o.id === selectedOrgId);
+      const btnAdd = document.getElementById("quota-mode-btn-add");
+      const btnSet = document.getElementById("quota-mode-btn-set");
+      const presetsWrap = document.getElementById("modal-presets-wrapper");
+      const inputLabel = document.getElementById("increment-input-label");
+      const inputEl = document.getElementById("increment-input");
+
+      if (btnAdd) {
+        btnAdd.className = mode === "add"
+          ? "py-1.5 px-2 rounded-lg bg-slate-900 text-white shadow-2xs transition-all cursor-pointer"
+          : "py-1.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+      }
+      if (btnSet) {
+        btnSet.className = mode === "set"
+          ? "py-1.5 px-2 rounded-lg bg-slate-900 text-white shadow-2xs transition-all cursor-pointer"
+          : "py-1.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+      }
+      if (presetsWrap) presetsWrap.classList.toggle("hidden", mode === "set");
+      if (inputLabel) {
+        inputLabel.textContent = mode === "set" ? "กำหนดเพดานโควตาใหม่ (reqs)" : "จำนวนที่ต้องการเพิ่ม (reqs)";
+      }
+      if (inputEl && org) {
+        const curLimit = org.quota_limit ?? org.thisWeek.limit;
+        inputEl.value = mode === "set"
+          ? String(curLimit + (curLimit <= 5000 ? 1000 : 50000))
+          : String(curLimit <= 5000 ? 1000 : 50000);
+      }
+      updateModalPreview();
+    }
+
     function openAddQuotaModal() {
       const org = organizationsData.find(o => o.id === selectedOrgId);
       if (!org) return;
 
       const elTargetLabel = document.getElementById("modal-org-target-label");
       const elCurrent = document.getElementById("modal-current-quota");
+      const elCounter = document.getElementById("modal-current-counter");
       const elInc = document.getElementById("increment-input");
       const elPlan = document.getElementById("modal-org-plan-badge");
       const elAvg = document.getElementById("modal-metric-avg");
@@ -4148,10 +4337,13 @@
       const elRecommend = document.getElementById("modal-metric-recommend");
 
       const currentLimit = org.quota_limit ?? org.thisWeek.limit;
+      const currentCounter = org.quota_count ?? org.thisWeek.used;
       if (elTargetLabel) elTargetLabel.textContent = `${org.name} (ID: ${org.id})`;
       if (elCurrent) elCurrent.textContent = `${currentLimit.toLocaleString()} reqs`;
-      if (elInc) elInc.value = "50000";
+      if (elCounter) elCounter.textContent = `${currentCounter.toLocaleString()} reqs`;
       if (elPlan) elPlan.textContent = org.plan || org.permission || "Standard";
+
+      setQuotaEditMode("add");
 
       const series = org.dailySeries || [];
       if (series.length > 0) {
@@ -4161,9 +4353,10 @@
         if (elPeak) elPeak.textContent = `${peakObj.calls.toLocaleString()} reqs`;
         if (elPeakDay) elPeakDay.textContent = peakObj.date.replace(" (วันนี้)", "");
         if (elRecommend) {
-          const overage = Math.max(0, (org.quota_count ?? org.thisWeek.used) - currentLimit);
-          const rec = Math.max(25000, Math.ceil((overage + avgDaily * 3) / 25000) * 25000);
-          elRecommend.textContent = `ควรเพิ่มอย่างน้อย +${rec.toLocaleString()} reqs`;
+          const overage = Math.max(0, currentCounter - currentLimit);
+          const stepRec = currentLimit <= 5000 ? 1000 : 25000;
+          const rec = Math.max(stepRec, Math.ceil((overage + avgDaily * 3) / stepRec) * stepRec);
+          elRecommend.textContent = `แนะนำ +${rec.toLocaleString()} reqs`;
         }
       }
 
@@ -4205,8 +4398,9 @@
 
       const incInput = document.getElementById("increment-input");
       const elPreview = document.getElementById("modal-new-quota-preview");
-      const incVal = parseInt(incInput.value, 10) || 0;
-      const newTotal = org.thisWeek.limit + incVal;
+      const rawVal = parseInt(incInput.value, 10) || 0;
+      const currentLimit = org.quota_limit ?? org.thisWeek.limit;
+      const newTotal = quotaEditMode === "set" ? Math.max(1, rawVal) : currentLimit + rawVal;
 
       if (elPreview) {
         elPreview.textContent = `${newTotal.toLocaleString()} reqs`;
@@ -4221,16 +4415,21 @@
       const incInput = document.getElementById("increment-input");
       const reasonInput = document.getElementById("quota-reason-input");
 
-      const incVal = parseInt(incInput.value, 10) || 0;
-      const reason = reasonInput.value.trim() || "เพิ่มโควตาตามคำขอ";
+      const rawVal = parseInt(incInput.value, 10) || 0;
+      const reason = reasonInput.value.trim() || "ปรับแก้โควตาตามคำขอ";
+      const oldLimit = org.quota_limit ?? org.thisWeek.limit;
 
-      if (incVal <= 0) {
+      if (rawVal <= 0) {
         alert("กรุณากรอกจำนวนโควตาที่มากกว่า 0");
         return;
       }
 
-      // Update Org State (Monthly Quota)
-      org.quota_limit = (org.quota_limit ?? org.thisWeek.limit) + incVal;
+      const newLimit = quotaEditMode === "set" ? rawVal : oldLimit + rawVal;
+      const diff = newLimit - oldLimit;
+      const diffLabel = diff >= 0 ? `+${diff.toLocaleString()}` : diff.toLocaleString();
+
+      // Update ONLY quota_limit (never alter quota_count / counter)
+      org.quota_limit = newLimit;
       org.exactPercent = Number((100 * ((org.quota_count ?? org.thisWeek.used) / org.quota_limit)).toFixed(1));
       org.thisWeek.limit = org.quota_limit;
       org.thisWeek.percent = Math.round(org.exactPercent);
@@ -4252,13 +4451,13 @@
       org.auditLogs.unshift({
         date: dateStr,
         actor: "แอดมิน กทม. (Somchai)",
-        change: `+${incVal.toLocaleString()}`,
-        newLimit: org.thisWeek.limit.toLocaleString(),
+        change: diffLabel,
+        newLimit: org.quota_limit.toLocaleString(),
         reason: reason
       });
 
       closeAddQuotaModal();
-      showToast(`เพิ่มโควตาให้ ${org.name} +${incVal.toLocaleString()} reqs แล้ว`);
+      showToast(`ปรับโควตา ${org.name} เป็น ${org.quota_limit.toLocaleString()} reqs แล้ว (${diffLabel})`);
 
 
       renderOrgList();
