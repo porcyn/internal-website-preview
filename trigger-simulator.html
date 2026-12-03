@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <!-- Google Fonts: Noto Sans Thai & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
@@ -139,13 +138,14 @@
       color: #0f172a;
     }
 
-    #bkk-map {
-      width: 100%;
-      height: 100%;
-      z-index: 10;
+    .dot-canvas-bg {
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
     }
 
-    #bkk-map .leaflet-tile-pane {
+    #bkk-map .leaflet-tile-pane,
+    #bkk-map-large .leaflet-tile-pane {
       filter: grayscale(25%) saturate(0.75) contrast(0.96) brightness(1.03);
     }
   </style>
@@ -160,7 +160,6 @@
   <!-- SIDEBAR NAVIGATION -->
   <aside id="main-sidebar" aria-label="เมนูนำทางหลัก"
     class="real-sidebar shrink-0 fixed md:relative z-50 md:z-auto h-full -translate-x-full md:translate-x-0 transition-transform duration-200">
-    <!-- User Card -->
     <div class="real-user-card">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -183,38 +182,31 @@
       </div>
     </div>
 
-    <!-- Navigation Menu Items -->
     <nav class="flex flex-col gap-0.5" aria-label="รายการหน้าในระบบ">
       <a href="./organizations.html" class="real-menu-item">
         <i data-lucide="building-2" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">จัดการหน่วยงาน</span>
       </a>
-
       <a href="./cases.html" class="real-menu-item mt-1">
         <i data-lucide="file-text" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">จัดการ Case</span>
       </a>
-
       <a href="./reset-otp.html" class="real-menu-item mt-1">
         <i data-lucide="key-round" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">Reset OTP</span>
       </a>
-
       <a href="./flex-message.html" class="real-menu-item mt-1">
         <i data-lucide="message-square" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">Flex Message</span>
       </a>
-
       <a href="./bot-studio.html" class="real-menu-item mt-1">
         <i data-lucide="bot" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">จัดการ Line Bot</span>
       </a>
-
       <a href="./trigger-simulator.html" class="real-menu-item real-menu-active mt-1" aria-current="page">
         <i data-lucide="git-fork" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
       </a>
-
       <div class="mt-1">
         <div class="real-group-header">
           <i data-lucide="bar-chart-3" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
@@ -229,17 +221,14 @@
           </a>
         </div>
       </div>
-
       <a href="./users.html" class="real-menu-item mt-1">
         <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">จัดการผู้ใช้</span>
       </a>
-
       <a href="./audit-logs.html" class="real-menu-item mt-1">
         <i data-lucide="history" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">ประวัติการแก้ไข</span>
       </a>
-
       <a href="./faq.html" class="real-menu-item mt-1">
         <i data-lucide="help-circle" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">FAQ</span>
@@ -263,155 +252,183 @@
         </div>
         <div class="min-w-0">
           <h1 class="font-bold text-slate-900 text-sm sm:text-base truncate">ทดสอบ Trigger ส่งต่อ / เชิญร่วม</h1>
-          <p class="text-xs text-slate-600 truncate hidden sm:block">คลิกปักหมุดบนแผนที่ฝั่งซ้าย แล้วดูปลายทางส่งต่อและเชิญร่วมฝั่งขวา</p>
+          <p class="text-xs text-slate-600 truncate hidden sm:block">จำลองเส้นทาง A ➔ B ➔ C ว่าส่งต่อไปที่ไหน แบบไหน และเพราะกฎอะไร</p>
         </div>
       </div>
 
-      <button type="button" onclick="resetSimulation()"
-        class="min-h-[36px] px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
-        <span>รีเซ็ต</span>
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openDebuggerModal()"
+          class="min-h-[36px] px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <i data-lucide="list-checks" class="w-3.5 h-3.5 text-slate-600" aria-hidden="true"></i>
+          <span class="hidden sm:inline">ตรวจกฎทั้งหมด (<span id="total-rules-count">8</span>)</span>
+          <span class="sm:hidden">ตรวจกฎ</span>
+        </button>
+        <button type="button" onclick="resetSimulation()"
+          class="min-h-[36px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span class="hidden sm:inline">รีเซ็ต</span>
+        </button>
+      </div>
     </header>
 
-    <!-- TWO-PANE WORKSPACE: LARGE MAP LEFT + CLEAN SETTINGS & RESULTS RIGHT -->
+    <!-- WORKSPACE: LEFT COMPACT INPUTS + MINI-MAP | RIGHT NODE-EDGE GRAPH -->
     <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
 
-      <!-- LEFT PANE (60%): LARGE INTERACTIVE MAP -->
-      <section aria-label="แผนที่เลือกพิกัดทดสอบ"
-        class="relative h-[300px] sm:h-[340px] lg:h-auto lg:flex-1 bg-slate-200 border-b lg:border-b-0 lg:border-r border-slate-200 overflow-hidden shrink-0">
+      <!-- Mobile/Tablet Backdrop for Input Popup -->
+      <div id="input-panel-backdrop" onclick="toggleInputPanel()"
+        class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-[890] lg:hidden"></div>
 
-        <!-- Map Canvas -->
-        <div id="bkk-map"></div>
+      <!-- LEFT PANEL: POPUP MODAL ON MOBILE/TABLET, COLLAPSIBLE SIDEBAR ON DESKTOP -->
+      <section id="input-panel" aria-label="ตั้งค่าเงื่อนไขและพิกัด"
+        class="hidden fixed inset-x-3 top-4 bottom-4 z-[900] rounded-2xl shadow-2xl border border-slate-200 lg:static lg:inset-auto lg:z-auto lg:rounded-none lg:shadow-none lg:border-0 lg:border-r lg:w-[340px] xl:w-[370px] bg-white overflow-hidden flex flex-col shrink-0">
 
-        <!-- Floating Top Overlay: Detected Area, Coordinates & Place Search -->
-        <div
-          class="absolute top-3 left-3 right-3 sm:right-auto z-[400] bg-white/95 backdrop-blur-xs border border-slate-200 rounded-2xl p-2.5 sm:p-3 shadow-md space-y-2 max-w-md pointer-events-auto">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 flex items-center justify-center shrink-0"
-                aria-hidden="true">
-                <i data-lucide="map-pin" class="w-4 h-4"></i>
-              </span>
-              <div class="min-w-0">
-                <div class="text-[11px] font-semibold text-slate-600">จุดพิกัดที่เลือก (คลิกหรือลากหมุดได้)</div>
-                <div id="map-overlay-area" class="text-xs font-bold text-slate-900 truncate">เขตปทุมวัน (สยาม - พระราม 1)</div>
-              </div>
-            </div>
-            <span id="map-overlay-coords"
-              class="hidden sm:inline-block px-2 py-1 rounded-lg bg-slate-100 text-slate-800 font-mono-code text-[11px] font-semibold shrink-0">
-              13.7462, 100.5347
-            </span>
+        <div class="flex items-center justify-between gap-2 px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 shrink-0">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">1. ตั้งค่าเงื่อนไข (Node A)</h2>
+          <button type="button" onclick="toggleInputPanel()"
+            class="w-8 h-8 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 inline-flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            title="ปิด / ซ่อนแผงตั้งค่า" aria-label="ปิดแผงตั้งค่า">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+
+        <div>
+          <label for="sim-org" class="block text-xs font-semibold text-slate-800 mb-1">หน่วยงานต้นทาง (A)</label>
+          <select id="sim-org" onchange="updateInput('orgId', this.value)"
+            class="w-full min-h-[38px] px-3 py-1.5 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <div>
+          <label for="sim-type" class="block text-xs font-semibold text-slate-800 mb-1">ประเภทปัญหา</label>
+          <select id="sim-type" onchange="updateInput('typeId', this.value)"
+            class="w-full min-h-[38px] px-3 py-1.5 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <div>
+          <label for="sim-hashtag" class="block text-xs font-semibold text-slate-800 mb-1">
+            #hashtag <span class="font-normal text-slate-500">(ไม่บังคับ)</span>
+          </label>
+          <input id="sim-hashtag" type="text" oninput="updateInput('hashtag', this.value)"
+            placeholder="เช่น #ด่วนมาก, #ฉุกเฉิน, #สายไฟ"
+            class="w-full min-h-[38px] px-3 py-1.5 bg-slate-50/80 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+          <div class="flex flex-wrap items-center gap-1.5 mt-2" id="quick-tag-list">
+            <button type="button" onclick="toggleQuickTag('#ด่วนมาก')" data-tag="#ด่วนมาก"
+              class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors">
+              #ด่วนมาก
+            </button>
+            <button type="button" onclick="toggleQuickTag('#ฉุกเฉิน')" data-tag="#ฉุกเฉิน"
+              class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors">
+              #ฉุกเฉิน
+            </button>
+            <button type="button" onclick="toggleQuickTag('#สายไฟ')" data-tag="#สายไฟ"
+              class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors">
+              #สายไฟ
+            </button>
+          </div>
+        </div>
+
+        <!-- COMPACT MINI-MAP WIDGET -->
+        <div class="pt-3 border-t border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-800">พิกัด / พื้นที่</span>
+            <button type="button" onclick="openMapModal()"
+              class="text-[11px] font-bold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1">
+              <i data-lucide="maximize-2" class="w-3 h-3" aria-hidden="true"></i>
+              <span>ขยายแผนที่ใหญ่</span>
+            </button>
           </div>
 
-          <!-- Place Search Input -->
+          <!-- Place Search -->
           <div class="relative">
-            <label for="map-search-input" class="sr-only">ค้นหาสถานที่บนแผนที่</label>
+            <label for="map-search-input" class="sr-only">ค้นหาสถานที่</label>
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
             <input id="map-search-input" type="text" oninput="handlePlaceSearch(this.value)"
-              placeholder="ค้นหาสถานที่ เช่น สยาม, อโศก, ลาดพร้าว, สนามหลวง..."
-              class="w-full min-h-[34px] pl-8 pr-3 py-1 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+              placeholder="ค้นหา เช่น สยาม, อโศก, ลาดพร้าว..."
+              class="w-full min-h-[34px] pl-8 pr-3 py-1 bg-slate-50/80 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
             <div id="map-search-results"
-              class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-20">
-            </div>
-          </div>
-        </div>
-
-        <!-- Floating Bottom Quick District Jump Dock (Hidden on small mobile to keep map unobstructed) -->
-        <div
-          class="hidden sm:flex absolute bottom-3 left-3 right-3 sm:right-auto z-[400] bg-white/90 backdrop-blur-md p-1.5 rounded-2xl shadow-lg border border-slate-200/80 items-center gap-1 overflow-x-auto pointer-events-auto">
-          <div id="map-district-pills" class="flex items-center gap-1"></div>
-        </div>
-      </section>
-
-      <!-- RIGHT PANE (40%): MINIMAL SETTINGS & RESULTS -->
-      <section aria-label="ตั้งค่าและผลลัพธ์"
-        class="w-full lg:w-[420px] xl:w-[450px] bg-white overflow-y-auto divide-y divide-slate-100 shrink-0">
-
-        <!-- 1. MINIMAL INPUTS -->
-        <div class="p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">เงื่อนไขทดสอบ</h2>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="sim-org" class="block text-xs font-semibold text-slate-800 mb-1.5">หน่วยงานต้นทาง</label>
-              <select id="sim-org" onchange="updateInput('orgId', this.value)"
-                class="w-full min-h-[38px] px-3 py-1.5 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
-              </select>
-            </div>
-
-            <div>
-              <label for="sim-type" class="block text-xs font-semibold text-slate-800 mb-1.5">ประเภทปัญหา</label>
-              <select id="sim-type" onchange="updateInput('typeId', this.value)"
-                class="w-full min-h-[38px] px-3 py-1.5 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
-              </select>
+              class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-[500]">
             </div>
           </div>
 
-          <div>
-            <label for="sim-hashtag" class="block text-xs font-semibold text-slate-800 mb-1.5">
-              #hashtag <span class="font-normal text-slate-500">(ไม่บังคับ)</span>
-            </label>
-            <input id="sim-hashtag" type="text" oninput="updateInput('hashtag', this.value)"
-              placeholder="เช่น #ด่วนมาก, #ฉุกเฉิน, #สายไฟ"
-              class="w-full min-h-[38px] px-3 py-1.5 bg-slate-50/80 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
-            <div class="flex flex-wrap items-center gap-1.5 mt-2" id="quick-tag-list">
-              <button type="button" onclick="toggleQuickTag('#ด่วนมาก')" data-tag="#ด่วนมาก"
-                class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                #ด่วนมาก
-              </button>
-              <button type="button" onclick="toggleQuickTag('#ฉุกเฉิน')" data-tag="#ฉุกเฉิน"
-                class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                #ฉุกเฉิน
-              </button>
-              <button type="button" onclick="toggleQuickTag('#สายไฟ')" data-tag="#สายไฟ"
-                class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                #สายไฟ
-              </button>
+          <!-- Mini Map Container -->
+          <div class="relative h-44 rounded-xl border border-slate-200 overflow-hidden bg-slate-100">
+            <div id="bkk-map" class="w-full h-full z-10"></div>
+            <div class="absolute bottom-2 left-2 right-2 z-[400] bg-white/95 backdrop-blur-xs rounded-lg px-2.5 py-1.5 border border-slate-200/80 shadow-xs flex items-center justify-between gap-2 pointer-events-none">
+              <span id="mini-map-area" class="text-[11px] font-bold text-slate-900 truncate">เขตปทุมวัน</span>
+              <span id="mini-map-coords" class="text-[10px] font-mono-code text-slate-600 shrink-0">13.7462, 100.5347</span>
             </div>
           </div>
 
-          <details class="group pt-1">
-            <summary class="text-[11px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer select-none inline-flex items-center gap-1.5">
-              <i data-lucide="crosshair" class="w-3.5 h-3.5 text-slate-500" aria-hidden="true"></i>
+          <!-- Optional Lat/Lng -->
+          <details class="group">
+            <summary class="text-[11px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer select-none inline-flex items-center gap-1">
               <span>กรอกพิกัด Lat / Lng เอง</span>
               <i data-lucide="chevron-down" class="w-3 h-3 group-open:rotate-180 transition-transform" aria-hidden="true"></i>
             </summary>
-            <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+            <div class="grid grid-cols-2 gap-2 mt-2">
               <div>
-                <label for="sim-lat" class="block text-[11px] font-semibold text-slate-600 mb-1">ละติจูด (Lat)</label>
+                <label for="sim-lat" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Lat</label>
                 <input id="sim-lat" type="number" step="0.0001" onchange="updateInput('lat', this.value)"
-                  class="w-full min-h-[36px] px-3 py-1 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono-code text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  class="w-full min-h-[34px] px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono-code">
               </div>
               <div>
-                <label for="sim-lng" class="block text-[11px] font-semibold text-slate-600 mb-1">ลองจิจูด (Lng)</label>
+                <label for="sim-lng" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Lng</label>
                 <input id="sim-lng" type="number" step="0.0001" onchange="updateInput('lng', this.value)"
-                  class="w-full min-h-[36px] px-3 py-1 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono-code text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  class="w-full min-h-[34px] px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono-code">
               </div>
             </div>
           </details>
         </div>
 
-        <!-- 2. MINIMAL RESULTS -->
-        <div class="p-5 sm:p-6 space-y-4" aria-live="polite">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">ผลลัพธ์เส้นทาง</h2>
-            <span id="result-count-pill"
-              class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-800 whitespace-nowrap">
-              ทำงาน 2 กฎ
-            </span>
+        <!-- Mobile-only Apply/Close Popup Button -->
+        <div class="pt-2 lg:hidden">
+          <button type="button" onclick="toggleInputPanel()"
+            class="w-full min-h-[40px] py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition-colors">
+            ดูผลลัพธ์เส้นทาง
+          </button>
+        </div>
+        </div>
+      </section>
+
+      <!-- RIGHT/CENTER PANEL: INTERACTIVE NODE-EDGE GRAPH CANVAS -->
+      <section aria-label="แผนภาพเส้นทาง Node-Edge" class="flex-1 flex flex-col min-w-0 dot-canvas-bg overflow-hidden">
+
+        <!-- Graph Header Bar -->
+        <div class="bg-white/95 backdrop-blur-xs border-b border-slate-200 px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 sm:gap-2.5 text-xs text-slate-700 min-w-0 flex-1">
+            <button type="button" id="toggle-input-panel-btn" onclick="toggleInputPanel()"
+              class="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              <i data-lucide="panel-left-open" class="w-3.5 h-3.5 text-blue-600" aria-hidden="true"></i>
+              <span class="sm:hidden">ตั้งค่า</span>
+              <span class="hidden sm:inline">เปิดตั้งค่า (Node A)</span>
+            </button>
+            <div class="min-w-0 text-[11px] sm:text-xs leading-snug">
+              <span id="owner-summary-text" class="block truncate text-slate-700">เจ้าของเคสสุดท้าย: <strong class="text-slate-900">สำนักการระบายน้ำ (กทม.)</strong></span>
+            </div>
           </div>
 
-          <div id="result-cards-container" class="space-y-4"></div>
+          <div class="hidden lg:flex items-center gap-3 text-[11px] font-semibold text-slate-700 shrink-0">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-4 h-0.5 bg-blue-600 inline-block"></span>
+              <span>ส่งต่อ (เปลี่ยนเจ้าของ)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-4 border-t-2 border-dashed border-violet-600 inline-block"></span>
+              <span>เชิญร่วม (เจ้าของเดิมอยู่)</span>
+            </span>
+          </div>
+        </div>
 
-          <div class="pt-2">
-            <button type="button" onclick="openDebuggerModal()"
-              class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-              <i data-lucide="list-checks" class="w-4 h-4 text-slate-600" aria-hidden="true"></i>
-              <span>ดูเหตุผล & ตรวจกฎทั้งหมด (<span id="total-rules-count">8</span> กฎ)</span>
-            </button>
+        <!-- Graph Viewport -->
+        <div class="flex-1 overflow-auto p-4 sm:p-6 lg:p-8" aria-live="polite">
+          <div id="graph-stage" class="relative w-full lg:min-w-[980px] min-h-[360px] lg:min-h-[420px] mx-auto">
+            <!-- SVG Layer for Edges (Desktop horizontal Bezier) -->
+            <svg id="graph-svg" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-20"></svg>
+            <!-- HTML Nodes Layer (1-col vertical on Mobile/Tablet, 3-col horizontal on Desktop) -->
+            <div id="graph-nodes" class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-36 items-start"></div>
           </div>
         </div>
 
@@ -419,23 +436,57 @@
     </div>
   </main>
 
-  <!-- OPTIONAL RULE DEBUGGER MODAL (Only shown when clicked) -->
+  <!-- EXPANDED MAP MODAL (เปิดแผนที่ใหญ่เมื่อต้องการจิ้มละเอียด) -->
+  <div id="map-modal"
+    class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
+    role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-4xl h-[80vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="map-modal-title" class="text-sm font-bold text-slate-900">เลือกพิกัดบนแผนที่</h3>
+          <p class="text-xs text-slate-600">คลิกหรือลากหมุดเพื่อเลือกตำแหน่ง แล้วปิดหน้าต่างเพื่อดูเส้นทาง Graph</p>
+        </div>
+        <button type="button" onclick="closeMapModal()"
+          class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer hover:bg-slate-800">
+          ตกลง / ปิด
+        </button>
+      </div>
+      <div class="relative flex-1 bg-slate-100">
+        <div id="bkk-map-large" class="w-full h-full"></div>
+        <div class="hidden sm:flex absolute bottom-4 left-4 z-[400] bg-white/95 backdrop-blur-md p-1.5 rounded-xl shadow-md border border-slate-200 gap-1">
+          <div id="large-map-district-pills" class="flex items-center gap-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULE DEBUGGER MODAL -->
   <div id="debugger-modal"
     class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
     role="dialog" aria-modal="true" aria-labelledby="debugger-modal-title">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
-        <div>
-          <h3 id="debugger-modal-title" class="text-sm sm:text-base font-bold text-slate-900">ตรวจเงื่อนไขกฎทั้งหมด (Rule Debugger)</h3>
-          <p class="text-xs text-slate-600">เช็กทีละข้อว่าเงื่อนไข หน่วยงาน / ประเภท / พิกัด / #hashtag ข้อไหนผ่านหรือไม่ตรง</p>
+      <div class="px-5 py-4 border-b border-slate-200 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h3 id="debugger-modal-title" class="text-sm sm:text-base font-bold text-slate-900">ตรวจเงื่อนไขกฎทั้งหมด (Rule Debugger)</h3>
+            <p class="text-xs text-slate-600">เช็กทีละข้อว่าเงื่อนไข หน่วยงาน / ประเภท / พิกัด / #hashtag ข้อไหนผ่านหรือไม่ตรง</p>
+          </div>
+          <button type="button" onclick="closeDebuggerModal()"
+            class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            aria-label="ปิดหน้าต่าง">
+            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
         </div>
-        <button type="button" onclick="closeDebuggerModal()"
-          class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-          aria-label="ปิดหน้าต่าง">
-          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
-        </button>
-      </div>
 
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-bold" role="tablist" aria-label="ตัวกรองกฎในระบบ">
+          <button type="button" onclick="setRuleModalFilter('all')" id="modal-filter-all" role="tab" aria-selected="true"
+            class="min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap">ทั้งหมด</button>
+          <button type="button" onclick="setRuleModalFilter('matched')" id="modal-filter-matched" role="tab" aria-selected="false"
+            class="min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap">ทำงาน</button>
+          <button type="button" onclick="setRuleModalFilter('unmatched')" id="modal-filter-unmatched" role="tab" aria-selected="false"
+            class="min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap">ไม่เข้าเงื่อนไข</button>
+        </div>
+      </div>
       <div id="rule-debugger-list" class="overflow-y-auto flex-1 p-4 sm:p-5 space-y-3 bg-slate-50/70"></div>
     </div>
   </div>
@@ -470,7 +521,7 @@
     const TRIGGER_RULES = [
       {
         id: "TRG-01",
-        name: "น้ำท่วมพื้นที่ชั้นใน ➔ ส่งต่อสำนักการระบายน้ำ",
+        name: "น้ำท่วมพื้นที่ชั้นใน",
         action: "forward",
         targetOrgId: "dds",
         targetOrg: "สำนักการระบายน้ำ (กทม.)",
@@ -478,22 +529,22 @@
         orgs: ["traffy-central", "pathumwan", "watthana"],
         types: ["flood"],
         areas: ["pathumwan", "watthana", "phranakhon"],
-        note: "ส่งต่อทันทีเมื่อพบปัญหาน้ำท่วมในเขตชั้นใน"
+        note: "น้ำท่วมในเขตชั้นใน"
       },
       {
         id: "TRG-02",
-        name: "น้ำท่วมปทุมวัน/วัฒนา ➔ เชิญร่วมสำนักงานเขตพื้นที่",
+        name: "น้ำท่วมปทุมวัน / วัฒนา",
         action: "invite",
         targetOrg: "ฝ่ายโยธา เขตปทุมวัน / เขตวัฒนา",
         targetDept: "หน่วยเร่งด่วนประจำเขต",
         orgs: ["traffy-central", "dds", "pathumwan", "watthana"],
         types: ["flood"],
         areas: ["pathumwan", "watthana"],
-        note: "เชิญร่วมเพื่อประสานเปิดทางระบายน้ำระดับเขต"
+        note: "ประสานเปิดทางระบายน้ำระดับเขต"
       },
       {
         id: "TRG-03",
-        name: "ไฟฟ้า/ไฟส่องสว่าง ➔ ส่งต่อการไฟฟ้านครหลวง",
+        name: "ไฟฟ้า / ไฟส่องสว่าง กทม.",
         action: "forward",
         targetOrgId: "mea",
         targetOrg: "การไฟฟ้านครหลวง (MEA)",
@@ -501,55 +552,55 @@
         orgs: ["traffy-central", "pathumwan", "watthana", "chatuchak"],
         types: ["electric"],
         areas: ["pathumwan", "watthana", "chatuchak", "phranakhon"],
-        note: "ครอบคลุมพื้นที่ กทม. ทุกเขตชั้นใน"
+        note: "ไฟฟ้าในเขตชั้นใน"
       },
       {
         id: "TRG-04",
-        name: "ไฟฟ้าดับย่านการค้า ➔ เชิญร่วมสำนักการจราจรฯ",
+        name: "ไฟฟ้าดับย่านการค้า",
         action: "invite",
         targetOrg: "สำนักการจราจรและขนส่ง (สจส.)",
         targetDept: "กลุ่มงานไฟฟ้าแสงสว่าง",
         orgs: ["traffy-central", "pathumwan", "watthana", "mea"],
         types: ["electric"],
         areas: ["pathumwan", "watthana"],
-        note: "กรณีไฟดับบนถนนสายหลักในย่านปทุมวัน-วัฒนา"
+        note: "ถนนสายหลักปทุมวัน-วัฒนา"
       },
       {
         id: "TRG-05",
-        name: "ถนนพัง/หลุมบ่อ ย่านจตุจักร ➔ ส่งต่อสำนักการโยธา",
+        name: "ถนนพัง ย่านจตุจักร",
         action: "forward",
         targetOrg: "สำนักการโยธา (กทม.)",
         targetDept: "กองซ่อมบำรุงถนนและสะพาน",
         orgs: ["traffy-central", "chatuchak"],
         types: ["road"],
         areas: ["chatuchak"],
-        note: "ส่งต่อเฉพาะถนนสายหลักในโซนจตุจักร"
+        note: "ถนนสายหลักโซนจตุจักร"
       },
       {
         id: "TRG-06",
-        name: "ต้นไม้ล้มทุกเขต ➔ เชิญร่วมสำนักสิ่งแวดล้อม + ปภ.",
+        name: "ต้นไม้ล้มทุกเขต",
         action: "invite",
-        targetOrg: "สำนักสิ่งแวดล้อม + สำนักป้องกันฯ (ปภ.กทม.)",
+        targetOrg: "สำนักสิ่งแวดล้อม + ปภ.กทม.",
         targetDept: "ชุดเคลื่อนที่เร็วตัดแต่งกิ่งไม้",
         orgs: ["traffy-central", "pathumwan", "watthana", "chatuchak"],
         types: ["tree"],
         areas: ["pathumwan", "watthana", "chatuchak", "phranakhon"],
-        note: "เชิญร่วม 2 หน่วยงานอัตโนมัติเพื่อเข้าเคลียร์พื้นที่"
+        note: "เชิญร่วม 2 หน่วยงานเคลียร์พื้นที่"
       },
       {
         id: "TRG-07",
-        name: "ขยะพื้นที่อนุรักษ์พระนคร ➔ ส่งต่อเขตพระนคร",
+        name: "ขยะพื้นที่อนุรักษ์พระนคร",
         action: "forward",
         targetOrg: "ฝ่ายรักษาความสะอาด เขตพระนคร",
         targetDept: "หน่วยจัดเก็บเฉพาะกิจ",
         orgs: ["traffy-central"],
         types: ["trash"],
         areas: ["phranakhon"],
-        note: "ส่งตรงเข้าทีมเขตพระนครสำหรับพื้นที่รอบเกาะรัตนโกสินทร์"
+        note: "รอบเกาะรัตนโกสินทร์"
       },
       {
         id: "TRG-08",
-        name: "ติดแท็ก #ด่วนมาก / #ฉุกเฉิน / #สายไฟ ➔ เชิญร่วมศูนย์สั่งการ",
+        name: "ติดแท็กเร่งด่วน (#ด่วนมาก/#ฉุกเฉิน)",
         action: "invite",
         targetOrg: "ศูนย์สั่งการและติดตามสถานการณ์ กทม.",
         targetDept: "ทีมเฝ้าระวังเหตุเร่งด่วน 24 ชม.",
@@ -557,17 +608,28 @@
         types: ["flood", "road", "electric", "trash", "tree", "sidewalk"],
         areas: ["pathumwan", "watthana", "chatuchak", "phranakhon"],
         hashtags: ["#ด่วนมาก", "#ฉุกเฉิน", "#สายไฟ"],
-        note: "เชิญร่วมอัตโนมัติเมื่อระบุ #hashtag เร่งด่วน"
+        note: "ระบุ #hashtag เร่งด่วน"
+      },
+      {
+        id: "TRG-09",
+        name: "ส่งต่อต่อจากระบายน้ำ (สูบน้ำฉุกเฉิน)",
+        action: "forward",
+        targetOrg: "หน่วยสูบน้ำเคลื่อนที่ (ศูนย์พระราม 9)",
+        targetDept: "ปฏิบัติการระบายน้ำเร่งด่วน",
+        orgs: ["dds"],
+        types: ["flood"],
+        areas: ["pathumwan", "watthana", "phranakhon"],
+        note: "ทำงานต่อเมื่อเรื่องถูกส่งมาที่สำนักการระบายน้ำ"
       }
     ];
 
     const PLACE_SEARCH_LIST = [
-      { label: "สยามพารากอน / แยกปทุมวัน", areaId: "pathumwan", lat: 13.7462, lng: 100.5347 },
-      { label: "แยกอโศก / เทอร์มินอล 21 (วัฒนา)", areaId: "watthana", lat: 13.7374, lng: 100.5604 },
-      { label: "ทองหล่อ ซอย 10 (วัฒนา)", areaId: "watthana", lat: 13.7320, lng: 100.5760 },
-      { label: "ห้าแยกลาดพร้าว / สวนจตุจักร", areaId: "chatuchak", lat: 13.8169, lng: 100.5616 },
-      { label: "สนามหลวง / ถนนราชดำเนิน (พระนคร)", areaId: "phranakhon", lat: 13.7563, lng: 100.5018 },
-      { label: "รังสิต / นอกพื้นที่ กทม.", areaId: "outside", lat: 13.9100, lng: 100.6200 }
+      { label: "สยามพารากอน / แยกปทุมวัน", lat: 13.7462, lng: 100.5347 },
+      { label: "แยกอโศก / เทอร์มินอล 21 (วัฒนา)", lat: 13.7374, lng: 100.5604 },
+      { label: "ทองหล่อ ซอย 10 (วัฒนา)", lat: 13.7320, lng: 100.5760 },
+      { label: "ห้าแยกลาดพร้าว / สวนจตุจักร", lat: 13.8169, lng: 100.5616 },
+      { label: "สนามหลวง / ถนนราชดำเนิน (พระนคร)", lat: 13.7563, lng: 100.5018 },
+      { label: "รังสิต / นอกพื้นที่ กทม.", lat: 13.9100, lng: 100.6200 }
     ];
 
     const simState = {
@@ -576,81 +638,65 @@
       areaId: "pathumwan",
       lat: 13.7462,
       lng: 100.5347,
-      hashtag: "",
-      highlightedRuleId: null
+      hashtag: ""
     };
 
-    let mapInstance = null;
-    let mapMarker = null;
-    const zoneCircles = {};
+    let miniMap = null, miniMarker = null;
+    let largeMap = null, largeMarker = null;
 
-    function initMap() {
-      if (typeof L === "undefined") return;
-      const isMobile = window.innerWidth < 1024;
-      mapInstance = L.map("bkk-map", {
-        zoomControl: false,
-        dragging: !isMobile
-      }).setView([simState.lat, simState.lng], 12);
-      L.control.zoom({ position: "topright" }).addTo(mapInstance);
-
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap"
-      }).addTo(mapInstance);
-
-      // Subtle zone circles for visual reference
-      AREA_PRESETS.filter(a => a.id !== "outside").forEach(area => {
-        zoneCircles[area.id] = L.circle([area.lat, area.lng], {
-          color: area.color,
-          fillColor: area.color,
-          fillOpacity: 0.1,
-          weight: 1.5,
-          radius: 1800
-        }).addTo(mapInstance).bindTooltip(`${area.short} (พื้นที่จำลอง — ตัวจริงใช้ Polygon เขต)`, { direction: "center", permanent: false });
-      });
-
-      const customPin = L.divIcon({
+    function makePinIcon() {
+      return L.divIcon({
         className: "",
-        html: `<div class="relative flex items-center justify-center w-8 h-8 -translate-x-1/2 -translate-y-1/2">
-                 <span class="absolute w-7 h-7 rounded-full bg-rose-500/30 animate-ping"></span>
-                 <span class="relative w-5 h-5 rounded-full bg-rose-600 border-2 border-white shadow-lg flex items-center justify-center">
-                   <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                 </span>
+        html: `<div class="relative flex items-center justify-center w-7 h-7 -translate-x-1/2 -translate-y-1/2">
+                 <span class="absolute w-6 h-6 rounded-full bg-rose-500/30 animate-ping"></span>
+                 <span class="relative w-4 h-4 rounded-full bg-rose-600 border-2 border-white shadow-md"></span>
                </div>`,
         iconSize: [0, 0]
       });
-
-      mapMarker = L.marker([simState.lat, simState.lng], { draggable: true, icon: customPin }).addTo(mapInstance);
-
-      mapMarker.on("dragend", function (e) {
-        const pos = e.target.getLatLng();
-        setCoords(pos.lat, pos.lng, false);
-      });
-
-      mapInstance.on("click", function (e) {
-        setCoords(e.latlng.lat, e.latlng.lng, false);
-      });
     }
 
-    function setCoords(lat, lng, panMap = true) {
+    function initMiniMap() {
+      if (typeof L === "undefined") return;
+      miniMap = L.map("bkk-map", { zoomControl: false, attributionControl: false }).setView([simState.lat, simState.lng], 11);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(miniMap);
+      AREA_PRESETS.filter(a => a.id !== "outside").forEach(area => {
+        L.circle([area.lat, area.lng], { color: area.color, fillColor: area.color, fillOpacity: 0.1, weight: 1.5, radius: 1800 }).addTo(miniMap);
+      });
+      miniMarker = L.marker([simState.lat, simState.lng], { draggable: true, icon: makePinIcon() }).addTo(miniMap);
+      miniMarker.on("dragend", e => { const p = e.target.getLatLng(); setCoords(p.lat, p.lng, false); });
+      miniMap.on("click", e => setCoords(e.latlng.lat, e.latlng.lng, false));
+    }
+
+    function initLargeMap() {
+      if (typeof L === "undefined" || largeMap) return;
+      largeMap = L.map("bkk-map-large", { zoomControl: true }).setView([simState.lat, simState.lng], 12);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(largeMap);
+      AREA_PRESETS.filter(a => a.id !== "outside").forEach(area => {
+        L.circle([area.lat, area.lng], { color: area.color, fillColor: area.color, fillOpacity: 0.1, weight: 1.5, radius: 1800 })
+          .addTo(largeMap).bindTooltip(area.short, { direction: "center" });
+      });
+      largeMarker = L.marker([simState.lat, simState.lng], { draggable: true, icon: makePinIcon() }).addTo(largeMap);
+      largeMarker.on("dragend", e => { const p = e.target.getLatLng(); setCoords(p.lat, p.lng, false); });
+      largeMap.on("click", e => setCoords(e.latlng.lat, e.latlng.lng, false));
+    }
+
+    function setCoords(lat, lng, pan = true) {
       simState.lat = parseFloat(lat);
       simState.lng = parseFloat(lng);
       simState.areaId = detectAreaFromCoords(simState.lat, simState.lng).id;
-      if (mapMarker) mapMarker.setLatLng([simState.lat, simState.lng]);
-      if (panMap && mapInstance) mapInstance.panTo([simState.lat, simState.lng]);
+      if (miniMarker) miniMarker.setLatLng([simState.lat, simState.lng]);
+      if (pan && miniMap) miniMap.panTo([simState.lat, simState.lng]);
+      if (largeMarker) largeMarker.setLatLng([simState.lat, simState.lng]);
+      if (pan && largeMap) largeMap.panTo([simState.lat, simState.lng]);
       renderAll();
     }
 
     function detectAreaFromCoords(lat, lng) {
-      let best = AREA_PRESETS[AREA_PRESETS.length - 1];
-      let bestDist = Infinity;
+      let best = AREA_PRESETS[AREA_PRESETS.length - 1], bestDist = Infinity;
       AREA_PRESETS.forEach(a => {
         if (a.id === "outside") return;
         const d = Math.hypot(lat - a.lat, lng - a.lng);
-        if (d < bestDist) {
-          bestDist = d;
-          best = a;
-        }
+        if (d < bestDist) { bestDist = d; best = a; }
       });
       return bestDist > 0.045 ? AREA_PRESETS.find(a => a.id === "outside") : best;
     }
@@ -658,6 +704,7 @@
     function evaluateRules() {
       const detectedArea = AREA_PRESETS.find(a => a.id === simState.areaId) || detectAreaFromCoords(simState.lat, simState.lng);
       const sourceOrg = SOURCE_ORGS.find(o => o.id === simState.orgId);
+      const problemType = PROBLEM_TYPES.find(t => t.id === simState.typeId);
       const tagLower = (simState.hashtag || "").trim().toLowerCase();
 
       const evaluated = TRIGGER_RULES.map(rule => {
@@ -665,92 +712,64 @@
         const matchType = rule.types.includes(simState.typeId);
         const matchArea = rule.areas.includes(detectedArea.id);
         const matchTag = !rule.hashtags || (tagLower.length > 0 && rule.hashtags.some(t => tagLower.includes(t.toLowerCase())));
-        return {
-          ...rule,
-          matchOrg,
-          matchType,
-          matchArea,
-          matchTag,
-          matched: matchOrg && matchType && matchArea && matchTag
-        };
+        return { ...rule, matchOrg, matchType, matchArea, matchTag, matched: matchOrg && matchType && matchArea && matchTag };
       });
 
-      const forwards = evaluated.filter(r => r.matched && r.action === "forward");
-      const invites = evaluated.filter(r => r.matched && r.action === "invite");
+      const hop1 = evaluated.filter(r => r.matched);
+      const matchedIds = new Set(hop1.map(r => r.id));
+      const hop2 = [];
 
-      // Compute Hop-2 chained rules triggered by forwarded targetOrgId
-      const matchedIds = new Set([...forwards, ...invites].map(r => r.id));
-      const chained = [];
-      forwards.forEach(fwd => {
-        if (!fwd.targetOrgId) return;
+      hop1.filter(r => r.action === "forward" && r.targetOrgId).forEach(parentRule => {
         TRIGGER_RULES.forEach(rule => {
           if (matchedIds.has(rule.id)) return;
-          const mOrg = rule.orgs.includes(fwd.targetOrgId);
+          const mOrg = rule.orgs.includes(parentRule.targetOrgId);
           const mType = rule.types.includes(simState.typeId);
           const mArea = rule.areas.includes(detectedArea.id);
           const mTag = !rule.hashtags || (tagLower.length > 0 && rule.hashtags.some(t => tagLower.includes(t.toLowerCase())));
           if (mOrg && mType && mArea && mTag) {
             matchedIds.add(rule.id);
-            chained.push({ ...rule, viaOrg: fwd.targetOrg });
+            hop2.push({ ...rule, fromRuleId: parentRule.id, fromOrg: parentRule.targetOrg });
           }
         });
       });
 
-      return {
-        sourceOrg,
-        detectedArea,
-        evaluated,
-        forwards,
-        invites,
-        chained
-      };
+      return { sourceOrg, problemType, detectedArea, evaluated, hop1, hop2 };
     }
 
     function updateInput(field, value) {
-      simState.highlightedRuleId = null;
-      refreshZoneHighlights(null);
       if (field === "orgId") simState.orgId = value;
       if (field === "typeId") simState.typeId = value;
       if (field === "hashtag") simState.hashtag = value;
       if (field === "areaId") {
-        const preset = AREA_PRESETS.find(a => a.id === value);
-        if (preset) {
-          setCoords(preset.lat, preset.lng, true);
-          return;
-        }
+        const p = AREA_PRESETS.find(a => a.id === value);
+        if (p) { setCoords(p.lat, p.lng, true); return; }
       }
-      if (field === "lat") {
-        setCoords(parseFloat(value) || 13.75, simState.lng, true);
-        return;
-      }
-      if (field === "lng") {
-        setCoords(simState.lat, parseFloat(value) || 100.52, true);
-        return;
-      }
+      if (field === "lat") { setCoords(parseFloat(value) || 13.75, simState.lng, true); return; }
+      if (field === "lng") { setCoords(simState.lat, parseFloat(value) || 100.52, true); return; }
       renderAll();
+    }
+
+    function toggleQuickTag(tag) {
+      const el = document.getElementById("sim-hashtag");
+      const next = simState.hashtag.trim() === tag ? "" : tag;
+      if (el) el.value = next;
+      updateInput("hashtag", next);
     }
 
     function handlePlaceSearch(query) {
       const box = document.getElementById("map-search-results");
       if (!box) return;
       const q = (query || "").trim().toLowerCase();
-      if (!q) {
-        box.classList.add("hidden");
-        box.innerHTML = "";
-        return;
-      }
+      if (!q) { box.classList.add("hidden"); box.innerHTML = ""; return; }
       const matches = PLACE_SEARCH_LIST.filter(p => p.label.toLowerCase().includes(q));
-      if (!matches.length) {
-        box.innerHTML = `<div class="px-3 py-2 text-xs text-slate-600">ไม่พบสถานที่ที่ค้นหา</div>`;
-      } else {
-        box.innerHTML = matches.map((p, idx) => `
-          <button type="button" onclick="selectPlaceResult(${p.lat}, ${p.lng}, '${p.label}')"
-            class="w-full text-left px-3 py-2 text-xs font-medium text-slate-800 hover:bg-blue-50 flex items-center gap-2 cursor-pointer border-b last:border-b-0 border-slate-100">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-600 shrink-0" aria-hidden="true"></i>
-            <span class="truncate">${p.label}</span>
-          </button>
-        `).join("");
-      }
+      box.innerHTML = matches.length
+        ? matches.map(p => `
+            <button type="button" onclick="selectPlaceResult(${p.lat}, ${p.lng}, '${p.label}')"
+              class="w-full text-left px-3 py-2 text-xs font-medium text-slate-800 hover:bg-blue-50 flex items-center gap-2 cursor-pointer border-b last:border-b-0 border-slate-100">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-600 shrink-0" aria-hidden="true"></i>
+              <span class="truncate">${p.label}</span>
+            </button>`).join("")
+        : `<div class="px-3 py-2 text-xs text-slate-600">ไม่พบสถานที่ที่ค้นหา</div>`;
       box.classList.remove("hidden");
       if (typeof lucide !== "undefined") lucide.createIcons();
     }
@@ -763,60 +782,21 @@
       setCoords(lat, lng, true);
     }
 
-    function refreshZoneHighlights(rule) {
-      AREA_PRESETS.filter(a => a.id !== "outside").forEach(area => {
-        const circle = zoneCircles[area.id];
-        if (!circle) return;
-        const isHighlighted = rule && rule.areas.includes(area.id);
-        circle.setStyle({
-          color: isHighlighted ? (rule.action === "forward" ? "#1d4ed8" : "#6d28d9") : area.color,
-          fillOpacity: isHighlighted ? 0.28 : 0.1,
-          weight: isHighlighted ? 3 : 1.5
-        });
-      });
-    }
-
-    function highlightRuleAreas(ruleId) {
-      const rule = TRIGGER_RULES.find(r => r.id === ruleId);
-      if (!rule) return;
-      simState.highlightedRuleId = simState.highlightedRuleId === ruleId ? null : ruleId;
-      const activeRule = simState.highlightedRuleId ? rule : null;
-      refreshZoneHighlights(activeRule);
-      if (activeRule && mapInstance) {
-        const layers = activeRule.areas.map(id => zoneCircles[id]).filter(Boolean);
-        if (layers.length > 0) {
-          const group = L.featureGroup(layers);
-          mapInstance.fitBounds(group.getBounds(), { padding: [36, 36], maxZoom: 13 });
-        }
-      }
-      renderAll();
-    }
-
-    function toggleQuickTag(tag) {
-      const elTag = document.getElementById("sim-hashtag");
-      const next = simState.hashtag.trim() === tag ? "" : tag;
-      if (elTag) elTag.value = next;
-      updateInput("hashtag", next);
-    }
-
     function resetSimulation() {
       simState.orgId = "traffy-central";
       simState.typeId = "flood";
       simState.hashtag = "";
-      simState.highlightedRuleId = null;
       const elTag = document.getElementById("sim-hashtag");
       const elSearch = document.getElementById("map-search-input");
       if (elTag) elTag.value = "";
       if (elSearch) elSearch.value = "";
-      refreshZoneHighlights(null);
       const p = AREA_PRESETS[0];
       setCoords(p.lat, p.lng, true);
     }
 
-    function renderSelectOptions() {
+    function renderInputs(res) {
       const elOrg = document.getElementById("sim-org");
       const elType = document.getElementById("sim-type");
-      const elArea = document.getElementById("sim-area");
       const elLat = document.getElementById("sim-lat");
       const elLng = document.getElementById("sim-lng");
 
@@ -828,148 +808,235 @@
         elType.innerHTML = PROBLEM_TYPES.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
         elType.value = simState.typeId;
       }
-      if (elArea) {
-        elArea.innerHTML = AREA_PRESETS.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
-        elArea.value = simState.areaId;
-      }
       if (elLat) elLat.value = simState.lat.toFixed(4);
       if (elLng) elLng.value = simState.lng.toFixed(4);
 
       document.querySelectorAll(".quick-tag-btn").forEach(btn => {
-        const isActive = simState.hashtag.trim() === btn.dataset.tag;
-        btn.className = isActive
-          ? "quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-blue-600 bg-blue-600 text-white cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-          : "quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-300 bg-white hover:border-blue-600 hover:bg-blue-50 text-slate-700 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600";
+        const active = simState.hashtag.trim() === btn.dataset.tag;
+        btn.className = active
+          ? "quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-blue-600 bg-blue-600 text-white cursor-pointer transition-colors"
+          : "quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors";
       });
-    }
 
-    function renderMapOverlays(detectedArea) {
-      const elArea = document.getElementById("map-overlay-area");
-      const elCoords = document.getElementById("map-overlay-coords");
-      const elPills = document.getElementById("map-district-pills");
-
-      if (elArea) elArea.textContent = detectedArea.name;
+      const elArea = document.getElementById("mini-map-area");
+      const elCoords = document.getElementById("mini-map-coords");
+      if (elArea) elArea.textContent = res.detectedArea.name;
       if (elCoords) elCoords.textContent = `${simState.lat.toFixed(4)}, ${simState.lng.toFixed(4)}`;
+
+      const elPills = document.getElementById("large-map-district-pills");
       if (elPills) {
-        elPills.innerHTML = AREA_PRESETS.map(a => {
-          const active = a.id === detectedArea.id;
-          return `
-            <button type="button" onclick="updateInput('areaId', '${a.id}')"
-              aria-pressed="${active}"
-              class="min-h-[32px] px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                active
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-              }">
-              ${a.short}
-            </button>
-          `;
-        }).join("");
+        elPills.innerHTML = AREA_PRESETS.map(a => `
+          <button type="button" onclick="updateInput('areaId', '${a.id}')"
+            class="px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
+              a.id === res.detectedArea.id ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
+            }">${a.short}</button>
+        `).join("");
       }
     }
 
-    function renderResultCards(res) {
-      const elCards = document.getElementById("result-cards-container");
-      const elCountPill = document.getElementById("result-count-pill");
-      const totalMatched = res.forwards.length + res.invites.length;
+    function renderNodeEdgeGraph(res) {
+      const elOwner = document.getElementById("owner-summary-text");
+      const nodesEl = document.getElementById("graph-nodes");
+      const svgEl = document.getElementById("graph-svg");
+      if (!nodesEl || !svgEl) return;
 
-      if (elCountPill) {
-        elCountPill.textContent = totalMatched > 0 ? `ทำงาน ${totalMatched} กฎ` : "ไม่เข้าเงื่อนไข";
-        elCountPill.className = totalMatched > 0
-          ? "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900"
-          : "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700";
+      // Final owner calculation (last hop forward wins)
+      const hop2Fwd = res.hop2.filter(r => r.action === "forward");
+      const hop1Fwd = res.hop1.filter(r => r.action === "forward");
+      const finalOwner = hop2Fwd.length
+        ? hop2Fwd[0].targetOrg
+        : hop1Fwd.length
+          ? hop1Fwd[0].targetOrg
+          : `${res.sourceOrg.name} (เจ้าของเดิมยังถือเรื่องอยู่)`;
+
+      if (elOwner) {
+        elOwner.innerHTML = `เจ้าของเคสสุดท้าย: <strong class="text-slate-900">${finalOwner}</strong>`;
       }
 
-      if (!elCards) return;
-
-      if (totalMatched === 0) {
-        elCards.innerHTML = `
-          <div class="p-5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 text-center space-y-1.5">
-            <div class="w-9 h-9 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center mx-auto" aria-hidden="true">
-              <i data-lucide="slash" class="w-4 h-4"></i>
+      // Column 1: Node A (Source)
+      const nodeAHtml = `
+        <div class="space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ต้นทาง (Node A)</div>
+          <div id="node-A" onclick="if(isInputPanelCollapsed) toggleInputPanel()"
+            class="p-4 rounded-2xl bg-white border-2 border-slate-800 shadow-sm space-y-2 ${isInputPanelCollapsed ? 'cursor-pointer hover:border-blue-600 transition-colors' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-bold">จุดเริ่มต้น</span>
+              <span class="font-mono-code text-[10px] text-slate-500">${res.sourceOrg.code}</span>
             </div>
-            <div class="text-xs sm:text-sm font-bold text-slate-900">ไม่เข้าเงื่อนไข Trigger ใดเลย</div>
-            <p class="text-xs text-slate-600">เรื่องนี้จะอยู่ที่ <strong>${res.sourceOrg.name}</strong> ไม่มีการส่งต่อหรือเชิญร่วมอัตโนมัติ</p>
+            <div class="text-sm font-bold text-slate-900 leading-snug">${res.sourceOrg.name}</div>
+            <div class="pt-2 border-t border-slate-100 space-y-1 text-[11px] text-slate-600">
+              <div><strong>ประเภท:</strong> ${res.problemType.name}</div>
+              <div><strong>พื้นที่:</strong> ${res.detectedArea.short}</div>
+              ${simState.hashtag.trim() ? `<div><strong>แท็ก:</strong> <span class="text-blue-700 font-semibold">${simState.hashtag.trim()}</span></div>` : ''}
+            </div>
+            ${isInputPanelCollapsed ? `<div class="pt-1.5 text-[11px] font-bold text-blue-700 flex items-center gap-1"><i data-lucide="sliders-horizontal" class="w-3 h-3" aria-hidden="true"></i><span>คลิกเพื่อแก้ไขเงื่อนไข</span></div>` : ''}
           </div>
-        `;
-        return;
-      }
-
-      const renderGroup = (items, type) => {
-        const isFwd = type === "forward";
-        const title = isFwd ? "ส่งต่อ (เปลี่ยนเจ้าของเคส)" : "เชิญร่วม (เจ้าของเดิมยังอยู่)";
-        const dotCls = isFwd ? "bg-blue-600" : "bg-violet-600";
-        const labelCls = isFwd ? "text-blue-800" : "text-violet-800";
-
-        if (!items.length) return "";
-        return `
-          <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-bold ${labelCls}">
-              <span class="w-2 h-2 rounded-full ${dotCls}" aria-hidden="true"></span>
-              <span>${title}</span>
-              <span class="text-slate-500 font-semibold">(${items.length})</span>
-            </div>
-            <div class="space-y-2">
-              ${items.map(r => {
-                const isSelected = simState.highlightedRuleId === r.id;
-                return `
-                <button type="button" onclick="highlightRuleAreas('${r.id}')"
-                  class="w-full text-left p-3.5 rounded-xl bg-white border transition-all cursor-pointer space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                    isSelected
-                      ? 'border-blue-600 ring-2 ring-blue-500/15 bg-blue-50/20'
-                      : 'border-slate-200 hover:border-slate-400'
-                  }">
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="text-xs font-bold text-slate-900 truncate">${r.targetOrg}</div>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold shrink-0 whitespace-nowrap ${
-                      isSelected ? 'text-blue-700' : 'text-slate-500'
-                    }">
-                      <i data-lucide="map" class="w-3 h-3" aria-hidden="true"></i>
-                      <span>${isSelected ? 'กำลังไฮไลต์' : 'ดูเขต'}</span>
-                    </span>
-                  </div>
-                  <div class="text-[11px] text-slate-600 truncate">${r.targetDept} • <span class="font-mono-code text-slate-500">${r.id}</span></div>
-                </button>
-              `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-      };
-
-      const ownerSummary = res.forwards.length
-        ? `เจ้าของเคสใหม่: <strong class="text-slate-900">${res.forwards[0].targetOrg}</strong>`
-        : `เจ้าของเคสเดิม: <strong class="text-slate-900">${res.sourceOrg.name}</strong> (ยังถือเรื่องอยู่)`;
-
-      const flowBanner = `
-        <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 text-xs text-slate-700">
-          ${ownerSummary}
         </div>
       `;
 
-      const chainedBlock = res.chained.length ? `
-        <div class="space-y-2 pt-1">
-          <div class="flex items-center gap-2 text-xs font-bold text-amber-800">
-            <span class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
-            <span>ทอดที่ 2 (ทำงานต่อเนื่องอัตโนมัติ)</span>
-            <span class="text-slate-500 font-semibold">(${res.chained.length})</span>
-          </div>
-          <div class="space-y-2">
-            ${res.chained.map(r => `
-              <button type="button" onclick="highlightRuleAreas('${r.id}')"
-                class="w-full text-left p-3.5 rounded-xl bg-amber-50/40 border border-amber-200 hover:border-amber-400 transition-all cursor-pointer space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+      // Column 2: Nodes B (Hop 1)
+      const nodeBHtml = `
+        <div class="space-y-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ปลายทางทอดที่ 1 (Node B)</div>
+          ${res.hop1.length ? res.hop1.map(r => {
+            const isFwd = r.action === "forward";
+            return `
+              <div id="node-B-${r.id}" class="p-3.5 rounded-2xl bg-white border shadow-sm space-y-1.5 ${
+                isFwd ? 'border-blue-300 ring-1 ring-blue-500/10' : 'border-violet-300 ring-1 ring-violet-500/10'
+              }">
                 <div class="flex items-center justify-between gap-2">
-                  <div class="text-xs font-bold text-slate-900 truncate">${r.targetOrg}</div>
-                  <span class="text-[11px] font-semibold text-amber-800 shrink-0">${r.action === 'forward' ? 'ส่งต่อ' : 'เชิญร่วม'}</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    isFwd ? 'bg-blue-100 text-blue-900' : 'bg-violet-100 text-violet-900'
+                  }">
+                    <span>${isFwd ? 'ส่งต่อ (เจ้าของใหม่)' : 'เชิญร่วม'}</span>
+                  </span>
+                  <span class="font-mono-code text-[10px] font-bold text-slate-600">${r.id}</span>
                 </div>
-                <div class="text-[11px] text-slate-600 truncate">ต่อจาก ${r.viaOrg} • <span class="font-mono-code">${r.id}</span></div>
-              </button>
-            `).join("")}
-          </div>
+                <div class="text-xs sm:text-[13px] font-bold text-slate-900">${r.targetOrg}</div>
+                <div class="text-[11px] text-slate-600">${r.targetDept}</div>
+                <div class="text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                  <strong>เหตุผล:</strong> ${r.name} (${r.note})
+                </div>
+              </div>
+            `;
+          }).join("") : `
+            <div id="node-B-empty" class="p-5 rounded-2xl border-2 border-dashed border-slate-300 bg-white/80 text-center space-y-1">
+              <div class="text-xs font-bold text-slate-800">ไม่มีกฎส่งต่อ / เชิญร่วม</div>
+              <div class="text-[11px] text-slate-600">เคสหยุดอยู่ที่ต้นทาง</div>
+            </div>
+          `}
         </div>
-      ` : "";
+      `;
 
-      elCards.innerHTML = flowBanner + renderGroup(res.forwards, "forward") + renderGroup(res.invites, "invite") + chainedBlock;
+      // Column 3: Nodes C (Hop 2 chained from B)
+      const nodeCHtml = `
+        <div class="space-y-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ส่งต่อ/เชิญต่อจาก B (Node C)</div>
+          ${res.hop2.length ? res.hop2.map(r => {
+            const isFwd = r.action === "forward";
+            return `
+              <div id="node-C-${r.id}" class="p-3.5 rounded-2xl bg-white border shadow-sm space-y-1.5 ${
+                isFwd ? 'border-amber-300 ring-1 ring-amber-500/15' : 'border-violet-200'
+              }">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    isFwd ? 'bg-amber-100 text-amber-900' : 'bg-violet-100 text-violet-900'
+                  }">
+                    <span>${isFwd ? 'ส่งต่อทอดที่ 2' : 'เชิญร่วมทอดที่ 2'}</span>
+                  </span>
+                  <span class="font-mono-code text-[10px] font-bold text-slate-600">${r.id}</span>
+                </div>
+                <div class="text-xs sm:text-[13px] font-bold text-slate-900">${r.targetOrg}</div>
+                <div class="text-[11px] text-slate-600">${r.targetDept}</div>
+                <div class="text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                  <strong>ต่อจาก B (${r.fromRuleId}):</strong> ${r.note}
+                </div>
+              </div>
+            `;
+          }).join("") : `
+            <div class="p-4 rounded-2xl border border-dashed border-slate-200 bg-white/60 text-center text-[11px] text-slate-500">
+              ไม่มีการส่งต่อจาก B เพิ่มเติม
+            </div>
+          `}
+        </div>
+      `;
+
+      // Mobile/Tablet vertical arrow divider between stacked Node columns
+      const mobileConnector1 = `
+        <div class="flex lg:hidden items-center justify-center py-1 text-slate-500">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs text-[11px] font-bold text-slate-700">
+            <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-blue-600" aria-hidden="true"></i>
+            <span>${res.hop1.length ? `ทำงาน ${res.hop1.length} กฎ` : 'ไม่เข้าเงื่อนไข'}</span>
+          </span>
+        </div>
+      `;
+
+      const mobileConnector2 = res.hop2.length ? `
+        <div class="flex lg:hidden items-center justify-center py-1 text-slate-500">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-amber-200 shadow-2xs text-[11px] font-bold text-amber-800">
+            <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-amber-600" aria-hidden="true"></i>
+            <span>ส่งต่อ/เชิญต่อจาก B (${res.hop2.length})</span>
+          </span>
+        </div>
+      ` : '';
+
+      nodesEl.innerHTML = nodeAHtml + mobileConnector1 + nodeBHtml + mobileConnector2 + nodeCHtml;
+
+      requestAnimationFrame(() => drawSvgEdges(res));
+    }
+
+    function drawSvgEdges(res) {
+      const stage = document.getElementById("graph-stage");
+      const svg = document.getElementById("graph-svg");
+      if (!stage || !svg) return;
+      if (window.innerWidth < 1024) {
+        svg.innerHTML = "";
+        return;
+      }
+
+      const stageRect = stage.getBoundingClientRect();
+      svg.setAttribute("width", stageRect.width);
+      svg.setAttribute("height", stageRect.height);
+
+      let paths = `
+        <defs>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+          </marker>
+          <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+          </marker>
+          <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+          </marker>
+        </defs>
+      `;
+
+      let pathSvg = "";
+      let labelSvg = "";
+
+      const connect = (fromId, toId, color, dashed, markerId, label, y1Offset = 0) => {
+        const fromEl = document.getElementById(fromId);
+        const toEl = document.getElementById(toId);
+        if (!fromEl || !toEl) return;
+
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+
+        const x1 = r1.right - stageRect.left;
+        const y1 = r1.top + r1.height / 2 - stageRect.top + y1Offset;
+        const x2 = r2.left - stageRect.left - 4;
+        const y2 = r2.top + r2.height / 2 - stageRect.top;
+        const cx = (x1 + x2) / 2;
+
+        pathSvg += `<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="2" ${dashed ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#${markerId})" />`;
+
+        if (label) {
+          const mx = cx;
+          const my = (y1 + y2) / 2;
+          const pillW = Math.max(70, Math.round(label.length * 5.6 + 18));
+          const halfW = pillW / 2;
+          labelSvg += `
+            <g transform="translate(${mx}, ${my})">
+              <rect x="-${halfW}" y="-11" width="${pillW}" height="22" rx="11" fill="white" stroke="${color}" stroke-width="1.2" />
+              <text x="0" y="3.5" text-anchor="middle" font-size="10" font-weight="700" fill="${color}" font-family="Noto Sans Thai, sans-serif">${label}</text>
+            </g>
+          `;
+        }
+      };
+
+      res.hop1.forEach((r, idx) => {
+        const isFwd = r.action === "forward";
+        const y1Offset = res.hop1.length > 1 ? (idx - (res.hop1.length - 1) / 2) * 26 : 0;
+        connect("node-A", `node-B-${r.id}`, isFwd ? "#2563eb" : "#7c3aed", !isFwd, isFwd ? "arrow-blue" : "arrow-violet", `${isFwd ? 'ส่งต่อ' : 'เชิญ'} • ${r.id}`, y1Offset);
+      });
+
+      res.hop2.forEach((r, idx) => {
+        const isFwd = r.action === "forward";
+        connect(`node-B-${r.fromRuleId}`, `node-C-${r.id}`, isFwd ? "#d97706" : "#7c3aed", !isFwd, isFwd ? "arrow-amber" : "arrow-violet", `${isFwd ? 'ส่งต่อ' : 'เชิญ'} • ${r.id}`, 0);
+      });
+
+      svg.innerHTML = paths + pathSvg + labelSvg;
     }
 
     function renderConditionChip(label, ok, ruleMatched) {
@@ -983,37 +1050,76 @@
 
     function getMismatchReasons(r) {
       const reasons = [];
-      if (!r.matchOrg) {
-        const names = r.orgs.map(id => SOURCE_ORGS.find(o => o.id === id)?.name || id).join(", ");
-        reasons.push(`<strong>หน่วยงาน:</strong> กฎนี้รับเฉพาะ ${names}`);
-      }
-      if (!r.matchType) {
-        const names = r.types.map(id => PROBLEM_TYPES.find(t => t.id === id)?.name || id).join(", ");
-        reasons.push(`<strong>ประเภท:</strong> กฎนี้รับเฉพาะ ${names}`);
-      }
-      if (!r.matchArea) {
-        const names = r.areas.map(id => AREA_PRESETS.find(a => a.id === id)?.short || id).join(", ");
-        reasons.push(`<strong>พิกัด/เขต:</strong> กฎนี้ครอบคลุมเฉพาะเขต ${names}`);
-      }
-      if (r.hashtags && !r.matchTag) {
-        reasons.push(`<strong>#hashtag:</strong> ต้องมีอย่างน้อย 1 แท็ก (${r.hashtags.join(", ")})`);
-      }
+      if (!r.matchOrg) reasons.push(`<strong>หน่วยงาน:</strong> กฎนี้รับเฉพาะ ${r.orgs.map(id => SOURCE_ORGS.find(o => o.id === id)?.name || id).join(", ")}`);
+      if (!r.matchType) reasons.push(`<strong>ประเภท:</strong> กฎนี้รับเฉพาะ ${r.types.map(id => PROBLEM_TYPES.find(t => t.id === id)?.name || id).join(", ")}`);
+      if (!r.matchArea) reasons.push(`<strong>พิกัด/เขต:</strong> กฎนี้ครอบคลุมเฉพาะเขต ${r.areas.map(id => AREA_PRESETS.find(a => a.id === id)?.short || id).join(", ")}`);
+      if (r.hashtags && !r.matchTag) reasons.push(`<strong>#hashtag:</strong> ต้องมีอย่างน้อย 1 แท็ก (${r.hashtags.join(", ")})`);
       return reasons;
+    }
+
+    let ruleModalFilter = "all";
+
+    function setRuleModalFilter(filter) {
+      ruleModalFilter = filter;
+      renderRuleDebugger(evaluateRules());
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function testRuleScenario(ruleId) {
+      const rule = TRIGGER_RULES.find(r => r.id === ruleId);
+      if (!rule) return;
+      simState.orgId = rule.orgs[0] || "traffy-central";
+      simState.typeId = rule.types[0] || "flood";
+      simState.hashtag = rule.hashtags ? rule.hashtags[0] : "";
+      const elTag = document.getElementById("sim-hashtag");
+      if (elTag) elTag.value = simState.hashtag;
+
+      const area = AREA_PRESETS.find(a => a.id === rule.areas[0]) || AREA_PRESETS[0];
+      closeDebuggerModal();
+      setCoords(area.lat, area.lng, true);
     }
 
     function renderRuleDebugger(res) {
       const elTotal = document.getElementById("total-rules-count");
       if (elTotal) elTotal.textContent = res.evaluated.length;
 
+      const matchedCount = res.evaluated.filter(r => r.matched).length;
+      const unmatchedCount = res.evaluated.length - matchedCount;
+      const labels = {
+        all: `ทั้งหมด (${res.evaluated.length})`,
+        matched: `ทำงาน (${matchedCount})`,
+        unmatched: `ไม่เข้าเงื่อนไข (${unmatchedCount})`
+      };
+
+      ["all", "matched", "unmatched"].forEach(f => {
+        const btn = document.getElementById(`modal-filter-${f}`);
+        if (!btn) return;
+        const active = ruleModalFilter === f;
+        btn.textContent = labels[f];
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.className = active
+          ? "min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap bg-slate-900 text-white"
+          : "min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap text-slate-700 hover:text-slate-900";
+      });
+
       const container = document.getElementById("rule-debugger-list");
       if (!container) return;
 
-      container.innerHTML = res.evaluated.map(r => {
+      const filtered = res.evaluated.filter(r => {
+        if (ruleModalFilter === "matched") return r.matched;
+        if (ruleModalFilter === "unmatched") return !r.matched;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-600">ไม่มีกฎในหมวดที่เลือก</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
         const mismatchReasons = r.matched ? [] : getMismatchReasons(r);
         return `
-        <div class="p-4 rounded-2xl bg-white border shadow-2xs space-y-2.5 ${
-          r.matched ? 'border-emerald-300 ring-1 ring-emerald-500/20' : 'border-slate-200'
-        }">
+        <div class="p-4 rounded-2xl bg-white border shadow-2xs space-y-2.5 ${r.matched ? 'border-emerald-300 ring-1 ring-emerald-500/20' : 'border-slate-200'}">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
@@ -1022,37 +1128,31 @@
               </div>
               <div class="text-[11px] text-slate-600 mt-0.5">${r.targetOrg} • ${r.targetDept}</div>
             </div>
-
             <div class="flex items-center gap-1.5 shrink-0">
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 ${
-                r.action === 'forward' ? 'bg-blue-100 text-blue-900' : 'bg-violet-100 text-violet-900'
-              }">
-                <i data-lucide="${r.action === 'forward' ? 'send' : 'user-plus'}" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 ${r.action === 'forward' ? 'bg-blue-100 text-blue-900' : 'bg-violet-100 text-violet-900'}">
                 <span>${r.action === 'forward' ? 'ส่งต่อ' : 'เชิญร่วม'}</span>
               </span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 ${
-                r.matched ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'
-              }">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 ${r.matched ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">
                 <span>${r.matched ? 'ทำงาน' : 'ไม่เข้าเงื่อนไข'}</span>
               </span>
             </div>
           </div>
-
-          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
-            ${renderConditionChip('หน่วยงาน', r.matchOrg, r.matched)}
-            ${renderConditionChip('ประเภท', r.matchType, r.matched)}
-            ${renderConditionChip('พิกัด/เขต', r.matchArea, r.matched)}
-            ${r.hashtags
-              ? renderConditionChip('#hashtag', r.matchTag, r.matched)
-              : `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-medium whitespace-nowrap shrink-0">#hashtag: ไม่บังคับ</span>`
-            }
-          </div>
-
-          ${mismatchReasons.length ? `
-            <div class="px-3 py-2 rounded-xl bg-rose-50/60 border border-rose-200/80 text-[11px] text-rose-900 space-y-0.5">
-              ${mismatchReasons.map(msg => `<div>• ${msg}</div>`).join("")}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${renderConditionChip('หน่วยงาน', r.matchOrg, r.matched)}
+              ${renderConditionChip('ประเภท', r.matchType, r.matched)}
+              ${renderConditionChip('พิกัด/เขต', r.matchArea, r.matched)}
+              ${r.hashtags ? renderConditionChip('#hashtag', r.matchTag, r.matched) : `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-medium whitespace-nowrap shrink-0">#hashtag: ไม่บังคับ</span>`}
             </div>
-          ` : ''}
+            ${!r.matched ? `
+              <button type="button" onclick="testRuleScenario('${r.id}')"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-[11px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                <i data-lucide="play" class="w-3 h-3" aria-hidden="true"></i>
+                <span>ลองเทสตามกฎนี้</span>
+              </button>
+            ` : ''}
+          </div>
+          ${mismatchReasons.length ? `<div class="px-3 py-2 rounded-xl bg-rose-50/60 border border-rose-200/80 text-[11px] text-rose-900 space-y-0.5">${mismatchReasons.map(m => `<div>• ${m}</div>`).join("")}</div>` : ''}
         </div>
       `;
       }).join("");
@@ -1060,53 +1160,78 @@
 
     function renderAll() {
       const res = evaluateRules();
-      renderSelectOptions();
-      renderMapOverlays(res.detectedArea);
-      renderResultCards(res);
+      renderInputs(res);
+      renderNodeEdgeGraph(res);
       renderRuleDebugger(res);
       if (typeof lucide !== "undefined") lucide.createIcons();
     }
 
-    function openDebuggerModal() {
-      const modal = document.getElementById("debugger-modal");
-      if (modal) {
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
+    let isInputPanelCollapsed = true;
+
+    function toggleInputPanel() {
+      const panel = document.getElementById("input-panel");
+      const backdrop = document.getElementById("input-panel-backdrop");
+      const openBtn = document.getElementById("toggle-input-panel-btn");
+      if (!panel) return;
+      isInputPanelCollapsed = !isInputPanelCollapsed;
+      panel.classList.toggle("hidden", isInputPanelCollapsed);
+      if (backdrop) backdrop.classList.toggle("hidden", isInputPanelCollapsed);
+      if (openBtn) openBtn.classList.toggle("hidden", !isInputPanelCollapsed);
+      renderNodeEdgeGraph(evaluateRules());
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      if (!isInputPanelCollapsed) {
+        setTimeout(() => {
+          if (miniMap) {
+            miniMap.invalidateSize();
+            miniMap.setView([simState.lat, simState.lng], 11);
+          }
+          drawSvgEdges(evaluateRules());
+        }, 60);
       }
+    }
+
+    function openMapModal() {
+      const m = document.getElementById("map-modal");
+      if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
+      initLargeMap();
+      setTimeout(() => { if (largeMap) { largeMap.invalidateSize(); largeMap.setView([simState.lat, simState.lng], 12); } }, 80);
+    }
+
+    function closeMapModal() {
+      const m = document.getElementById("map-modal");
+      if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
+    }
+
+    function openDebuggerModal() {
+      const m = document.getElementById("debugger-modal");
+      if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
     }
 
     function closeDebuggerModal() {
-      const modal = document.getElementById("debugger-modal");
-      if (modal) {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      }
+      const m = document.getElementById("debugger-modal");
+      if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
     }
 
     function openMobileSidebar() {
-      const sidebar = document.getElementById("main-sidebar");
-      const backdrop = document.getElementById("mobile-sidebar-backdrop");
-      if (sidebar) sidebar.classList.remove("-translate-x-full");
-      if (backdrop) backdrop.classList.remove("hidden");
+      document.getElementById("main-sidebar")?.classList.remove("-translate-x-full");
+      document.getElementById("mobile-sidebar-backdrop")?.classList.remove("hidden");
     }
 
     function closeMobileSidebar() {
-      const sidebar = document.getElementById("main-sidebar");
-      const backdrop = document.getElementById("mobile-sidebar-backdrop");
-      if (sidebar) sidebar.classList.add("-translate-x-full");
-      if (backdrop) backdrop.classList.add("hidden");
+      document.getElementById("main-sidebar")?.classList.add("-translate-x-full");
+      document.getElementById("mobile-sidebar-backdrop")?.classList.add("hidden");
     }
 
+    window.addEventListener("resize", () => drawSvgEdges(evaluateRules()));
+
     document.addEventListener("click", (e) => {
-      const searchInput = document.getElementById("map-search-input");
-      const searchBox = document.getElementById("map-search-results");
-      if (searchBox && searchInput && !searchInput.contains(e.target) && !searchBox.contains(e.target)) {
-        searchBox.classList.add("hidden");
-      }
+      const si = document.getElementById("map-search-input");
+      const sb = document.getElementById("map-search-results");
+      if (sb && si && !si.contains(e.target) && !sb.contains(e.target)) sb.classList.add("hidden");
     });
 
     document.addEventListener("DOMContentLoaded", () => {
-      initMap();
+      initMiniMap();
       renderAll();
     });
   </script>
