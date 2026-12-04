@@ -708,7 +708,7 @@
             <!-- SVG Layer for Edges (Desktop horizontal Bezier, behind nodes so card buttons stay clickable at any zoom) -->
             <svg id="graph-svg" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
             <!-- Dynamic N-Column HTML Nodes Layer -->
-            <div id="graph-nodes" class="relative z-20 flex flex-col lg:flex-row items-stretch lg:items-start gap-5 lg:gap-32"></div>
+            <div id="graph-nodes" class="relative z-20 pointer-events-none flex flex-col lg:flex-row items-stretch lg:items-start gap-5 lg:gap-56"></div>
           </div>
         </div>
 
@@ -2071,12 +2071,12 @@
       }
 
       if (stageEl) stageEl.className = "relative w-full lg:w-max min-h-[360px] lg:min-h-[420px] origin-top-left transition-transform duration-150";
-      nodesEl.className = "relative z-20 flex flex-col lg:flex-row items-stretch lg:items-start gap-5 lg:gap-32";
+      nodesEl.className = "relative z-20 pointer-events-none flex flex-col lg:flex-row items-stretch lg:items-start gap-5 lg:gap-56";
 
       // Column 1: Node A (Source - Distinct Dark Indigo Hero Anchor + ToDiagram Branch Port)
       const isABranchCollapsed = collapsedBranches.has("node-A");
       const nodeAHtml = `
-        <div id="graph-col-A" class="w-full lg:w-[270px] shrink-0 space-y-3">
+        <div id="graph-col-A" class="w-full lg:w-[270px] shrink-0 space-y-3 pointer-events-auto">
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-white shadow-xs text-[11px] font-bold">
               <span class="font-mono-code text-[10px] px-1.5 py-0.2 rounded bg-white/15 text-emerald-300 font-bold">00</span>
@@ -2170,7 +2170,7 @@
           const hiddenCount = hopRules.length - visibleRules.length;
 
           const colHtml = `
-            <div id="graph-col-${hIdx}" class="w-full lg:w-[270px] shrink-0 space-y-3">
+            <div id="graph-col-${hIdx}" class="w-full lg:w-[270px] shrink-0 space-y-3 pointer-events-auto">
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-2xs text-[11px] font-bold text-slate-700">
                   <span class="font-mono-code text-[10px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600">${String(hIdx + 1).padStart(2, '0')}</span>
@@ -2217,8 +2217,8 @@
                 const condSummary = condParts.length ? condParts.join(" • ") : (r.forward_all ? "ส่งต่อทุกเคส" : r.name);
 
                 return `
-                  <div id="${nodeId}" data-search="${r.id} ${r.name} ${r.targetOrg} ${r.targetDept} ${condSummary}" onclick="if(!event.target.closest('button')) openRuleDetailModal('${r.id}')" onmouseenter="highlightNodeEdges('${nodeId}')" onmouseleave="clearEdgeHighlight()"
-                    class="graph-node-card relative rounded-2xl bg-white border shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-150 cursor-pointer ${borderCls}">
+                  <div id="${nodeId}" data-search="${r.id} ${r.name} ${r.targetOrg} ${r.targetDept} ${condSummary}" onmouseenter="highlightNodeEdges('${nodeId}')" onmouseleave="clearEdgeHighlight()"
+                    class="graph-node-card relative rounded-2xl bg-white border shadow-sm hover:shadow-md transition-all duration-150 ${borderCls}">
                     <!-- Color-Coded Header Strip -->
                     <div class="px-3.5 py-2 border-b ${headerTintCls} ${isCollapsed ? 'rounded-2xl border-b-0' : 'rounded-t-2xl'} flex items-center justify-between gap-1.5">
                       <div class="flex items-center gap-1.5 min-w-0">
@@ -2237,20 +2237,16 @@
                     </div>
 
                     ${!isCollapsed ? `
-                      <!-- Key-Value Divider Rows -->
+                      <!-- Organization Info Rows -->
                       <div class="divide-y divide-slate-100 text-[11px] bg-white rounded-b-2xl">
                         <div class="px-3.5 py-2.5">
                           <div class="text-xs font-extrabold text-slate-900 leading-snug">${r.targetOrg}</div>
                           <div class="text-[11px] text-slate-600 mt-0.5">${r.targetDept}</div>
                         </div>
-                        <div class="px-3.5 py-1.5 flex items-center justify-between gap-2 text-slate-700" title="${condSummary}">
-                          <span class="text-slate-600 font-medium shrink-0">กฎ:</span>
-                          <span class="font-semibold text-slate-800 truncate">${condSummary}</span>
-                        </div>
                         <div class="px-3.5 py-2 flex items-center justify-between gap-2">
                           <span class="font-mono-code text-[10px] font-medium text-slate-600 truncate" title="${locked ? 'ACTIVE = ข้อตกลงเปิดใช้งานอยู่ (ถูกล็อกห้ามแก้ไขโดยส่วนกลาง)' : 'ข้อตกลงเปิดใช้งานอยู่'}">${agr ? `#${agr.id} • ${agr.status}` : 'ACTIVE'}</span>
                           <button type="button" onclick="openRuleDetailModal('${r.id}')"
-                            class="inline-flex items-center gap-1 text-[10px] font-bold text-blue-700 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 hover:border-blue-300 px-2.5 py-1 rounded-lg shrink-0 cursor-pointer transition-colors">
+                            class="lg:hidden inline-flex items-center gap-1 text-[10px] font-bold text-blue-700 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 hover:border-blue-300 px-2.5 py-1 rounded-lg shrink-0 cursor-pointer transition-colors">
                             <span>ดูกฎ</span>
                             <i data-lucide="arrow-up-right" class="w-2.5 h-2.5" aria-hidden="true"></i>
                           </button>
@@ -2402,9 +2398,10 @@
         pathSvg += `<path class="edge-item ${dashed ? 'edge-flow-animated' : ''} transition-opacity duration-150" data-from="${fromId}" data-to="${toId}" d="${pathD}" fill="none" stroke="${color}" stroke-width="1.75" stroke-opacity="0.82" ${dashed ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#${markerId})" />`;
 
         if (label) {
-          const mx = cx;
+          const mx = cx + 6;
           const my = (y1 + y2) / 2;
-          const pillW = Math.max(70, Math.round(label.length * 5.6 + 18));
+          const maxPillW = Math.max(84, Math.round((x2 - x1) - 44));
+          const pillW = Math.max(84, Math.min(maxPillW, 168, Math.round(label.length * 5.6 + 22)));
           const halfW = pillW / 2;
           const isAmber = color === "#d97706";
           const pillBg = isAmber ? "#FFEDD5" : "#FFFFFF";
@@ -2412,7 +2409,7 @@
           const pillText = isAmber ? "#9A3412" : color;
           labelSvg += `
             <g class="edge-item transition-opacity duration-150" data-from="${fromId}" data-to="${toId}" transform="translate(${mx}, ${my})" onclick="openRuleDetailModal('${ruleId}')" style="pointer-events: auto; cursor: pointer;">
-              <title>คลิกเพื่อดูการตั้งค่ากฎ ${ruleId}</title>
+              <title>คลิกเพื่อดูรายละเอียดกฎ ${ruleId}</title>
               <rect x="-${halfW}" y="-11" width="${pillW}" height="22" rx="11" fill="${pillBg}" stroke="${pillStroke}" stroke-width="1.2" />
               <text x="0" y="3.5" text-anchor="middle" font-size="10" font-weight="700" fill="${pillText}" font-family="Noto Sans Thai, sans-serif">${label}</text>
             </g>
@@ -2440,7 +2437,8 @@
             const y1Offset = group.length > 1 ? (idx - (group.length - 1) / 2) * step : 0;
             const color = r.isLoop ? "#dc2626" : isFwd ? (hIdx === 0 ? "#2563eb" : "#d97706") : "#7c3aed";
             const markerId = r.isLoop ? "arrow-red" : isFwd ? (hIdx === 0 ? "arrow-blue" : "arrow-amber") : "arrow-violet";
-            connect(parentId, `node-h${hIdx}-${r.id}`, color, !isFwd, markerId, `${r.isLoop ? 'วนลูป' : (isFwd ? 'ส่งต่อ' : 'เชิญ')} • ${r.id}`, r.id, y1Offset);
+            const shortRuleName = r.name && r.name.length > 18 ? `${r.name.slice(0, 17)}…` : (r.name || r.id);
+            connect(parentId, `node-h${hIdx}-${r.id}`, color, !isFwd, markerId, `${r.isLoop ? 'วนลูป' : (isFwd ? 'ส่งต่อ' : 'เชิญ')} • ${shortRuleName}`, r.id, y1Offset);
           });
         });
       });
