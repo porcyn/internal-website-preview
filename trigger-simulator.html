@@ -139,9 +139,70 @@
     }
 
     .dot-canvas-bg {
-      background-color: #f8fafc;
-      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-color: #f4f7fb;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(37, 99, 235, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(124, 58, 237, 0.07), transparent 38%),
+        radial-gradient(circle at 55% 88%, rgba(13, 148, 136, 0.06), transparent 42%),
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -18;
+      }
+    }
+
+    .edge-flow-animated {
+      animation: flowDash 1.2s linear infinite;
+    }
+
+    /* Instant hover-only tooltip (never sticks on click/touch or overlaps adjacent buttons) */
+    .ui-tip {
+      position: relative;
+    }
+
+    .ui-tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-2px);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      z-index: 60;
+    }
+
+    @media (hover: hover) and (max-width: 639px) {
+      .ui-tip:hover {
+        z-index: 70;
+      }
+      .ui-tip:hover::after {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+      .ui-tip-right:hover::after {
+        transform: translateY(0);
+      }
+    }
+
+    .ui-tip-right::after {
+      left: auto;
+      right: 0;
+      transform: translateY(-2px);
     }
 
     #bkk-map .leaflet-tile-pane,
@@ -237,34 +298,36 @@
   </aside>
 
   <!-- MAIN VIEWPORT -->
-  <main class="flex-1 flex flex-col min-w-0 bg-[#f8fafc] overflow-hidden h-screen">
+  <main class="flex-1 flex flex-col min-w-0 bg-[#f4f7fb] overflow-hidden h-screen">
     <!-- Topbar -->
-    <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between shrink-0 z-30">
+    <header class="h-16 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between shrink-0 z-30">
       <div class="flex items-center gap-3 min-w-0">
         <button type="button" onclick="openMobileSidebar()"
           class="md:hidden w-9 h-9 flex items-center justify-center text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           aria-label="เปิดเมนูนำทาง">
           <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
         </button>
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs"
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/20"
           aria-hidden="true">
           <i data-lucide="git-fork" class="w-4 h-4"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="font-bold text-slate-900 text-sm sm:text-base truncate">ทดสอบ Trigger ส่งต่อ / เชิญร่วม</h1>
-          <p class="text-xs text-slate-600 truncate hidden sm:block">จำลองเส้นทาง A ➔ B ➔ C ว่าส่งต่อไปที่ไหน แบบไหน และเพราะกฎอะไร</p>
+          <h1 class="font-extrabold text-slate-900 text-sm sm:text-base truncate tracking-tight">ทดสอบ Trigger ส่งต่อ / เชิญร่วม</h1>
+          <p class="text-xs text-slate-500 truncate hidden sm:block">จำลองเส้นทาง A ➔ B ➔ C ว่าส่งต่อไปที่ไหน แบบไหน และเพราะกฎอะไร</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" onclick="openDebuggerModal()"
-          class="min-h-[36px] px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-          <i data-lucide="list-checks" class="w-3.5 h-3.5 text-slate-600" aria-hidden="true"></i>
+          data-tip="ตรวจเงื่อนไขกฎทั้งหมด" aria-label="ตรวจเงื่อนไขกฎทั้งหมด"
+          class="ui-tip min-h-[36px] px-3 py-1.5 rounded-xl border border-teal-200 bg-teal-50/70 hover:bg-teal-100/80 text-teal-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+          <i data-lucide="list-checks" class="w-3.5 h-3.5 text-teal-600" aria-hidden="true"></i>
           <span class="hidden sm:inline">ตรวจกฎทั้งหมด (<span id="total-rules-count">8</span>)</span>
           <span class="sm:hidden">ตรวจกฎ</span>
         </button>
         <button type="button" onclick="resetSimulation()"
-          class="min-h-[36px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          data-tip="รีเซ็ตค่าจำลองเริ่มต้น" aria-label="รีเซ็ตค่าจำลองเริ่มต้น"
+          class="ui-tip ui-tip-right min-h-[36px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span class="hidden sm:inline">รีเซ็ต</span>
         </button>
@@ -283,7 +346,7 @@
         class="hidden fixed inset-x-3 top-4 bottom-4 z-[900] rounded-2xl shadow-2xl border border-slate-200 lg:static lg:inset-auto lg:z-auto lg:rounded-none lg:shadow-none lg:border-0 lg:border-r lg:w-[340px] xl:w-[370px] bg-white overflow-hidden flex flex-col shrink-0">
 
         <div class="flex items-center justify-between gap-2 px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 shrink-0">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">1. ตั้งค่าเงื่อนไข (Node A)</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">ตั้งค่าเคส (Node A)</h2>
           <button type="button" onclick="toggleInputPanel()"
             class="w-8 h-8 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 inline-flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             title="ปิด / ซ่อนแผงตั้งค่า" aria-label="ปิดแผงตั้งค่า">
@@ -326,6 +389,21 @@
             <button type="button" onclick="toggleQuickTag('#สายไฟ')" data-tag="#สายไฟ"
               class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors">
               #สายไฟ
+            </button>
+            <button type="button" onclick="toggleQuickTag('#20โหนด')" data-tag="#20โหนด"
+              class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors"
+              title="จำลองเคสใหญ่ที่มี ~20 Node">
+              #20โหนด
+            </button>
+            <button type="button" onclick="toggleQuickTag('#10ทอด')" data-tag="#10ทอด"
+              class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors"
+              title="จำลองส่งต่อยาว 10 ทอด">
+              #10ทอด
+            </button>
+            <button type="button" onclick="toggleQuickTag('#20ทอด')" data-tag="#20ทอด"
+              class="quick-tag-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-200 bg-white hover:border-blue-600 text-slate-700 cursor-pointer transition-colors"
+              title="จำลองส่งต่อยาว 20 ทอด">
+              #20ทอด
             </button>
           </div>
         </div>
@@ -396,39 +474,112 @@
       <!-- RIGHT/CENTER PANEL: INTERACTIVE NODE-EDGE GRAPH CANVAS -->
       <section aria-label="แผนภาพเส้นทาง Node-Edge" class="flex-1 flex flex-col min-w-0 dot-canvas-bg overflow-hidden">
 
-        <!-- Graph Header Bar -->
-        <div class="bg-white/95 backdrop-blur-xs border-b border-slate-200 px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2.5 shrink-0">
-          <div class="flex items-center gap-2 sm:gap-2.5 text-xs text-slate-700 min-w-0 flex-1">
-            <button type="button" id="toggle-input-panel-btn" onclick="toggleInputPanel()"
-              class="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-              <i data-lucide="panel-left-open" class="w-3.5 h-3.5 text-blue-600" aria-hidden="true"></i>
-              <span class="sm:hidden">ตั้งค่า</span>
-              <span class="hidden sm:inline">เปิดตั้งค่า (Node A)</span>
-            </button>
-            <div class="min-w-0 text-[11px] sm:text-xs leading-snug">
-              <span id="owner-summary-text" class="block truncate text-slate-700">เจ้าของเคสสุดท้าย: <strong class="text-slate-900">สำนักการระบายน้ำ (กทม.)</strong></span>
+        <!-- Unified Studio Command Dock -->
+        <div class="relative z-40 mx-3 sm:mx-5 mt-3 rounded-2xl bg-white/90 backdrop-blur-xl border border-white shadow-lg shadow-slate-900/5 ring-1 ring-slate-200/80 shrink-0">
+          <!-- Row 1: Primary Controls + Hop Navigator + View/Zoom -->
+          <div class="px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap sm:flex-nowrap">
+              <button type="button" id="toggle-input-panel-btn" onclick="toggleInputPanel()"
+                data-tip="เปิด/ปิดแถบตั้งค่าเคส (Node A)" aria-label="เปิด/ปิดแถบตั้งค่าเคส (Node A)"
+                class="ui-tip min-h-[34px] px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-blue-300" aria-hidden="true"></i>
+                <span class="sm:hidden">ตั้งค่า</span>
+                <span class="hidden sm:inline">ตั้งค่าเคส</span>
+              </button>
+
+              <!-- Hop Quick-Jump Strip (Inline inside Row 1) -->
+              <div id="graph-hop-jump" class="hidden relative flex items-center gap-1.5 min-w-0 flex-1"></div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
+              <!-- Zoom Controls (Shown on Desktop) -->
+              <div id="graph-zoom-controls" class="hidden lg:inline-flex items-center p-0.5 bg-slate-100/90 rounded-xl border border-slate-200/80 text-[11px] font-bold">
+                <button type="button" onclick="setGraphZoom(0.75)" id="zoom-btn-75"
+                  class="px-2 py-1 rounded-lg cursor-pointer transition-colors text-slate-600 hover:text-slate-900">75%</button>
+                <button type="button" onclick="setGraphZoom(1)" id="zoom-btn-100"
+                  class="px-2 py-1 rounded-lg cursor-pointer transition-colors bg-white text-slate-900 shadow-2xs">100%</button>
+                <button type="button" onclick="fitGraphZoom()" id="zoom-btn-fit"
+                  class="px-2 py-1 rounded-lg cursor-pointer transition-colors text-slate-600 hover:text-slate-900">พอดีจอ</button>
+              </div>
+
+              <button type="button" onclick="toggleCollapseAllNodes()" id="collapse-all-btn"
+                data-tip="ยุบ/กางทุก Node พร้อมกัน" aria-label="ยุบหรือกางทุก Node พร้อมกัน"
+                class="ui-tip ui-tip-right min-h-[32px] px-2.5 py-1 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                <i data-lucide="minimize-2" class="w-3 h-3" aria-hidden="true"></i>
+                <span class="hidden sm:inline">ยุบทุก Node</span>
+              </button>
             </div>
           </div>
 
-          <div class="hidden lg:flex items-center gap-3 text-[11px] font-semibold text-slate-700 shrink-0">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-4 h-0.5 bg-blue-600 inline-block"></span>
-              <span>ส่งต่อ (เปลี่ยนเจ้าของ)</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-4 border-t-2 border-dashed border-violet-600 inline-block"></span>
-              <span>เชิญร่วม (เจ้าของเดิมอยู่)</span>
-            </span>
+          <!-- Row 2: Slim Status & Legend Strip (Full width for Final Owner + Search + Legend) -->
+          <div class="px-3 sm:px-4 py-2 sm:py-1.5 bg-slate-50/85 border-t border-slate-200/70 rounded-b-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+            <div class="min-w-0 flex items-center gap-2 flex-1">
+              <span class="w-2 h-2 rounded-full bg-blue-600 shrink-0" aria-hidden="true"></span>
+              <span id="owner-summary-text" class="truncate text-slate-600">เจ้าของเคสสุดท้าย: <strong class="text-slate-900">—</strong></span>
+              <button type="button" id="copy-path-btn" onclick="copyPathSummary()"
+                data-tip="คัดลอกสรุปเส้นทางส่งต่อ" aria-label="คัดลอกสรุปเส้นทางส่งต่อ"
+                class="ui-tip inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200/90 text-slate-600 hover:text-slate-900 text-[10px] font-bold cursor-pointer shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                <i data-lucide="copy" class="w-2.5 h-2.5" aria-hidden="true"></i>
+                <span class="sm:hidden">คัดลอก</span>
+                <span class="hidden sm:inline">คัดลอกเส้นทาง</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+              <!-- Live Graph Node / Rule Search -->
+              <div class="relative flex-1 sm:flex-none sm:w-48">
+                <label for="graph-node-search" class="sr-only">ค้นหาหน่วยงานหรือรหัสกฎในกราฟ</label>
+                <i data-lucide="search" class="w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="graph-node-search" type="text" oninput="setGraphNodeSearch(this.value)"
+                  onkeydown="if(event.key==='Enter') focusFirstGraphSearchMatch()"
+                  placeholder="ไฮไลต์หน่วยงาน / รหัสกฎ..."
+                  class="w-full h-7 pl-7 pr-6 bg-white border border-slate-200/90 rounded-lg text-[11px] text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 focus:outline-none">
+                <button type="button" id="graph-search-clear" onclick="setGraphNodeSearch('')"
+                  class="hidden w-5 h-5 rounded-md text-slate-400 hover:text-slate-700 absolute right-1 top-1/2 -translate-y-1/2 items-center justify-center cursor-pointer"
+                  aria-label="ล้างคำค้นหา">
+                  <i data-lucide="x" class="w-3 h-3" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="graph-search-count" class="hidden px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 text-[10px] font-bold shrink-0"></span>
+
+              <div id="graph-legend" class="hidden md:flex items-center gap-3 text-[11px] font-semibold text-slate-600 shrink-0">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3.5 h-0.5 bg-blue-600 rounded-full inline-block"></span>
+                  <span>ส่งต่อ</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3.5 border-t-2 border-dashed border-violet-600 inline-block"></span>
+                  <span>เชิญร่วม</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3.5 h-0.5 bg-amber-600 rounded-full inline-block"></span>
+                  <span>ทอดถัดไป</span>
+                </span>
+                <span class="hidden xl:inline text-slate-400 font-normal pl-1 border-l border-slate-200">ลากที่ว่างเพื่อเลื่อนกราฟ</span>
+              </div>
+            </div>
           </div>
         </div>
 
+        <!-- What-if Disabled Rules Banner (Shown only when >= 1 rule is disabled) -->
+        <div id="whatif-banner" class="hidden mx-3 sm:mx-5 mt-2 rounded-xl bg-amber-50/95 backdrop-blur-md border border-amber-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950 shrink-0 shadow-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-amber-700 shrink-0" aria-hidden="true"></i>
+            <span id="whatif-banner-text" class="truncate font-semibold">โหมดจำลอง What-if: ปิดใช้งานชั่วคราว 1 กฎ</span>
+          </div>
+          <button type="button" onclick="enableAllRules()"
+            class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-[11px] font-bold text-amber-900 cursor-pointer shrink-0">
+            เปิดใช้ทุกกฎคืน
+          </button>
+        </div>
+
         <!-- Graph Viewport -->
-        <div class="flex-1 overflow-auto p-4 sm:p-6 lg:p-8" aria-live="polite">
-          <div id="graph-stage" class="relative w-full lg:min-w-[980px] min-h-[360px] lg:min-h-[420px] mx-auto">
-            <!-- SVG Layer for Edges (Desktop horizontal Bezier) -->
-            <svg id="graph-svg" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-20"></svg>
-            <!-- HTML Nodes Layer (1-col vertical on Mobile/Tablet, 3-col horizontal on Desktop) -->
-            <div id="graph-nodes" class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-36 items-start"></div>
+        <div id="graph-viewport" class="flex-1 overflow-auto p-4 sm:p-6 lg:p-8" aria-live="polite">
+          <div id="graph-stage" class="relative w-full lg:w-max min-h-[360px] lg:min-h-[420px] origin-top-left transition-transform duration-150">
+            <!-- SVG Layer for Edges (Desktop horizontal Bezier, behind nodes so card buttons stay clickable at any zoom) -->
+            <svg id="graph-svg" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+            <!-- Dynamic N-Column HTML Nodes Layer -->
+            <div id="graph-nodes" class="relative z-20 flex flex-col lg:flex-row items-stretch lg:items-start gap-5 lg:gap-32"></div>
           </div>
         </div>
 
@@ -460,34 +611,120 @@
     </div>
   </div>
 
-  <!-- RULE DEBUGGER MODAL -->
-  <div id="debugger-modal"
-    class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
-    role="dialog" aria-modal="true" aria-labelledby="debugger-modal-title">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 space-y-3">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h3 id="debugger-modal-title" class="text-sm sm:text-base font-bold text-slate-900">ตรวจเงื่อนไขกฎทั้งหมด (Rule Debugger)</h3>
-            <p class="text-xs text-slate-600">เช็กทีละข้อว่าเงื่อนไข หน่วยงาน / ประเภท / พิกัด / #hashtag ข้อไหนผ่านหรือไม่ตรง</p>
+  <!-- RULE DETAIL INSPECTOR MODAL (Hero Header + Bento Grid) -->
+  <div id="rule-detail-modal"
+    class="fixed inset-0 z-[1050] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+    role="dialog" aria-modal="true" aria-labelledby="rule-detail-title">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh] ring-1 ring-slate-900/5">
+      <!-- Gradient Hero Header -->
+      <div id="rule-detail-hero" class="relative px-6 pt-6 pb-8 bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 text-white shrink-0 overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 pointer-events-none"></div>
+        <div class="absolute -left-6 -bottom-10 w-24 h-24 rounded-full bg-white/10 pointer-events-none"></div>
+
+        <div class="relative flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="rule-detail-id" class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-white border border-white/25">TRG-01</span>
+            <span id="rule-detail-action" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-blue-700 shadow-xs">ส่งต่อ</span>
           </div>
-          <button type="button" onclick="closeDebuggerModal()"
-            class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          <button type="button" onclick="closeRuleDetailModal()"
+            class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             aria-label="ปิดหน้าต่าง">
-            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
           </button>
         </div>
 
-        <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-bold" role="tablist" aria-label="ตัวกรองกฎในระบบ">
-          <button type="button" onclick="setRuleModalFilter('all')" id="modal-filter-all" role="tab" aria-selected="true"
-            class="min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap">ทั้งหมด</button>
-          <button type="button" onclick="setRuleModalFilter('matched')" id="modal-filter-matched" role="tab" aria-selected="false"
-            class="min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap">ทำงาน</button>
-          <button type="button" onclick="setRuleModalFilter('unmatched')" id="modal-filter-unmatched" role="tab" aria-selected="false"
-            class="min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap">ไม่เข้าเงื่อนไข</button>
+        <div class="relative mt-4 flex items-center gap-3.5">
+          <div id="rule-detail-hero-icon" class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 shadow-lg flex items-center justify-center shrink-0" aria-hidden="true">
+            <i data-lucide="send" class="w-5 h-5 text-white"></i>
+          </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-medium text-white/80">รายละเอียดกฎ</div>
+              <h3 id="rule-detail-title" class="text-base sm:text-lg font-extrabold text-white leading-snug">น้ำท่วมพื้นที่ชั้นใน</h3>
+            </div>
         </div>
       </div>
-      <div id="rule-debugger-list" class="overflow-y-auto flex-1 p-4 sm:p-5 space-y-3 bg-slate-50/70"></div>
+
+      <!-- Overlapping Rounded Body -->
+      <div id="rule-detail-body" class="-mt-4 relative z-10 bg-white rounded-t-3xl p-5 sm:p-6 overflow-y-auto space-y-4 text-xs flex-1"></div>
+
+      <!-- Dual Action Footer -->
+      <div id="rule-detail-footer" class="px-5 sm:px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center gap-2.5 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- RULE DEBUGGER MODAL (Futuristic Teal-Emerald Glass Diagnostic Studio) -->
+  <div id="debugger-modal" onclick="if(event.target === this) closeDebuggerModal()"
+    class="fixed inset-0 z-[1000] hidden items-center justify-center p-3 sm:p-4 bg-slate-950/65 backdrop-blur-md"
+    role="dialog" aria-modal="true" aria-labelledby="debugger-modal-title">
+    <div class="bg-slate-50 rounded-3xl shadow-2xl w-full max-w-4xl h-[84vh] flex flex-col overflow-hidden ring-1 ring-white/20">
+      <!-- Deep Midnight Slate-Charcoal Header (Neutral dark so emerald 'ทำงาน' pops cleanly) -->
+      <div class="relative px-5 sm:px-6 pt-5 pb-8 bg-gradient-to-br from-slate-950 via-slate-900 to-zinc-900 text-white shrink-0 overflow-hidden">
+        <div class="absolute -right-10 -top-12 w-48 h-48 rounded-full bg-sky-500/12 blur-2xl pointer-events-none"></div>
+        <div class="absolute left-1/3 -bottom-14 w-40 h-40 rounded-full bg-indigo-500/12 blur-2xl pointer-events-none"></div>
+
+        <div class="relative flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-500/25 flex items-center justify-center shrink-0 ring-1 ring-white/25" aria-hidden="true">
+              <i data-lucide="list-checks" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 id="debugger-modal-title" class="text-sm sm:text-base font-extrabold text-white truncate">ตรวจเงื่อนไขกฎทั้งหมด (Rule Debugger)</h3>
+                <span class="px-2 py-0.5 rounded-full bg-sky-400/15 border border-sky-300/25 text-sky-200 text-[10px] font-bold uppercase tracking-wider">Diagnostic</span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5">เช็กทีละข้อว่ากฎไหนผ่านหรือไม่เข้าเงื่อนไขเพราะอะไร</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeDebuggerModal()"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white border border-white/15 flex items-center justify-center cursor-pointer shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            aria-label="ปิดหน้าต่าง">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Interactive Segmented Filter Buttons (Single-line on all screens) -->
+        <div class="relative mt-4 flex items-center gap-1 sm:gap-2 p-1.5 rounded-2xl bg-black/30 backdrop-blur-md border border-white/10" role="tablist" aria-label="ตัวกรองกฎในระบบ">
+          <button type="button" onclick="setRuleModalFilter('all')" id="modal-filter-all" role="tab" aria-selected="true"
+            class="flex-1 min-w-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-3 py-1.5 rounded-xl bg-white text-slate-900 shadow-lg flex items-center justify-center sm:justify-between gap-1 sm:gap-2 cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0">
+            <span class="inline-flex items-center gap-1 sm:gap-1.5 min-w-0">
+              <i data-lucide="layers" class="hidden sm:inline w-3.5 h-3.5 shrink-0 text-sky-600" aria-hidden="true"></i>
+              <span class="text-[11px] sm:text-xs font-extrabold whitespace-nowrap">ทั้งหมด</span>
+            </span>
+            <span id="dbg-stat-total" class="font-mono-code text-[10px] sm:text-xs font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-900 shrink-0">0</span>
+          </button>
+          <button type="button" onclick="setRuleModalFilter('matched')" id="modal-filter-matched" role="tab" aria-selected="false"
+            class="flex-1 min-w-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/10 flex items-center justify-center sm:justify-between gap-1 sm:gap-2 cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0">
+            <span class="inline-flex items-center gap-1 sm:gap-1.5 min-w-0">
+              <i data-lucide="check-circle-2" class="hidden sm:inline w-3.5 h-3.5 shrink-0 text-emerald-300" aria-hidden="true"></i>
+              <span class="text-[11px] sm:text-xs font-bold whitespace-nowrap">ทำงาน</span>
+            </span>
+            <span id="dbg-stat-matched" class="font-mono-code text-[10px] sm:text-xs font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 shrink-0">0</span>
+          </button>
+          <button type="button" onclick="setRuleModalFilter('unmatched')" id="modal-filter-unmatched" role="tab" aria-selected="false"
+            class="flex-[1.35] sm:flex-1 min-w-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/10 flex items-center justify-center sm:justify-between gap-1 sm:gap-2 cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0">
+            <span class="inline-flex items-center gap-1 sm:gap-1.5 min-w-0">
+              <i data-lucide="circle-slash" class="hidden sm:inline w-3.5 h-3.5 shrink-0 text-slate-300" aria-hidden="true"></i>
+              <span class="text-[11px] sm:text-xs font-bold whitespace-nowrap">ไม่เข้าเงื่อนไข</span>
+            </span>
+            <span id="dbg-stat-unmatched" class="font-mono-code text-[10px] sm:text-xs font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-white/15 text-slate-200 shrink-0">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Overlapping Floating Glass Search Bar -->
+      <div class="-mt-4 mx-3 sm:mx-5 relative z-20 px-3 py-2 rounded-2xl bg-white/95 backdrop-blur-xl shadow-lg ring-1 ring-slate-900/5 border border-white flex items-center gap-2.5 shrink-0">
+        <div class="relative flex-1">
+          <label for="rule-modal-search" class="sr-only">ค้นหากฎ</label>
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+          <input id="rule-modal-search" type="text" oninput="setRuleModalSearch(this.value)"
+            placeholder="ค้นหารหัสกฎ (TRG-...), ชื่อกฎ, หรือชื่อหน่วยงาน..."
+            class="w-full min-h-[34px] pl-8 pr-3 py-1 bg-slate-100/80 border border-slate-200/80 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:outline-none">
+        </div>
+        <span id="dbg-showing-count" class="hidden sm:inline-flex px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">แสดง 0 กฎ</span>
+      </div>
+
+      <!-- Dot-Grid Matrix List Body -->
+      <div id="rule-debugger-list" class="overflow-y-auto flex-1 p-4 sm:p-5 space-y-3 dot-canvas-bg"></div>
     </div>
   </div>
 
@@ -614,13 +851,139 @@
         id: "TRG-09",
         name: "ส่งต่อต่อจากระบายน้ำ (สูบน้ำฉุกเฉิน)",
         action: "forward",
+        targetOrgId: "pump-unit",
         targetOrg: "หน่วยสูบน้ำเคลื่อนที่ (ศูนย์พระราม 9)",
         targetDept: "ปฏิบัติการระบายน้ำเร่งด่วน",
         orgs: ["dds"],
         types: ["flood"],
         areas: ["pathumwan", "watthana", "phranakhon"],
         note: "ทำงานต่อเมื่อเรื่องถูกส่งมาที่สำนักการระบายน้ำ"
-      }
+      },
+      {
+        id: "TRG-10",
+        name: "สั่งเปิดประตูระบายน้ำคลองแสนแสบ",
+        action: "forward",
+        targetOrgId: "gate-ctrl",
+        targetOrg: "ศูนย์ควบคุมประตูระบายน้ำคลองแสนแสบ",
+        targetDept: "ฝ่ายควบคุมระดับน้ำในคลอง",
+        orgs: ["pump-unit"],
+        types: ["flood"],
+        areas: ["pathumwan", "watthana"],
+        note: "ประสานเปิดประตูน้ำลดระดับน้ำผิวจราจร"
+      },
+      {
+        id: "TRG-11",
+        name: "จ่ายงานทีมช่างเครื่องสูบน้ำภาคสนาม",
+        action: "forward",
+        targetOrgId: "field-pump",
+        targetOrg: "ทีมช่างเครื่องสูบน้ำภาคสนาม โซน 1",
+        targetDept: "หน่วยติดตั้งและเดินเครื่องภาคสนาม",
+        orgs: ["gate-ctrl"],
+        types: ["flood"],
+        areas: ["pathumwan", "watthana"],
+        note: "ลงพื้นที่หน้างานจริงภายใน 30 นาที"
+      },
+      {
+        id: "TRG-12",
+        name: "แจ้งหน่วยประสานงานฉุกเฉินพื้นที่ กทม.",
+        action: "forward",
+        targetOrgId: "field-ops",
+        targetOrg: "หน่วยประสานงานฉุกเฉินพื้นที่ (กทม.)",
+        targetDept: "ศูนย์ติดตามปิดงานหน้างาน",
+        orgs: ["field-pump"],
+        types: ["flood"],
+        areas: ["pathumwan", "watthana"],
+        note: "ปลายทางสุดท้ายสำหรับปิดงานภาคสนาม"
+      },
+      {
+        id: "TRG-13",
+        name: "เชิญร่วมอำนวยการจราจรพื้นที่น้ำท่วม",
+        action: "invite",
+        targetOrg: "สำนักการจราจรและขนส่ง (สจส.)",
+        targetDept: "ศูนย์จัดการจราจรและป้ายเตือน",
+        orgs: ["pump-unit"],
+        types: ["flood"],
+        areas: ["pathumwan", "watthana"],
+        note: "เชิญร่วมแจ้งเตือนเส้นทางเลี่ยงน้ำท่วม"
+      },
+      // --- 20-Node Stress Test Rules (Active when #20โหนด is tagged) ---
+      ...Array.from({ length: 14 }, (_, i) => {
+        const num = i + 14;
+        const parentPool = ["traffy-central", "dds", "pump-unit", "gate-ctrl", "field-pump"];
+        const orgNames = [
+          "ศูนย์ป้องกันและบรรเทาสาธารณภัย (ปภ.กทม.)",
+          "สถานีตำรวจนครบาลปทุมวัน",
+          "การประปานครหลวง (กปน.)",
+          "การไฟฟ้านครหลวง เขตวัดเลียบ",
+          "ศูนย์ข้อมูลจราจรอัจฉริยะ (ITS)",
+          "สำนักงานเขตปทุมวัน (ฝ่ายเทศกิจ)",
+          "สำนักงานเขตวัฒนา (ฝ่ายสิ่งแวดล้อม)",
+          "หน่วยกู้ภัยมูลนิธิร่วมกตัญญู",
+          "ศูนย์เอราวัณ สำนักการแพทย์",
+          "กรมควบคุมมลพิษ (คพ.)",
+          "สำนักเทศกิจ กทม.",
+          "ศูนย์ประสานงานอาสาสมัคร กทม.",
+          "หน่วยซ่อมบำรุงถนนและทางเท้า",
+          "ศูนย์ประชาสัมพันธ์ กทม. (แจ้งเตือนประชาชน)"
+        ];
+        return {
+          id: `TRG-${num}`,
+          name: `ประสานงานฉุกเฉิน #${i + 1}`,
+          action: "invite",
+          targetOrg: orgNames[i],
+          targetDept: "ทีมสนับสนุนเหตุภัยพิบัติ",
+          orgs: [parentPool[i % parentPool.length]],
+          types: ["flood"],
+          areas: ["pathumwan", "watthana"],
+          hashtags: ["#20โหนด"],
+          note: "ทดสอบจำลองโครงข่ายขนาดใหญ่ (~20 Node)"
+        };
+      }),
+      // --- Extra Hop 6..10 Chain Rules (Active when #10ทอด or #20โหนด is tagged) ---
+      ...[
+        { id: "TRG-28", from: "field-ops", toId: "hop6-unit", org: "ศูนย์ประสานงานเขตชั้นใน (ทอดที่ 6)", dept: "ฝ่ายตรวจรับงานภาคสนาม" },
+        { id: "TRG-29", from: "hop6-unit", toId: "hop7-unit", org: "หน่วยวิศวกรรมระบบระบายน้ำ (ทอดที่ 7)", dept: "ฝ่ายประเมินความเสียหาย" },
+        { id: "TRG-30", from: "hop7-unit", toId: "hop8-unit", org: "กองอำนวยการป้องกันน้ำท่วม กทม. (ทอดที่ 8)", dept: "ศูนย์บัญชาการส่วนกลาง" },
+        { id: "TRG-31", from: "hop8-unit", toId: "hop9-unit", org: "สำนักปลัดกรุงเทพมหานคร (ทอดที่ 9)", dept: "ฝ่ายติดตามตัวชี้วัด SLA" },
+        { id: "TRG-32", from: "hop9-unit", toId: "hop10-unit", org: "ระบบปิดเคสและแจ้งผลประชาชน (ทอดที่ 10)", dept: "ศูนย์บริการข้อมูล Traffy Fondue" }
+      ].map((step, idx) => ({
+        id: step.id,
+        name: `ส่งต่อต่อเนื่องทอดที่ ${idx + 6}`,
+        action: "forward",
+        targetOrgId: step.toId,
+        targetOrg: step.org,
+        targetDept: step.dept,
+        orgs: [step.from],
+        types: ["flood"],
+        areas: ["pathumwan", "watthana"],
+        hashtags: ["#10ทอด", "#20โหนด", "#20ทอด"],
+        note: `ส่งต่ออัตโนมัติทอดที่ ${idx + 6} เพื่อทดสอบ Chain ยาว 10-20 ทอด`
+      })),
+      // --- Extra Hop 11..20 Chain Rules (Active when #20ทอด is tagged) ---
+      ...[
+        { id: "TRG-33", from: "hop10-unit", toId: "hop11-unit", org: "ศูนย์ประสานงานเครือข่ายเขต (ทอดที่ 11)", dept: "ฝ่ายวิเคราะห์พื้นที่เสี่ยงซ้ำ" },
+        { id: "TRG-34", from: "hop11-unit", toId: "hop12-unit", org: "สำนักการโยธา กทม. (ทอดที่ 12)", dept: "กลุ่มงานโครงสร้างพื้นฐาน" },
+        { id: "TRG-35", from: "hop12-unit", toId: "hop13-unit", org: "ศูนย์สำรวจและวัดระดับน้ำ (ทอดที่ 13)", dept: "ฝ่ายตรวจวัดระดับน้ำคลอง" },
+        { id: "TRG-36", from: "hop13-unit", toId: "hop14-unit", org: "หน่วยเครื่องสูบน้ำเคลื่อนที่เร็ว (ทอดที่ 14)", dept: "ชุดปฏิบัติการภาคพื้นดิน" },
+        { id: "TRG-37", from: "hop14-unit", toId: "hop15-unit", org: "ศูนย์จราจรและขนส่ง กทม. (ทอดที่ 15)", dept: "ฝ่ายอำนวยการจราจรฉุกเฉิน" },
+        { id: "TRG-38", from: "hop15-unit", toId: "hop16-unit", org: "กรมป้องกันและบรรเทาสาธารณภัย (ทอดที่ 16)", dept: "ศูนย์ประสานงานส่วนภูมิภาค" },
+        { id: "TRG-39", from: "hop16-unit", toId: "hop17-unit", org: "กองทัพภาคที่ 1 หน่วยสนับสนุน (ทอดที่ 17)", dept: "ชุดช่วยเหลือผู้ประสบภัย" },
+        { id: "TRG-40", from: "hop17-unit", toId: "hop18-unit", org: "ศูนย์ฟื้นฟูหลังน้ำลด กทม. (ทอดที่ 18)", dept: "ฝ่ายทำความสะอาดและเยียวยา" },
+        { id: "TRG-41", from: "hop18-unit", toId: "hop19-unit", org: "คณะกรรมการตรวจสอบมาตรฐาน SLA (ทอดที่ 19)", dept: "ฝ่ายประเมินคุณภาพการแก้ไข" },
+        { id: "TRG-42", from: "hop19-unit", toId: "hop20-unit", org: "ศูนย์สรุปรายงานผู้ว่าฯ กทม. (ทอดที่ 20)", dept: "ฝ่ายปิดงานและรายงานผลขั้นสุดท้าย" }
+      ].map((step, idx) => ({
+        id: step.id,
+        name: `ส่งต่อต่อเนื่องทอดที่ ${idx + 11}`,
+        action: "forward",
+        targetOrgId: step.toId,
+        targetOrg: step.org,
+        targetDept: step.dept,
+        orgs: [step.from],
+        types: ["flood"],
+        areas: ["pathumwan", "watthana"],
+        hashtags: ["#20ทอด"],
+        note: `ส่งต่ออัตโนมัติทอดที่ ${idx + 11} เพื่อทดสอบ Chain ยาว 20 ทอด`
+      }))
     ];
 
     const PLACE_SEARCH_LIST = [
@@ -638,7 +1001,7 @@
       areaId: "pathumwan",
       lat: 13.7462,
       lng: 100.5347,
-      hashtag: ""
+      hashtag: "#20ทอด"
     };
 
     let miniMap = null, miniMarker = null;
@@ -701,39 +1064,260 @@
       return bestDist > 0.045 ? AREA_PRESETS.find(a => a.id === "outside") : best;
     }
 
+    const disabledRules = new Set();
+    let graphZoom = 1;
+    let currentHopFocus = 0;
+    let totalHopsCount = 0;
+
+    function scrollToHopStep(stepId) {
+      const el = document.getElementById(stepId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+
+    function jumpToHop(idx) {
+      const clamped = Math.max(0, Math.min(totalHopsCount, Number(idx) || 0));
+      currentHopFocus = clamped;
+      closeHopPickerModal();
+      renderNodeEdgeGraph(evaluateRules());
+      if (typeof lucide !== "undefined") lucide.createIcons();
+
+      const targetId = clamped === 0 ? "graph-col-A" : `graph-col-${clamped - 1}`;
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          el.classList.add("ring-2", "ring-blue-500/70", "rounded-2xl");
+          setTimeout(() => el.classList.remove("ring-2", "ring-blue-500/70", "rounded-2xl"), 900);
+        }
+      });
+    }
+
+    function toggleHopDropdown(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById("hop-dropdown-menu");
+      const chevron = document.getElementById("hop-dropdown-chevron");
+      const searchEl = document.getElementById("hop-dropdown-search");
+      if (!menu) return;
+      const isHidden = menu.classList.contains("hidden");
+      if (isHidden) {
+        if (searchEl) searchEl.value = "";
+        renderHopPickerList("");
+        menu.style.top = "";
+        menu.classList.remove("hidden");
+        chevron?.classList.add("rotate-180");
+        if (typeof lucide !== "undefined") lucide.createIcons();
+        setTimeout(() => searchEl?.focus(), 30);
+      } else {
+        closeHopPickerModal();
+      }
+    }
+
+    function closeHopPickerModal() {
+      const menu = document.getElementById("hop-dropdown-menu");
+      const chevron = document.getElementById("hop-dropdown-chevron");
+      if (menu) menu.classList.add("hidden");
+      if (chevron) chevron.classList.remove("rotate-180");
+    }
+
+    function renderHopPickerList(query) {
+      const listEl = document.getElementById("hop-dropdown-list");
+      if (!listEl) return;
+      const res = evaluateRules();
+      const hopLetters = ["B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
+      const q = (query || "").trim().toLowerCase();
+
+      const items = [
+        {
+          idx: 0,
+          step: "00",
+          nodeLabel: "ต้นทาง A",
+          org: res.sourceOrg.name,
+          count: 1,
+          isLoop: false,
+          badgeCls: "bg-slate-900 text-white"
+        },
+        ...res.hops.map((hop, hIdx) => {
+          const letter = hopLetters[hIdx] || `H${hIdx + 1}`;
+          const mainRule = hop.find(r => r.action === "forward") || hop[0];
+          const isLoop = hop.some(r => r.isLoop);
+          return {
+            idx: hIdx + 1,
+            step: String(hIdx + 1).padStart(2, "0"),
+            nodeLabel: `Node ${letter}`,
+            org: mainRule ? mainRule.targetOrg : "",
+            count: hop.length,
+            isLoop,
+            badgeCls: isLoop ? "bg-rose-600 text-white" : hIdx === 0 ? "bg-blue-600 text-white" : "bg-amber-500 text-white"
+          };
+        })
+      ].filter(item => {
+        if (!q) return true;
+        return `${item.step} ${item.nodeLabel} ${item.org}`.toLowerCase().includes(q);
+      });
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">ไม่พบทอดที่ค้นหา</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => {
+        const active = item.idx === currentHopFocus;
+        return `
+          <button type="button" onclick="jumpToHop(${item.idx})"
+            class="w-full text-left px-2.5 py-2 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${
+              active
+                ? 'bg-blue-50/95 border-blue-200 shadow-2xs'
+                : 'bg-white hover:bg-slate-50 border-transparent hover:border-slate-200/80'
+            }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-lg ${item.badgeCls} font-mono-code text-[10px] font-bold flex items-center justify-center shrink-0 shadow-2xs">${item.step}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold ${active ? 'text-blue-950' : 'text-slate-900'}">${item.nodeLabel}</span>
+                  ${item.isLoop ? `<span class="px-1.5 py-0.2 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">วนลูป!</span>` : ''}
+                </div>
+                <div class="text-[11px] text-slate-500 truncate">${item.org}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${item.idx > 0 ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">${item.count} กฎ</span>` : ''}
+              ${active ? `<i data-lucide="check" class="w-3.5 h-3.5 text-blue-600" aria-hidden="true"></i>` : ''}
+            </div>
+          </button>
+        `;
+      }).join("");
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function stepHop(delta) {
+      jumpToHop(currentHopFocus + delta);
+    }
+
+    function toggleRuleEnabled(ruleId) {
+      if (disabledRules.has(ruleId)) disabledRules.delete(ruleId);
+      else disabledRules.add(ruleId);
+      renderAll();
+      // Refresh rule detail modal if currently open for this rule
+      const detailModal = document.getElementById("rule-detail-modal");
+      if (detailModal && !detailModal.classList.contains("hidden")) {
+        openRuleDetailModal(ruleId);
+      }
+    }
+
+    function enableAllRules() {
+      disabledRules.clear();
+      renderAll();
+    }
+
+    function setGraphZoom(scale, isFit = false) {
+      graphZoom = window.innerWidth < 1024 ? 1 : scale;
+      const stage = document.getElementById("graph-stage");
+      if (stage) {
+        stage.style.transform = graphZoom === 1 ? "" : `scale(${graphZoom})`;
+      }
+      const b75 = document.getElementById("zoom-btn-75");
+      const b100 = document.getElementById("zoom-btn-100");
+      const bFit = document.getElementById("zoom-btn-fit");
+      const activeCls = "px-2 py-1 rounded-md cursor-pointer transition-colors bg-white text-slate-900 shadow-2xs";
+      const idleCls = "px-2 py-1 rounded-md cursor-pointer transition-colors text-slate-600 hover:text-slate-900";
+      if (b75) b75.className = (!isFit && graphZoom === 0.75) ? activeCls : idleCls;
+      if (b100) b100.className = (!isFit && graphZoom === 1) ? activeCls : idleCls;
+      if (bFit) bFit.className = isFit ? activeCls : idleCls;
+    }
+
+    function fitGraphZoom() {
+      const vp = document.getElementById("graph-viewport");
+      const stage = document.getElementById("graph-stage");
+      if (!vp || !stage || window.innerWidth < 1024) return;
+      stage.style.transform = "";
+      const availW = vp.clientWidth - 64;
+      const contentW = stage.scrollWidth;
+      const scale = contentW > availW ? Math.max(0.4, Math.min(1, availW / contentW)) : 1;
+      setGraphZoom(Number(scale.toFixed(2)), true);
+    }
+
+    function computeChainForRules(sourceOrgId, typeId, areaId, tagLower, useDisabled) {
+      const evaluated = TRIGGER_RULES.map(rule => {
+        const isDisabled = useDisabled && disabledRules.has(rule.id);
+        const matchOrg = rule.orgs.includes(sourceOrgId);
+        const matchType = rule.types.includes(typeId);
+        const matchArea = rule.areas.includes(areaId);
+        const matchTag = !rule.hashtags || (tagLower.length > 0 && rule.hashtags.some(t => tagLower.includes(t.toLowerCase())));
+        return { ...rule, isDisabled, matchOrg, matchType, matchArea, matchTag, matched: !isDisabled && matchOrg && matchType && matchArea && matchTag };
+      });
+
+      const visitedOrgs = new Set([sourceOrgId]);
+      const hop1 = evaluated.filter(r => r.matched).map(r => {
+        const isLoop = r.action === "forward" && r.targetOrgId && visitedOrgs.has(r.targetOrgId);
+        if (!isLoop && r.targetOrgId) visitedOrgs.add(r.targetOrgId);
+        return { ...r, fromNodeId: "node-A", isLoop };
+      });
+
+      const matchedIds = new Set(hop1.map(r => r.id));
+      const hops = [];
+      if (hop1.length) hops.push(hop1);
+
+      let currentParents = hops[0] ? hops[0].filter(r => r.action === "forward" && r.targetOrgId && !r.isLoop) : [];
+      let depth = 1;
+      while (currentParents.length > 0 && depth < 25) {
+        const nextHop = [];
+        currentParents.forEach(parentRule => {
+          const parentDomId = `node-h${depth - 1}-${parentRule.id}`;
+          TRIGGER_RULES.forEach(rule => {
+            if ((useDisabled && disabledRules.has(rule.id)) || matchedIds.has(rule.id)) return;
+            const mOrg = rule.orgs.includes(parentRule.targetOrgId);
+            const mType = rule.types.includes(typeId);
+            const mArea = rule.areas.includes(areaId);
+            const mTag = !rule.hashtags || (tagLower.length > 0 && rule.hashtags.some(t => tagLower.includes(t.toLowerCase())));
+            if (mOrg && mType && mArea && mTag) {
+              matchedIds.add(rule.id);
+              const isLoop = rule.action === "forward" && rule.targetOrgId && visitedOrgs.has(rule.targetOrgId);
+              if (!isLoop && rule.targetOrgId) visitedOrgs.add(rule.targetOrgId);
+              nextHop.push({ ...rule, fromNodeId: parentDomId, fromRuleId: parentRule.id, fromOrg: parentRule.targetOrg, isLoop });
+            }
+          });
+        });
+        if (!nextHop.length) break;
+        hops.push(nextHop);
+        currentParents = nextHop.filter(r => r.action === "forward" && r.targetOrgId && !r.isLoop);
+        depth++;
+      }
+
+      return { evaluated, hops };
+    }
+
+    function getFinalOwnerLabel(hops, sourceName) {
+      for (let i = hops.length - 1; i >= 0; i--) {
+        const fwd = hops[i].find(r => r.action === "forward");
+        if (fwd) return fwd.targetOrg;
+      }
+      return sourceName;
+    }
+
     function evaluateRules() {
       const detectedArea = AREA_PRESETS.find(a => a.id === simState.areaId) || detectAreaFromCoords(simState.lat, simState.lng);
       const sourceOrg = SOURCE_ORGS.find(o => o.id === simState.orgId);
       const problemType = PROBLEM_TYPES.find(t => t.id === simState.typeId);
       const tagLower = (simState.hashtag || "").trim().toLowerCase();
 
-      const evaluated = TRIGGER_RULES.map(rule => {
-        const matchOrg = rule.orgs.includes(simState.orgId);
-        const matchType = rule.types.includes(simState.typeId);
-        const matchArea = rule.areas.includes(detectedArea.id);
-        const matchTag = !rule.hashtags || (tagLower.length > 0 && rule.hashtags.some(t => tagLower.includes(t.toLowerCase())));
-        return { ...rule, matchOrg, matchType, matchArea, matchTag, matched: matchOrg && matchType && matchArea && matchTag };
-      });
+      const { evaluated, hops } = computeChainForRules(simState.orgId, simState.typeId, detectedArea.id, tagLower, true);
 
-      const hop1 = evaluated.filter(r => r.matched);
-      const matchedIds = new Set(hop1.map(r => r.id));
-      const hop2 = [];
+      const banner = document.getElementById("whatif-banner");
+      const bannerTxt = document.getElementById("whatif-banner-text");
+      if (banner && bannerTxt) {
+        banner.classList.toggle("hidden", disabledRules.size === 0);
+        if (disabledRules.size > 0) {
+          const base = computeChainForRules(simState.orgId, simState.typeId, detectedArea.id, tagLower, false);
+          const beforeOwner = getFinalOwnerLabel(base.hops, sourceOrg.name);
+          const afterOwner = getFinalOwnerLabel(hops, sourceOrg.name);
+          const diffText = (beforeOwner !== afterOwner || base.hops.length !== hops.length)
+            ? ` • เส้นทางเปลี่ยนเป็น: ${afterOwner} (${hops.length} ทอด) จากเดิม ${beforeOwner} (${base.hops.length} ทอด)`
+            : " • เส้นทางหลักยังไม่เปลี่ยน";
+          bannerTxt.textContent = `ลองปิด ${disabledRules.size} กฎ (${Array.from(disabledRules).join(", ")})${diffText}`;
+        }
+      }
 
-      hop1.filter(r => r.action === "forward" && r.targetOrgId).forEach(parentRule => {
-        TRIGGER_RULES.forEach(rule => {
-          if (matchedIds.has(rule.id)) return;
-          const mOrg = rule.orgs.includes(parentRule.targetOrgId);
-          const mType = rule.types.includes(simState.typeId);
-          const mArea = rule.areas.includes(detectedArea.id);
-          const mTag = !rule.hashtags || (tagLower.length > 0 && rule.hashtags.some(t => tagLower.includes(t.toLowerCase())));
-          if (mOrg && mType && mArea && mTag) {
-            matchedIds.add(rule.id);
-            hop2.push({ ...rule, fromRuleId: parentRule.id, fromOrg: parentRule.targetOrg });
-          }
-        });
-      });
-
-      return { sourceOrg, problemType, detectedArea, evaluated, hop1, hop2 };
+      return { sourceOrg, problemType, detectedArea, evaluated, hops };
     }
 
     function updateInput(field, value) {
@@ -786,6 +1370,8 @@
       simState.orgId = "traffy-central";
       simState.typeId = "flood";
       simState.hashtag = "";
+      disabledRules.clear();
+      setGraphZoom(1);
       const elTag = document.getElementById("sim-hashtag");
       const elSearch = document.getElementById("map-search-input");
       if (elTag) elTag.value = "";
@@ -810,6 +1396,8 @@
       }
       if (elLat) elLat.value = simState.lat.toFixed(4);
       if (elLng) elLng.value = simState.lng.toFixed(4);
+      const elTag = document.getElementById("sim-hashtag");
+      if (elTag && elTag.value !== simState.hashtag) elTag.value = simState.hashtag;
 
       document.querySelectorAll(".quick-tag-btn").forEach(btn => {
         const active = simState.hashtag.trim() === btn.dataset.tag;
@@ -834,135 +1422,376 @@
       }
     }
 
+    const collapsedNodes = new Set();
+
+    function toggleNodeCollapse(nodeId, event) {
+      if (event) event.stopPropagation();
+      if (collapsedNodes.has(nodeId)) collapsedNodes.delete(nodeId);
+      else collapsedNodes.add(nodeId);
+      renderNodeEdgeGraph(evaluateRules());
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function toggleCollapseAllNodes() {
+      const res = evaluateRules();
+      const allIds = ["node-A"];
+      res.hops.forEach((hop, hIdx) => hop.forEach(r => allIds.push(`node-h${hIdx}-${r.id}`)));
+      const allCollapsed = allIds.every(id => collapsedNodes.has(id));
+      collapsedNodes.clear();
+      if (!allCollapsed) allIds.forEach(id => collapsedNodes.add(id));
+      renderNodeEdgeGraph(res);
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    const expandedColumns = new Set();
+
+    function toggleExpandColumn(hIdx) {
+      if (expandedColumns.has(hIdx)) expandedColumns.delete(hIdx);
+      else expandedColumns.add(hIdx);
+      renderNodeEdgeGraph(evaluateRules());
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function highlightNodeEdges(nodeId) {
+      document.querySelectorAll("#graph-svg .edge-item").forEach(el => {
+        const match = el.dataset.from === nodeId || el.dataset.to === nodeId;
+        el.style.opacity = match ? "1" : "0.15";
+      });
+    }
+
+    function clearEdgeHighlight() {
+      document.querySelectorAll("#graph-svg .edge-item").forEach(el => {
+        el.style.opacity = "1";
+      });
+    }
+
     function renderNodeEdgeGraph(res) {
       const elOwner = document.getElementById("owner-summary-text");
       const nodesEl = document.getElementById("graph-nodes");
       const svgEl = document.getElementById("graph-svg");
+      const collapseAllBtn = document.getElementById("collapse-all-btn");
       if (!nodesEl || !svgEl) return;
 
       // Final owner calculation (last hop forward wins)
-      const hop2Fwd = res.hop2.filter(r => r.action === "forward");
-      const hop1Fwd = res.hop1.filter(r => r.action === "forward");
-      const finalOwner = hop2Fwd.length
-        ? hop2Fwd[0].targetOrg
-        : hop1Fwd.length
-          ? hop1Fwd[0].targetOrg
-          : `${res.sourceOrg.name} (เจ้าของเดิมยังถือเรื่องอยู่)`;
-
-      if (elOwner) {
-        elOwner.innerHTML = `เจ้าของเคสสุดท้าย: <strong class="text-slate-900">${finalOwner}</strong>`;
+      let finalOwner = `${res.sourceOrg.name} (เจ้าของเดิมยังถือเรื่องอยู่)`;
+      for (let i = res.hops.length - 1; i >= 0; i--) {
+        const fwd = res.hops[i].find(r => r.action === "forward");
+        if (fwd) { finalOwner = fwd.targetOrg; break; }
       }
 
-      // Column 1: Node A (Source)
+      if (elOwner) {
+        const summaryPlain = `เจ้าของเคสสุดท้าย (${res.hops.length} ทอด): ${finalOwner}`;
+        elOwner.innerHTML = `เจ้าของเคสสุดท้าย (${res.hops.length} ทอด): <strong class="text-slate-900">${finalOwner}</strong>`;
+        elOwner.setAttribute("title", summaryPlain);
+      }
+
+      const stageEl = document.getElementById("graph-stage");
+      const allIds = ["node-A"];
+      res.hops.forEach((hop, hIdx) => hop.forEach(r => allIds.push(`node-h${hIdx}-${r.id}`)));
+      const allCollapsed = allIds.length > 0 && allIds.every(id => collapsedNodes.has(id));
+      if (collapseAllBtn) {
+        const collapseTip = allCollapsed ? "กางทุก Node" : "ยุบทุก Node";
+        collapseAllBtn.setAttribute("data-tip", collapseTip);
+        collapseAllBtn.innerHTML = `<i data-lucide="${allCollapsed ? 'maximize-2' : 'minimize-2'}" class="w-3 h-3" aria-hidden="true"></i><span class="hidden sm:inline">${collapseTip}</span>`;
+      }
+
+      const hopLetters = ["B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
+      totalHopsCount = res.hops.length;
+      if (currentHopFocus > totalHopsCount) currentHopFocus = 0;
+
+      const buildHopNavigatorHtml = () => {
+        const lastLetter = hopLetters[res.hops.length - 1] || `H${res.hops.length}`;
+        const activeStep = String(currentHopFocus).padStart(2, "0");
+        const activeLetter = currentHopFocus === 0 ? "ต้นทาง A" : `Node ${hopLetters[currentHopFocus - 1] || `H${currentHopFocus}`}`;
+        const activeHop = currentHopFocus > 0 ? res.hops[currentHopFocus - 1] : null;
+        const activeMainRule = activeHop ? (activeHop.find(r => r.action === "forward") || activeHop[0]) : null;
+        const activeOrg = currentHopFocus === 0 ? res.sourceOrg.name : (activeMainRule ? activeMainRule.targetOrg : "");
+
+        return `
+          <div class="flex items-center gap-1.5 w-full sm:w-auto flex-1 min-w-0">
+            <div id="hop-dropdown-wrapper" class="static sm:relative flex items-center gap-1 flex-1 min-w-0 max-w-md bg-slate-100/90 p-0.5 rounded-xl border border-slate-200/80">
+              <button type="button" onclick="stepHop(-1)"
+                class="ui-tip w-8 h-8 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/80 flex items-center justify-center cursor-pointer shrink-0 shadow-2xs transition-colors"
+                aria-label="ทอดก่อนหน้า" data-tip="ทอดก่อนหน้า" title="ทอดก่อนหน้า">
+                <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <button type="button" onclick="toggleHopDropdown(event)"
+                class="flex-1 min-w-0 h-8 px-2.5 rounded-lg bg-white/95 hover:bg-white text-xs font-bold text-slate-900 flex items-center justify-between gap-1.5 cursor-pointer transition-all shadow-2xs"
+                aria-label="เลือกทอดที่ต้องการข้ามไปดู" title="คลิกเพื่อเลือกทอด">
+                <span class="flex items-center gap-1.5 min-w-0">
+                  <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded-md ${currentHopFocus === 0 ? 'bg-slate-900 text-white' : 'bg-blue-600 text-white'} shrink-0">${activeStep}</span>
+                  <span class="truncate">${activeLetter}</span>
+                  <span class="hidden xl:inline text-[11px] font-normal text-slate-500 truncate">— ${activeOrg}</span>
+                </span>
+                <i data-lucide="chevron-down" id="hop-dropdown-chevron" class="w-3.5 h-3.5 text-slate-500 transition-transform shrink-0" aria-hidden="true"></i>
+              </button>
+              <button type="button" onclick="stepHop(1)"
+                class="ui-tip w-8 h-8 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/80 flex items-center justify-center cursor-pointer shrink-0 shadow-2xs transition-colors"
+                aria-label="ทอดถัดไป" data-tip="ทอดถัดไป" title="ทอดถัดไป">
+                <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+
+              <!-- Inline Modern Glass Dropdown Menu -->
+              <div id="hop-dropdown-menu" onclick="event.stopPropagation()"
+                class="hidden absolute top-full mt-2 left-0 right-0 sm:left-0 sm:right-auto sm:w-96 bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl p-2 shadow-2xl ring-1 ring-slate-900/10 z-[100] flex flex-col gap-1.5">
+                <div class="relative">
+                  <label for="hop-dropdown-search" class="sr-only">ค้นหาทอด หรือหน่วยงาน</label>
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                  <input id="hop-dropdown-search" type="text" oninput="renderHopPickerList(this.value)"
+                    placeholder="ค้นหาเลขทอด, Node, หรือหน่วยงาน..."
+                    class="w-full min-h-[32px] pl-8 pr-2.5 py-1 bg-slate-100/90 border border-slate-200/80 rounded-xl text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none">
+                </div>
+                <div id="hop-dropdown-list" class="max-h-72 overflow-y-auto space-y-1 pr-0.5"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      const isACollapsed = collapsedNodes.has("node-A");
+
+      // Horizontal Graph Mode
+      const hopJumpEl = document.getElementById("graph-hop-jump");
+      if (hopJumpEl) {
+        if (res.hops.length > 0) {
+          hopJumpEl.classList.remove("hidden");
+          hopJumpEl.innerHTML = buildHopNavigatorHtml("hop-jump-select");
+        } else {
+          hopJumpEl.classList.add("hidden");
+        }
+      }
+
+      if (stageEl) stageEl.className = "relative w-full lg:w-max min-h-[360px] lg:min-h-[420px] origin-top-left transition-transform duration-150";
+      nodesEl.className = "relative z-20 flex flex-col lg:flex-row items-stretch lg:items-start gap-5 lg:gap-32";
+
+      // Column 1: Node A (Source - Dark Indigo Hero Card)
       const nodeAHtml = `
-        <div class="space-y-2">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ต้นทาง (Node A)</div>
+        <div id="graph-col-A" class="w-full lg:w-[270px] shrink-0 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-white shadow-2xs text-[11px] font-bold">
+              <span class="font-mono-code text-[10px] px-1.5 rounded bg-white/15 text-blue-200">00</span>
+              <span>ต้นทาง (Node A)</span>
+            </span>
+          </div>
           <div id="node-A" onclick="if(isInputPanelCollapsed) toggleInputPanel()"
-            class="p-4 rounded-2xl bg-white border-2 border-slate-800 shadow-sm space-y-2 ${isInputPanelCollapsed ? 'cursor-pointer hover:border-blue-600 transition-colors' : ''}">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-bold">จุดเริ่มต้น</span>
-              <span class="font-mono-code text-[10px] text-slate-500">${res.sourceOrg.code}</span>
+            class="rounded-2xl bg-white shadow-md ring-1 ring-slate-900/10 overflow-hidden transition-all ${isInputPanelCollapsed ? 'cursor-pointer hover:shadow-lg hover:-translate-y-0.5' : ''}">
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/15 text-white text-[10px] font-bold">จุดเริ่มต้น</span>
+                  <span class="font-mono-code text-[10px] text-white/75">${res.sourceOrg.code}</span>
+                </div>
+                <button type="button" onclick="toggleNodeCollapse('node-A', event)"
+                  class="w-8 h-8 sm:w-7 sm:h-7 rounded-lg text-white/80 hover:text-white hover:bg-white/15 inline-flex items-center justify-center cursor-pointer"
+                  aria-label="${isACollapsed ? 'กาง Node A' : 'ยุบ Node A'}" title="${isACollapsed ? 'กางดูรายละเอียด' : 'ยุบการ์ด'}">
+                  <i data-lucide="${isACollapsed ? 'chevron-down' : 'chevron-up'}" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-white leading-snug">${res.sourceOrg.name}</div>
             </div>
-            <div class="text-sm font-bold text-slate-900 leading-snug">${res.sourceOrg.name}</div>
-            <div class="pt-2 border-t border-slate-100 space-y-1 text-[11px] text-slate-600">
-              <div><strong>ประเภท:</strong> ${res.problemType.name}</div>
-              <div><strong>พื้นที่:</strong> ${res.detectedArea.short}</div>
-              ${simState.hashtag.trim() ? `<div><strong>แท็ก:</strong> <span class="text-blue-700 font-semibold">${simState.hashtag.trim()}</span></div>` : ''}
-            </div>
-            ${isInputPanelCollapsed ? `<div class="pt-1.5 text-[11px] font-bold text-blue-700 flex items-center gap-1"><i data-lucide="sliders-horizontal" class="w-3 h-3" aria-hidden="true"></i><span>คลิกเพื่อแก้ไขเงื่อนไข</span></div>` : ''}
+            ${!isACollapsed ? `
+              <div class="p-3.5 space-y-2 text-[11px] text-slate-600 bg-white">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <div class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="text-[10px] text-slate-400 font-semibold">ประเภท</div>
+                    <div class="font-bold text-slate-800 truncate">${res.problemType.name}</div>
+                  </div>
+                  <div class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="text-[10px] text-slate-400 font-semibold">พื้นที่</div>
+                    <div class="font-bold text-slate-800 truncate">${res.detectedArea.short}</div>
+                  </div>
+                </div>
+                ${simState.hashtag.trim() ? `<div class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 font-semibold border border-blue-100 truncate">แท็ก: ${simState.hashtag.trim()}</div>` : ''}
+                ${isInputPanelCollapsed ? `<div class="pt-0.5 text-[11px] font-bold text-blue-700 flex items-center gap-1"><i data-lucide="sliders-horizontal" class="w-3 h-3" aria-hidden="true"></i><span>คลิกเพื่อแก้ไขเงื่อนไข</span></div>` : ''}
+              </div>
+            ` : ''}
           </div>
         </div>
       `;
 
-      // Column 2: Nodes B (Hop 1)
-      const nodeBHtml = `
-        <div class="space-y-3">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ปลายทางทอดที่ 1 (Node B)</div>
-          ${res.hop1.length ? res.hop1.map(r => {
-            const isFwd = r.action === "forward";
-            return `
-              <div id="node-B-${r.id}" class="p-3.5 rounded-2xl bg-white border shadow-sm space-y-1.5 ${
-                isFwd ? 'border-blue-300 ring-1 ring-blue-500/10' : 'border-violet-300 ring-1 ring-violet-500/10'
-              }">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    isFwd ? 'bg-blue-100 text-blue-900' : 'bg-violet-100 text-violet-900'
-                  }">
-                    <span>${isFwd ? 'ส่งต่อ (เจ้าของใหม่)' : 'เชิญร่วม'}</span>
-                  </span>
-                  <span class="font-mono-code text-[10px] font-bold text-slate-600">${r.id}</span>
-                </div>
-                <div class="text-xs sm:text-[13px] font-bold text-slate-900">${r.targetOrg}</div>
-                <div class="text-[11px] text-slate-600">${r.targetDept}</div>
-                <div class="text-[11px] text-slate-500 pt-1 border-t border-slate-100">
-                  <strong>เหตุผล:</strong> ${r.name} (${r.note})
-                </div>
-              </div>
-            `;
-          }).join("") : `
+      let columnsHtml = nodeAHtml;
+
+      if (!res.hops.length) {
+        columnsHtml += `
+          <div class="flex lg:hidden items-center justify-center py-1 text-slate-500">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs text-[11px] font-bold text-slate-700">
+              <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-slate-500" aria-hidden="true"></i>
+              <span>ไม่เข้าเงื่อนไข</span>
+            </span>
+          </div>
+          <div class="w-full lg:w-[270px] shrink-0 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ปลายทาง (Node B)</div>
             <div id="node-B-empty" class="p-5 rounded-2xl border-2 border-dashed border-slate-300 bg-white/80 text-center space-y-1">
               <div class="text-xs font-bold text-slate-800">ไม่มีกฎส่งต่อ / เชิญร่วม</div>
               <div class="text-[11px] text-slate-600">เคสหยุดอยู่ที่ต้นทาง</div>
             </div>
-          `}
-        </div>
-      `;
-
-      // Column 3: Nodes C (Hop 2 chained from B)
-      const nodeCHtml = `
-        <div class="space-y-3">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ส่งต่อ/เชิญต่อจาก B (Node C)</div>
-          ${res.hop2.length ? res.hop2.map(r => {
-            const isFwd = r.action === "forward";
-            return `
-              <div id="node-C-${r.id}" class="p-3.5 rounded-2xl bg-white border shadow-sm space-y-1.5 ${
-                isFwd ? 'border-amber-300 ring-1 ring-amber-500/15' : 'border-violet-200'
-              }">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    isFwd ? 'bg-amber-100 text-amber-900' : 'bg-violet-100 text-violet-900'
-                  }">
-                    <span>${isFwd ? 'ส่งต่อทอดที่ 2' : 'เชิญร่วมทอดที่ 2'}</span>
-                  </span>
-                  <span class="font-mono-code text-[10px] font-bold text-slate-600">${r.id}</span>
-                </div>
-                <div class="text-xs sm:text-[13px] font-bold text-slate-900">${r.targetOrg}</div>
-                <div class="text-[11px] text-slate-600">${r.targetDept}</div>
-                <div class="text-[11px] text-slate-500 pt-1 border-t border-slate-100">
-                  <strong>ต่อจาก B (${r.fromRuleId}):</strong> ${r.note}
-                </div>
-              </div>
-            `;
-          }).join("") : `
-            <div class="p-4 rounded-2xl border border-dashed border-slate-200 bg-white/60 text-center text-[11px] text-slate-500">
-              ไม่มีการส่งต่อจาก B เพิ่มเติม
+          </div>
+        `;
+      } else {
+        res.hops.forEach((hopRules, hIdx) => {
+          const letter = hopLetters[hIdx] || `H${hIdx + 1}`;
+          const mobileArrow = `
+            <div class="flex lg:hidden items-center justify-center py-1 text-slate-500">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs text-[11px] font-bold text-slate-700">
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5 ${hIdx === 0 ? 'text-blue-600' : 'text-amber-600'}" aria-hidden="true"></i>
+                <span>ทอดที่ ${hIdx + 1} (${hopRules.length} กฎ)</span>
+              </span>
             </div>
-          `}
-        </div>
-      `;
+          `;
 
-      // Mobile/Tablet vertical arrow divider between stacked Node columns
-      const mobileConnector1 = `
-        <div class="flex lg:hidden items-center justify-center py-1 text-slate-500">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs text-[11px] font-bold text-slate-700">
-            <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-blue-600" aria-hidden="true"></i>
-            <span>${res.hop1.length ? `ทำงาน ${res.hop1.length} กฎ` : 'ไม่เข้าเงื่อนไข'}</span>
-          </span>
-        </div>
-      `;
+          const isColExpanded = expandedColumns.has(hIdx);
+          const MAX_VISIBLE = 4;
+          const visibleRules = isColExpanded || hopRules.length <= MAX_VISIBLE
+            ? hopRules
+            : [
+                ...hopRules.filter(r => r.action === "forward"),
+                ...hopRules.filter(r => r.action !== "forward")
+              ].slice(0, MAX_VISIBLE);
+          const hiddenCount = hopRules.length - visibleRules.length;
 
-      const mobileConnector2 = res.hop2.length ? `
-        <div class="flex lg:hidden items-center justify-center py-1 text-slate-500">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-amber-200 shadow-2xs text-[11px] font-bold text-amber-800">
-            <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-amber-600" aria-hidden="true"></i>
-            <span>ส่งต่อ/เชิญต่อจาก B (${res.hop2.length})</span>
-          </span>
-        </div>
-      ` : '';
+          const colHtml = `
+            <div id="graph-col-${hIdx}" class="w-full lg:w-[270px] shrink-0 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-2xs text-[11px] font-bold text-slate-700">
+                  <span class="font-mono-code text-[10px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600">${String(hIdx + 1).padStart(2, '0')}</span>
+                  <span>ทอดที่ ${hIdx + 1} (Node ${letter})</span>
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-700">${hopRules.length} กฎ</span>
+              </div>
+              ${visibleRules.map(r => {
+                const nodeId = `node-h${hIdx}-${r.id}`;
+                const isCollapsed = collapsedNodes.has(nodeId);
+                const isFwd = r.action === "forward";
+                const borderCls = r.isLoop
+                  ? 'border-rose-300 ring-2 ring-rose-500/20 bg-rose-50/40'
+                  : isFwd
+                    ? (hIdx === 0 ? 'border-blue-200/90 hover:border-blue-400' : 'border-amber-200/90 hover:border-amber-400')
+                    : 'border-violet-200/90 hover:border-violet-400';
+                const iconBgCls = r.isLoop
+                  ? 'from-rose-600 to-red-600'
+                  : isFwd
+                    ? (hIdx === 0 ? 'from-blue-600 to-indigo-600' : 'from-amber-500 to-orange-500')
+                    : 'from-violet-600 to-fuchsia-600';
+                const badgeCls = r.isLoop
+                  ? 'bg-rose-100 text-rose-800'
+                  : isFwd
+                    ? (hIdx === 0 ? 'bg-blue-50 text-blue-800' : 'bg-amber-50 text-amber-900')
+                    : 'bg-violet-50 text-violet-800';
+                const badgeText = r.isLoop
+                  ? 'พบการส่งต่อวนลูป!'
+                  : isFwd ? (hIdx === 0 ? 'ส่งต่อ (เจ้าของใหม่)' : `ส่งต่อทอดที่ ${hIdx + 1}`) : 'เชิญร่วม';
 
-      nodesEl.innerHTML = nodeAHtml + mobileConnector1 + nodeBHtml + mobileConnector2 + nodeCHtml;
+                return `
+                  <div id="${nodeId}" data-search="${r.id} ${r.name} ${r.targetOrg} ${r.targetDept}" onclick="if(!event.target.closest('button')) openRuleDetailModal('${r.id}')" onmouseenter="highlightNodeEdges('${nodeId}')" onmouseleave="clearEdgeHighlight()"
+                    class="graph-node-card rounded-2xl bg-white/95 backdrop-blur-md border shadow-sm hover:shadow-xl hover:-translate-y-0.5 overflow-hidden transition-all duration-150 cursor-pointer ${borderCls}">
+                    <div class="h-1 w-full bg-gradient-to-r ${iconBgCls}"></div>
+                    <div class="p-3.5 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <span class="w-6 h-6 rounded-lg bg-gradient-to-br ${iconBgCls} text-white flex items-center justify-center shrink-0 shadow-2xs" aria-hidden="true">
+                            <i data-lucide="${r.isLoop ? 'alert-triangle' : (isFwd ? 'send' : 'user-plus')}" class="w-3 h-3"></i>
+                          </span>
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold truncate ${badgeCls}">
+                            ${badgeText}
+                          </span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <span class="font-mono-code text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                            ${r.id}
+                          </span>
+                          <button type="button" onclick="toggleNodeCollapse('${nodeId}', event)"
+                            class="w-8 h-8 sm:w-7 sm:h-7 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 inline-flex items-center justify-center cursor-pointer"
+                            aria-label="${isCollapsed ? 'กาง Node' : 'ยุบ Node'}" title="${isCollapsed ? 'กางดูรายละเอียด' : 'ยุบการ์ด'}">
+                            <i data-lucide="${isCollapsed ? 'chevron-down' : 'chevron-up'}" class="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="text-xs sm:text-[13px] font-extrabold text-slate-900 leading-snug">${r.targetOrg}</div>
+                      ${!isCollapsed ? `
+                        <div class="text-[11px] text-slate-600">${r.targetDept}</div>
+                        <div class="text-[11px] text-slate-500 pt-1.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                          <span class="truncate"><strong>จากกฎ:</strong> ${r.name}</span>
+                          <button type="button" onclick="openRuleDetailModal('${r.id}')"
+                            class="inline-flex items-center gap-1 text-[10px] font-bold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded-full shrink-0 cursor-pointer transition-colors">
+                            <span>ดูกฎ</span>
+                            <i data-lucide="arrow-up-right" class="w-2.5 h-2.5" aria-hidden="true"></i>
+                          </button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+              ${(hiddenCount > 0 || isColExpanded) && hopRules.length > MAX_VISIBLE ? `
+                <button type="button" onclick="toggleExpandColumn(${hIdx})"
+                  class="w-full py-2 px-3 rounded-xl border border-dashed border-slate-300 bg-white/80 hover:bg-white text-xs font-bold text-slate-700 hover:text-blue-700 cursor-pointer transition-colors">
+                  ${isColExpanded ? 'ย่อเหลือ 4 หน่วยงาน' : `+ แสดงอีก ${hiddenCount} หน่วยงาน`}
+                </button>
+              ` : ''}
+            </div>
+          `;
 
-      requestAnimationFrame(() => drawSvgEdges(res));
+          columnsHtml += mobileArrow + colHtml;
+        });
+      }
+
+      nodesEl.innerHTML = columnsHtml;
+      requestAnimationFrame(() => {
+        drawSvgEdges(res);
+        applyGraphNodeHighlight();
+      });
+    }
+
+    let graphNodeSearch = "";
+
+    function setGraphNodeSearch(query) {
+      graphNodeSearch = (query || "").trim().toLowerCase();
+      const input = document.getElementById("graph-node-search");
+      if (input && input.value !== query) input.value = query;
+      const clearBtn = document.getElementById("graph-search-clear");
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !graphNodeSearch);
+        clearBtn.classList.toggle("flex", Boolean(graphNodeSearch));
+      }
+      applyGraphNodeHighlight();
+    }
+
+    function applyGraphNodeHighlight() {
+      const cards = document.querySelectorAll("#graph-nodes .graph-node-card");
+      const countEl = document.getElementById("graph-search-count");
+      if (!graphNodeSearch) {
+        cards.forEach(c => {
+          c.classList.remove("opacity-35", "ring-2", "ring-blue-500", "shadow-lg");
+        });
+        if (countEl) countEl.classList.add("hidden");
+        return;
+      }
+
+      let matches = 0;
+      cards.forEach(c => {
+        const hay = (c.dataset.search || "").toLowerCase();
+        const isMatch = hay.includes(graphNodeSearch);
+        c.classList.toggle("opacity-35", !isMatch);
+        c.classList.toggle("ring-2", isMatch);
+        c.classList.toggle("ring-blue-500", isMatch);
+        c.classList.toggle("shadow-lg", isMatch);
+        if (isMatch) matches++;
+      });
+
+      if (countEl) {
+        countEl.textContent = matches > 0 ? `พบ ${matches} จุด` : "ไม่พบ";
+        countEl.className = matches > 0
+          ? "px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 text-[10px] font-bold"
+          : "px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[10px] font-bold";
+      }
+    }
+
+    function focusFirstGraphSearchMatch() {
+      if (!graphNodeSearch) return;
+      const first = Array.from(document.querySelectorAll("#graph-nodes .graph-node-card"))
+        .find(c => (c.dataset.search || "").toLowerCase().includes(graphNodeSearch));
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     }
 
     function drawSvgEdges(res) {
@@ -974,9 +1803,10 @@
         return;
       }
 
+      const scale = window.innerWidth < 1024 ? 1 : graphZoom;
       const stageRect = stage.getBoundingClientRect();
-      svg.setAttribute("width", stageRect.width);
-      svg.setAttribute("height", stageRect.height);
+      svg.setAttribute("width", stageRect.width / scale);
+      svg.setAttribute("height", stageRect.height / scale);
 
       let paths = `
         <defs>
@@ -989,13 +1819,16 @@
           <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
           </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+          </marker>
         </defs>
       `;
 
       let pathSvg = "";
       let labelSvg = "";
 
-      const connect = (fromId, toId, color, dashed, markerId, label, y1Offset = 0) => {
+      const connect = (fromId, toId, color, dashed, markerId, label, ruleId, y1Offset = 0) => {
         const fromEl = document.getElementById(fromId);
         const toEl = document.getElementById(toId);
         if (!fromEl || !toEl) return;
@@ -1003,13 +1836,13 @@
         const r1 = fromEl.getBoundingClientRect();
         const r2 = toEl.getBoundingClientRect();
 
-        const x1 = r1.right - stageRect.left;
-        const y1 = r1.top + r1.height / 2 - stageRect.top + y1Offset;
-        const x2 = r2.left - stageRect.left - 4;
-        const y2 = r2.top + r2.height / 2 - stageRect.top;
+        const x1 = (r1.right - stageRect.left) / scale;
+        const y1 = (r1.top + r1.height / 2 - stageRect.top) / scale + y1Offset;
+        const x2 = (r2.left - stageRect.left) / scale - 4;
+        const y2 = (r2.top + r2.height / 2 - stageRect.top) / scale;
         const cx = (x1 + x2) / 2;
 
-        pathSvg += `<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="2" ${dashed ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#${markerId})" />`;
+        pathSvg += `<path class="edge-item ${dashed ? 'edge-flow-animated' : ''} transition-opacity duration-150" data-from="${fromId}" data-to="${toId}" d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="2" ${dashed ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#${markerId})" />`;
 
         if (label) {
           const mx = cx;
@@ -1017,7 +1850,8 @@
           const pillW = Math.max(70, Math.round(label.length * 5.6 + 18));
           const halfW = pillW / 2;
           labelSvg += `
-            <g transform="translate(${mx}, ${my})">
+            <g class="edge-item transition-opacity duration-150" data-from="${fromId}" data-to="${toId}" transform="translate(${mx}, ${my})" onclick="openRuleDetailModal('${ruleId}')" style="pointer-events: auto; cursor: pointer;">
+              <title>คลิกเพื่อดูการตั้งค่ากฎ ${ruleId}</title>
               <rect x="-${halfW}" y="-11" width="${pillW}" height="22" rx="11" fill="white" stroke="${color}" stroke-width="1.2" />
               <text x="0" y="3.5" text-anchor="middle" font-size="10" font-weight="700" fill="${color}" font-family="Noto Sans Thai, sans-serif">${label}</text>
             </g>
@@ -1025,18 +1859,159 @@
         }
       };
 
-      res.hop1.forEach((r, idx) => {
-        const isFwd = r.action === "forward";
-        const y1Offset = res.hop1.length > 1 ? (idx - (res.hop1.length - 1) / 2) * 26 : 0;
-        connect("node-A", `node-B-${r.id}`, isFwd ? "#2563eb" : "#7c3aed", !isFwd, isFwd ? "arrow-blue" : "arrow-violet", `${isFwd ? 'ส่งต่อ' : 'เชิญ'} • ${r.id}`, y1Offset);
-      });
+      res.hops.forEach((hopRules, hIdx) => {
+        // Group outgoing edges by parent node to spread ports safely within parent height
+        const byParent = {};
+        hopRules.forEach(r => {
+          const toEl = document.getElementById(`node-h${hIdx}-${r.id}`);
+          if (!toEl) return;
+          byParent[r.fromNodeId] = byParent[r.fromNodeId] || [];
+          byParent[r.fromNodeId].push(r);
+        });
 
-      res.hop2.forEach((r, idx) => {
-        const isFwd = r.action === "forward";
-        connect(`node-B-${r.fromRuleId}`, `node-C-${r.id}`, isFwd ? "#d97706" : "#7c3aed", !isFwd, isFwd ? "arrow-amber" : "arrow-violet", `${isFwd ? 'ส่งต่อ' : 'เชิญ'} • ${r.id}`, 0);
+        Object.keys(byParent).forEach(parentId => {
+          const group = byParent[parentId];
+          const pEl = document.getElementById(parentId);
+          const maxSpread = pEl ? Math.max(0, (pEl.getBoundingClientRect().height / scale) - 24) : 60;
+          const step = group.length > 1 ? Math.min(22, maxSpread / (group.length - 1)) : 0;
+          group.forEach((r, idx) => {
+            const isFwd = r.action === "forward";
+            const y1Offset = group.length > 1 ? (idx - (group.length - 1) / 2) * step : 0;
+            const color = r.isLoop ? "#dc2626" : isFwd ? (hIdx === 0 ? "#2563eb" : "#d97706") : "#7c3aed";
+            const markerId = r.isLoop ? "arrow-red" : isFwd ? (hIdx === 0 ? "arrow-blue" : "arrow-amber") : "arrow-violet";
+            connect(parentId, `node-h${hIdx}-${r.id}`, color, !isFwd, markerId, `${r.isLoop ? 'วนลูป' : (isFwd ? 'ส่งต่อ' : 'เชิญ')} • ${r.id}`, r.id, y1Offset);
+          });
+        });
       });
 
       svg.innerHTML = paths + pathSvg + labelSvg;
+    }
+
+    function openRuleDetailModal(ruleId) {
+      const rule = TRIGGER_RULES.find(r => r.id === ruleId);
+      if (!rule) return;
+      const modal = document.getElementById("rule-detail-modal");
+      const elId = document.getElementById("rule-detail-id");
+      const elAction = document.getElementById("rule-detail-action");
+      const elTitle = document.getElementById("rule-detail-title");
+      const elBody = document.getElementById("rule-detail-body");
+
+      const isFwd = rule.action === "forward";
+      const elHero = document.getElementById("rule-detail-hero");
+      const elHeroIcon = document.getElementById("rule-detail-hero-icon");
+      if (elHero) {
+        elHero.className = isFwd
+          ? "relative px-6 pt-6 pb-8 bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 text-white shrink-0 overflow-hidden"
+          : "relative px-6 pt-6 pb-8 bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 text-white shrink-0 overflow-hidden";
+      }
+      if (elHeroIcon) {
+        elHeroIcon.innerHTML = `<i data-lucide="${isFwd ? 'send' : 'user-plus'}" class="w-5 h-5 text-white"></i>`;
+      }
+      if (elId) elId.textContent = rule.id;
+      if (elAction) {
+        elAction.textContent = isFwd ? "ส่งต่อ (เปลี่ยนเจ้าของ)" : "เชิญร่วม (เจ้าของเดิมอยู่)";
+        elAction.className = isFwd
+          ? "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-blue-700 shadow-xs"
+          : "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-violet-700 shadow-xs";
+      }
+      if (elTitle) elTitle.textContent = rule.name;
+
+      const orgNames = rule.orgs.map(id => {
+        const found = SOURCE_ORGS.find(o => o.id === id);
+        if (found) return found.name;
+        const fromRule = TRIGGER_RULES.find(tr => tr.targetOrgId === id);
+        return fromRule ? fromRule.targetOrg : id;
+      });
+      const typeNames = rule.types.map(id => PROBLEM_TYPES.find(t => t.id === id)?.name || id);
+      const areaNames = rule.areas.map(id => AREA_PRESETS.find(a => a.id === id)?.short || id);
+
+      const chipList = (arr) =>
+        arr.map(t => `<span class="inline-block px-2 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200/90 text-[11px] font-semibold shadow-2xs">${t}</span>`).join(" ");
+
+      const elFooter = document.getElementById("rule-detail-footer");
+
+      if (elBody) {
+        elBody.innerHTML = `
+          <!-- Target Org Highlight -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">หน่วยงานปลายทาง</div>
+            <div class="text-sm font-extrabold text-slate-900">${rule.targetOrg}</div>
+            <div class="text-xs text-slate-600">${rule.targetDept}</div>
+          </div>
+
+          <!-- 2x2 Bento Conditions Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+              <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-blue-100 text-blue-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <i data-lucide="building-2" class="w-3 h-3"></i>
+                </span>
+                <span>รับจากหน่วยงาน</span>
+              </div>
+              <div class="flex flex-wrap gap-1">${chipList(orgNames)}</div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+              <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <i data-lucide="tag" class="w-3 h-3"></i>
+                </span>
+                <span>ประเภทปัญหา</span>
+              </div>
+              <div class="flex flex-wrap gap-1">${chipList(typeNames)}</div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+              <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i>
+                </span>
+                <span>พื้นที่ครอบคลุม</span>
+              </div>
+              <div class="flex flex-wrap gap-1">${chipList(areaNames)}</div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+              <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-amber-100 text-amber-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <i data-lucide="hash" class="w-3 h-3"></i>
+                </span>
+                <span>เงื่อนไข #hashtag</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                ${rule.hashtags ? chipList(rule.hashtags) : `<span class="text-[11px] text-slate-500">ไม่บังคับแท็ก</span>`}
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-600 px-1">
+            <strong>หมายเหตุ:</strong> ${rule.note}
+          </div>
+        `;
+      }
+
+      if (elFooter) {
+        const isDisabled = disabledRules.has(rule.id);
+        elFooter.innerHTML = `
+          <button type="button" onclick="toggleRuleEnabled('${rule.id}')"
+            class="w-full min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-xs flex items-center justify-center gap-1.5 ${
+              isDisabled
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                : 'bg-slate-900 hover:bg-slate-800 text-white'
+            }">
+            <i data-lucide="${isDisabled ? 'rotate-ccw' : 'flask-conical'}" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>${isDisabled ? 'เปิดใช้กฎนี้คืน' : 'จำลองปิดกฎนี้ชั่วคราว'}</span>
+          </button>
+        `;
+      }
+
+      if (modal) { modal.classList.remove("hidden"); modal.classList.add("flex"); }
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function closeRuleDetailModal() {
+      const modal = document.getElementById("rule-detail-modal");
+      if (modal) { modal.classList.add("hidden"); modal.classList.remove("flex"); }
     }
 
     function renderConditionChip(label, ok, ruleMatched) {
@@ -1058,9 +2033,16 @@
     }
 
     let ruleModalFilter = "all";
+    let ruleModalSearch = "";
 
     function setRuleModalFilter(filter) {
       ruleModalFilter = filter;
+      renderRuleDebugger(evaluateRules());
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function setRuleModalSearch(query) {
+      ruleModalSearch = (query || "").trim().toLowerCase();
       renderRuleDebugger(evaluateRules());
       if (typeof lucide !== "undefined") lucide.createIcons();
     }
@@ -1085,55 +2067,111 @@
 
       const matchedCount = res.evaluated.filter(r => r.matched).length;
       const unmatchedCount = res.evaluated.length - matchedCount;
-      const labels = {
-        all: `ทั้งหมด (${res.evaluated.length})`,
-        matched: `ทำงาน (${matchedCount})`,
-        unmatched: `ไม่เข้าเงื่อนไข (${unmatchedCount})`
+      const elDbgTotal = document.getElementById("dbg-stat-total");
+      const elDbgMatched = document.getElementById("dbg-stat-matched");
+      const elDbgUnmatched = document.getElementById("dbg-stat-unmatched");
+      if (elDbgTotal) elDbgTotal.textContent = res.evaluated.length;
+      if (elDbgMatched) elDbgMatched.textContent = matchedCount;
+      if (elDbgUnmatched) elDbgUnmatched.textContent = unmatchedCount;
+
+      const kpiStyles = {
+        all: {
+          active: "flex-1 min-w-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-3 py-1.5 rounded-xl bg-white text-slate-900 shadow-lg flex items-center justify-center sm:justify-between gap-1 sm:gap-2 cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0",
+          idle: "flex-1 min-w-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/10 flex items-center justify-center sm:justify-between gap-1 sm:gap-2 cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0",
+          badgeActive: "font-mono-code text-[10px] sm:text-xs font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-900 shrink-0",
+          badgeIdle: "font-mono-code text-[10px] sm:text-xs font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-white/15 text-white shrink-0",
+          badgeId: "dbg-stat-total"
+        },
+        matched: {
+          active: "flex-1 min-w-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-3 py-1.5 rounded-xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 flex items-center justify-center sm:justify-between gap-1 sm:gap-2 cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0",
+          idle: "flex-1 min-w-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/10 flex items-center justify-center sm:justify-between gap-1 sm:gap-2 cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0",
+          badgeActive: "font-mono-code text-[10px] sm:text-xs font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-white/25 text-white shrink-0",
+          badgeIdle: "font-mono-code text-[10px] sm:text-xs font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 shrink-0",
+          badgeId: "dbg-stat-matched"
+        },
+        unmatched: {
+          active: "flex-[1.35] sm:flex-1 min-w-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-3 py-1.5 rounded-xl bg-white text-slate-900 shadow-lg flex items-center justify-center sm:justify-between gap-1 sm:gap-2 cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0",
+          idle: "flex-[1.35] sm:flex-1 min-w-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/10 flex items-center justify-center sm:justify-between gap-1 sm:gap-2 cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0",
+          badgeActive: "font-mono-code text-[10px] sm:text-xs font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-900 shrink-0",
+          badgeIdle: "font-mono-code text-[10px] sm:text-xs font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full bg-white/15 text-slate-200 shrink-0",
+          badgeId: "dbg-stat-unmatched"
+        }
       };
 
       ["all", "matched", "unmatched"].forEach(f => {
         const btn = document.getElementById(`modal-filter-${f}`);
         if (!btn) return;
         const active = ruleModalFilter === f;
-        btn.textContent = labels[f];
         btn.setAttribute("aria-selected", active ? "true" : "false");
-        btn.className = active
-          ? "min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap bg-slate-900 text-white"
-          : "min-h-[32px] px-3 py-1 rounded-lg cursor-pointer transition-colors whitespace-nowrap text-slate-700 hover:text-slate-900";
+        btn.className = active ? kpiStyles[f].active : kpiStyles[f].idle;
+        const badge = document.getElementById(kpiStyles[f].badgeId);
+        if (badge) badge.className = active ? kpiStyles[f].badgeActive : kpiStyles[f].badgeIdle;
       });
 
       const container = document.getElementById("rule-debugger-list");
       if (!container) return;
 
       const filtered = res.evaluated.filter(r => {
-        if (ruleModalFilter === "matched") return r.matched;
-        if (ruleModalFilter === "unmatched") return !r.matched;
+        if (ruleModalFilter === "matched" && !r.matched) return false;
+        if (ruleModalFilter === "unmatched" && r.matched) return false;
+        if (ruleModalSearch) {
+          const hay = `${r.id} ${r.name} ${r.targetOrg} ${r.targetDept}`.toLowerCase();
+          if (!hay.includes(ruleModalSearch)) return false;
+        }
         return true;
       });
 
+      const elShowing = document.getElementById("dbg-showing-count");
+      if (elShowing) elShowing.textContent = `แสดง ${filtered.length} กฎ`;
+
       if (!filtered.length) {
-        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-600">ไม่มีกฎในหมวดที่เลือก</div>`;
+        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-600 bg-white rounded-xl border border-slate-200">ไม่พบกฎที่ตรงกับเงื่อนไขหรือคำค้นหา</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(r => {
-        const mismatchReasons = r.matched ? [] : getMismatchReasons(r);
+        const mismatchReasons = (r.matched || r.isDisabled) ? [] : getMismatchReasons(r);
+        const topBarCls = r.isDisabled
+          ? 'from-amber-400 to-orange-500'
+          : r.matched
+            ? 'from-emerald-500 to-teal-500'
+            : 'from-slate-300 to-slate-200';
+        const cardBorderCls = r.isDisabled
+          ? 'border-amber-200 bg-amber-50/30 opacity-90'
+          : r.matched
+            ? 'border-emerald-200/90 ring-1 ring-emerald-500/15 shadow-sm'
+            : 'border-slate-200/90 hover:border-slate-300';
         return `
-        <div class="p-4 rounded-2xl bg-white border shadow-2xs space-y-2.5 ${r.matched ? 'border-emerald-300 ring-1 ring-emerald-500/20' : 'border-slate-200'}">
+        <div class="rounded-2xl bg-white/95 backdrop-blur-md border overflow-hidden shadow-2xs hover:shadow-md transition-all ${cardBorderCls}">
+          <div class="h-1 w-full bg-gradient-to-r ${topBarCls}"></div>
+          <div class="p-3.5 sm:p-4 space-y-2.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 whitespace-nowrap shrink-0">${r.id}</span>
-                <span class="text-xs sm:text-[13px] font-bold text-slate-900">${r.name}</span>
+                <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 whitespace-nowrap shrink-0">${r.id}</span>
+                <span class="text-xs sm:text-[13px] font-extrabold text-slate-900">${r.name}</span>
               </div>
-              <div class="text-[11px] text-slate-600 mt-0.5">${r.targetOrg} • ${r.targetDept}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5 flex items-center gap-1 flex-wrap">
+                <span class="text-slate-400">ปลายทาง:</span>
+                <span class="font-semibold text-slate-800">${r.targetOrg}</span>
+                <span class="text-slate-300">•</span>
+                <span>${r.targetDept}</span>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 ${r.action === 'forward' ? 'bg-blue-100 text-blue-900' : 'bg-violet-100 text-violet-900'}">
+            <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+              <button type="button" onclick="toggleRuleEnabled('${r.id}')"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 border cursor-pointer transition-colors ${
+                  r.isDisabled ? 'bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-200' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                }">
+                <span>${r.isDisabled ? 'เปิดคืน' : 'ปิดชั่วคราว'}</span>
+              </button>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 ${r.action === 'forward' ? 'bg-sky-50 text-sky-800 border border-sky-200' : 'bg-fuchsia-50 text-fuchsia-800 border border-fuchsia-200'}">
                 <span>${r.action === 'forward' ? 'ส่งต่อ' : 'เชิญร่วม'}</span>
               </span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 ${r.matched ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">
-                <span>${r.matched ? 'ทำงาน' : 'ไม่เข้าเงื่อนไข'}</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 ${
+                r.isDisabled ? 'bg-amber-200 text-amber-950' : r.matched ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-600 border border-slate-200'
+              }">
+                <span>${r.isDisabled ? 'ปิดอยู่' : r.matched ? 'ทำงาน' : 'ไม่เข้าเงื่อนไข'}</span>
               </span>
             </div>
           </div>
@@ -1146,13 +2184,14 @@
             </div>
             ${!r.matched ? `
               <button type="button" onclick="testRuleScenario('${r.id}')"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-[11px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-[11px] font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
                 <i data-lucide="play" class="w-3 h-3" aria-hidden="true"></i>
                 <span>ลองเทสตามกฎนี้</span>
               </button>
             ` : ''}
           </div>
-          ${mismatchReasons.length ? `<div class="px-3 py-2 rounded-xl bg-rose-50/60 border border-rose-200/80 text-[11px] text-rose-900 space-y-0.5">${mismatchReasons.map(m => `<div>• ${m}</div>`).join("")}</div>` : ''}
+          ${mismatchReasons.length ? `<div class="px-3 py-2 rounded-xl bg-rose-50/75 border border-rose-200/80 border-l-2 border-l-rose-500 text-[11px] text-rose-900 space-y-0.5">${mismatchReasons.map(m => `<div>• ${m}</div>`).join("")}</div>` : ''}
+          </div>
         </div>
       `;
       }).join("");
@@ -1222,17 +2261,94 @@
       document.getElementById("mobile-sidebar-backdrop")?.classList.add("hidden");
     }
 
+    function copyPathSummary() {
+      const res = evaluateRules();
+      const parts = [res.sourceOrg.name];
+      let finalOwner = res.sourceOrg.name;
+      res.hops.forEach(hop => {
+        const fwd = hop.find(r => r.action === "forward");
+        if (fwd) {
+          parts.push(fwd.targetOrg);
+          finalOwner = fwd.targetOrg;
+        }
+      });
+      const tagTxt = simState.hashtag.trim() ? ` [${simState.hashtag.trim()}]` : "";
+      const summary = `${parts.join(" ➔ ")} (${res.hops.length} ทอด)${tagTxt} | เจ้าของเคสสุดท้าย: ${finalOwner}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      }
+      const btn = document.getElementById("copy-path-btn");
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="check" class="w-3 h-3 text-emerald-600" aria-hidden="true"></i><span class="text-emerald-700">คัดลอกแล้ว</span>`;
+        if (typeof lucide !== "undefined") lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = `<i data-lucide="copy" class="w-2.5 h-2.5" aria-hidden="true"></i><span class="sm:hidden">คัดลอก</span><span class="hidden sm:inline">คัดลอกเส้นทาง</span>`;
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        }, 1800);
+      }
+    }
+
     window.addEventListener("resize", () => drawSvgEdges(evaluateRules()));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const hopMenu = document.getElementById("hop-dropdown-menu");
+      if (hopMenu && !hopMenu.classList.contains("hidden")) { closeHopPickerModal(); return; }
+      const ruleModal = document.getElementById("rule-detail-modal");
+      if (ruleModal && !ruleModal.classList.contains("hidden")) { closeRuleDetailModal(); return; }
+      const dbgModal = document.getElementById("debugger-modal");
+      if (dbgModal && !dbgModal.classList.contains("hidden")) { closeDebuggerModal(); return; }
+      const mapModal = document.getElementById("map-modal");
+      if (mapModal && !mapModal.classList.contains("hidden")) { closeMapModal(); return; }
+      if (!isInputPanelCollapsed) toggleInputPanel();
+    });
 
     document.addEventListener("click", (e) => {
       const si = document.getElementById("map-search-input");
       const sb = document.getElementById("map-search-results");
       if (sb && si && !si.contains(e.target) && !sb.contains(e.target)) sb.classList.add("hidden");
+      const hw = document.getElementById("hop-dropdown-wrapper");
+      if (hw && !hw.contains(e.target)) closeHopPickerModal();
     });
 
     document.addEventListener("DOMContentLoaded", () => {
       initMiniMap();
       renderAll();
+
+      // Drag-to-pan & Ctrl+Wheel zoom on graph canvas
+      const vp = document.getElementById("graph-viewport");
+      if (vp) {
+        let isPanning = false, startX = 0, startY = 0, scrollLeft = 0, scrollTop = 0;
+        vp.addEventListener("mousedown", (e) => {
+          if (e.button !== 0 || e.target.closest("button, a, input, select, [onclick]")) return;
+          isPanning = true;
+          vp.classList.add("cursor-grabbing", "select-none");
+          startX = e.pageX - vp.offsetLeft;
+          startY = e.pageY - vp.offsetTop;
+          scrollLeft = vp.scrollLeft;
+          scrollTop = vp.scrollTop;
+        });
+        window.addEventListener("mouseup", () => {
+          if (!isPanning) return;
+          isPanning = false;
+          vp.classList.remove("cursor-grabbing", "select-none");
+        });
+        vp.addEventListener("mousemove", (e) => {
+          if (!isPanning) return;
+          e.preventDefault();
+          const x = e.pageX - vp.offsetLeft;
+          const y = e.pageY - vp.offsetTop;
+          vp.scrollLeft = scrollLeft - (x - startX);
+          vp.scrollTop = scrollTop - (y - startY);
+        });
+        vp.addEventListener("wheel", (e) => {
+          if ((!e.ctrlKey && !e.metaKey) || window.innerWidth < 1024) return;
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.1 : -0.1;
+          const next = Math.max(0.35, Math.min(1.3, Number((graphZoom + delta).toFixed(2))));
+          setGraphZoom(next);
+        }, { passive: false });
+      }
     });
   </script>
 </body>
