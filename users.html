@@ -736,6 +736,23 @@
         </div>
       </div>
 
+      <!-- ผังและกลุ่มหน่วยงาน -->
+      <div class="nav-group">
+        <div class="nav-group-header" onclick="toggleSidebarGroup('mobile-group-org-stats-tree', 'mobile-chevron-group-org-stats-tree')">
+          <i data-lucide="network" class="w-[18px] h-[18px] shrink-0"></i>
+          <span class="nav-group-label">ผังและกลุ่มหน่วยงาน</span>
+          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="mobile-chevron-group-org-stats-tree"></i>
+        </div>
+        <div class="nav-children hidden" id="mobile-group-org-stats-tree">
+          <a href="./event-group-stats.html" class="nav-nested-item" title="สถิติรายอีเวนต์และกลุ่ม">
+            <span class="flex-1 truncate">สถิติรายอีเวนต์และกลุ่ม</span>
+          </a>
+          <a href="./org-tree-request.html" class="nav-nested-item" title="ผังโครงสร้าง & ขอปรับผัง">
+            <span class="flex-1 truncate">ผังโครงสร้าง &amp; ขอปรับผัง</span>
+          </a>
+        </div>
+      </div>
+
       <!-- 8. ประวัติการแก้ไข -->
       <a href="./audit-logs.html" class="nav-item">
         <i data-lucide="history" class="w-[19px] h-[19px] shrink-0"></i>
@@ -916,6 +933,23 @@
           </a>
           <a href="./org-tree.html" class="nav-nested-item" title="ผังโครงสร้างหน่วยงาน">
             <span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ผังและกลุ่มหน่วยงาน -->
+      <div class="nav-group">
+        <div class="nav-group-header" id="desktop-group-org-stats-tree-header" onclick="toggleSidebarGroup('desktop-group-org-stats-tree', 'desktop-chevron-group-org-stats-tree')" title="ผังและกลุ่มหน่วยงาน">
+          <i data-lucide="network" class="w-[18px] h-[18px] shrink-0"></i>
+          <span class="nav-group-label">ผังและกลุ่มหน่วยงาน</span>
+          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="desktop-chevron-group-org-stats-tree"></i>
+        </div>
+        <div class="nav-children hidden" id="desktop-group-org-stats-tree">
+          <a href="./event-group-stats.html" class="nav-nested-item" title="สถิติรายอีเวนต์และกลุ่ม">
+            <span class="flex-1 truncate">สถิติรายอีเวนต์และกลุ่ม</span>
+          </a>
+          <a href="./org-tree-request.html" class="nav-nested-item" title="ผังโครงสร้าง & ขอปรับผัง">
+            <span class="flex-1 truncate">ผังโครงสร้าง &amp; ขอปรับผัง</span>
           </a>
         </div>
       </div>

@@ -147,6 +147,10 @@
       font-size: 14px;
       font-weight: 500;
     }
+    .real-group-active {
+      background: #111827 !important;
+      color: #ffffff !important;
+    }
     .real-children-group {
       display: flex;
       flex-direction: column;
@@ -170,6 +174,23 @@
     .real-nested-item:hover {
       background: #f1f5f9;
       color: #0f172a;
+    }
+    .real-nested-item.real-nested-active,
+    .real-nested-item.real-nested-active:hover {
+      position: relative;
+      background: #52525b !important;
+      color: #ffffff !important;
+    }
+    .real-nested-item.real-nested-active::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #111827;
+      transform: translateY(-50%);
     }
     .real-action-group {
       display: inline-flex;
@@ -409,6 +430,22 @@
           </a>
           <a href="./create-org-chart.html" class="real-nested-item">
             <span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ผังและกลุ่มหน่วยงาน -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header real-group-active">
+          <i data-lucide="network" class="w-[18px] h-[18px] flex-shrink-0"></i>
+          <span class="flex-1 truncate">ผังและกลุ่มหน่วยงาน</span>
+        </div>
+        <div class="real-children-group">
+          <a href="./event-group-stats.html" class="real-nested-item real-nested-active font-medium" title="สถิติรายอีเวนต์และกลุ่ม">
+            <span class="flex-1 truncate">สถิติรายอีเวนต์และกลุ่ม</span>
+          </a>
+          <a href="./org-tree-request.html" class="real-nested-item" title="ผังโครงสร้าง & ขอปรับผัง">
+            <span class="flex-1 truncate">ผังโครงสร้าง &amp; ขอปรับผัง</span>
           </a>
         </div>
       </div>
