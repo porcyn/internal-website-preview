@@ -300,48 +300,44 @@
   <aside id="main-sidebar" class="real-sidebar select-none">
     
     <!-- User Card -->
-    <div class="real-user-card">
-      <div class="flex items-center gap-2.5">
-        <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
-          alt="User Profile"
-          class="w-9 h-9 rounded-full object-cover bg-slate-200 flex-shrink-0"
-        />
+    <div class="real-user-card relative">
+      <div class="flex items-center gap-2.5 pr-6 md:pr-0">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+          alt="User Profile" class="w-9 h-9 rounded-full object-cover bg-slate-200 flex-shrink-0" />
         <div class="flex-1 min-w-0">
-          <p class="m-0 text-sm font-semibold text-slate-900 truncate leading-tight">Chayanid (Admin)</p>
-          <p class="m-0 text-xs text-slate-500 truncate">chayanid@nectec.or.th</p>
+          <p class="m-0 text-xs sm:text-sm font-semibold text-slate-900 truncate leading-tight">Chayanid (Admin)</p>
+          <p class="m-0 text-[11px] sm:text-xs text-slate-500 truncate">chayanid@nectec.or.th</p>
         </div>
-        <!-- Close button on Mobile Drawer -->
-        <button type="button" onclick="closeMobileSidebar()" class="lg:hidden w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors" title="ปิดเมนู">
+        <button type="button" onclick="toggleMobileSidebar()"
+          class="md:hidden absolute top-2.5 right-2.5 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+          title="ปิดเมนู">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
-        <!-- Logout on Desktop -->
-        <button type="button" class="hidden lg:flex w-7 h-7 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 transition-colors" title="ออกจากระบบ">
+        <button type="button"
+          class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 transition-colors"
+          title="ออกจากระบบ">
           <i data-lucide="log-out" class="w-4 h-4"></i>
         </button>
       </div>
-
-      <!-- Badges -->
       <div class="flex flex-wrap gap-1 mt-2">
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-amber-200 bg-amber-50 text-amber-700">
-          ADMIN
-        </span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-emerald-200 bg-emerald-50 text-emerald-700">
-          EDITOR
-        </span>
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-amber-200 bg-amber-50 text-amber-700">ADMIN</span>
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-emerald-200 bg-emerald-50 text-emerald-700">EDITOR</span>
       </div>
     </div>
 
     <!-- Navigation Menu Items -->
             <nav class="flex flex-col gap-0.5">
+
       <!-- 1. จัดการหน่วยงาน -->
-      <a href="./organizations.html" class="real-menu-item ">
+      <a href="./organizations.html" class="real-menu-item">
         <i data-lucide="building-2" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการหน่วยงาน</span>
       </a>
 
       <!-- 2. จัดการ Case -->
-      <a href="./cases.html" class="real-menu-item mt-1 ">
+      <a href="./cases.html" class="real-menu-item mt-1">
         <i data-lucide="file-text" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการ Case</span>
       </a>
@@ -366,18 +362,12 @@
       </div>
 
       <!-- 4. Flex Message -->
-      <a href="./flex-message.html" class="real-menu-item mt-1 ">
+      <a href="./flex-message.html" class="real-menu-item mt-1">
         <i data-lucide="message-square" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">Flex Message</span>
       </a>
 
-      <!-- 5. จัดการ Rich Menu (ACTIVE) -->
-      <a href="./richmenu.html" class="real-menu-item mt-1 real-menu-active" aria-current="page">
-        <i data-lucide="layout-grid" class="w-[18px] h-[18px] flex-shrink-0"></i>
-        <span class="flex-1 truncate">จัดการ Rich Menu</span>
-      </a>
-
-      <!-- 6. จัดการแชทบอท (Bot Studio) -->
+<!-- 6. จัดการแชทบอท (Bot Studio) -->
       <a href="./bot-studio.html" class="real-menu-item mt-1">
         <i data-lucide="bot" class="w-[18px] h-[18px] shrink-0"></i>
         <span class="flex-1 truncate">จัดการ Line Bot</span>
@@ -389,17 +379,17 @@
         <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
       </a>
 
-      <!-- 6. รายงานและสถิติ (Group with Children: สถิติ Rich Menu) -->
+      <!-- 6. รายงานและสถิติ -->
       <div class="flex flex-col gap-1 mt-1">
         <div class="real-group-header">
           <i data-lucide="chart-column" class="w-[18px] h-[18px] flex-shrink-0"></i>
           <span class="flex-1 truncate">รายงานและสถิติ</span>
         </div>
         <div class="real-children-group">
-          <a href="./org-group-stats.html" class="real-nested-item ">
+<a href="./org-group-stats.html" class="real-nested-item">
             <span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span>
           </a>
-          <a href="./richmenu-stats.html" class="real-nested-item ">
+          <a href="./richmenu-stats.html" class="real-nested-item">
             <span class="flex-1 truncate">สถิติ Rich Menu</span>
           </a>
           <a href="./exchange-stats.html" class="real-nested-item">
@@ -431,6 +421,9 @@
           <a href="./create-org-chart.html" class="real-nested-item">
             <span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span>
           </a>
+          <a href="./org-tree.html" class="real-nested-item" title="ผังโครงสร้างหน่วยงาน">
+            <span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span>
+          </a>
         </div>
       </div>
 
@@ -441,8 +434,8 @@
           <span class="flex-1 truncate">ผังและกลุ่มหน่วยงาน</span>
         </div>
         <div class="real-children-group">
-          <a href="./event-group-stats.html" class="real-nested-item" title="สถิติรายอีเวนต์และกลุ่ม">
-            <span class="flex-1 truncate">สถิติรายอีเวนต์และกลุ่ม</span>
+          <a href="./event-group-stats.html" class="real-nested-item" title="สุขภาพหน่วยงาน (Active)">
+            <span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span>
           </a>
           <a href="./org-tree-request.html" class="real-nested-item" title="ผังโครงสร้าง & ขอปรับผัง">
             <span class="flex-1 truncate">ผังโครงสร้าง &amp; ขอปรับผัง</span>
@@ -450,17 +443,24 @@
         </div>
       </div>
 
-      <!-- 6. จัดการผู้ใช้ -->
-      <a href="./users.html" class="real-menu-item mt-1 ">
+      <!-- จัดการผู้ใช้ -->
+      <a href="./users.html" class="real-menu-item mt-1">
         <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการผู้ใช้</span>
       </a>
 
+      <!-- ประวัติการแก้ไข -->
+      <a href="./audit-logs.html" class="real-menu-item mt-1">
+        <i data-lucide="history" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">ประวัติการแก้ไข</span>
+      </a>
+
       <!-- 7. FAQ -->
-      <a href="./faq.html" class="real-menu-item mt-1 ">
-        <i data-lucide="circle-help" class="w-[18px] h-[18px] flex-shrink-0"></i>
+      <a href="./faq.html" class="real-menu-item mt-1">
+        <i data-lucide="help-circle" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">FAQ</span>
       </a>
+
     </nav>
   </aside>
 

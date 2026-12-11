@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>สถิติรายอีเวนต์และกลุ่มหน่วยงาน (Active / ไม่ Active) - Traffy Fondue Internal Website</title>
+  <title>สุขภาพหน่วยงาน (Active) - Traffy Fondue Internal Website</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -70,12 +70,33 @@
       margin: 0;
       min-width: var(--page-min-width);
       font-family: var(--font-family);
-      background-color: #f8fafc;
+      background-color: #ffffff;
       color: #0f172a;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+    }
+    .bento-surface {
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px -6px rgba(15, 23, 42, 0.04);
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-stagger {
+      animation: cardEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .radial-ring-progress {
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-pulse, .card-stagger, .radial-ring-progress {
+        animation: none !important;
+        transition: none !important;
+      }
     }
     .font-mono-code {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -306,48 +327,44 @@
   <aside id="main-sidebar" class="real-sidebar select-none">
     
     <!-- User Card -->
-    <div class="real-user-card">
-      <div class="flex items-center gap-2.5">
-        <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
-          alt="User Profile"
-          class="w-9 h-9 rounded-full object-cover bg-slate-200 flex-shrink-0"
-        />
+    <div class="real-user-card relative">
+      <div class="flex items-center gap-2.5 pr-6 md:pr-0">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+          alt="User Profile" class="w-9 h-9 rounded-full object-cover bg-slate-200 flex-shrink-0" />
         <div class="flex-1 min-w-0">
-          <p class="m-0 text-sm font-semibold text-slate-900 truncate leading-tight">Chayanid (Admin)</p>
-          <p class="m-0 text-xs text-slate-500 truncate">chayanid@nectec.or.th</p>
+          <p class="m-0 text-xs sm:text-sm font-semibold text-slate-900 truncate leading-tight">Chayanid (Admin)</p>
+          <p class="m-0 text-[11px] sm:text-xs text-slate-500 truncate">chayanid@nectec.or.th</p>
         </div>
-        <!-- Close button on Mobile Drawer -->
-        <button type="button" onclick="closeMobileSidebar()" class="md:hidden w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors" title="ปิดเมนู">
+        <button type="button" onclick="toggleMobileSidebar()"
+          class="md:hidden absolute top-2.5 right-2.5 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+          title="ปิดเมนู">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
-        <!-- Logout on Desktop -->
-        <button type="button" class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 transition-colors" title="ออกจากระบบ">
+        <button type="button"
+          class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 transition-colors"
+          title="ออกจากระบบ">
           <i data-lucide="log-out" class="w-4 h-4"></i>
         </button>
       </div>
-
-      <!-- Badges -->
       <div class="flex flex-wrap gap-1 mt-2">
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-amber-200 bg-amber-50 text-amber-700">
-          ADMIN
-        </span>
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-emerald-200 bg-emerald-50 text-emerald-700">
-          EDITOR
-        </span>
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-amber-200 bg-amber-50 text-amber-700">ADMIN</span>
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-emerald-200 bg-emerald-50 text-emerald-700">EDITOR</span>
       </div>
     </div>
 
     <!-- Navigation Menu Items -->
             <nav class="flex flex-col gap-0.5">
+
       <!-- 1. จัดการหน่วยงาน -->
-      <a href="./organizations.html" class="real-menu-item ">
+      <a href="./organizations.html" class="real-menu-item">
         <i data-lucide="building-2" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการหน่วยงาน</span>
       </a>
 
       <!-- 2. จัดการ Case -->
-      <a href="./cases.html" class="real-menu-item mt-1 ">
+      <a href="./cases.html" class="real-menu-item mt-1">
         <i data-lucide="file-text" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการ Case</span>
       </a>
@@ -372,7 +389,7 @@
       </div>
 
       <!-- 4. Flex Message -->
-      <a href="./flex-message.html" class="real-menu-item mt-1 ">
+      <a href="./flex-message.html" class="real-menu-item mt-1">
         <i data-lucide="message-square" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">Flex Message</span>
       </a>
@@ -389,17 +406,17 @@
         <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
       </a>
 
-      <!-- 6. รายงานและสถิติ (Group with Children: สถิติ Rich Menu) -->
+      <!-- 6. รายงานและสถิติ -->
       <div class="flex flex-col gap-1 mt-1">
         <div class="real-group-header">
           <i data-lucide="chart-column" class="w-[18px] h-[18px] flex-shrink-0"></i>
           <span class="flex-1 truncate">รายงานและสถิติ</span>
         </div>
         <div class="real-children-group">
-          <a href="./org-group-stats.html" class="real-nested-item ">
+<a href="./org-group-stats.html" class="real-nested-item">
             <span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span>
           </a>
-          <a href="./richmenu-stats.html" class="real-nested-item ">
+          <a href="./richmenu-stats.html" class="real-nested-item">
             <span class="flex-1 truncate">สถิติ Rich Menu</span>
           </a>
           <a href="./exchange-stats.html" class="real-nested-item">
@@ -431,6 +448,9 @@
           <a href="./create-org-chart.html" class="real-nested-item">
             <span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span>
           </a>
+          <a href="./org-tree.html" class="real-nested-item" title="ผังโครงสร้างหน่วยงาน">
+            <span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span>
+          </a>
         </div>
       </div>
 
@@ -441,8 +461,8 @@
           <span class="flex-1 truncate">ผังและกลุ่มหน่วยงาน</span>
         </div>
         <div class="real-children-group">
-          <a href="./event-group-stats.html" class="real-nested-item real-nested-active font-medium" title="สถิติรายอีเวนต์และกลุ่ม">
-            <span class="flex-1 truncate">สถิติรายอีเวนต์และกลุ่ม</span>
+          <a href="./event-group-stats.html" class="real-nested-item real-nested-active font-medium" title="สุขภาพหน่วยงาน (Active)">
+            <span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span>
           </a>
           <a href="./org-tree-request.html" class="real-nested-item" title="ผังโครงสร้าง & ขอปรับผัง">
             <span class="flex-1 truncate">ผังโครงสร้าง &amp; ขอปรับผัง</span>
@@ -450,8 +470,8 @@
         </div>
       </div>
 
-      <!-- 6. จัดการผู้ใช้ -->
-      <a href="./users.html" class="real-menu-item mt-1 ">
+      <!-- จัดการผู้ใช้ -->
+      <a href="./users.html" class="real-menu-item mt-1">
         <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการผู้ใช้</span>
       </a>
@@ -463,10 +483,11 @@
       </a>
 
       <!-- 7. FAQ -->
-      <a href="./faq.html" class="real-menu-item mt-1 ">
-        <i data-lucide="circle-help" class="w-[18px] h-[18px] flex-shrink-0"></i>
+      <a href="./faq.html" class="real-menu-item mt-1">
+        <i data-lucide="help-circle" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">FAQ</span>
       </a>
+
     </nav>
   </aside>
 
@@ -480,34 +501,223 @@
         <button type="button" onclick="toggleMobileSidebar()" class="md:hidden p-1.5 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0" title="เปิดเมนูนำทาง">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <span class="text-slate-400 font-medium">Traffy Backstage</span>
+        <span class="text-slate-600 font-medium">Traffy Backstage</span>
         <span class="text-slate-300">/</span>
-        <span class="font-bold text-slate-800">สถิติรายอีเวนต์และกลุ่มหน่วยงาน</span>
+        <span class="font-bold text-slate-800 truncate">สุขภาพหน่วยงาน (Active)</span>
       </div>
 
-
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="exportCurrentCsv()"
+          class="real-topbar-btn" title="ดาวน์โหลดรายงาน CSV">
+          <i data-lucide="download" class="w-4 h-4 text-slate-600" aria-hidden="true"></i>
+          <span class="hidden sm:inline">ส่งออก CSV</span>
+        </button>
+      </div>
     </header>
 
-    <!-- Scrollable Content Body (หน้าโล่งเปล่าๆ รอเพื่อนมาแปะโค้ด) -->
+    <!-- Scrollable Content Body -->
     <div class="flex-1 overflow-y-auto" id="content-container">
-      <div class="w-full max-w-[1536px] mx-auto min-h-[520px] flex flex-col items-center justify-center border-2 border-dashed border-slate-200/90 rounded-2xl bg-white/60 p-8 text-center">
-        
-        <!-- Empty Placeholder Visual -->
-        <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3 shadow-2xs">
-          <i data-lucide="layout-template" class="w-6 h-6 text-slate-400"></i>
+      <div class="space-y-5 pb-10">
+
+        <!-- 1. Compact Title -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">สุขภาพหน่วยงาน (Active / ไม่ Active)</h1>
+          <div id="entity-period-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500" aria-hidden="true"></i>
+            <span id="entity-period-text">—</span>
+          </div>
         </div>
-        
-        <h2 class="text-sm font-bold text-slate-800">สถิติรายอีเวนต์และกลุ่มหน่วยงาน (Active / ไม่ Active)</h2>
-        <p class="text-xs text-slate-400 mt-1 max-w-md">รองรับทั้งอีเวนต์พิเศษและกลุ่มหน่วยงานระยะยาว — พร้อมสำหรับวาง UI ภาพรวมและลิสต์สถานะ Active / ไม่ Active</p>
-        
-        <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-mono-code">
-          <i data-lucide="code" class="w-3.5 h-3.5 text-blue-500"></i>
-          <span>&lt;!-- วางโค้ด UI ของหน้านี้ใน #content-container --&gt;</span>
+
+        <!-- A + B Fusion Workspace: Unified Left Rail + Quadrant & 2-Zone Health Board -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+
+          <!-- LEFT RAIL (3 cols on Desktop, Stacked cleanly on Mobile): Selector + Summary -->
+          <aside aria-label="เลือกอีเวนต์หรือกลุ่มหน่วยงาน" class="flex flex-col gap-3 lg:col-span-3 lg:sticky lg:top-4">
+            <div class="bento-surface rounded-2xl p-3 space-y-2.5 bg-white">
+              <div class="grid grid-cols-3 p-0.5 rounded-xl bg-slate-100 border border-slate-200/80 text-[11px] font-semibold" role="tablist" aria-label="ประเภทโครงสร้าง">
+                <button type="button" onclick="setScopeType('all')" id="scope-tab-all" role="tab" aria-selected="true"
+                  class="py-1.5 rounded-lg bg-slate-900 text-white cursor-pointer transition-all">ทั้งหมด</button>
+                <button type="button" onclick="setScopeType('event')" id="scope-tab-event" role="tab" aria-selected="false"
+                  class="py-1.5 rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer transition-all">อีเวนต์</button>
+                <button type="button" onclick="setScopeType('group')" id="scope-tab-group" role="tab" aria-selected="false"
+                  class="py-1.5 rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer transition-all">กลุ่ม</button>
+              </div>
+
+              <!-- Desktop Vertical List -->
+              <div id="rail-entity-list" class="hidden lg:block space-y-1"></div>
+
+              <!-- Mobile/Tablet Dropdown Selector -->
+              <div id="mobile-entity-wrapper" class="lg:hidden relative">
+                <button type="button" onclick="toggleMobileEntityDropdown(event)" id="mobile-entity-trigger"
+                  class="w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-slate-50/80 border border-slate-200 text-left cursor-pointer hover:border-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  aria-expanded="false" aria-haspopup="listbox">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <span id="mobile-entity-icon" class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center justify-center shrink-0" aria-hidden="true">
+                      <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <div id="mobile-entity-label" class="text-xs font-bold text-slate-900 truncate">เลือกอีเวนต์ / กลุ่ม</div>
+                      <div id="mobile-entity-meta" class="text-[11px] text-slate-600 font-mono-code truncate">—</div>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-down" id="mobile-entity-chevron" class="w-4 h-4 text-slate-500 transition-transform shrink-0" aria-hidden="true"></i>
+                </button>
+                <div id="mobile-entity-dropdown" role="listbox"
+                  class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 z-40 space-y-1 max-h-72 overflow-y-auto"></div>
+              </div>
+            </div>
+
+            <!-- Minimalist SVG Donut Summary Card (Visible on Desktop + Mobile) -->
+            <div class="bento-surface rounded-2xl p-4 bg-white space-y-3.5" aria-live="polite">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-700">สรุปกลุ่มที่เลือก</span>
+                <span id="kpi-active-pct" class="text-[11px] font-mono-code font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">0% Active</span>
+              </div>
+
+              <!-- Donut + Total Hero -->
+              <div class="flex items-center gap-3.5">
+                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center" title="สัดส่วนสถานะของเรื่องทั้งหมด">
+                  <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="#f1f5f9" stroke-width="8"></circle>
+                    <circle id="rail-donut-done" cx="40" cy="40" r="32" fill="none" stroke="#059669" stroke-width="8" stroke-dasharray="0 201.06" class="radial-ring-progress"></circle>
+                    <circle id="rail-donut-inprog" cx="40" cy="40" r="32" fill="none" stroke="#2563eb" stroke-width="8" stroke-dasharray="0 201.06" class="radial-ring-progress"></circle>
+                    <circle id="rail-donut-pending" cx="40" cy="40" r="32" fill="none" stroke="#f59e0b" stroke-width="8" stroke-dasharray="0 201.06" class="radial-ring-progress"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="kpi-done-rate" class="text-sm font-bold text-slate-900 font-mono-code leading-none">0%</span>
+                    <span class="text-[9px] text-slate-600 mt-0.5">ปิดงาน</span>
+                  </div>
+                </div>
+                <div class="min-w-0 space-y-1">
+                  <div class="text-[11px] text-slate-600">เรื่องทั้งหมด</div>
+                  <div id="kpi-total-cases" class="text-2xl font-bold text-slate-900 font-mono-code tabular-nums leading-none">0</div>
+                  <div class="pt-1">
+                    <span id="kpi-out-rate" class="inline-flex items-center text-[11px] font-mono-code font-semibold text-blue-800 bg-blue-50 border border-blue-200/80 px-2 py-0.5 rounded-full">ส่งออก 0%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Clean 3-Row Status Breakdown -->
+              <div id="kpi-status-counts" class="divide-y divide-slate-100 border-t border-slate-100 text-xs"></div>
+            </div>
+          </aside>
+
+          <!-- MAIN CANVAS (9 cols): Action Bar + Zone 1 (2-Zone Health Board FIRST) + Zone 2 (Collapsible Quadrant) -->
+          <div class="lg:col-span-9 space-y-4 min-w-0">
+
+            <!-- Top Action Bar: Group Name + Search + Quadrant Toggle -->
+            <div class="bento-surface rounded-2xl px-4 sm:px-5 py-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="min-w-0">
+                <h2 id="quadrant-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">—</h2>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+                <div class="relative w-full sm:w-56">
+                  <label for="org-search-input" class="sr-only">ค้นหาหน่วยงาน</label>
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                  <input id="org-search-input" type="text" oninput="setOrgSearch(this.value)"
+                    placeholder="ค้นหาหน่วยงาน..."
+                    class="w-full min-h-[34px] pl-8 pr-8 py-1 bg-slate-50 border border-slate-200 rounded-full text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+                  <button type="button" id="org-search-clear" onclick="clearOrgSearch()"
+                    class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-700 items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    aria-label="ล้างคำค้นหา">
+                    <i data-lucide="x" class="w-3 h-3" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <button type="button" onclick="toggleQuadrantSection()" id="toggle-quadrant-btn"
+                  class="min-h-[34px] inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                  <i data-lucide="scatter-chart" class="w-3.5 h-3.5 text-blue-600" aria-hidden="true"></i>
+                  <span id="toggle-quadrant-label">ซ่อนแผนภาพ 4 ช่อง</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ZONE 1 (FIRST): 2-Column Health Board (ไม่ Active vs Active ปกติ) -->
+            <section aria-label="บอร์ดแยกสถานะสุขภาพหน่วยงาน" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+              <!-- Left Column (5 cols): Inactive / Attention Needed -->
+              <div class="md:col-span-5 bento-surface rounded-2xl overflow-hidden bg-rose-50/30 border-rose-200/80 flex flex-col">
+                <div class="min-h-[50px] px-4 py-2.5 border-b border-rose-100 bg-rose-50/70 flex items-center justify-between shrink-0">
+                  <span class="inline-flex items-center gap-2 text-xs font-bold text-rose-900">
+                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse" aria-hidden="true"></span>
+                    <span>ต้องดูแล / ไม่ Active</span>
+                  </span>
+                  <span id="board-inactive-count" class="text-[11px] font-mono-code font-bold text-rose-800 bg-white px-2 py-0.5 rounded-full border border-rose-200">0</span>
+                </div>
+                <div id="board-inactive-list" class="p-3 space-y-2.5 flex-1"></div>
+              </div>
+
+              <!-- Right Column (7 cols): Active Normal -->
+              <div class="md:col-span-7 bento-surface rounded-2xl overflow-hidden bg-white flex flex-col">
+                <div class="min-h-[50px] px-4 py-2.5 border-b border-slate-100 bg-white flex items-center justify-between gap-2 flex-wrap shrink-0">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                    <span class="text-xs font-bold text-slate-900">Active ปกติ</span>
+                    <span id="board-active-count" class="text-[11px] font-mono-code font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">0</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <label for="active-board-sort" class="sr-only">เรียงลำดับ Active</label>
+                    <select id="active-board-sort" onchange="setOrgSort(this.value)"
+                      class="min-h-[28px] px-2.5 py-0.5 bg-slate-50 border border-slate-200 rounded-full text-[11px] font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer">
+                      <option value="inbound_desc">รับเข้ามากสุด</option>
+                      <option value="done_asc">ปิดงานน้อยสุด (ช้าสุด)</option>
+                      <option value="staff_desc">เจ้าหน้าที่มากสุด</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="board-active-list" class="p-3 space-y-2"></div>
+              </div>
+            </section>
+
+            <!-- ZONE 2 (OPTIONAL EXECUTIVE VIEW): Interactive Health Quadrant -->
+            <section id="quadrant-section" aria-label="แผนภาพสุขภาพหน่วยงาน 4 ช่อง" class="bento-surface rounded-2xl overflow-hidden bg-white">
+              <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="text-xs font-bold text-slate-800">แผนภาพภาพรวม 4 ช่อง (ปริมาณเรื่อง × อัตราปิดงาน)</h3>
+                  <p id="quadrant-hover-info" class="text-[11px] text-slate-600 mt-0.5 truncate">ชี้หรือคลิกที่วงกลมเพื่อดูรายละเอียดเชิงลึก (ขนาดวง = จำนวนเจ้าหน้าที่)</p>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-5 bg-white">
+                <svg id="health-quadrant-svg" viewBox="0 0 640 260" class="w-full h-auto max-h-[280px] select-none" role="img" aria-label="กราฟ 4 ช่องเปรียบเทียบปริมาณเรื่องและอัตราปิดงานของหน่วยงาน"></svg>
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+                  <div class="flex items-center gap-3 flex-wrap">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Active</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>ไม่ Active</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border-2 border-dashed border-rose-600"></span>0 เจ้าหน้าที่</span>
+                    <span class="text-slate-600">• ขนาดวง = จำนวนเจ้าหน้าที่</span>
+                  </div>
+                  <span class="font-mono-code">แกน X: ปริมาณเรื่องรับเข้า • แกน Y: อัตราปิดงาน (%)</span>
+                </div>
+              </div>
+            </section>
+
+          </div>
         </div>
 
       </div>
     </div>
   </main>
+
+  <!-- Centered Detail Popup Modal -->
+  <div id="org-popup-modal" onclick="if(event.target === this) closeOrgDrawer()" aria-hidden="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs transition-opacity"
+    role="dialog" aria-modal="true" aria-labelledby="org-drawer-title">
+    <div id="org-popup-card"
+      class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-hidden border border-slate-200/90 flex flex-col transform transition-all duration-200 scale-95 opacity-0">
+      <div id="org-popup-accent" class="h-1 w-full bg-gradient-to-r from-emerald-500 to-blue-500 shrink-0"></div>
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0 bg-white">
+        <div class="min-w-0">
+          <div id="org-drawer-code" class="text-[11px] font-mono-code font-semibold text-slate-600">ORG-001</div>
+          <h3 id="org-drawer-title" class="text-base font-bold text-slate-900 truncate">ชื่อหน่วยงาน</h3>
+        </div>
+        <button type="button" id="org-drawer-close-btn" onclick="closeOrgDrawer()"
+          class="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 flex items-center justify-center cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          aria-label="ปิดหน้าต่างรายละเอียด">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="org-drawer-body" class="flex-1 overflow-y-auto p-5 text-xs"></div>
+    </div>
+  </div>
 
   <!-- Toast Notification Box -->
   <div id="toast-box" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 z-50 pointer-events-none">
@@ -518,6 +728,796 @@
   </div>
 
   <script>
+    const EVENT_GROUP_DATA = [
+      {
+        id: "evt-rubber",
+        kind: "event",
+        name: "อีเวนต์พิเศษ: ช่วยเหลือเกษตรกรการยาง",
+        period: "1 พ.ย. – 31 ธ.ค. 2569",
+        description: "รับแจ้งปัญหาจุดรับซื้อ ราคายาง และความเดือดร้อนเกษตรกรชาวสวนยาง",
+        statusCounts: { pending: 214, inprogress: 486, done: 1120 },
+        orgs: [
+          { code: "RAOT-HQ", name: "การยางแห่งประเทศไทย (ส่วนกลาง)", inbound: 640, outbound: 112, staff: 18, active: true, lastActive: "5 นาทีที่แล้ว", pending: 45, inprogress: 165, done: 430 },
+          { code: "RAOT-S1", name: "กยท. เขตภาคใต้ตอนบน", inbound: 420, outbound: 48, staff: 11, active: true, lastActive: "22 นาทีที่แล้ว", pending: 38, inprogress: 122, done: 260 },
+          { code: "RAOT-S2", name: "กยท. เขตภาคใต้ตอนล่าง", inbound: 385, outbound: 64, staff: 9, active: true, lastActive: "1 ชม. ที่แล้ว", pending: 42, inprogress: 113, done: 230 },
+          { code: "RAOT-NE", name: "กยท. เขตภาคตะวันออกเฉียงเหนือ", inbound: 215, outbound: 31, staff: 6, active: true, lastActive: "3 ชม. ที่แล้ว", pending: 29, inprogress: 56, done: 130 },
+          { code: "RAOT-N1", name: "กยท. จังหวัดเชียงราย", inbound: 98, outbound: 12, staff: 1, active: false, lastActive: "16 วันที่แล้ว", inactiveReason: "ไม่มีเจ้าหน้าที่เข้าอัปเดตเกิน 14 วัน", pending: 41, inprogress: 18, done: 39 },
+          { code: "RAOT-E1", name: "กยท. จังหวัดจันทบุรี", inbound: 62, outbound: 8, staff: 0, active: false, lastActive: "ยังไม่เคยเข้าใช้งาน", inactiveReason: "ยังไม่มีเจ้าหน้าที่ผูกบัญชี", pending: 19, inprogress: 12, done: 31 }
+        ]
+      },
+      {
+        id: "evt-diaper",
+        kind: "event",
+        name: "อีเวนต์พิเศษ: ผ้าอ้อมผู้ใหญ่ (สปสช.)",
+        period: "15 ต.ค. – 20 ธ.ค. 2569",
+        description: "ประสานจัดส่งผ้าอ้อมผู้ใหญ่และแผ่นรองซับให้ผู้ป่วยติดเตียงในชุมชน",
+        statusCounts: { pending: 142, inprogress: 398, done: 1890 },
+        orgs: [
+          { code: "NHSO-13", name: "สปสช. เขต 13 กรุงเทพมหานคร", inbound: 980, outbound: 145, staff: 24, active: true, lastActive: "2 นาทีที่แล้ว", pending: 32, inprogress: 148, done: 800 },
+          { code: "BMA-HLT", name: "สำนักอนามัย กทม.", inbound: 710, outbound: 88, staff: 19, active: true, lastActive: "14 นาทีที่แล้ว", pending: 28, inprogress: 112, done: 570 },
+          { code: "MSDHS-01", name: "พม. ศูนย์ช่วยเหลือสังคม 1300", inbound: 490, outbound: 72, staff: 14, active: true, lastActive: "40 นาทีที่แล้ว", pending: 35, inprogress: 95, done: 360 },
+          { code: "CHM-HLT", name: "รพ.สต. เครือข่ายปริมณฑล", inbound: 165, outbound: 19, staff: 3, active: true, lastActive: "5 ชม. ที่แล้ว", pending: 15, inprogress: 30, done: 120 },
+          { code: "FUND-09", name: "กองทุนหลักประกันสุขภาพท้องถิ่น เขต 4", inbound: 85, outbound: 4, staff: 1, active: false, lastActive: "19 วันที่แล้ว", inactiveReason: "ค้างรับเรื่องเกินกำหนด SLA", pending: 32, inprogress: 13, done: 40 }
+        ]
+      },
+      {
+        id: "evt-fuel",
+        kind: "event",
+        name: "อีเวนต์พิเศษ: ปั๊มน้ำมันขาดแคลน",
+        period: "25 พ.ย. – ปัจจุบัน",
+        description: "เฝ้าระวังสถานีบริการน้ำมันเชื้อเพลิงขาดแคลนและคิวยาวในพื้นที่เสี่ยง",
+        statusCounts: { pending: 95, inprogress: 180, done: 415 },
+        orgs: [
+          { code: "EPPO-01", name: "กรมธุรกิจพลังงาน (ส่วนกลาง)", inbound: 310, outbound: 62, staff: 12, active: true, lastActive: "8 นาทีที่แล้ว", pending: 25, inprogress: 85, done: 200 },
+          { code: "EN-PROV", name: "สำนักงานพลังงานจังหวัดภาคกลาง", inbound: 205, outbound: 34, staff: 8, active: true, lastActive: "35 นาทีที่แล้ว", pending: 22, inprogress: 53, done: 130 },
+          { code: "DIT-02", name: "กรมการค้าภายใน (สายตรวจราคา)", inbound: 112, outbound: 18, staff: 5, active: true, lastActive: "2 ชม. ที่แล้ว", pending: 18, inprogress: 29, done: 65 },
+          { code: "EN-SOUTH", name: "สำนักงานพลังงานจังหวัดภาคใต้", inbound: 63, outbound: 9, staff: 0, active: false, lastActive: "15 วันที่แล้ว", inactiveReason: "ยังไม่มีเจ้าหน้าที่รับผิดชอบ", pending: 30, inprogress: 13, done: 20 }
+        ]
+      },
+      {
+        id: "grp-province",
+        kind: "group",
+        name: "กลุ่มหน่วยงานระยะยาว: กลุ่มจังหวัด",
+        period: "ใช้งานต่อเนื่อง (77 จังหวัด)",
+        description: "เครือข่ายศูนย์ดำรงธรรมจังหวัดและองค์กรปกครองส่วนท้องถิ่นทั่วประเทศ",
+        statusCounts: { pending: 1420, inprogress: 3890, done: 18450 },
+        orgs: [
+          { code: "PRV-CNX", name: "จังหวัดเชียงใหม่ (ศูนย์ดำรงธรรม)", inbound: 5840, outbound: 620, staff: 46, active: true, lastActive: "1 นาทีที่แล้ว", pending: 210, inprogress: 830, done: 4800 },
+          { code: "PRV-NMA", name: "จังหวัดนครราชสีมา", inbound: 4920, outbound: 540, staff: 39, active: true, lastActive: "4 นาทีที่แล้ว", pending: 195, inprogress: 725, done: 4000 },
+          { code: "PRV-CBI", name: "จังหวัดชลบุรี", inbound: 4380, outbound: 410, staff: 34, active: true, lastActive: "11 นาทีที่แล้ว", pending: 180, inprogress: 690, done: 3510 },
+          { code: "PRV-PKT", name: "จังหวัดภูเก็ต", inbound: 3620, outbound: 295, staff: 28, active: true, lastActive: "18 นาทีที่แล้ว", pending: 155, inprogress: 585, done: 2880 },
+          { code: "PRV-KKN", name: "จังหวัดขอนแก่น", inbound: 3180, outbound: 310, staff: 22, active: true, lastActive: "45 นาทีที่แล้ว", pending: 190, inprogress: 620, done: 2370 },
+          { code: "PRV-MHS", name: "จังหวัดแม่ฮ่องสอน", inbound: 1090, outbound: 84, staff: 2, active: false, lastActive: "21 วันที่แล้ว", inactiveReason: "ไม่มีเจ้าหน้าที่อัปเดตสถานะเกิน 14 วัน", pending: 280, inprogress: 290, done: 520 },
+          { code: "PRV-RNG", name: "จังหวัดระนอง", inbound: 730, outbound: 52, staff: 1, active: false, lastActive: "28 วันที่แล้ว", inactiveReason: "อัตราเจ้าหน้าที่ใช้งานต่ำกว่าเกณฑ์", pending: 210, inprogress: 150, done: 370 }
+        ]
+      },
+      {
+        id: "grp-police",
+        kind: "group",
+        name: "กลุ่มหน่วยงานระยะยาว: กลุ่มตำรวจ",
+        period: "ใช้งานต่อเนื่อง (ทั่วประเทศ)",
+        description: "กองบัญชาการตำรวจนครบาล ตำรวจภูธรภาค 1–9 และตำรวจไซเบอร์",
+        statusCounts: { pending: 680, inprogress: 1940, done: 9120 },
+        orgs: [
+          { code: "MPB-HQ", name: "กองบัญชาการตำรวจนครบาล (บช.น.)", inbound: 4520, outbound: 510, staff: 54, active: true, lastActive: "3 นาทีที่แล้ว", pending: 160, inprogress: 640, done: 3720 },
+          { code: "RTP-R1", name: "ตำรวจภูธรภาค 1", inbound: 2680, outbound: 280, staff: 31, active: true, lastActive: "12 นาทีที่แล้ว", pending: 120, inprogress: 420, done: 2140 },
+          { code: "RTP-R2", name: "ตำรวจภูธรภาค 2", inbound: 2140, outbound: 195, staff: 25, active: true, lastActive: "29 นาทีที่แล้ว", pending: 110, inprogress: 380, done: 1650 },
+          { code: "CCIB-01", name: "บช.สอท. (ตำรวจไซเบอร์)", inbound: 1790, outbound: 240, staff: 19, active: true, lastActive: "1 ชม. ที่แล้ว", pending: 140, inprogress: 350, done: 1300 },
+          { code: "RTP-R9", name: "ตำรวจภูธรภาค 9", inbound: 610, outbound: 45, staff: 2, active: false, lastActive: "18 วันที่แล้ว", inactiveReason: "ไม่มีการปิดเรื่องหรือตอบกลับเกิน 14 วัน", pending: 150, inprogress: 150, done: 310 }
+        ]
+      }
+    ];
+
+    let scopeType = "all";
+    let selectedEntityId = EVENT_GROUP_DATA[0].id;
+    let activeFilter = "all";
+    let orgSearch = "";
+    let orgSort = "inbound_desc";
+
+    let showQuadrant = true;
+    function toggleQuadrantSection() {
+      showQuadrant = !showQuadrant;
+      const sec = document.getElementById("quadrant-section");
+      const lbl = document.getElementById("toggle-quadrant-label");
+      if (sec) sec.classList.toggle("hidden", !showQuadrant);
+      if (lbl) lbl.textContent = showQuadrant ? "ซ่อนแผนภาพ 4 ช่อง" : "ดูแผนภาพ 4 ช่อง";
+    }
+
+    function clearOrgSearch() {
+      orgSearch = "";
+      const inp = document.getElementById("org-search-input");
+      if (inp) { inp.value = ""; inp.focus(); }
+      renderOrgList();
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("th-TH");
+    }
+
+    function setScopeType(type) {
+      scopeType = type;
+      const visible = getVisibleEntities();
+      if (!visible.some(e => e.id === selectedEntityId) && visible.length) {
+        selectedEntityId = visible[0].id;
+      }
+      renderAll();
+    }
+
+    function selectEntity(id) {
+      selectedEntityId = id;
+      renderAll();
+    }
+
+    function setActiveFilter(f) {
+      activeFilter = f;
+      renderOrgList();
+    }
+
+    function setOrgSearch(val) {
+      orgSearch = (val || "").trim().toLowerCase();
+      renderOrgList();
+    }
+
+    function setOrgSort(val) {
+      orgSort = val;
+      renderOrgList();
+    }
+
+    function resetOrgFilters() {
+      activeFilter = "all";
+      orgSearch = "";
+      const inp = document.getElementById("org-search-input");
+      if (inp) inp.value = "";
+      renderOrgList();
+    }
+
+    function getOrgSparklineValues(o) {
+      let seed = 0;
+      for (let i = 0; i < o.code.length; i++) seed += o.code.charCodeAt(i);
+      if (o.active) {
+        return Array.from({ length: 7 }, (_, i) => 45 + ((seed + i * 17) % 52));
+      }
+      return [62, 48, 30, 18, 8, 8, 8];
+    }
+
+    function getVisibleEntities() {
+      if (scopeType === "all") return EVENT_GROUP_DATA;
+      return EVENT_GROUP_DATA.filter(e => e.kind === scopeType);
+    }
+
+    function getSelectedEntity() {
+      return EVENT_GROUP_DATA.find(e => e.id === selectedEntityId) || EVENT_GROUP_DATA[0];
+    }
+
+    function toggleMobileEntityDropdown(e) {
+      if (e) e.stopPropagation();
+      const dd = document.getElementById("mobile-entity-dropdown");
+      const btn = document.getElementById("mobile-entity-trigger");
+      const chev = document.getElementById("mobile-entity-chevron");
+      if (!dd) return;
+      const willOpen = dd.classList.contains("hidden");
+      dd.classList.toggle("hidden", !willOpen);
+      if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (chev) chev.classList.toggle("rotate-180", willOpen);
+    }
+
+    function closeMobileEntityDropdown() {
+      const dd = document.getElementById("mobile-entity-dropdown");
+      const btn = document.getElementById("mobile-entity-trigger");
+      const chev = document.getElementById("mobile-entity-chevron");
+      if (dd) dd.classList.add("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (chev) chev.classList.remove("rotate-180");
+    }
+
+    function renderSelector() {
+      ["all", "event", "group"].forEach(t => {
+        const btn = document.getElementById(`scope-tab-${t}`);
+        if (!btn) return;
+        const active = scopeType === t;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.className = active
+          ? "py-1.5 rounded-lg bg-slate-900 text-white cursor-pointer transition-all"
+          : "py-1.5 rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer transition-all";
+      });
+
+      const railList = document.getElementById("rail-entity-list");
+      const list = getVisibleEntities();
+      if (railList) {
+        railList.innerHTML = list.map(item => {
+          const selected = item.id === selectedEntityId;
+          const activeCount = item.orgs.filter(o => o.active).length;
+          const totalOrgs = item.orgs.length || 1;
+          const shortName = item.name.replace(/^(อีเวนต์พิเศษ|กลุ่มหน่วยงานระยะยาว):\s*/, "");
+          const isEvt = item.kind === "event";
+          const allOk = activeCount === totalOrgs;
+
+          return `
+            <button type="button" onclick="selectEntity('${item.id}')"
+              class="w-full text-left px-3 py-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                selected
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-800 hover:bg-slate-50'
+              }">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full shrink-0 ${selected ? (allOk ? 'bg-emerald-400' : 'bg-rose-400') : (allOk ? 'bg-emerald-500' : 'bg-rose-500')}" aria-hidden="true"></span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">${shortName}</div>
+                  <div class="text-[10px] ${selected ? 'text-slate-300' : 'text-slate-600'}">${isEvt ? 'อีเวนต์พิเศษ' : 'กลุ่มระยะยาว'}</div>
+                </div>
+              </div>
+              <span class="font-mono-code text-[11px] px-2 py-0.5 rounded-full shrink-0 ${
+                selected ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-700'
+              }">${activeCount}/${totalOrgs}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      // Mobile dropdown trigger & list
+      const cur = getSelectedEntity();
+      const curTotal = cur.statusCounts.pending + cur.statusCounts.inprogress + cur.statusCounts.done;
+      const curActive = cur.orgs.filter(o => o.active).length;
+      const mIcon = document.getElementById("mobile-entity-icon");
+      const mLabel = document.getElementById("mobile-entity-label");
+      const mMeta = document.getElementById("mobile-entity-meta");
+      const mDropdown = document.getElementById("mobile-entity-dropdown");
+      if (mIcon) {
+        const isEvt = cur.kind === "event";
+        mIcon.className = `w-8 h-8 rounded-xl ${isEvt ? 'bg-indigo-50 text-indigo-700 border-indigo-100' : 'bg-sky-50 text-sky-700 border-sky-100'} border flex items-center justify-center shrink-0`;
+        mIcon.innerHTML = `<i data-lucide="${isEvt ? 'sparkles' : 'layers'}" class="w-4 h-4"></i>`;
+      }
+      if (mLabel) mLabel.textContent = cur.name.replace(/^(อีเวนต์พิเศษ|กลุ่มหน่วยงานระยะยาว):\s*/, "");
+      if (mMeta) mMeta.textContent = `${cur.kind === "event" ? "อีเวนต์พิเศษ" : "กลุ่มระยะยาว"} • ${fmtNum(curTotal)} เรื่อง • ${curActive}/${cur.orgs.length} Active`;
+      if (mDropdown) {
+        mDropdown.innerHTML = list.map(item => {
+          const selected = item.id === selectedEntityId;
+          const total = item.statusCounts.pending + item.statusCounts.inprogress + item.statusCounts.done;
+          const activeCount = item.orgs.filter(o => o.active).length;
+          const shortName = item.name.replace(/^(อีเวนต์พิเศษ|กลุ่มหน่วยงานระยะยาว):\s*/, "");
+          const isEvt = item.kind === "event";
+          return `
+            <button type="button" onclick="selectEntity('${item.id}'); closeMobileEntityDropdown();" role="option" aria-selected="${selected ? 'true' : 'false'}"
+              class="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-left cursor-pointer transition-colors ${
+                selected ? 'bg-slate-900 text-white' : 'text-slate-800 hover:bg-slate-50'
+              }">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2 h-2 rounded-full ${selected ? 'bg-emerald-400' : (isEvt ? 'bg-indigo-500' : 'bg-sky-500')} shrink-0"></span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">${shortName}</div>
+                  <div class="text-[10px] ${selected ? 'text-slate-300' : 'text-slate-500'}">${isEvt ? 'อีเวนต์พิเศษ' : 'กลุ่มระยะยาว'}</div>
+                </div>
+              </div>
+              <span class="font-mono-code text-[11px] px-2 py-0.5 rounded-full shrink-0 ${
+                selected ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-600'
+              }">${fmtNum(total)} • ${activeCount}/${item.orgs.length}</span>
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderOverview() {
+      const entity = getSelectedEntity();
+      const totalCases = entity.statusCounts.pending + entity.statusCounts.inprogress + entity.statusCounts.done;
+      const inboundSum = entity.orgs.reduce((s, o) => s + o.inbound, 0);
+      const outboundSum = entity.orgs.reduce((s, o) => s + o.outbound, 0);
+      const activeOrgs = entity.orgs.filter(o => o.active).length;
+      const activePct = entity.orgs.length ? Math.round((activeOrgs / entity.orgs.length) * 100) : 0;
+
+      const periodEl = document.getElementById("entity-period-text");
+      if (periodEl) periodEl.textContent = entity.period;
+
+      const qTitle = document.getElementById("quadrant-title");
+      const shortTitle = entity.name.replace(/^(อีเวนต์พิเศษ|กลุ่มหน่วยงานระยะยาว):\s*/, "");
+      if (qTitle) qTitle.textContent = shortTitle;
+
+      const outPct = inboundSum ? Math.round((outboundSum / inboundSum) * 100) : 0;
+      document.getElementById("kpi-total-cases").textContent = fmtNum(totalCases);
+      document.getElementById("kpi-out-rate").textContent = `ส่งออก ${outPct}%`;
+      document.getElementById("kpi-active-pct").textContent = `${activePct}% Active`;
+
+      const pPct = totalCases ? Math.round((entity.statusCounts.pending / totalCases) * 100) : 0;
+      const iPct = totalCases ? Math.round((entity.statusCounts.inprogress / totalCases) * 100) : 0;
+      const dPct = Math.max(0, 100 - pPct - iPct);
+
+      document.getElementById("kpi-done-rate").textContent = `${dPct}%`;
+
+      // Update SVG Donut (r=32 -> C=201.06)
+      const C = 201.06;
+      const doneLen = (dPct / 100) * C;
+      const inprogLen = (iPct / 100) * C;
+      const pendingLen = (pPct / 100) * C;
+      const dSeg = document.getElementById("rail-donut-done");
+      const iSeg = document.getElementById("rail-donut-inprog");
+      const pSeg = document.getElementById("rail-donut-pending");
+      if (dSeg) { dSeg.setAttribute("stroke-dasharray", `${doneLen.toFixed(2)} ${C}`); dSeg.setAttribute("stroke-dashoffset", "0"); }
+      if (iSeg) { iSeg.setAttribute("stroke-dasharray", `${inprogLen.toFixed(2)} ${C}`); iSeg.setAttribute("stroke-dashoffset", (-doneLen).toFixed(2)); }
+      if (pSeg) { pSeg.setAttribute("stroke-dasharray", `${pendingLen.toFixed(2)} ${C}`); pSeg.setAttribute("stroke-dashoffset", (-(doneLen + inprogLen)).toFixed(2)); }
+
+      const countsEl = document.getElementById("kpi-status-counts");
+      if (countsEl) {
+        countsEl.innerHTML = `
+          <div class="py-2 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-2 text-slate-700 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>เสร็จสิ้น</span>
+            <span class="font-mono-code font-bold text-slate-900">${fmtNum(entity.statusCounts.done)} <span class="text-[10px] font-normal text-slate-600">(${dPct}%)</span></span>
+          </div>
+          <div class="py-2 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-2 text-slate-700 font-medium"><span class="w-2 h-2 rounded-full bg-blue-600"></span>กำลังทำ</span>
+            <span class="font-mono-code font-bold text-slate-900">${fmtNum(entity.statusCounts.inprogress)} <span class="text-[10px] font-normal text-slate-600">(${iPct}%)</span></span>
+          </div>
+          <div class="pt-2 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-2 text-slate-700 font-medium"><span class="w-2 h-2 rounded-full bg-amber-500"></span>รอรับเรื่อง</span>
+            <span class="font-mono-code font-bold text-slate-900">${fmtNum(entity.statusCounts.pending)} <span class="text-[10px] font-normal text-slate-600">(${pPct}%)</span></span>
+          </div>
+        `;
+      }
+    }
+
+    function setQuadrantHover(text, code, isHighlight) {
+      const infoEl = document.getElementById("quadrant-hover-info");
+      if (infoEl) infoEl.textContent = text || "ชี้หรือคลิกที่วงกลมเพื่อดูรายละเอียดเชิงลึก (ขนาดวง = จำนวนเจ้าหน้าที่)";
+      if (code) {
+        const b = document.getElementById(`bubble-${code}`);
+        if (b) {
+          b.setAttribute("stroke-width", isHighlight ? "3.5" : "2");
+          b.setAttribute("fill-opacity", isHighlight ? "0.95" : "0.78");
+        }
+      }
+    }
+
+    function renderOrgList() {
+      const entity = getSelectedEntity();
+      const clearBtn = document.getElementById("org-search-clear");
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !orgSearch);
+        clearBtn.classList.toggle("inline-flex", Boolean(orgSearch));
+      }
+      const rows = entity.orgs.filter(o => {
+        if (orgSearch && !`${o.name} ${o.code}`.toLowerCase().includes(orgSearch)) return false;
+        return true;
+      });
+
+      const maxInbound = Math.max(1, ...entity.orgs.map(o => o.inbound));
+      const maxStaff = Math.max(1, ...entity.orgs.map(o => o.staff));
+
+      // ZONE A: Render Interactive SVG Health Quadrant
+      const svg = document.getElementById("health-quadrant-svg");
+      if (svg) {
+        const padL = 44, padR = 24, padT = 24, padB = 28;
+        const W = 640 - padL - padR;
+        const H = 260 - padT - padB;
+        const midX = padL + W / 2;
+        const midY = padT + H / 2;
+
+        const shortLabel = name => {
+          const s = name
+            .replace(/^กองบัญชาการตำรวจนครบาล\s*\(([^)]+)\)/, '$1')
+            .replace(/^บช\.สอท\.\s*\(([^)]+)\)/, '$1')
+            .replace(/^การยางแห่งประเทศไทย\s*\(([^)]+)\)/, '$1')
+            .replace(/^กยท\.\s*เขตภาคตะวันออกเฉียงเหนือ/, 'อีสาน')
+            .replace(/^กยท\.\s*เขตภาค/, '')
+            .replace(/^กยท\.\s*จังหวัด/, '')
+            .replace(/^การยางแห่งประเทศไทย\s*/, '')
+            .replace(/^องค์การบริหารส่วนจังหวัด/, 'อบจ.')
+            .replace(/^สำนักงานจังหวัด/, '')
+            .replace(/^จังหวัด/, '')
+            .replace(/^สำนักงาน/, '');
+          return s.length > 13 ? s.slice(0, 12) + '…' : s;
+        };
+
+        const pts = rows.map(o => {
+          const total = (o.pending || 0) + (o.inprogress || 0) + (o.done || 0);
+          const donePct = total ? Math.round((o.done / total) * 100) : 0;
+          const r = o.staff === 0 ? 10 : Math.round(9 + (o.staff / maxStaff) * 12);
+          const minX = padL + r + 22, maxX = padL + W - r - 22;
+          // Lock each bubble to its true 50% quadrant side so collision never crosses midY
+          const minY = donePct >= 50 ? (padT + r + 16) : (midY + r + 4);
+          const maxY = donePct >= 50 ? (midY - r - 4) : (padT + H - r - 18);
+          const rawX = padL + (o.inbound / maxInbound) * (W - 60) + 30;
+          const rawY = padT + H - (donePct / 100) * H;
+          return {
+            o, donePct, r,
+            x: Math.min(maxX, Math.max(minX, rawX)),
+            y: Math.min(maxY, Math.max(minY, rawY)),
+            minX, maxX, minY, maxY,
+            labelAbove: false
+          };
+        });
+
+        // Deterministic collision separation so bubbles & labels never overlap
+        for (let iter = 0; iter < 16; iter++) {
+          for (let i = 0; i < pts.length; i++) {
+            for (let j = i + 1; j < pts.length; j++) {
+              const a = pts[i], b = pts[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const minSepX = a.r + b.r + 34;
+              const minSepY = a.r + b.r + 20;
+              if (Math.abs(dx) < minSepX && Math.abs(dy) < minSepY) {
+                const pushX = (minSepX - Math.abs(dx)) * 0.35 * (dx >= 0 ? 1 : -1);
+                const pushY = (minSepY - Math.abs(dy)) * 0.25 * (dy >= 0 ? 1 : -1);
+                a.x = Math.min(a.maxX, Math.max(a.minX, a.x - pushX));
+                b.x = Math.min(b.maxX, Math.max(b.minX, b.x + pushX));
+                a.y = Math.min(a.maxY, Math.max(a.minY, a.y - pushY));
+                b.y = Math.min(b.maxY, Math.max(b.minY, b.y + pushY));
+              }
+            }
+          }
+        }
+
+        // Flip every other close label above its bubble for extra readability
+        pts.sort((a, b) => a.x - b.x);
+        for (let i = 1; i < pts.length; i++) {
+          if (Math.abs(pts[i].x - pts[i - 1].x) < 72 && !pts[i - 1].labelAbove) {
+            pts[i].labelAbove = true;
+          }
+        }
+
+        const bubblesHtml = pts.map(({ o, donePct, r, x, y, labelAbove }) => {
+          const fill = o.active ? "#10b981" : "#f43f5e";
+          const stroke = o.active ? "#047857" : "#be123c";
+          const infoText = `${o.name} • รับเข้า ${fmtNum(o.inbound)} เรื่อง • ปิดงาน ${donePct}% • จนท. ${fmtNum(o.staff)} คน`;
+          const safeInfo = infoText.replace(/'/g, "");
+          const shortTag = shortLabel(o.name);
+          const labelY = labelAbove ? (y - r - 5) : (y + r + 11);
+
+          return `
+            <g class="cursor-pointer group" onclick="openOrgDrawer('${o.code}')" tabindex="0" role="button" aria-label="${safeInfo}"
+              onmouseenter="setQuadrantHover('${safeInfo}','${o.code}',true)"
+              onmouseleave="setQuadrantHover('','${o.code}',false)"
+              onfocus="setQuadrantHover('${safeInfo}','${o.code}',true)"
+              onblur="setQuadrantHover('','${o.code}',false)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openOrgDrawer('${o.code}');}">
+              <circle id="bubble-${o.code}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"
+                fill="${fill}" fill-opacity="0.78" stroke="${stroke}" stroke-width="2"
+                ${o.staff === 0 ? 'stroke-dasharray="3 2"' : ''}
+                class="transition-all duration-200"></circle>
+              <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle"
+                style="paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round;"
+                class="text-[9.5px] font-semibold fill-slate-700 pointer-events-none">${shortTag}</text>
+            </g>
+          `;
+        }).join("");
+
+        svg.innerHTML = `
+          <!-- Quadrant Subtle Backgrounds -->
+          <rect x="${padL}" y="${padT}" width="${W / 2}" height="${H / 2}" fill="#f8fafc" rx="4"></rect>
+          <rect x="${midX}" y="${padT}" width="${W / 2}" height="${H / 2}" fill="#ecfdf5" fill-opacity="0.45" rx="4"></rect>
+          <rect x="${padL}" y="${midY}" width="${W / 2}" height="${H / 2}" fill="#fffbeb" fill-opacity="0.45" rx="4"></rect>
+          <rect x="${midX}" y="${midY}" width="${W / 2}" height="${H / 2}" fill="#fff1f2" fill-opacity="0.55" rx="4"></rect>
+
+          <!-- Crosshair Axes -->
+          <line x1="${midX}" y1="${padT}" x2="${midX}" y2="${padT + H}" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"></line>
+          <line x1="${padL}" y1="${midY}" x2="${padL + W}" y2="${midY}" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1"></line>
+          <rect x="${padL}" y="${padT}" width="${W}" height="${H}" fill="none" stroke="#e2e8f0" stroke-width="1" rx="6"></rect>
+
+          <!-- Quadrant Labels -->
+          <text x="${padL + 8}" y="${padT + 14}" class="text-[10px] font-semibold fill-slate-600">งานน้อย • ปิดไว</text>
+          <text x="${padL + W - 8}" y="${padT + 14}" text-anchor="end" class="text-[10px] font-semibold fill-emerald-800">งานเยอะ • ปิดไว</text>
+          <text x="${padL + 8}" y="${padT + H - 8}" class="text-[10px] font-semibold fill-amber-800">งานน้อย • ค้าง/นิ่ง</text>
+          <text x="${padL + W - 8}" y="${padT + H - 8}" text-anchor="end" class="text-[10px] font-bold fill-rose-800">งานเยอะ • เสี่ยง/ค้าง</text>
+
+          <!-- Axis Scale Hints -->
+          <text x="${padL - 6}" y="${padT + 8}" text-anchor="end" class="text-[9px] font-mono-code fill-slate-600">100%</text>
+          <text x="${padL - 6}" y="${midY + 3}" text-anchor="end" class="text-[9px] font-mono-code fill-slate-600">50%</text>
+          <text x="${padL - 6}" y="${padT + H}" text-anchor="end" class="text-[9px] font-mono-code fill-slate-600">0%</text>
+          <text x="${padL}" y="${padT + H + 15}" class="text-[9px] font-mono-code fill-slate-600">รับเข้าน้อย</text>
+          <text x="${padL + W}" y="${padT + H + 15}" text-anchor="end" class="text-[9px] font-mono-code fill-slate-600">รับเข้ามาก (${fmtNum(maxInbound)})</text>
+
+          ${bubblesHtml || `<text x="${midX}" y="${midY}" text-anchor="middle" class="text-xs fill-slate-500">ไม่พบหน่วยงานที่ตรงคำค้นหา</text>`}
+        `;
+      }
+
+      // ZONE B: 2-Column Health Board (Inactive Left | Active Right)
+      const inactiveRows = rows.filter(o => !o.active).sort((a, b) => b.inbound - a.inbound);
+      const getDoneRate = o => {
+        const t = (o.pending || 0) + (o.inprogress || 0) + (o.done || 0);
+        return t ? o.done / t : 0;
+      };
+      const activeRows = rows.filter(o => o.active).sort((a, b) => {
+        if (orgSort === "done_asc") return getDoneRate(a) - getDoneRate(b) || b.inbound - a.inbound;
+        if (orgSort === "staff_desc") return b.staff - a.staff || b.inbound - a.inbound;
+        return b.inbound - a.inbound;
+      });
+
+      const inCountEl = document.getElementById("board-inactive-count");
+      const acCountEl = document.getElementById("board-active-count");
+      if (inCountEl) inCountEl.textContent = fmtNum(inactiveRows.length);
+      if (acCountEl) acCountEl.textContent = fmtNum(activeRows.length);
+
+      const inListEl = document.getElementById("board-inactive-list");
+      if (inListEl) {
+        if (!inactiveRows.length) {
+          inListEl.innerHTML = `
+            <div class="p-4 rounded-xl bg-white border border-emerald-200 text-center space-y-1">
+              <div class="text-xs font-bold text-emerald-800">ทุกหน่วยงาน Active ปกติ</div>
+              <div class="text-[11px] text-slate-600">ไม่มีหน่วยงานที่หยุดนิ่งในกลุ่มนี้</div>
+            </div>
+          `;
+        } else {
+          inListEl.innerHTML = inactiveRows.map(o => `
+            <button type="button" onclick="openOrgDrawer('${o.code}')"
+              onmouseenter="setQuadrantHover('${o.name} • รับเข้า ${fmtNum(o.inbound)}','${o.code}',true)"
+              onmouseleave="setQuadrantHover('','${o.code}',false)"
+              class="w-full text-left p-3 rounded-xl bg-white border border-rose-200 hover:border-rose-400 shadow-2xs transition-all cursor-pointer space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900 leading-snug">${o.name}</span>
+                <span class="text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 shrink-0">${o.staff === 0 ? '0 จนท.' : `${fmtNum(o.staff)} จนท.`}</span>
+              </div>
+              <div class="text-[11px] text-rose-700 font-medium">${o.inactiveReason || o.lastActive}</div>
+              <div class="flex items-center justify-between text-[10px] font-mono-code text-slate-600 pt-0.5">
+                <span>รับเข้า ${fmtNum(o.inbound)} • รอรับ ${fmtNum(o.pending)}</span>
+                <span class="font-semibold text-rose-700">จัดการ →</span>
+              </div>
+            </button>
+          `).join("");
+        }
+      }
+
+      const acListEl = document.getElementById("board-active-list");
+      if (acListEl) {
+        if (!activeRows.length) {
+          acListEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">ไม่พบหน่วยงาน Active ที่ตรงคำค้นหา</div>`;
+        } else {
+          acListEl.innerHTML = activeRows.map(o => {
+            const barW = Math.max(8, Math.round((o.inbound / maxInbound) * 100));
+            const total = (o.pending || 0) + (o.inprogress || 0) + (o.done || 0);
+            const donePct = total ? Math.round((o.done / total) * 100) : 0;
+            return `
+              <button type="button" onclick="openOrgDrawer('${o.code}')"
+                onmouseenter="setQuadrantHover('${o.name} • รับเข้า ${fmtNum(o.inbound)} • ปิดงาน ${donePct}%','${o.code}',true)"
+                onmouseleave="setQuadrantHover('','${o.code}',false)"
+                class="group w-full text-left px-3 py-2.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-slate-50/80 transition-all cursor-pointer space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate">${o.name}</span>
+                  <span class="text-[11px] font-mono-code text-slate-700 shrink-0"><strong>${fmtNum(o.inbound)}</strong> <span class="text-emerald-700 font-semibold">(${donePct}%)</span></span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full bg-blue-100 overflow-hidden" style="width:${barW}%">
+                    <div class="h-full bg-emerald-500 rounded-full" style="width:${donePct}%"></div>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join("");
+        }
+      }
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function setSparkHover(targetId, label, count) {
+      const el = document.getElementById(targetId);
+      if (el) el.textContent = `${label}: ${fmtNum(count)} เรื่อง`;
+    }
+
+    function copyOrgAlert(orgCode) {
+      const entity = getSelectedEntity();
+      const org = entity.orgs.find(o => o.code === orgCode);
+      if (!org) return;
+      const msg = org.active
+        ? `[สรุปหน่วยงาน] ${org.name} (${org.code}) | รับเข้า ${fmtNum(org.inbound)} | ส่งออก ${fmtNum(org.outbound)} | เจ้าหน้าที่ ${fmtNum(org.staff)} คน | ค้างดำเนินการ ${fmtNum(org.pending + org.inprogress)} เรื่อง`
+        : `[แจ้งเตือนหน่วยงานไม่ Active] ${org.name} (${org.code}) | สถานะ: ${org.inactiveReason || org.lastActive} | เจ้าหน้าที่ ${fmtNum(org.staff)} คน | เรื่องรอรับ ${fmtNum(org.pending)} เรื่อง`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      if (typeof showToast === "function") showToast("คัดลอกข้อความสรุปเรียบร้อยแล้ว");
+    }
+
+    function buildOrgInspectorHtml(org, uidPrefix) {
+      const entity = getSelectedEntity();
+      const inboundSum = entity.orgs.reduce((s, o) => s + o.inbound, 0) || 1;
+      const groupSharePct = Math.round((org.inbound / inboundSum) * 100);
+      const totalCases = (org.pending || 0) + (org.inprogress || 0) + (org.done || 0);
+      const donePct = totalCases ? Math.round((org.done / totalCases) * 100) : 0;
+      const inprogPct = totalCases ? Math.round((org.inprogress / totalCases) * 100) : 0;
+      const pendingPct = totalCases ? Math.max(0, 100 - donePct - inprogPct) : 0;
+      const outRatio = org.inbound ? Math.round((org.outbound / org.inbound) * 100) : 0;
+      const sparkVals = getOrgSparklineValues(org);
+      const dayLabels = ["-6ว", "-5ว", "-4ว", "-3ว", "-2ว", "เมื่อวาน", "วันนี้"];
+      const dailyEst = sparkVals.map(v => Math.max(0, Math.round((org.inbound / 30) * (v / 50))));
+      const pts = sparkVals.map((v, i) => `${(10 + i * (200 / 6)).toFixed(1)},${(52 - (v / 100) * 42).toFixed(1)}`).join(" ");
+      const areaPts = `10,54 ${pts} 210,54`;
+      const strokeColor = org.active ? "#2563eb" : "#e11d48";
+      const fillColor = org.active ? "rgba(37,99,235,0.10)" : "rgba(225,29,72,0.10)";
+      const readoutId = `${uidPrefix}-spark-readout`;
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-mono-code text-slate-600">
+                <span>${org.code}</span>
+                <span>•</span>
+                <span>อัปเดต ${org.lastActive}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${groupSharePct}% ของกลุ่ม</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1 leading-snug">${org.name}</h3>
+            </div>
+            ${org.active
+              ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Active</span>`
+              : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 text-[11px] font-bold shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>ไม่ Active</span>`
+            }
+          </div>
+
+          ${!org.active && org.inactiveReason ? `
+            <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-800">
+              <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0" aria-hidden="true"></i>
+              <span>${org.inactiveReason}</span>
+            </div>
+          ` : ''}
+
+          <!-- 2x2 Telemetry Grid -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70">
+              <div class="text-[11px] text-slate-600">รับเข้าในกลุ่ม</div>
+              <div class="text-lg font-bold text-slate-900 font-mono-code mt-0.5">${fmtNum(org.inbound)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70">
+              <div class="text-[11px] text-slate-600">ส่งออกนอกกลุ่ม</div>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span class="text-lg font-bold text-slate-900 font-mono-code">${fmtNum(org.outbound)}</span>
+                <span class="text-[11px] font-mono-code text-blue-700 font-semibold">(${outRatio}%)</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70">
+              <div class="text-[11px] text-slate-600">เจ้าหน้าที่ / ภาระงาน</div>
+              <div class="text-lg font-bold font-mono-code mt-0.5 ${org.staff === 0 ? 'text-rose-700' : 'text-slate-900'}">${fmtNum(org.staff)} คน</div>
+              <div class="text-[10px] text-slate-600 font-mono-code">${org.staff > 0 ? `${fmtNum(Math.round(org.inbound / org.staff))} เรื่อง/คน` : 'ไม่มีผู้รับผิดชอบ'}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70">
+              <div class="text-[11px] text-slate-600">อัตราปิดงาน</div>
+              <div class="text-lg font-bold text-emerald-700 font-mono-code mt-0.5">${donePct}%</div>
+              <div class="text-[10px] text-slate-600 font-mono-code">เสร็จ ${fmtNum(org.done)} เรื่อง</div>
+            </div>
+          </div>
+
+          <!-- Interactive 7-Day SVG Sparkline -->
+          <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/70 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-bold text-slate-700">ความเคลื่อนไหว 7 วันล่าสุด</span>
+              <span id="${readoutId}" class="font-mono-code font-semibold text-slate-700">วันนี้: ${fmtNum(dailyEst[6])} เรื่อง</span>
+            </div>
+            <svg viewBox="0 0 220 62" class="w-full h-16 overflow-visible" aria-hidden="true">
+              <line x1="10" y1="54" x2="210" y2="54" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+              <polygon points="${areaPts}" fill="${fillColor}"></polygon>
+              <polyline points="${pts}" fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              ${sparkVals.map((v, i) => {
+                const cx = (10 + i * (200 / 6)).toFixed(1);
+                const cy = (52 - (v / 100) * 42).toFixed(1);
+                return `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#ffffff" stroke="${strokeColor}" stroke-width="2" tabindex="0" role="button" aria-label="${dayLabels[i]} ${fmtNum(dailyEst[i])} เรื่อง" class="cursor-pointer focus:outline-none" onmouseenter="setSparkHover('${readoutId}','${dayLabels[i]}',${dailyEst[i]})" onfocus="setSparkHover('${readoutId}','${dayLabels[i]}',${dailyEst[i]})"><title>${dayLabels[i]}: ${fmtNum(dailyEst[i])} เรื่อง</title></circle>`;
+              }).join("")}
+            </svg>
+            <div class="flex items-center justify-between text-[10px] font-mono-code text-slate-600 px-1">
+              <span>-6 วัน</span>
+              <span>-3 วัน</span>
+              <span class="text-slate-800 font-semibold">วันนี้</span>
+            </div>
+          </div>
+
+          <!-- Case Pipeline Breakdown -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold text-slate-700">สถานะเรื่องภายในหน่วยงาน</div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex gap-[1px]">
+              <div class="h-full bg-emerald-600" style="width:${donePct}%"></div>
+              <div class="h-full bg-blue-600" style="width:${inprogPct}%"></div>
+              <div class="h-full bg-amber-500" style="width:${pendingPct}%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+              <div class="py-1.5 px-2 rounded-lg bg-amber-50/80 border border-amber-200/80 text-amber-900">
+                <div class="text-[10px]">รอรับ (${pendingPct}%)</div>
+                <div class="font-bold font-mono-code">${fmtNum(org.pending)}</div>
+              </div>
+              <div class="py-1.5 px-2 rounded-lg bg-blue-50/80 border border-blue-200/80 text-blue-900">
+                <div class="text-[10px]">กำลังทำ (${inprogPct}%)</div>
+                <div class="font-bold font-mono-code">${fmtNum(org.inprogress)}</div>
+              </div>
+              <div class="py-1.5 px-2 rounded-lg bg-emerald-50/80 border border-emerald-200/80 text-emerald-900">
+                <div class="text-[10px]">เสร็จสิ้น (${donePct}%)</div>
+                <div class="font-bold font-mono-code">${fmtNum(org.done)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actionable Next Steps -->
+          <div class="pt-1 flex items-center gap-2">
+            <button type="button" onclick="copyOrgAlert('${org.code}')"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${org.active ? 'bg-slate-900 hover:bg-slate-800 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'}">
+              <i data-lucide="${org.active ? 'copy' : 'bell-ring'}" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>${org.active ? 'คัดลอกสรุปหน่วยงาน' : 'คัดลอกแจ้งเตือนทีม'}</span>
+            </button>
+            <a href="./cases.html"
+              class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors shrink-0">
+              <span>ดูเรื่องค้าง (${fmtNum(org.pending + org.inprogress)})</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    let lastFocusedBeforeDrawer = null;
+    function openOrgDrawer(orgCode) {
+      const entity = getSelectedEntity();
+      const org = entity.orgs.find(o => o.code === orgCode);
+      if (!org) return;
+      lastFocusedBeforeDrawer = document.activeElement;
+      const modal = document.getElementById("org-popup-modal");
+      const card = document.getElementById("org-popup-card");
+      const accent = document.getElementById("org-popup-accent");
+      if (accent) {
+        accent.className = org.active
+          ? "h-1 w-full bg-gradient-to-r from-emerald-500 to-blue-500 shrink-0"
+          : "h-1 w-full bg-gradient-to-r from-rose-500 to-amber-500 shrink-0";
+      }
+      document.getElementById("org-drawer-code").textContent = `${org.code} • ${entity.kind === "event" ? "อีเวนต์พิเศษ" : "กลุ่มระยะยาว"}`;
+      document.getElementById("org-drawer-title").textContent = org.name;
+      document.getElementById("org-drawer-body").innerHTML = buildOrgInspectorHtml(org, "drawer");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        modal.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => {
+          if (card) {
+            card.classList.remove("scale-95", "opacity-0");
+            card.classList.add("scale-100", "opacity-100");
+          }
+        });
+      }
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      const closeBtn = document.getElementById("org-drawer-close-btn");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeOrgDrawer() {
+      const modal = document.getElementById("org-popup-modal");
+      const card = document.getElementById("org-popup-card");
+      if (card) {
+        card.classList.add("scale-95", "opacity-0");
+        card.classList.remove("scale-100", "opacity-100");
+      }
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        modal.setAttribute("aria-hidden", "true");
+      }
+      if (lastFocusedBeforeDrawer && typeof lastFocusedBeforeDrawer.focus === "function") {
+        lastFocusedBeforeDrawer.focus();
+      }
+    }
+
+    function exportCurrentCsv() {
+      const entity = getSelectedEntity();
+      const header = ["Code,Name,Inbound,Outbound,Staff,Status"];
+      const lines = entity.orgs.map(o => `"${o.code}","${o.name}",${o.inbound},${o.outbound},${o.staff},${o.active ? "Active" : "Inactive"}`);
+      const blob = new Blob(["\uFEFF" + header.concat(lines).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${entity.id}-stats.csv`;
+      a.click();
+      showToast(`ส่งออกไฟล์ ${entity.id}-stats.csv แล้ว`);
+    }
+
+    function renderAll() {
+      renderSelector();
+      renderOverview();
+      renderOrgList();
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeOrgDrawer();
+        closeMobileEntityDropdown();
+      }
+    });
+
+    document.addEventListener("click", e => {
+      const w = document.getElementById("mobile-entity-wrapper");
+      if (w && !w.contains(e.target)) closeMobileEntityDropdown();
+    });
+
     function toggleMobileSidebar() {
       const sidebar = document.getElementById('main-sidebar');
       const backdrop = document.getElementById('mobile-sidebar-backdrop');
@@ -538,8 +1538,6 @@
       if (backdrop) backdrop.classList.add('hidden');
     }
 
-    lucide.createIcons();
-
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast-box');
@@ -556,6 +1554,8 @@
         toast.classList.remove('translate-y-0', 'opacity-100');
       }, 2200);
     }
+
+    renderAll();
   </script>
 </body>
 </html>

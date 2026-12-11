@@ -96,484 +96,149 @@
       background: #cbd5e1;
     }
 
-        /* ========================================================
-       INTERNAL-WEBSITE SIDEBAR EXACT REPLICA
-       Styles extracted directly from internal-website:
-       - Sidebar.module.css
-       - UserCard.module.css
-       - SidebarItem.module.css
-       ======================================================== */
-
-    .real-desktop-sidebar {
-      display: none;
-    }
-
-    @media (min-width: 1024px) {
-      .real-desktop-sidebar {
-        display: flex;
-        flex-direction: column;
-        position: sticky;
-        top: 0;
-        align-self: flex-start;
-        height: 100vh;
-        height: 100dvh;
-        background: #ffffff;
-        border-right: 1px solid #e2e8f0;
-        z-index: 40;
-        transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), padding 0.25s ease;
-        overflow-y: auto;
-        overflow-x: hidden;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        user-select: none;
-        flex-shrink: 0;
-      }
-
-      .real-desktop-sidebar::-webkit-scrollbar {
-        display: none;
-      }
-
-      .sidebar-expanded {
-        width: 260px;
-        padding: 14px 12px 24px;
-        gap: 12px;
-      }
-
-      .sidebar-collapsed {
-        width: 72px;
-        padding: 14px 8px 24px;
-        gap: 12px;
-      }
-    }
-
-    /* Toggle Header */
-    .toggle-header {
+        /* REAL PROJECT SIDEBAR STYLES */
+    .real-sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
       display: flex;
-      align-items: center;
-      width: 100%;
-    }
-    .toggle-end {
-      justify-content: flex-end;
-    }
-    .toggle-center {
-      justify-content: center;
-    }
-    .toggle-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      border: none;
-      color: #64748b;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .toggle-btn:hover {
-      background-color: #f1f5f9;
-      color: #0f172a;
-    }
-    .toggle-svg {
-      width: 17px;
-      height: 17px;
-      transition: transform 0.25s ease;
-    }
-    .toggle-svg-rotated {
-      transform: rotate(180deg);
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* UserCard Exact */
-    .user-card {
-      padding: 11px 12px;
+    .real-user-card {
+      padding: 12px;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #f8fafc;
-      transition: all 0.2s ease;
-      user-select: none;
     }
-    .user-card-row {
+
+    .real-menu-item {
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-    .user-card-avatar {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #e2e8f0;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-    .user-card-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .user-card-name {
-      margin: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: #0f172a;
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-    .user-card-email {
-      margin: 1px 0 0 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: #64748b;
-      font-size: 11.5px;
-    }
-    .user-card-logout {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: #ef4444;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .user-card-logout:hover {
-      background: #fef2f2;
-      color: #dc2626;
-      transform: scale(1.05);
-    }
-    .user-card-close-mobile {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: #64748b;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .user-card-close-mobile:hover {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-    .user-card-roles {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      margin-top: 8px;
-    }
-    .user-card-role {
-      padding: 2.5px 8px;
-      border-radius: 999px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      border: 1px solid;
-    }
-    .user-card-role-admin {
-      border-color: #fed7aa;
-      background: #fff7ed;
-      color: #ea580c;
-    }
-    .user-card-role-editor {
-      border-color: #a7f3d0;
-      background: #ecfdf5;
-      color: #059669;
-    }
-    .user-card-role-other {
-      border-color: #bae6fd;
-      background: #f0f9ff;
-      color: #0284c7;
-    }
-
-    /* Collapsed User Card */
-    .user-card-collapsed {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 0;
-      width: 100%;
-    }
-    .collapsed-avatar-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-      background: #f1f5f9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .collapsed-avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .collapsed-logout-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      background: transparent;
-      color: #ef4444;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .collapsed-logout-btn:hover {
-      background: #fef2f2;
-      color: #dc2626;
-      transform: scale(1.05);
-    }
-
-    /* Nav List & Items */
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      flex: 1;
-    }
-    .nav-group {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      margin-block: 2px;
-    }
-    .nav-group-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0;
-      padding: 8px 12px;
-      border-radius: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
       color: #334155;
       font-size: 14px;
       font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .nav-group-header:hover {
-      background-color: #f8fafc;
+
+    .real-menu-item:hover {
+      background: #f1f5f9;
       color: #0f172a;
     }
-    .nav-group-header.group-active {
+
+    .real-menu-active {
       background: #111827 !important;
       color: #ffffff !important;
-      font-weight: 600;
     }
-    .nav-group-header-collapsed {
-      justify-content: center;
-      padding: 10px 0;
-      gap: 0;
+
+    .real-group-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
     }
-    .nav-group-label {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+
+    .real-group-active {
+      background: #111827 !important;
+      color: #ffffff !important;
     }
-    .nav-chevron {
-      transition: transform 0.2s ease;
-      color: #64748b;
-      flex-shrink: 0;
-      margin-left: auto;
-    }
-    .nav-chevron-open {
-      transform: rotate(180deg);
-    }
-    .nav-children {
+
+    .real-children-group {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      margin-left: 18px;
+      margin-left: 20px;
       padding-left: 8px;
       border-left: 1px solid #e2e8f0;
     }
-    .nav-item {
+
+    .real-nested-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      color: #334155;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-item:hover {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-    .nav-item.active {
-      background: #111827 !important;
-      color: #ffffff !important;
-      font-weight: 600;
-    }
-    .nav-item.active i,
-    .nav-item.active svg {
-      color: #ffffff !important;
-    }
-    .nav-item-collapsed {
-      justify-content: center;
-      padding: 10px 0;
-      gap: 0;
-    }
-    .nav-item-label {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .nav-nested-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
+      padding: 7px 12px;
       font-size: 13px;
-      border-radius: 8px;
-      color: #475569;
+      border-radius: 10px;
+      color: #334155;
       text-decoration: none;
       transition: background 0.15s, color 0.15s;
+      cursor: pointer;
     }
-    .nav-nested-item::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #94a3b8;
-      flex-shrink: 0;
-    }
-    .nav-nested-item:hover {
+
+    .real-nested-item:hover {
       background: #f1f5f9;
       color: #0f172a;
     }
-    .nav-nested-item.active {
+
+    .real-nested-active,
+    .real-nested-active:hover {
+      position: relative !important;
       background: #52525b !important;
       color: #ffffff !important;
+      font-weight: 500 !important;
     }
-    .nav-nested-item.active::before {
-      background: #ffffff;
+
+    .real-nested-active::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #111827;
+      transform: translateY(-50%);
     }
-    .nav-action-group {
+    .real-nested-item:hover { background: #f1f5f9; color: #0f172a; }
+    .real-nested-active { font-weight: 700; color: #0f172a; }
+    .real-action-group {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       margin-left: auto;
       flex-shrink: 0;
     }
-    .nav-action-badge {
-      display: inline-flex;
-      align-items: center;
+    .real-action-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       padding: 1px 4px;
       border-radius: 4px;
-      background: #e0f2fe;
-      color: #0284c7;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.15s ease;
-      line-height: 1.3;
+      background: #e2e8f0;
+      color: #475569;
+      line-height: 1.2;
+      transition: background 0.15s, color 0.15s;
       cursor: pointer;
     }
-    .nav-action-badge:hover {
-      background: #0284c7;
+    .real-action-badge:hover {
+      background: #cbd5e1;
+      color: #0f172a;
+    }
+    .real-nested-item.real-nested-active .real-action-badge,
+    .real-nested-item.real-menu-active .real-action-badge {
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      transform: translateY(-1px);
     }
-
-    /* Mobile Drawer Exact (< 1024px) */
-    .mobile-drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(15, 23, 42, 0.5);
-      backdrop-filter: blur(4px);
-      z-index: 50;
-      transition: opacity 0.3s ease;
-    }
-    .mobile-drawer {
-      display: none;
-    }
-    @media (max-width: 1023px) {
-      .mobile-drawer {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        z-index: 60;
-        width: 280px;
-        max-width: 86vw;
-        height: 100vh;
-        height: 100dvh;
-        background: #ffffff;
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
-        transform: translateX(-100%);
-        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        border-right: 1px solid #e2e8f0;
-        padding: 16px 12px 24px;
-        overflow-y: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        gap: 14px;
-        user-select: none;
-      }
-      .mobile-drawer::-webkit-scrollbar {
-        display: none;
-      }
-      .mobile-drawer.open {
-        transform: translateX(0) !important;
-      }
-      .mobile-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-bottom: 6px;
-        border-bottom: 1px solid #f1f5f9;
-      }
-      .mobile-header-title {
-        font-size: 13px;
-        font-weight: 600;
-        color: #475569;
-      }
-      .mobile-close-btn {
-        width: 30px;
-        height: 30px;
-        border-radius: 6px;
-        border: none;
-        background: transparent;
-        color: #64748b;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: background 0.15s ease;
-      }
-      .mobile-close-btn:hover {
-        background-color: #f1f5f9;
-        color: #0f172a;
-      }
+    .real-nested-item.real-nested-active .real-action-badge:hover,
+    .real-nested-item.real-menu-active .real-action-badge:hover {
+      background: #ffffff;
+      color: #0f172a;
     }
 
     /* REAL PROJECT TOPBAR STYLES */
@@ -582,14 +247,33 @@
       background: #ffffff;
       border-bottom: 1px solid #e2e8f0;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
+      align-items: center;
+      padding: 0 24px;
       flex-shrink: 0;
     }
-    @media (min-width: 768px) {
+
+    @media (max-width: 767px) {
+      .real-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+        width: 280px;
+        max-width: 84vw;
+        height: 100vh;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        transform: translateX(-100%);
+      }
+
+      .real-sidebar.sidebar-open {
+        transform: translateX(0) !important;
+      }
+
       .real-topbar {
-        padding: 0 24px;
+        padding: 0 12px;
+        height: 54px;
       }
     }
 
@@ -597,374 +281,175 @@
 </head>
 <body class="flex h-screen overflow-hidden text-xs">
 
-  <!-- 1. SIDEBAR NAVIGATION (Matching internal-website exactly) -->
   <!-- Mobile Drawer Backdrop -->
-  <div id="mobile-sidebar-backdrop" onclick="closeMobileSidebar()" class="mobile-drawer-backdrop hidden"></div>
+  <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()"
+    class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden md:hidden transition-opacity duration-300"></div>
 
-  <!-- Mobile Responsive Drawer (screens < 1024px) -->
-  <aside id="mobile-drawer" class="mobile-drawer">
-    <div class="mobile-header">
-      <span class="mobile-header-title">เมนูนำทาง</span>
-      <button type="button" onclick="closeMobileSidebar()" class="mobile-close-btn" title="ปิดเมนู" aria-label="ปิดเมนู">
-        <i data-lucide="x" class="w-[18px] h-[18px]"></i>
-      </button>
-    </div>
+  <!-- Main Sidebar -->
+  <aside id="main-sidebar" class="real-sidebar select-none">
 
-    <!-- User Card Mobile -->
-    <div class="user-card">
-      <div class="user-card-row">
-        <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
-          alt="ชยานิษฐ์ (หัวหน้าทีม)"
-          class="user-card-avatar"
-        />
-        <div class="user-card-info">
-          <p class="user-card-name" title="ชยานิษฐ์ (หัวหน้าทีม)">ชยานิษฐ์ (หัวหน้าทีม)</p>
-          <p class="user-card-email" title="chayanid@nectec.or.th">chayanid@nectec.or.th</p>
+    <!-- User Card -->
+    <div class="real-user-card relative">
+      <div class="flex items-center gap-2.5 pr-6 md:pr-0">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+          alt="User Profile" class="w-9 h-9 rounded-full object-cover bg-slate-200 flex-shrink-0" />
+        <div class="flex-1 min-w-0">
+          <p class="m-0 text-xs sm:text-sm font-semibold text-slate-900 truncate leading-tight">Chayanid (Admin)</p>
+          <p class="m-0 text-[11px] sm:text-xs text-slate-500 truncate">chayanid@nectec.or.th</p>
         </div>
-        <button type="button" class="user-card-logout" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+        <button type="button" onclick="toggleMobileSidebar()"
+          class="md:hidden absolute top-2.5 right-2.5 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+          title="ปิดเมนู">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <button type="button"
+          class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 transition-colors"
+          title="ออกจากระบบ">
           <i data-lucide="log-out" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="user-card-roles">
-        <span class="user-card-role user-card-role-admin">ADMIN</span>
-        <span class="user-card-role user-card-role-editor">EDITOR</span>
+      <div class="flex flex-wrap gap-1 mt-2">
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-amber-200 bg-amber-50 text-amber-700">ADMIN</span>
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-emerald-200 bg-emerald-50 text-emerald-700">EDITOR</span>
       </div>
     </div>
 
-    <!-- Navigation List Mobile -->
-    <nav class="nav-list">
+    <!-- Navigation Menu Items -->
+    <nav class="flex flex-col gap-0.5">
+
       <!-- 1. จัดการหน่วยงาน -->
-      <a href="./organizations.html" class="nav-item">
-        <i data-lucide="building-2" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">จัดการหน่วยงาน</span>
+      <a href="./organizations.html" class="real-menu-item">
+        <i data-lucide="building-2" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">จัดการหน่วยงาน</span>
       </a>
 
       <!-- 2. จัดการ Case -->
-      <a href="./cases.html" class="nav-item">
-        <i data-lucide="file-text" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">จัดการ Case</span>
-      </a>
-
-      <!-- 3. จัดการผู้ใช้ (ACTIVE) -->
-      <a href="./users.html" class="nav-item active">
-        <i data-lucide="users" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">จัดการผู้ใช้</span>
+      <a href="./cases.html" class="real-menu-item mt-1">
+        <i data-lucide="file-text" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">จัดการ Case</span>
       </a>
 
       <!-- ปลดล็อกและโควต้า -->
-      <div class="nav-group">
-        <div class="nav-group-header" id="mobile-group-unlock-header" onclick="toggleSidebarGroup('mobile-group-unlock', 'mobile-chevron-group-unlock')" title="ปลดล็อกและโควต้า">
-          <i data-lucide="lock-open" class="w-[18px] h-[18px] shrink-0"></i>
-          <span class="nav-group-label">ปลดล็อกและโควต้า</span>
-          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="mobile-chevron-group-unlock"></i>
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header">
+          <i data-lucide="lock-open" class="w-[18px] h-[18px] flex-shrink-0"></i>
+          <span class="flex-1 truncate">ปลดล็อกและโควต้า</span>
         </div>
-        <div class="nav-children hidden" id="mobile-group-unlock">
-          <a href="./reset-otp.html" class="nav-nested-item">
+        <div class="real-children-group">
+          <a href="./reset-otp.html" class="real-nested-item">
             <span class="flex-1 truncate">Reset OTP</span>
           </a>
-          <a href="./unblock-account.html" class="nav-nested-item">
+          <a href="./unblock-account.html" class="real-nested-item">
             <span class="flex-1 truncate">ปลดบล็อกบัญชี</span>
           </a>
-          <a href="./quota.html" class="nav-nested-item">
+          <a href="./quota.html" class="real-nested-item">
             <span class="flex-1 truncate">เพิ่มโควต้า</span>
           </a>
         </div>
       </div>
 
-      <!-- 5. Flex Message -->
-      <a href="./flex-message.html" class="nav-item">
-        <i data-lucide="message-square" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">Flex Message</span>
+      <!-- 4. Flex Message -->
+      <a href="./flex-message.html" class="real-menu-item mt-1">
+        <i data-lucide="message-square" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">Flex Message</span>
       </a>
 
-      <!-- 6. จัดการ Line Bot -->
-      <a href="./bot-studio.html" class="nav-item">
-        <i data-lucide="bot" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">จัดการ Line Bot</span>
+<!-- 6. จัดการแชทบอท (Bot Studio) -->
+      <a href="./bot-studio.html" class="real-menu-item mt-1">
+        <i data-lucide="bot" class="w-[18px] h-[18px] shrink-0"></i>
+        <span class="flex-1 truncate">จัดการ Line Bot</span>
       </a>
-      <a href="./trigger-simulator.html" class="nav-item" title="ทดสอบ Trigger ส่งต่อ">
+
+      <!-- ทดสอบ Trigger ส่งต่อ -->
+      <a href="./trigger-simulator.html" class="real-menu-item mt-1">
         <i data-lucide="git-fork" class="w-[18px] h-[18px] shrink-0"></i>
-        <span class="nav-label flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
+        <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
       </a>
 
-      <!-- 7. รายงานและสถิติ -->
-      <div class="nav-group">
-        <div class="nav-group-header" onclick="toggleSidebarGroup('mobile-group-stats', 'mobile-chevron-group-stats')">
-          <i data-lucide="chart-column" class="w-[18px] h-[18px] shrink-0"></i>
-          <span class="nav-group-label">รายงานและสถิติ</span>
-          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="mobile-chevron-group-stats"></i>
+      <!-- 6. รายงานและสถิติ -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header">
+          <i data-lucide="chart-column" class="w-[18px] h-[18px] flex-shrink-0"></i>
+          <span class="flex-1 truncate">รายงานและสถิติ</span>
         </div>
-        <div class="nav-children hidden" id="mobile-group-stats">
-          <a href="./richmenu-stats.html" class="nav-nested-item">
-            <span class="flex-1 truncate">สถิติ Rich Menu</span>
-          </a>
-          <a href="./exchange-stats.html" class="nav-nested-item"><span class="flex-1 truncate">สถิติ Exchange & Quota</span></a>
-          <a href="./org-group-stats.html" class="nav-nested-item">
+        <div class="real-children-group">
+<a href="./org-group-stats.html" class="real-nested-item">
             <span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span>
           </a>
-          <a href="./bkk-assessment.html" class="nav-nested-item" title="คำนวณคะแนนคุณภาพแต่ละเขตและหน่วยงานในกลุ่มเพื่อนชัชชาติ เพื่อใช้ประเมิน กทม.">
+          <a href="./richmenu-stats.html" class="real-nested-item">
+            <span class="flex-1 truncate">สถิติ Rich Menu</span>
+          </a>
+          <a href="./exchange-stats.html" class="real-nested-item">
+            <span class="flex-1 truncate">สถิติ Exchange & Quota</span>
+          </a>
+          <a href="./bkk-assessment.html" class="real-nested-item" title="คำนวณคะแนนคุณภาพแต่ละเขตและหน่วยงานในกลุ่มเพื่อนชัชชาติ เพื่อใช้ประเมิน กทม.">
             <span class="flex-1 truncate">ประเมินคุณภาพ กทม.</span>
-            <span class="nav-action-group">
-              <span class="nav-action-badge" title="ดาวน์โหลด CSV" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php?output=csv', '_blank')">[CSV]</span>
-              <span class="nav-action-badge" title="เปิดดู JSON API" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php', '_blank')">[JSON]</span>
+            <span class="real-action-group">
+              <span class="real-action-badge" title="ดาวน์โหลด CSV" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php?output=csv', '_blank')">[CSV]</span>
+              <span class="real-action-badge" title="เปิดดู JSON API" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php', '_blank')">[JSON]</span>
             </span>
           </a>
-          <a href="./impact.html" class="nav-nested-item">
+          <a href="./impact.html" class="real-nested-item">
             <span class="flex-1 truncate">คำนวณ Impact</span>
           </a>
         </div>
       </div>
 
-      <!-- 7. บัญชี / สร้างหน่วยงาน -->
-      <div class="nav-group">
-        <div class="nav-group-header" onclick="toggleSidebarGroup('mobile-group-org', 'mobile-chevron-group-org')">
-          <i data-lucide="building" class="w-[18px] h-[18px] shrink-0"></i>
-          <span class="nav-group-label">บัญชี / สร้างหน่วยงาน</span>
-          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="mobile-chevron-group-org"></i>
+      <!-- บัญชี / สร้างหน่วยงาน -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header">
+          <i data-lucide="building" class="w-[18px] h-[18px] flex-shrink-0"></i>
+          <span class="flex-1 truncate">บัญชี / สร้างหน่วยงาน</span>
         </div>
-        <div class="nav-children hidden" id="mobile-group-org">
-          <a href="./create-official-account.html" class="nav-nested-item">
+        <div class="real-children-group">
+          <a href="./create-official-account.html" class="real-nested-item">
             <span class="flex-1 truncate">สร้างบัญชีทางการ</span>
           </a>
-          <a href="./create-org-chart.html" class="nav-nested-item">
+          <a href="./create-org-chart.html" class="real-nested-item">
             <span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span>
           </a>
-          <a href="./org-tree.html" class="nav-nested-item" title="ผังโครงสร้างหน่วยงาน">
+          <a href="./org-tree.html" class="real-nested-item" title="ผังโครงสร้างหน่วยงาน">
             <span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span>
           </a>
         </div>
       </div>
 
       <!-- ผังและกลุ่มหน่วยงาน -->
-      <div class="nav-group">
-        <div class="nav-group-header" onclick="toggleSidebarGroup('mobile-group-org-stats-tree', 'mobile-chevron-group-org-stats-tree')">
-          <i data-lucide="network" class="w-[18px] h-[18px] shrink-0"></i>
-          <span class="nav-group-label">ผังและกลุ่มหน่วยงาน</span>
-          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="mobile-chevron-group-org-stats-tree"></i>
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header">
+          <i data-lucide="network" class="w-[18px] h-[18px] flex-shrink-0"></i>
+          <span class="flex-1 truncate">ผังและกลุ่มหน่วยงาน</span>
         </div>
-        <div class="nav-children hidden" id="mobile-group-org-stats-tree">
-          <a href="./event-group-stats.html" class="nav-nested-item" title="สถิติรายอีเวนต์และกลุ่ม">
-            <span class="flex-1 truncate">สถิติรายอีเวนต์และกลุ่ม</span>
+        <div class="real-children-group">
+          <a href="./event-group-stats.html" class="real-nested-item" title="สุขภาพหน่วยงาน (Active)">
+            <span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span>
           </a>
-          <a href="./org-tree-request.html" class="nav-nested-item" title="ผังโครงสร้าง & ขอปรับผัง">
+          <a href="./org-tree-request.html" class="real-nested-item" title="ผังโครงสร้าง & ขอปรับผัง">
             <span class="flex-1 truncate">ผังโครงสร้าง &amp; ขอปรับผัง</span>
           </a>
         </div>
       </div>
 
-      <!-- 8. ประวัติการแก้ไข -->
-      <a href="./audit-logs.html" class="nav-item">
-        <i data-lucide="history" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">ประวัติการแก้ไข</span>
+      <!-- จัดการผู้ใช้ -->
+      <a href="./users.html" class="real-menu-item real-menu-active mt-1">
+        <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">จัดการผู้ใช้</span>
       </a>
 
-      <!-- 9. FAQ -->
-      <a href="./faq.html" class="nav-item">
-        <i data-lucide="circle-help" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">FAQ</span>
-      </a>
-    </nav>
-  </aside>
-
-  <!-- Desktop Docked Collapsible Sidebar (screens >= 1024px) -->
-  <aside id="desktop-sidebar" class="real-desktop-sidebar sidebar-expanded">
-    
-    <!-- Top Toggle Collapse/Expand Button -->
-    <div class="toggle-header toggle-end" id="desktop-toggle-header">
-      <button
-        type="button"
-        onclick="toggleDesktopSidebar()"
-        class="toggle-btn"
-        aria-label="toggle sidebar"
-        title="ย่อเมนูนำทาง"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          stroke-linejoin="round"
-          stroke-linecap="round"
-          stroke-width="2"
-          fill="none"
-          stroke="currentColor"
-          class="toggle-svg"
-          id="desktop-toggle-svg"
-        >
-          <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
-          <path d="M9 4v16" />
-          <path d="M14 10l2 2l-2 2" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- User Card (Expanded View) -->
-    <div class="user-card" id="desktop-user-card-expanded">
-      <div class="user-card-row">
-        <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
-          alt="ชยานิษฐ์ (หัวหน้าทีม)"
-          class="user-card-avatar"
-        />
-        <div class="user-card-info">
-          <p class="user-card-name" title="ชยานิษฐ์ (หัวหน้าทีม)">ชยานิษฐ์ (หัวหน้าทีม)</p>
-          <p class="user-card-email" title="chayanid@nectec.or.th">chayanid@nectec.or.th</p>
-        </div>
-        <button type="button" class="user-card-logout" title="ออกจากระบบ" aria-label="ออกจากระบบ">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div class="user-card-roles">
-        <span class="user-card-role user-card-role-admin">ADMIN</span>
-        <span class="user-card-role user-card-role-editor">EDITOR</span>
-      </div>
-    </div>
-
-    <!-- User Card (Collapsed View) -->
-    <div class="user-card-collapsed hidden" id="desktop-user-card-collapsed">
-      <div class="collapsed-avatar-box" title="ชยานิษฐ์ (หัวหน้าทีม) (chayanid@nectec.or.th)">
-        <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
-          alt="ชยานิษฐ์ (หัวหน้าทีม)"
-          class="collapsed-avatar-img"
-        />
-      </div>
-      <button type="button" class="collapsed-logout-btn" title="ออกจากระบบ" aria-label="ออกจากระบบ">
-        <i data-lucide="log-out" class="w-4 h-4"></i>
-      </button>
-    </div>
-
-    <!-- Navigation List Desktop -->
-    <nav class="nav-list" id="desktop-nav-list">
-      <!-- 1. จัดการหน่วยงาน -->
-      <a href="./organizations.html" class="nav-item" title="จัดการหน่วยงาน">
-        <i data-lucide="building-2" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">จัดการหน่วยงาน</span>
+      <!-- ประวัติการแก้ไข -->
+      <a href="./audit-logs.html" class="real-menu-item mt-1">
+        <i data-lucide="history" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">ประวัติการแก้ไข</span>
       </a>
 
-      <!-- 2. จัดการ Case -->
-      <a href="./cases.html" class="nav-item" title="จัดการ Case">
-        <i data-lucide="file-text" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">จัดการ Case</span>
+      <!-- 7. FAQ -->
+      <a href="./faq.html" class="real-menu-item mt-1">
+        <i data-lucide="help-circle" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">FAQ</span>
       </a>
 
-      <!-- 3. จัดการผู้ใช้ (ACTIVE) -->
-      <a href="./users.html" class="nav-item active" title="จัดการผู้ใช้">
-        <i data-lucide="users" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">จัดการผู้ใช้</span>
-      </a>
-
-      <!-- ปลดล็อกและโควต้า -->
-      <div class="nav-group">
-        <div class="nav-group-header" id="desktop-group-unlock-header" onclick="toggleSidebarGroup('desktop-group-unlock', 'desktop-chevron-group-unlock')" title="ปลดล็อกและโควต้า">
-          <i data-lucide="lock-open" class="w-[18px] h-[18px] shrink-0"></i>
-          <span class="nav-group-label">ปลดล็อกและโควต้า</span>
-          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="desktop-chevron-group-unlock"></i>
-        </div>
-        <div class="nav-children hidden" id="desktop-group-unlock">
-          <a href="./reset-otp.html" class="nav-nested-item">
-            <span class="flex-1 truncate">Reset OTP</span>
-          </a>
-          <a href="./unblock-account.html" class="nav-nested-item">
-            <span class="flex-1 truncate">ปลดบล็อกบัญชี</span>
-          </a>
-          <a href="./quota.html" class="nav-nested-item">
-            <span class="flex-1 truncate">เพิ่มโควต้า</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- 5. Flex Message -->
-      <a href="./flex-message.html" class="nav-item" title="Flex Message">
-        <i data-lucide="message-square" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">Flex Message</span>
-      </a>
-
-      <!-- 6. จัดการ Line Bot -->
-      <a href="./bot-studio.html" class="nav-item" title="จัดการ Line Bot">
-        <i data-lucide="bot" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">จัดการ Line Bot</span>
-      </a>
-      <a href="./trigger-simulator.html" class="nav-item" title="ทดสอบ Trigger ส่งต่อ">
-        <i data-lucide="git-fork" class="w-[18px] h-[18px] shrink-0"></i>
-        <span class="nav-label flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
-      </a>
-
-      <!-- 6. รายงานและสถิติ (Collapsed by default on /users) -->
-      <div class="nav-group">
-        <div class="nav-group-header" id="desktop-group-stats-header" onclick="toggleSidebarGroup('desktop-group-stats', 'desktop-chevron-group-stats')" title="รายงานและสถิติ">
-          <i data-lucide="chart-column" class="w-[18px] h-[18px] shrink-0"></i>
-          <span class="nav-group-label">รายงานและสถิติ</span>
-          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="desktop-chevron-group-stats"></i>
-        </div>
-        <div class="nav-children hidden" id="desktop-group-stats">
-          <a href="./richmenu-stats.html" class="nav-nested-item">
-            <span class="flex-1 truncate">สถิติ Rich Menu</span>
-          </a>
-          <a href="./exchange-stats.html" class="nav-nested-item"><span class="flex-1 truncate">สถิติ Exchange & Quota</span></a>
-          <a href="./org-group-stats.html" class="nav-nested-item">
-            <span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span>
-          </a>
-          <a href="./bkk-assessment.html" class="nav-nested-item" title="คำนวณคะแนนคุณภาพแต่ละเขตและหน่วยงานในกลุ่มเพื่อนชัชชาติ เพื่อใช้ประเมิน กทม.">
-            <span class="flex-1 truncate">ประเมินคุณภาพ กทม.</span>
-            <span class="nav-action-group">
-              <span class="nav-action-badge" title="ดาวน์โหลด CSV" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php?output=csv', '_blank')">[CSV]</span>
-              <span class="nav-action-badge" title="เปิดดู JSON API" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php', '_blank')">[JSON]</span>
-            </span>
-          </a>
-          <a href="./impact.html" class="nav-nested-item">
-            <span class="flex-1 truncate">คำนวณ Impact</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- 7. บัญชี / สร้างหน่วยงาน (Collapsed by default on /users) -->
-      <div class="nav-group">
-        <div class="nav-group-header" id="desktop-group-org-header" onclick="toggleSidebarGroup('desktop-group-org', 'desktop-chevron-group-org')" title="บัญชี / สร้างหน่วยงาน">
-          <i data-lucide="building" class="w-[18px] h-[18px] shrink-0"></i>
-          <span class="nav-group-label">บัญชี / สร้างหน่วยงาน</span>
-          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="desktop-chevron-group-org"></i>
-        </div>
-        <div class="nav-children hidden" id="desktop-group-org">
-          <a href="./create-official-account.html" class="nav-nested-item">
-            <span class="flex-1 truncate">สร้างบัญชีทางการ</span>
-          </a>
-          <a href="./create-org-chart.html" class="nav-nested-item">
-            <span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span>
-          </a>
-          <a href="./org-tree.html" class="nav-nested-item" title="ผังโครงสร้างหน่วยงาน">
-            <span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- ผังและกลุ่มหน่วยงาน -->
-      <div class="nav-group">
-        <div class="nav-group-header" id="desktop-group-org-stats-tree-header" onclick="toggleSidebarGroup('desktop-group-org-stats-tree', 'desktop-chevron-group-org-stats-tree')" title="ผังและกลุ่มหน่วยงาน">
-          <i data-lucide="network" class="w-[18px] h-[18px] shrink-0"></i>
-          <span class="nav-group-label">ผังและกลุ่มหน่วยงาน</span>
-          <i data-lucide="chevron-down" class="nav-chevron w-4 h-4" id="desktop-chevron-group-org-stats-tree"></i>
-        </div>
-        <div class="nav-children hidden" id="desktop-group-org-stats-tree">
-          <a href="./event-group-stats.html" class="nav-nested-item" title="สถิติรายอีเวนต์และกลุ่ม">
-            <span class="flex-1 truncate">สถิติรายอีเวนต์และกลุ่ม</span>
-          </a>
-          <a href="./org-tree-request.html" class="nav-nested-item" title="ผังโครงสร้าง & ขอปรับผัง">
-            <span class="flex-1 truncate">ผังโครงสร้าง &amp; ขอปรับผัง</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- 8. ประวัติการแก้ไข -->
-      <a href="./audit-logs.html" class="nav-item" title="ประวัติการแก้ไข">
-        <i data-lucide="history" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">ประวัติการแก้ไข</span>
-      </a>
-
-      <!-- 9. FAQ -->
-      <a href="./faq.html" class="nav-item" title="FAQ">
-        <i data-lucide="circle-help" class="w-[19px] h-[19px] shrink-0"></i>
-        <span class="nav-item-label">FAQ</span>
-      </a>
     </nav>
   </aside>
 
@@ -975,7 +460,7 @@
     <header class="real-topbar">
       <!-- Left: Mobile Hamburger + Breadcrumb -->
       <div class="flex items-center gap-2.5 text-xs min-w-0 flex-1 mr-2">
-        <button type="button" onclick="openMobileSidebar()" class="lg:hidden p-1.5 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0 cursor-pointer" title="เปิดเมนูนำทาง">
+        <button type="button" onclick="toggleMobileSidebar()" class="md:hidden p-1.5 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0 cursor-pointer" title="เปิดเมนูนำทาง">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
         <span class="text-slate-400 font-medium whitespace-nowrap hidden sm:inline">Traffy Backstage</span>
