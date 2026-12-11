@@ -605,13 +605,23 @@
           <!-- MAIN CANVAS (9 cols): Action Bar + Zone 1 (2-Zone Health Board FIRST) + Zone 2 (Collapsible Quadrant) -->
           <div class="lg:col-span-9 space-y-4 min-w-0">
 
-            <!-- Top Action Bar: Group Name + Search + Quadrant Toggle -->
-            <div class="bento-surface rounded-2xl px-4 sm:px-5 py-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div class="min-w-0">
-                <h2 id="quadrant-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">—</h2>
+            <!-- Top Action Bar: Compact 1-Row Breadcrumb (>) + Search & Quadrant Toggle -->
+            <div class="bento-surface rounded-2xl bg-white px-4 sm:px-5 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <button type="button" id="drill-back-btn" onclick="drillToIndex(drillPath.length - 2)"
+                  class="hidden items-center justify-center w-7 h-7 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 cursor-pointer transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  title="ย้อนกลับ 1 ระดับ" aria-label="ย้อนกลับ 1 ระดับ">
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
+                <nav id="quadrant-title" aria-label="ตำแหน่งปัจจุบัน" class="flex items-center gap-1 flex-nowrap overflow-hidden whitespace-nowrap text-sm font-bold text-slate-900 min-w-0 flex-1">—</nav>
+                <button type="button" id="drill-parent-summary-btn" onclick="openCurrentParentDrawer()"
+                  class="hidden items-center justify-center w-6 h-6 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-700 cursor-pointer transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  title="ดูสรุปหน่วยงานนี้" aria-label="ดูสรุปหน่วยงานนี้">
+                  <i data-lucide="info" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
               </div>
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-                <div class="relative w-full sm:w-56">
+              <div class="flex items-center gap-2 w-full xl:w-auto shrink-0">
+                <div class="relative flex-1 xl:w-44">
                   <label for="org-search-input" class="sr-only">ค้นหาหน่วยงาน</label>
                   <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
                   <input id="org-search-input" type="text" oninput="setOrgSearch(this.value)"
@@ -624,17 +634,17 @@
                   </button>
                 </div>
                 <button type="button" onclick="toggleQuadrantSection()" id="toggle-quadrant-btn"
-                  class="min-h-[34px] inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                  class="min-h-[34px] inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
                   <i data-lucide="scatter-chart" class="w-3.5 h-3.5 text-blue-600" aria-hidden="true"></i>
                   <span id="toggle-quadrant-label">ซ่อนแผนภาพ 4 ช่อง</span>
                 </button>
               </div>
             </div>
 
-            <!-- ZONE 1 (FIRST): 2-Column Health Board (ไม่ Active vs Active ปกติ) -->
+            <!-- ZONE 1 (FIRST): 2-Column Health Board (Auto-collapses left column when 0 inactive) -->
             <section aria-label="บอร์ดแยกสถานะสุขภาพหน่วยงาน" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
               <!-- Left Column (5 cols): Inactive / Attention Needed -->
-              <div class="md:col-span-5 bento-surface rounded-2xl overflow-hidden bg-rose-50/30 border-rose-200/80 flex flex-col">
+              <div id="board-inactive-col" class="md:col-span-5 bento-surface rounded-2xl overflow-hidden bg-rose-50/30 border-rose-200/80 flex flex-col">
                 <div class="min-h-[50px] px-4 py-2.5 border-b border-rose-100 bg-rose-50/70 flex items-center justify-between shrink-0">
                   <span class="inline-flex items-center gap-2 text-xs font-bold text-rose-900">
                     <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse" aria-hidden="true"></span>
@@ -642,16 +652,17 @@
                   </span>
                   <span id="board-inactive-count" class="text-[11px] font-mono-code font-bold text-rose-800 bg-white px-2 py-0.5 rounded-full border border-rose-200">0</span>
                 </div>
-                <div id="board-inactive-list" class="p-3 space-y-2.5 flex-1"></div>
+                <div id="board-inactive-list" class="p-3 space-y-2.5 flex-1 max-h-[430px] overflow-y-auto"></div>
               </div>
 
-              <!-- Right Column (7 cols): Active Normal -->
-              <div class="md:col-span-7 bento-surface rounded-2xl overflow-hidden bg-white flex flex-col">
+              <!-- Right Column (7 cols or 12 cols when 0 inactive): Active Normal -->
+              <div id="board-active-col" class="md:col-span-7 bento-surface rounded-2xl overflow-hidden bg-white flex flex-col">
                 <div class="min-h-[50px] px-4 py-2.5 border-b border-slate-100 bg-white flex items-center justify-between gap-2 flex-wrap shrink-0">
-                  <div class="inline-flex items-center gap-2">
+                  <div class="inline-flex items-center gap-2 flex-wrap">
                     <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                     <span class="text-xs font-bold text-slate-900">Active ปกติ</span>
                     <span id="board-active-count" class="text-[11px] font-mono-code font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">0</span>
+                    <span id="board-all-active-badge" class="hidden text-[11px] font-semibold text-emerald-800 bg-emerald-50/80 px-2 py-0.5 rounded-full border border-emerald-200">ทุกหน่วยงาน Active ปกติ</span>
                   </div>
                   <div class="flex items-center gap-1.5">
                     <label for="active-board-sort" class="sr-only">เรียงลำดับ Active</label>
@@ -663,7 +674,7 @@
                     </select>
                   </div>
                 </div>
-                <div id="board-active-list" class="p-3 space-y-2"></div>
+                <div id="board-active-list" class="p-3 space-y-2 max-h-[430px] overflow-y-auto"></div>
               </div>
             </section>
 
@@ -760,7 +771,12 @@
               { code: "RAOT-S2-TRG", name: "กยท. จังหวัดตรัง", staff: 4, inbound: 170, active: true, lastActive: "2 ชม. ที่แล้ว" }
             ]
           },
-          { code: "RAOT-NE", name: "กยท. เขตภาคตะวันออกเฉียงเหนือ", inbound: 215, outbound: 31, staff: 6, active: true, lastActive: "3 ชม. ที่แล้ว", pending: 29, inprogress: 56, done: 130 },
+          {
+            code: "RAOT-NE", name: "กยท. เขตภาคตะวันออกเฉียงเหนือ", inbound: 215, outbound: 31, staff: 6, active: true, lastActive: "3 ชม. ที่แล้ว", pending: 29, inprogress: 56, done: 130,
+            children: [
+              { code: "RAOT-NE-KKN", name: "กยท. จังหวัดขอนแก่น", staff: 6, inbound: 215, active: true, lastActive: "3 ชม. ที่แล้ว" }
+            ]
+          },
           { code: "RAOT-N1", name: "กยท. จังหวัดเชียงราย", inbound: 98, outbound: 12, staff: 1, active: false, lastActive: "16 วันที่แล้ว", inactiveReason: "ไม่มีเจ้าหน้าที่เข้าอัปเดตเกิน 14 วัน", pending: 41, inprogress: 18, done: 39 },
           { code: "RAOT-E1", name: "กยท. จังหวัดจันทบุรี", inbound: 62, outbound: 8, staff: 0, active: false, lastActive: "ยังไม่เคยเข้าใช้งาน", inactiveReason: "ยังไม่มีเจ้าหน้าที่ผูกบัญชี", pending: 19, inprogress: 12, done: 31 }
         ]
@@ -805,7 +821,14 @@
           {
             code: "PRV-CNX", name: "จังหวัดเชียงใหม่ (ศูนย์ดำรงธรรม)", inbound: 5840, outbound: 620, staff: 46, active: true, lastActive: "1 นาทีที่แล้ว", pending: 210, inprogress: 830, done: 4800,
             children: [
-              { code: "PRV-CNX-CITY", name: "เทศบาลนครเชียงใหม่", staff: 22, inbound: 3120, active: true, lastActive: "1 นาทีที่แล้ว" },
+              {
+                code: "PRV-CNX-CITY", name: "เทศบาลนครเชียงใหม่", staff: 22, inbound: 3120, active: true, lastActive: "1 นาทีที่แล้ว",
+                children: [
+                  { code: "PRV-CNX-ENG", name: "สำนักการช่าง เทศบาลนครเชียงใหม่", staff: 12, inbound: 1840, active: true, lastActive: "1 นาทีที่แล้ว" },
+                  { code: "PRV-CNX-HLT", name: "กองสาธารณสุขและสิ่งแวดล้อม", staff: 7, inbound: 920, active: true, lastActive: "18 นาทีที่แล้ว" },
+                  { code: "PRV-CNX-DIS", name: "ฝ่ายป้องกันและบรรเทาสาธารณภัย", staff: 3, inbound: 360, active: false, lastActive: "15 วันที่แล้ว", inactiveReason: "ไม่มีการปิดเรื่องเกิน 14 วัน" }
+                ]
+              },
               { code: "PRV-CNX-PAO", name: "อบจ.เชียงใหม่", staff: 14, inbound: 1640, active: true, lastActive: "12 นาทีที่แล้ว" },
               { code: "PRV-CNX-MDR", name: "อำเภอแม่ริม", staff: 6, inbound: 720, active: true, lastActive: "1 ชม. ที่แล้ว" },
               { code: "PRV-CNX-FAN", name: "อำเภอฝาง", staff: 0, inbound: 360, active: false, lastActive: "19 วันที่แล้ว", inactiveReason: "ยังไม่มีเจ้าหน้าที่รับผิดชอบ" }
@@ -814,7 +837,14 @@
           {
             code: "PRV-NMA", name: "จังหวัดนครราชสีมา", inbound: 4920, outbound: 540, staff: 39, active: true, lastActive: "4 นาทีที่แล้ว", pending: 195, inprogress: 725, done: 4000,
             children: [
-              { code: "PRV-NMA-CITY", name: "เทศบาลนครนครราชสีมา", staff: 19, inbound: 2650, active: true, lastActive: "4 นาทีที่แล้ว" },
+              {
+                code: "PRV-NMA-CITY", name: "เทศบาลนครนครราชสีมา", staff: 19, inbound: 2650, active: true, lastActive: "4 นาทีที่แล้ว",
+                children: [
+                  { code: "PRV-NMA-ENG", name: "สำนักช่าง เทศบาลนครนครราชสีมา", staff: 10, inbound: 1480, active: true, lastActive: "4 นาทีที่แล้ว" },
+                  { code: "PRV-NMA-HLT", name: "สำนักสาธารณสุขและสิ่งแวดล้อม", staff: 7, inbound: 890, active: true, lastActive: "20 นาทีที่แล้ว" },
+                  { code: "PRV-NMA-MNT", name: "ฝ่ายเทศกิจ เทศบาลนครนครราชสีมา", staff: 0, inbound: 280, active: false, lastActive: "17 วันที่แล้ว", inactiveReason: "ยังไม่มีเจ้าหน้าที่รับผิดชอบ" }
+                ]
+              },
               { code: "PRV-NMA-PAO", name: "อบจ.นครราชสีมา", staff: 12, inbound: 1410, active: true, lastActive: "25 นาทีที่แล้ว" },
               { code: "PRV-NMA-PKC", name: "อำเภอปากช่อง", staff: 8, inbound: 860, active: true, lastActive: "2 ชม. ที่แล้ว" }
             ]
@@ -856,13 +886,98 @@
     let activeFilter = "all";
     let orgSearch = "";
     let orgSort = "inbound_desc";
-    const expandedChildren = new Set();
+    let drillPath = [];
 
-    function toggleChildList(orgCode, e) {
-      if (e) e.stopPropagation();
-      if (expandedChildren.has(orgCode)) expandedChildren.delete(orgCode);
-      else expandedChildren.add(orgCode);
-      renderOrgList();
+    function drillIntoOrg(orgCode) {
+      drillPath.push(orgCode);
+      orgSearch = "";
+      const inp = document.getElementById("org-search-input");
+      if (inp) inp.value = "";
+      renderAll();
+    }
+
+    function drillToIndex(idx) {
+      drillPath = idx < 0 ? [] : drillPath.slice(0, idx + 1);
+      orgSearch = "";
+      const inp = document.getElementById("org-search-input");
+      if (inp) inp.value = "";
+      renderAll();
+    }
+
+    function getCurrentScope() {
+      const entity = getSelectedEntity();
+      const shortTitle = entity.name.replace(/^(อีเวนต์พิเศษ|กลุ่มหน่วยงานระยะยาว):\s*/, "");
+      const breadcrumbs = [{ label: shortTitle, idx: -1 }];
+      let list = entity.orgs;
+      let parentOrg = null;
+
+      for (let i = 0; i < drillPath.length; i++) {
+        const code = drillPath[i];
+        const found = list.find(o => o.code === code);
+        if (!found || !found.children || !found.children.length) break;
+        parentOrg = parentOrg ? normalizeChildOrg(found, parentOrg) : found;
+        breadcrumbs.push({ label: found.name, idx: i });
+        list = found.children.map(c => normalizeChildOrg(c, found));
+      }
+
+      return { entity, shortTitle, breadcrumbs, orgs: list, parentOrg };
+    }
+
+    function openCurrentParentDrawer() {
+      const scope = getCurrentScope();
+      if (scope.parentOrg) {
+        showOrgModal(scope.parentOrg, `${scope.parentOrg.code} • ${scope.entity.kind === "event" ? "อีเวนต์พิเศษ" : "กลุ่มระยะยาว"}`);
+      }
+    }
+
+    function getAutoDrillPath(entity) {
+      if (entity && Array.isArray(entity.orgs) && entity.orgs.length === 1 && entity.orgs[0].children && entity.orgs[0].children.length) {
+        return [entity.orgs[0].code];
+      }
+      return [];
+    }
+
+    function syncUrlParams() {
+      try {
+        const url = new URL(window.location.href);
+        if ((selectedEntityId && selectedEntityId !== EVENT_GROUP_DATA[0].id) || drillPath.length > 0) {
+          url.searchParams.set("group", selectedEntityId);
+        } else {
+          url.searchParams.delete("group");
+        }
+        if (drillPath.length > 0) {
+          url.searchParams.set("path", drillPath.join(","));
+        } else {
+          url.searchParams.delete("path");
+        }
+        window.history.replaceState(null, "", url.toString());
+      } catch (_) {}
+    }
+
+    function applyInitialUrlParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const groupParam = params.get("group");
+        if (groupParam && EVENT_GROUP_DATA.some(e => e.id === groupParam)) {
+          selectedEntityId = groupParam;
+        }
+        const entity = getSelectedEntity();
+        const pathParam = params.get("path");
+        if (pathParam) {
+          const codes = pathParam.split(",").map(s => s.trim()).filter(Boolean);
+          const validPath = [];
+          let list = entity.orgs;
+          for (const code of codes) {
+            const found = list.find(o => o.code === code);
+            if (!found || !found.children || !found.children.length) break;
+            validPath.push(found.code);
+            list = found.children;
+          }
+          drillPath = validPath;
+        } else {
+          drillPath = getAutoDrillPath(entity);
+        }
+      } catch (_) {}
     }
 
     let showQuadrant = true;
@@ -890,12 +1005,14 @@
       const visible = getVisibleEntities();
       if (!visible.some(e => e.id === selectedEntityId) && visible.length) {
         selectedEntityId = visible[0].id;
+        drillPath = getAutoDrillPath(getSelectedEntity());
       }
       renderAll();
     }
 
     function selectEntity(id) {
       selectedEntityId = id;
+      drillPath = getAutoDrillPath(getSelectedEntity());
       renderAll();
     }
 
@@ -1049,27 +1166,54 @@
     }
 
     function renderOverview() {
-      const entity = getSelectedEntity();
-      const totalCases = entity.statusCounts.pending + entity.statusCounts.inprogress + entity.statusCounts.done;
-      const inboundSum = entity.orgs.reduce((s, o) => s + o.inbound, 0);
-      const outboundSum = entity.orgs.reduce((s, o) => s + o.outbound, 0);
-      const activeOrgs = entity.orgs.filter(o => o.active).length;
-      const activePct = entity.orgs.length ? Math.round((activeOrgs / entity.orgs.length) * 100) : 0;
+      const scope = getCurrentScope();
+      const entity = scope.entity;
+      const orgs = scope.orgs;
+      const inboundSum = orgs.reduce((s, o) => s + (o.inbound || 0), 0);
+      const outboundSum = orgs.reduce((s, o) => s + (o.outbound || 0), 0);
+      const pendingSum = scope.parentOrg ? scope.parentOrg.pending : entity.statusCounts.pending;
+      const inprogSum = scope.parentOrg ? scope.parentOrg.inprogress : entity.statusCounts.inprogress;
+      const doneSum = scope.parentOrg ? scope.parentOrg.done : entity.statusCounts.done;
+      const totalCases = pendingSum + inprogSum + doneSum;
+      const activeOrgs = orgs.filter(o => o.active).length;
+      const activePct = orgs.length ? Math.round((activeOrgs / orgs.length) * 100) : 0;
 
       const periodEl = document.getElementById("entity-period-text");
       if (periodEl) periodEl.textContent = entity.period;
 
-      const qTitle = document.getElementById("quadrant-title");
-      const shortTitle = entity.name.replace(/^(อีเวนต์พิเศษ|กลุ่มหน่วยงานระยะยาว):\s*/, "");
-      if (qTitle) qTitle.textContent = shortTitle;
+      const breadcrumbEl = document.getElementById("quadrant-title");
+      if (breadcrumbEl) {
+        const crumbs = scope.breadcrumbs.length > 3
+          ? [scope.breadcrumbs[0], { label: "...", idx: scope.breadcrumbs[scope.breadcrumbs.length - 3].idx, isEllipsis: true }, scope.breadcrumbs[scope.breadcrumbs.length - 2], scope.breadcrumbs[scope.breadcrumbs.length - 1]]
+          : scope.breadcrumbs;
+        breadcrumbEl.innerHTML = crumbs.map((b, i) => {
+          const isLast = i === crumbs.length - 1;
+          const sep = i > 0 ? `<span class="text-slate-500 font-mono-code text-xs px-0.5 shrink-0" aria-hidden="true">&gt;</span>` : "";
+          if (isLast) {
+            return `${sep}<span class="truncate text-slate-900 min-w-0" title="${b.label}">${b.label}</span>`;
+          }
+          return `${sep}<button type="button" onclick="drillToIndex(${b.idx})" title="${b.isEllipsis ? 'ย้อนกลับไปชั้นก่อนหน้า' : b.label}" class="text-blue-700 hover:text-blue-900 hover:underline underline-offset-2 cursor-pointer truncate max-w-[160px] shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded">${b.label}</button>`;
+        }).join("");
+      }
+
+      const backBtn = document.getElementById("drill-back-btn");
+      if (backBtn) {
+        backBtn.classList.toggle("hidden", !scope.parentOrg);
+        backBtn.classList.toggle("inline-flex", Boolean(scope.parentOrg));
+      }
+      const parentBtn = document.getElementById("drill-parent-summary-btn");
+      if (parentBtn) {
+        parentBtn.classList.toggle("hidden", !scope.parentOrg);
+        parentBtn.classList.toggle("inline-flex", Boolean(scope.parentOrg));
+      }
 
       const outPct = inboundSum ? Math.round((outboundSum / inboundSum) * 100) : 0;
       document.getElementById("kpi-total-cases").textContent = fmtNum(totalCases);
       document.getElementById("kpi-out-rate").textContent = `ส่งออก ${outPct}%`;
       document.getElementById("kpi-active-pct").textContent = `${activePct}% Active`;
 
-      const pPct = totalCases ? Math.round((entity.statusCounts.pending / totalCases) * 100) : 0;
-      const iPct = totalCases ? Math.round((entity.statusCounts.inprogress / totalCases) * 100) : 0;
+      const pPct = totalCases ? Math.round((pendingSum / totalCases) * 100) : 0;
+      const iPct = totalCases ? Math.round((inprogSum / totalCases) * 100) : 0;
       const dPct = Math.max(0, 100 - pPct - iPct);
 
       document.getElementById("kpi-done-rate").textContent = `${dPct}%`;
@@ -1091,15 +1235,15 @@
         countsEl.innerHTML = `
           <div class="py-2 flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-2 text-slate-700 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>เสร็จสิ้น</span>
-            <span class="font-mono-code font-bold text-slate-900">${fmtNum(entity.statusCounts.done)} <span class="text-[10px] font-normal text-slate-600">(${dPct}%)</span></span>
+            <span class="font-mono-code font-bold text-slate-900">${fmtNum(doneSum)} <span class="text-[10px] font-normal text-slate-600">(${dPct}%)</span></span>
           </div>
           <div class="py-2 flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-2 text-slate-700 font-medium"><span class="w-2 h-2 rounded-full bg-blue-600"></span>กำลังทำ</span>
-            <span class="font-mono-code font-bold text-slate-900">${fmtNum(entity.statusCounts.inprogress)} <span class="text-[10px] font-normal text-slate-600">(${iPct}%)</span></span>
+            <span class="font-mono-code font-bold text-slate-900">${fmtNum(inprogSum)} <span class="text-[10px] font-normal text-slate-600">(${iPct}%)</span></span>
           </div>
           <div class="pt-2 flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-2 text-slate-700 font-medium"><span class="w-2 h-2 rounded-full bg-amber-500"></span>รอรับเรื่อง</span>
-            <span class="font-mono-code font-bold text-slate-900">${fmtNum(entity.statusCounts.pending)} <span class="text-[10px] font-normal text-slate-600">(${pPct}%)</span></span>
+            <span class="font-mono-code font-bold text-slate-900">${fmtNum(pendingSum)} <span class="text-[10px] font-normal text-slate-600">(${pPct}%)</span></span>
           </div>
         `;
       }
@@ -1118,21 +1262,39 @@
     }
 
     function renderOrgList() {
-      const entity = getSelectedEntity();
+      const scope = getCurrentScope();
+      const orgs = scope.orgs;
       const clearBtn = document.getElementById("org-search-clear");
       if (clearBtn) {
         clearBtn.classList.toggle("hidden", !orgSearch);
         clearBtn.classList.toggle("inline-flex", Boolean(orgSearch));
       }
-      const matchesOrgOrChild = (item, q) => !q || `${item.name} ${item.code}`.toLowerCase().includes(q);
-      const rows = entity.orgs.filter(o => {
-        if (!orgSearch) return true;
-        if (matchesOrgOrChild(o, orgSearch)) return true;
-        return (o.children || []).some(c => matchesOrgOrChild(c, orgSearch));
-      });
+      const matchesQuery = (item, q) => !q || `${item.name} ${item.code}`.toLowerCase().includes(q);
+      let rows;
+      if (!orgSearch) {
+        rows = orgs;
+      } else {
+        // Cross-level search: show matching orgs at current level + matching descendants inline as "แม่ > ลูก"
+        const matched = [];
+        const seenCodes = new Set();
+        const walk = (list, trailNames) => {
+          for (const o of list) {
+            const norm = trailNames.length ? normalizeChildOrg(o, { code: o.parentCode || "", name: trailNames[trailNames.length - 1] }) : o;
+            if (matchesQuery(o, orgSearch) && !seenCodes.has(o.code)) {
+              seenCodes.add(o.code);
+              matched.push({ ...norm, _matchPath: trailNames.join(" > ") });
+            }
+            if (o.children && o.children.length) {
+              walk(o.children, trailNames.concat(o.name));
+            }
+          }
+        };
+        walk(orgs, []);
+        rows = matched;
+      }
 
-      const maxInbound = Math.max(1, ...entity.orgs.map(o => o.inbound));
-      const maxStaff = Math.max(1, ...entity.orgs.map(o => o.staff));
+      const maxInbound = Math.max(1, ...orgs.map(o => o.inbound || 0));
+      const maxStaff = Math.max(1, ...orgs.map(o => o.staff || 0));
 
       // ZONE A: Render Interactive SVG Health Quadrant
       const svg = document.getElementById("health-quadrant-svg");
@@ -1207,6 +1369,11 @@
           }
         }
 
+        // Show labels on all bubbles when <= 12; otherwise only inactive + top 5 to prevent label clutter
+        const topInboundCutoff = pts.length > 12
+          ? ([...pts].sort((a, b) => b.o.inbound - a.o.inbound)[4]?.o.inbound || 0)
+          : 0;
+
         const bubblesHtml = pts.map(({ o, donePct, r, x, y, labelAbove }) => {
           const fill = o.active ? "#10b981" : "#f43f5e";
           const stroke = o.active ? "#047857" : "#be123c";
@@ -1214,6 +1381,7 @@
           const safeInfo = infoText.replace(/'/g, "");
           const shortTag = shortLabel(o.name);
           const labelY = labelAbove ? (y - r - 5) : (y + r + 11);
+          const showText = pts.length <= 12 || !o.active || o.inbound >= topInboundCutoff;
 
           return `
             <g class="cursor-pointer group" onclick="openOrgDrawer('${o.code}')" tabindex="0" role="button" aria-label="${safeInfo}"
@@ -1226,9 +1394,11 @@
                 fill="${fill}" fill-opacity="0.78" stroke="${stroke}" stroke-width="2"
                 ${o.staff === 0 ? 'stroke-dasharray="3 2"' : ''}
                 class="transition-all duration-200"></circle>
-              <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle"
-                style="paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round;"
-                class="text-[9.5px] font-semibold fill-slate-700 pointer-events-none">${shortTag}</text>
+              ${showText ? `
+                <text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle"
+                  style="paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round;"
+                  class="text-[9.5px] font-semibold fill-slate-700 pointer-events-none">${shortTag}</text>
+              ` : ''}
             </g>
           `;
         }).join("");
@@ -1274,118 +1444,58 @@
         return b.inbound - a.inbound;
       });
 
-      const renderChildToggleBlock = o => {
-        const kids = o.children || [];
-        if (!kids.length) return "";
-        const kidsActive = kids.filter(c => c.active).length;
-        const kidsInactive = kids.length - kidsActive;
-        const childMatched = Boolean(orgSearch) && kids.some(c => matchesOrgOrChild(c, orgSearch));
-        const isExpanded = expandedChildren.has(o.code) || childMatched;
-        const visibleKids = childMatched ? kids.filter(c => matchesOrgOrChild(c, orgSearch)) : kids;
+      // ZONE B: Zero-waste Health Board (Hide empty Inactive column & expand Active to 12 cols when 0 inactive)
+      const inactiveCol = document.getElementById("board-inactive-col");
+      const activeCol = document.getElementById("board-active-col");
+      const allActiveBadge = document.getElementById("board-all-active-badge");
+      const hasInactive = inactiveRows.length > 0;
+      if (inactiveCol) inactiveCol.classList.toggle("hidden", !hasInactive);
+      if (activeCol) {
+        activeCol.classList.toggle("md:col-span-7", hasInactive);
+        activeCol.classList.toggle("md:col-span-12", !hasInactive);
+      }
+      if (allActiveBadge) allActiveBadge.classList.toggle("hidden", hasInactive);
 
-        return `
-          <div class="px-3 pb-2 flex items-center justify-between gap-2 border-t border-slate-50 pt-1.5 bg-slate-50/40">
-            <button type="button" onclick="toggleChildList('${o.code}', event)"
-              class="inline-flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer px-2 py-0.5 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                kidsInactive > 0
-                  ? 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
-              }">
-              <i data-lucide="git-branch" class="w-3 h-3" aria-hidden="true"></i>
-              <span>หน่วยงานลูก ${kidsActive}/${kids.length} Active</span>
-              ${kidsInactive > 0 ? `<span class="text-rose-700 font-bold">(นิ่ง ${kidsInactive})</span>` : ''}
-              <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-3 h-3" aria-hidden="true"></i>
-            </button>
-            <span class="text-[10px] text-slate-600 font-mono-code">กดดูรายชื่อ</span>
-          </div>
-          ${isExpanded ? `
-            <div class="px-3 pb-2.5 pt-1 bg-slate-50/70 border-t border-slate-100 space-y-1.5">
-              ${visibleKids.map(c => `
-                <button type="button" onclick="openChildDrawer('${o.code}', '${c.code}')"
-                  class="group w-full text-left flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-white border ${c.active ? 'border-slate-200/80 hover:border-blue-300' : 'border-rose-200 bg-rose-50/30 hover:border-rose-400'} text-[11px] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                  <div class="min-w-0">
-                    <div class="font-semibold text-slate-900 group-hover:text-blue-700 truncate transition-colors">${c.name}</div>
-                    ${!c.active && c.inactiveReason ? `<div class="text-[10px] text-rose-700 truncate">${c.inactiveReason}</div>` : `<div class="text-[10px] text-slate-600 font-mono-code">รับเข้า ${fmtNum(c.inbound)} • จนท. ${fmtNum(c.staff)}</div>`}
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${c.active ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200'}">${c.active ? 'Active' : 'ไม่ Active'}</span>
-                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500 group-hover:text-blue-700" aria-hidden="true"></i>
-                  </div>
-                </button>
-              `).join("")}
-            </div>
-          ` : ''}
-        `;
-      };
-
-      const inactiveChildren = [];
-      activeRows.forEach(parent => {
-        (parent.children || []).forEach(c => {
-          if (!c.active && (!orgSearch || matchesOrgOrChild(c, orgSearch) || matchesOrgOrChild(parent, orgSearch))) {
-            inactiveChildren.push({ parent, child: c });
-          }
-        });
-      });
-
-      const totalInactiveItems = inactiveRows.length + inactiveChildren.length;
       const inCountEl = document.getElementById("board-inactive-count");
       const acCountEl = document.getElementById("board-active-count");
-      if (inCountEl) inCountEl.textContent = fmtNum(totalInactiveItems);
+      if (inCountEl) inCountEl.textContent = fmtNum(inactiveRows.length);
       if (acCountEl) acCountEl.textContent = fmtNum(activeRows.length);
 
-      const inListEl = document.getElementById("board-inactive-list");
-      if (inListEl) {
-        if (!totalInactiveItems) {
-          inListEl.innerHTML = `
-            <div class="p-4 rounded-xl bg-white border border-emerald-200 text-center space-y-1">
-              <div class="text-xs font-bold text-emerald-800">ทุกหน่วยงาน Active ปกติ</div>
-              <div class="text-[11px] text-slate-600">ไม่มีหน่วยงานที่หยุดนิ่งในกลุ่มนี้</div>
-            </div>
-          `;
-        } else {
-          const parentCards = inactiveRows.map(o => `
-            <div class="rounded-xl bg-white border border-rose-200 hover:border-rose-400 shadow-2xs transition-all overflow-hidden">
-              <button type="button" onclick="openOrgDrawer('${o.code}')"
-                onmouseenter="setQuadrantHover('${o.name} • รับเข้า ${fmtNum(o.inbound)}','${o.code}',true)"
-                onmouseleave="setQuadrantHover('','${o.code}',false)"
-                class="w-full text-left p-3 cursor-pointer space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-inset">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="text-xs font-bold text-slate-900 leading-snug">${o.name}</span>
-                  <span class="text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 shrink-0">${o.staff === 0 ? '0 จนท.' : `${fmtNum(o.staff)} จนท.`}</span>
-                </div>
-                <div class="text-[11px] text-rose-700 font-medium">${o.inactiveReason || o.lastActive}</div>
-                <div class="flex items-center justify-between text-[10px] font-mono-code text-slate-600 pt-0.5">
-                  <span>รับเข้า ${fmtNum(o.inbound)} • รอรับ ${fmtNum(o.pending)}</span>
-                  <span class="font-semibold text-rose-700">จัดการ →</span>
-                </div>
-              </button>
-              ${renderChildToggleBlock(o)}
-            </div>
-          `).join("");
+      const hasKids = o => Array.isArray(o.children) && o.children.length > 0;
+      const isSingleLeaf = o => Array.isArray(o.children) && o.children.length === 1 && !hasKids(o.children[0]);
+      const rowAction = o => {
+        if (isSingleLeaf(o)) return `openOrgDrawer('${o.children[0].code}')`;
+        if (hasKids(o)) return `drillIntoOrg('${o.code}')`;
+        return `openOrgDrawer('${o.code}')`;
+      };
 
-          const childCards = inactiveChildren.map(({ parent, child }) => `
-            <button type="button" onclick="openChildDrawer('${parent.code}', '${child.code}')"
+      const inListEl = document.getElementById("board-inactive-list");
+      if (inListEl && hasInactive) {
+        inListEl.innerHTML = inactiveRows.map(o => {
+          const kids = o.children || [];
+          const singleChild = kids.length === 1 ? kids[0] : null;
+          const prefixHtml = o._matchPath ? `<span class="text-slate-500 font-normal">${o._matchPath} &gt; </span>` : "";
+          const titleHtml = singleChild
+            ? `${prefixHtml}${o.name} <span class="text-slate-400 font-normal">&gt;</span> <span class="text-rose-700">${singleChild.name}</span>`
+            : `${prefixHtml}${o.name}`;
+          const footerAction = kids.length > 1 ? `ดู ${kids.length} หน่วยงานลูก >` : 'จัดการ →';
+          return `
+            <button type="button" onclick="${rowAction(o)}"
+              onmouseenter="setQuadrantHover('${o.name} • รับเข้า ${fmtNum(o.inbound)}','${o.code}',true)"
+              onmouseleave="setQuadrantHover('','${o.code}',false)"
               class="w-full text-left p-3 rounded-xl bg-white border border-rose-200 hover:border-rose-400 shadow-2xs transition-all cursor-pointer space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
               <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-[10px] font-semibold text-rose-700 inline-flex items-center gap-1">
-                    <i data-lucide="git-branch" class="w-3 h-3" aria-hidden="true"></i>
-                    <span class="truncate">ลูกของ ${parent.name}</span>
-                  </div>
-                  <div class="text-xs font-bold text-slate-900 leading-snug mt-0.5">${child.name}</div>
-                </div>
-                <span class="text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 shrink-0">${child.staff === 0 ? '0 จนท.' : `${fmtNum(child.staff)} จนท.`}</span>
+                <span class="text-xs font-bold text-slate-900 leading-snug">${titleHtml}</span>
+                <span class="text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 shrink-0">${o.staff === 0 ? '0 จนท.' : `${fmtNum(o.staff)} จนท.`}</span>
               </div>
-              <div class="text-[11px] text-rose-700 font-medium">${child.inactiveReason || child.lastActive}</div>
+              <div class="text-[11px] text-rose-700 font-medium">${o.inactiveReason || o.lastActive}</div>
               <div class="flex items-center justify-between text-[10px] font-mono-code text-slate-600 pt-0.5">
-                <span>รับเข้า ${fmtNum(child.inbound)}</span>
-                <span class="font-semibold text-rose-700">จัดการ →</span>
+                <span>รับเข้า ${fmtNum(o.inbound)} • รอรับ ${fmtNum(o.pending)}</span>
+                <span class="font-semibold text-rose-700">${footerAction}</span>
               </div>
             </button>
-          `).join("");
-
-          inListEl.innerHTML = parentCards + childCards;
-        }
+          `;
+        }).join("");
       }
 
       const acListEl = document.getElementById("board-active-list");
@@ -1397,25 +1507,37 @@
             const barW = Math.max(8, Math.round((o.inbound / maxInbound) * 100));
             const total = (o.pending || 0) + (o.inprogress || 0) + (o.done || 0);
             const donePct = total ? Math.round((o.done / total) * 100) : 0;
+            const kids = o.children || [];
+            const kidsInactive = kids.filter(c => !c.active).length;
+            const singleChild = kids.length === 1 ? kids[0] : null;
+            const prefixHtml = o._matchPath ? `<span class="text-slate-500 font-normal">${o._matchPath} &gt; </span>` : "";
+            const titleHtml = singleChild
+              ? `${prefixHtml}${o.name} <span class="text-slate-400 font-normal mx-0.5">&gt;</span> <span class="${singleChild.active ? 'text-blue-700' : 'text-rose-700'}">${singleChild.name}</span>`
+              : `${prefixHtml}${o.name}`;
 
             return `
-              <div class="rounded-xl border border-slate-100 hover:border-blue-200 transition-all overflow-hidden bg-white">
-                <button type="button" onclick="openOrgDrawer('${o.code}')"
-                  onmouseenter="setQuadrantHover('${o.name} • รับเข้า ${fmtNum(o.inbound)} • ปิดงาน ${donePct}%','${o.code}',true)"
-                  onmouseleave="setQuadrantHover('','${o.code}',false)"
-                  class="group w-full text-left px-3 py-2.5 hover:bg-slate-50/80 transition-colors cursor-pointer space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-inset">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate">${o.name}</span>
-                    <span class="text-[11px] font-mono-code text-slate-700 shrink-0"><strong>${fmtNum(o.inbound)}</strong> <span class="text-emerald-700 font-semibold">(${donePct}%)</span></span>
+              <button type="button" onclick="${rowAction(o)}"
+                onmouseenter="setQuadrantHover('${o.name} • รับเข้า ${fmtNum(o.inbound)} • ปิดงาน ${donePct}%','${o.code}',true)"
+                onmouseleave="setQuadrantHover('','${o.code}',false)"
+                class="group w-full text-left px-3 py-2.5 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-slate-50/80 transition-all cursor-pointer space-y-1.5 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate">${titleHtml}</span>
+                    ${kids.length > 1 ? `
+                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0 border ${kidsInactive > 0 ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-slate-100 text-slate-700 border-slate-200'}">
+                        ${kids.length} ลูก${kidsInactive > 0 ? ` • นิ่ง ${kidsInactive}` : ''} &gt;
+                      </span>
+                    ` : ''}
+                    ${singleChild && !singleChild.active ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0 bg-rose-50 text-rose-800 border border-rose-200">ลูกนิ่ง</span>` : ''}
                   </div>
-                  <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                    <div class="h-full rounded-full bg-blue-100 overflow-hidden" style="width:${barW}%">
-                      <div class="h-full bg-emerald-500 rounded-full" style="width:${donePct}%"></div>
-                    </div>
+                  <span class="text-[11px] font-mono-code text-slate-700 shrink-0"><strong>${fmtNum(o.inbound)}</strong> <span class="text-emerald-700 font-semibold">(${donePct}%)</span></span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full bg-blue-100 overflow-hidden" style="width:${barW}%">
+                    <div class="h-full bg-emerald-500 rounded-full" style="width:${donePct}%"></div>
                   </div>
-                </button>
-                ${renderChildToggleBlock(o)}
-              </div>
+                </div>
+              </button>
             `;
           }).join("");
         }
@@ -1431,14 +1553,17 @@
 
     function findOrgAnywhere(orgCode) {
       const entity = getSelectedEntity();
-      for (const o of entity.orgs) {
-        if (o.code === orgCode) return o;
-        if (o.children) {
-          const kid = o.children.find(c => c.code === orgCode);
-          if (kid) return normalizeChildOrg(kid, o);
+      const search = (list, parent) => {
+        for (const o of list) {
+          if (o.code === orgCode) return parent ? normalizeChildOrg(o, parent) : o;
+          if (o.children && o.children.length) {
+            const found = search(o.children, o);
+            if (found) return found;
+          }
         }
-      }
-      return null;
+        return null;
+      };
+      return search(entity.orgs, null);
     }
 
     function normalizeChildOrg(c, parent) {
@@ -1658,9 +1783,9 @@
 
     function openOrgDrawer(orgCode) {
       const entity = getSelectedEntity();
-      const org = entity.orgs.find(o => o.code === orgCode);
+      const org = findOrgAnywhere(orgCode);
       if (!org) return;
-      showOrgModal(org, `${org.code} • ${entity.kind === "event" ? "อีเวนต์พิเศษ" : "กลุ่มระยะยาว"}`);
+      showOrgModal(org, `${org.code} • ${org.parentName ? `ภายใต้ ${org.parentName}` : (entity.kind === "event" ? "อีเวนต์พิเศษ" : "กลุ่มระยะยาว")}`);
     }
 
     function openChildDrawer(parentCode, childCode) {
@@ -1703,6 +1828,7 @@
     }
 
     function renderAll() {
+      syncUrlParams();
       renderSelector();
       renderOverview();
       renderOrgList();
@@ -1758,6 +1884,7 @@
       }, 2200);
     }
 
+    applyInitialUrlParams();
     renderAll();
   </script>
 </body>
