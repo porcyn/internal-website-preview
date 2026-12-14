@@ -614,12 +614,45 @@
     </div>
   </div>
 
+  <!-- Inline Org Tree Context Preview Modal -->
+  <div id="tree-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]" onclick="closeTreePreviewModal()">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0">
+            <i data-lucide="network" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="tp-title" class="text-sm font-bold text-slate-900 truncate">ตำแหน่งในผังโครงสร้างหน่วยงาน</h3>
+            <p id="tp-subtitle" class="text-[11px] text-slate-500 truncate">-</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeTreePreviewModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="tp-body" class="p-5 flex flex-col gap-3 text-xs max-h-[65vh] overflow-y-auto bg-slate-50/50">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-white flex items-center justify-between gap-2">
+        <a id="tp-full-link" href="./org-tree.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+          <span>เปิดดูในหน้าผังเต็ม</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button type="button" onclick="closeTreePreviewModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">ปิด</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300">
     <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
     <span id="toast-msg">สำเร็จ</span>
   </div>
 
+  <script src="./js/mock-org-7333.js"></script>
   <script src="./js/org-requests-store.js"></script>
   <script>
     // --- 10. SIDEBAR CONTROLS ---
@@ -862,11 +895,11 @@
 
         const actionBtns = req.status === 'pending'
           ? `<div class="inline-flex items-center gap-1.5">
-               <a href="${orgUrl}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold whitespace-nowrap">ดูผัง</a>
+               <button type="button" onclick="openTreePreviewModal('${req.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">ดูผัง</button>
                <button type="button" onclick="handleApprove('${req.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap">อนุมัติ</button>
                <button type="button" onclick="handleReject('${req.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-[11px] font-semibold cursor-pointer whitespace-nowrap">ไม่อนุมัติ</button>
              </div>`
-          : `<a href="${orgUrl}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold whitespace-nowrap">ดูผัง</a>`;
+          : `<button type="button" onclick="openTreePreviewModal('${req.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">ดูผัง</button>`;
 
         const levelNum = req.targetLevel || (req.type === 'add'
           ? ((req.parentPath || '').split('.').filter(Boolean).length + 1)
@@ -893,6 +926,90 @@
           </tr>
         `;
       }).join('');
+    }
+
+    function openTreePreviewModal(reqId) {
+      const all = window.OrgRequestsStore ? window.OrgRequestsStore.load() : [];
+      const req = all.find(r => r.id === reqId);
+      if (!req) return;
+
+      const targetPath = req.type === 'remove' ? (req.childPath || req.parentPath || '') : (req.parentPath || '');
+      const orgUrl = `./org-tree.html?org=${encodeURIComponent(req.orgId || '151')}${targetPath ? `&path=${encodeURIComponent(targetPath)}` : ''}`;
+
+      document.getElementById('tp-title').textContent = `ตำแหน่งในผัง: ${req.orgName || '-'} (#${req.orgId || '-'})`;
+      document.getElementById('tp-subtitle').textContent = `Path เป้าหมาย: ${req.parentPath || req.orgId}`;
+      document.getElementById('tp-full-link').href = orgUrl;
+
+      const levelNum = req.targetLevel || (req.type === 'add'
+        ? ((req.parentPath || '').split('.').filter(Boolean).length + 1)
+        : ((req.childPath || req.parentPath || '').split('.').filter(Boolean).length || 2));
+
+      // Lookup sample siblings if Korat 7333 is loaded
+      let siblings = [];
+      if (String(req.orgId) === '7333' && Array.isArray(window.MOCK_KORAT_7333_HIERARCHIES)) {
+        const findInTree = (node, p) => {
+          if ((node.path || String(node.id)) === p) return node;
+          for (const c of (node.children || [])) {
+            const f = findInTree(c, p);
+            if (f) return f;
+          }
+          return null;
+        };
+        for (const h of window.MOCK_KORAT_7333_HIERARCHIES) {
+          const pNode = findInTree(h.tree, req.parentPath);
+          if (pNode) {
+            siblings = (pNode.children || []).slice(0, 4);
+            break;
+          }
+        }
+      }
+
+      const body = document.getElementById('tp-body');
+      const isAdd = req.type === 'add';
+      body.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">หน่วยงานหลัก (Root)</div>
+          <div class="font-bold text-slate-900 text-sm mt-0.5">${req.orgName} <span class="font-mono text-[11px] font-normal text-slate-400">#${req.orgId}</span></div>
+        </div>
+
+        <div class="pl-5 border-l-2 border-slate-200 ml-4 flex flex-col gap-2.5">
+          <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-2xs">
+            <div class="text-[10px] font-semibold text-slate-400">ต้นสังกัดที่อ้างอิง (Parent) · <span class="font-mono">${req.parentPath || '-'}</span></div>
+            <div class="font-bold text-slate-800 mt-0.5">${req.parentName}</div>
+          </div>
+
+          <div class="pl-5 border-l-2 ${isAdd ? 'border-blue-300' : 'border-rose-300'} ml-4 flex flex-col gap-2">
+            ${siblings.map(s => `
+              <div class="bg-white/80 border border-slate-200/80 rounded-xl px-3 py-2 flex items-center justify-between text-slate-600">
+                <span class="truncate"><span class="font-mono text-[10px] text-slate-400 mr-1">[${s.level}]</span> ${s.name}</span>
+                <span class="font-mono text-[10px] text-slate-400">#${s.id}</span>
+              </div>
+            `).join('')}
+
+            <div class="rounded-xl p-3 border-2 border-dashed ${isAdd ? 'border-blue-400 bg-blue-50/70' : 'border-rose-400 bg-rose-50/70'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-bold ${isAdd ? 'text-blue-700' : 'text-rose-700'}">
+                  ${isAdd ? `+ ตำแหน่งที่ขอเพิ่มใหม่ (Lv.${levelNum})` : `- หน่วยงานที่ขอนำออกจากผัง (Lv.${levelNum})`}
+                </span>
+                <span class="font-mono text-[10px] text-slate-500">#${req.childId}</span>
+              </div>
+              <div class="font-bold text-slate-900 text-sm mt-1">${req.childName}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">เหตุผล: ${req.reason}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('tree-preview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeTreePreviewModal() {
+      const modal = document.getElementById('tree-preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     let pendingDecision = { id: null, action: null };
