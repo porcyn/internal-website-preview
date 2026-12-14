@@ -934,7 +934,7 @@
       if (!req) return;
 
       const targetPath = req.type === 'remove' ? (req.childPath || req.parentPath || '') : (req.parentPath || '');
-      const orgUrl = `./org-tree.html?org=${encodeURIComponent(req.orgId || '151')}${targetPath ? `&path=${encodeURIComponent(targetPath)}` : ''}`;
+      const orgUrl = `./org-tree.html?org=${encodeURIComponent(req.orgId || '151')}${targetPath ? `&path=${encodeURIComponent(targetPath)}` : ''}&_t=${Date.now()}`;
 
       document.getElementById('tp-title').textContent = `ตำแหน่งในผัง: ${req.orgName || '-'} (#${req.orgId || '-'})`;
       document.getElementById('tp-subtitle').textContent = `Path เป้าหมาย: ${req.parentPath || req.orgId}`;
