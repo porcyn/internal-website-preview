@@ -1397,6 +1397,13 @@
       return rows;
     }
 
+    const nonthaburiRawData = [
+      { no: 1, h_id: "10201", path: "102", level: 1, group_id: "102", group_name: "เทศบาลนครนนทบุรี", note: "ผังหลักเทศบาลนครนนทบุรี", tag: "{เทศบาลนครนนทบุรี}", need_recursive: "FALSE", recv_cond: "and", recv_prob: "{}", send_cond: "all", active: true },
+      { no: 2, h_id: "10202", path: "102.401", level: 2, group_id: "401", group_name: "สำนักปลัดเทศบาลนครนนทบุรี", note: "", tag: "{เทศบาลนครนนทบุรี}", need_recursive: "FALSE", recv_cond: "and", recv_prob: "{}", send_cond: "all", active: true },
+      { no: 3, h_id: "10203", path: "102.401.4011", level: 3, group_id: "4011", group_name: "ฝ่ายอำนวยการ", note: "", tag: "{เทศบาลนครนนทบุรี}", need_recursive: "FALSE", recv_cond: "and", recv_prob: "{}", send_cond: "all", active: true },
+      { no: 4, h_id: "10204", path: "102.402", level: 2, group_id: "402", group_name: "สำนักช่าง เทศบาลนครนนทบุรี", note: "", tag: "{เทศบาลนครนนทบุรี}", need_recursive: "FALSE", recv_cond: "and", recv_prob: "{}", send_cond: "all", active: true }
+    ];
+
     function loadOrgDataset(orgId, hierarchyId = null) {
       activeOrgId = String(orgId || '151');
       const switcherBar = document.getElementById('hierarchy-switcher-bar');
@@ -1416,6 +1423,10 @@
           }).join('');
           if (noteEl) noteEl.textContent = `path: ${selectedH.path} · ${selectedH.note || ''}`;
         }
+      } else if (activeOrgId === '102') {
+        activeHierarchyId = null;
+        rawData = nonthaburiRawData.map(r => ({ ...r }));
+        if (switcherBar) switcherBar.classList.add('hidden');
       } else {
         activeHierarchyId = null;
         rawData = itsLabRawData.map(r => ({ ...r, active: r.no % 4 !== 0 }));
@@ -1568,7 +1579,7 @@
       }
     }
 
-    function goToResultScreen(searchKeyword = 'Traffy @ ITS Lab2', orgId = '151') {
+    function goToResultScreen(searchKeyword = 'Traffy @ ITS Lab2', orgId = '151', hierarchyId = null) {
       appScreen = 'results';
       document.getElementById('screen-search').classList.add('hidden');
       document.getElementById('screen-results').classList.remove('hidden');
@@ -1576,7 +1587,7 @@
       const topbarBreadcrumb = document.getElementById('topbar-breadcrumb');
       if (topbarBreadcrumb) topbarBreadcrumb.textContent = 'ผังโครงสร้างสายงาน';
 
-      loadOrgDataset(orgId);
+      loadOrgDataset(orgId, hierarchyId);
 
       const desktopName = document.getElementById('desktop-selected-org-name');
       if (desktopName) desktopName.innerHTML = `${searchKeyword || 'Traffy @ ITS Lab2'} <span class="text-slate-400 font-mono">(ID: ${orgId})</span>`;
@@ -2807,12 +2818,14 @@
       const qOrg = params.get('org');
       const qPath = params.get('path');
       if (qOrg === '7333') {
+        let targetHId = null;
         if (qPath && Array.isArray(window.MOCK_KORAT_7333_HIERARCHIES)) {
           const matchedH = window.MOCK_KORAT_7333_HIERARCHIES.find(h => qPath === h.path || qPath.startsWith(`${h.path}.`));
-          if (matchedH) activeHierarchyId = matchedH.id;
+          if (matchedH) targetHId = matchedH.id;
         }
-        goToResultScreen('จังหวัดนครราชสีมา', '7333');
-        if (activeHierarchyId) selectOrgHierarchy(activeHierarchyId);
+        goToResultScreen('จังหวัดนครราชสีมา', '7333', targetHId);
+      } else if (qOrg === '102') {
+        goToResultScreen('เทศบาลนครนนทบุรี', '102');
       } else {
         goToResultScreen('Traffy @ ITS Lab2', '151');
       }
