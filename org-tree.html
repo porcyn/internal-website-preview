@@ -862,6 +862,15 @@
         <div id="results-viewport" class="w-full">
           
           <!-- ======================================================== -->
+          <!-- Pending Request Preview Banner (Shown when opened via ?req= from Approvals) -->
+          <div id="pending-req-preview-banner" class="hidden bg-blue-50/90 border border-blue-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-900">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="eye" class="w-4 h-4 text-blue-600 flex-shrink-0"></i>
+              <span id="pending-req-preview-text" class="font-medium truncate">กำลังแสดงตัวอย่างตำแหน่งคำขอ</span>
+            </div>
+            <a href="./org-tree-approvals.html" class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 hover:bg-blue-100 text-blue-700 font-semibold text-[11px] flex-shrink-0">← กลับหน้าอนุมัติคำขอ</a>
+          </div>
+
           <!-- OPTION A: ตารางสายงาน (EASY-TO-READ HIERARCHY TABLE)      -->
           <!-- ======================================================== -->
           <div id="result-view-modern" class="w-full space-y-3">
@@ -1856,7 +1865,7 @@
 
         // Desktop Row
         desktopHtml += `
-          <tr onclick="openDetailModal('${row.path}')" class="hover:bg-slate-50/80 transition-colors cursor-pointer group ${isRoot ? 'bg-indigo-50/20 font-medium' : ''}">
+          <tr onclick="openDetailModal('${row.path}')" class="hover:bg-slate-50/80 transition-colors cursor-pointer group ${row.pendingPreview === 'add' ? 'bg-blue-50/70 outline-1 outline-dashed outline-blue-300' : row.pendingPreview === 'remove' ? 'bg-rose-50/70 outline-1 outline-dashed outline-rose-300' : isRoot ? 'bg-indigo-50/20 font-medium' : ''}">
             <td class="py-3 px-5">
               <div class="flex items-center gap-2.5" style="padding-left: ${indentRem}rem;">
                 ${branchPrefix}
@@ -1875,6 +1884,7 @@
                       <span class="w-1.5 h-1.5 rounded-full ${row.active !== false ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
                       ${row.active !== false ? 'Active' : 'ไม่ Active'}
                     </span>
+                    ${row.pendingPreview === 'add' ? `<span class="inline-flex items-center px-2 py-0.2 rounded-full text-[9.5px] font-bold bg-blue-600 text-white">ร่าง: รออนุมัติเพิ่ม</span>` : row.pendingPreview === 'remove' ? `<span class="inline-flex items-center px-2 py-0.2 rounded-full text-[9.5px] font-bold bg-rose-600 text-white">ร่าง: รออนุมัตินำออก</span>` : ''}
                     ${hasChildren ? `
                       <button
                         type="button"
@@ -2829,6 +2839,51 @@
       } else {
         goToResultScreen('Traffy @ ITS Lab2', '151');
       }
+      const qReqId = params.get('req');
+      if (qReqId && window.OrgRequestsStore) {
+        const req = window.OrgRequestsStore.load().find(r => r.id === qReqId);
+        if (req && req.status === 'pending') {
+          const banner = document.getElementById('pending-req-preview-banner');
+          const bannerTxt = document.getElementById('pending-req-preview-text');
+          if (req.type === 'add') {
+            const parentIdx = rawData.findIndex(n => n.path === req.parentPath);
+            const parentNode = parentIdx >= 0 ? rawData[parentIdx] : null;
+            const newPath = `${req.parentPath}.${req.childId}`;
+            if (parentNode && !rawData.some(n => n.path === newPath)) {
+              rawData.splice(parentIdx + 1, 0, {
+                no: rawData.length + 1,
+                h_id: 'รออนุมัติ',
+                path: newPath,
+                level: parentNode.level + 1,
+                group_id: String(req.childId),
+                group_name: req.childName,
+                note: `คำขอเพิ่มใหม่: ${req.reason}`,
+                tag: parentNode.tag || '',
+                need_recursive: 'FALSE',
+                recv_cond: 'and',
+                recv_prob: '{}',
+                send_cond: 'all',
+                active: true,
+                pendingPreview: 'add'
+              });
+              recomputeHierarchyStats();
+            }
+            if (banner && bannerTxt) {
+              banner.classList.remove('hidden');
+              bannerTxt.innerHTML = `กำลังจำลองตำแหน่งคำขอ: <strong class="text-blue-700">+ เพิ่ม "${req.childName}" (Lv.${parentNode ? parentNode.level + 1 : req.targetLevel || '-'})</strong> ภายใต้ "${req.parentName}"`;
+            }
+          } else if (req.type === 'remove') {
+            const targetNode = rawData.find(n => n.path === req.childPath || n.group_id === String(req.childId));
+            if (targetNode) targetNode.pendingPreview = 'remove';
+            if (banner && bannerTxt) {
+              banner.classList.remove('hidden');
+              banner.className = 'bg-rose-50/90 border border-rose-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-900';
+              bannerTxt.innerHTML = `กำลังจำลองตำแหน่งคำขอ: <strong class="text-rose-700">- นำ "${req.childName}" ออกจากผัง</strong>`;
+            }
+          }
+        }
+      }
+
       setResultView('modern');
       if (qPath) {
         const searchEl = document.getElementById('table-search-input');
