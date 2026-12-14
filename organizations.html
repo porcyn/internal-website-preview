@@ -150,6 +150,8 @@
     }
 
     .real-group-header {
+      cursor: pointer;
+      user-select: none;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -401,9 +403,10 @@
 
       <!-- ปลดล็อกและโควต้า -->
       <div class="flex flex-col gap-1 mt-1">
-        <div class="real-group-header">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
           <i data-lucide="lock-open" class="w-[18px] h-[18px] flex-shrink-0"></i>
           <span class="flex-1 truncate">ปลดล็อกและโควต้า</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
         </div>
         <div class="real-children-group">
           <a href="./reset-otp.html" class="real-nested-item">
@@ -438,14 +441,18 @@
 
       <!-- 6. รายงานและสถิติ -->
       <div class="flex flex-col gap-1 mt-1">
-        <div class="real-group-header">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
           <i data-lucide="chart-column" class="w-[18px] h-[18px] flex-shrink-0"></i>
           <span class="flex-1 truncate">รายงานและสถิติ</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
         </div>
         <div class="real-children-group">
 <a href="./org-group-stats.html" class="real-nested-item">
             <span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span>
           </a>
+<a href="./event-group-stats.html" class="real-nested-item" title="สุขภาพหน่วยงาน (Active)">
+  <span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span>
+</a>
           <a href="./richmenu-stats.html" class="real-nested-item">
             <span class="flex-1 truncate">สถิติ Rich Menu</span>
           </a>
@@ -467,9 +474,10 @@
 
       <!-- บัญชี / สร้างหน่วยงาน -->
       <div class="flex flex-col gap-1 mt-1">
-        <div class="real-group-header">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
           <i data-lucide="building" class="w-[18px] h-[18px] flex-shrink-0"></i>
           <span class="flex-1 truncate">บัญชี / สร้างหน่วยงาน</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
         </div>
         <div class="real-children-group">
           <a href="./create-official-account.html" class="real-nested-item">
@@ -481,21 +489,8 @@
           <a href="./org-tree.html" class="real-nested-item" title="ผังโครงสร้างหน่วยงาน">
             <span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span>
           </a>
-        </div>
-      </div>
-
-      <!-- ผังและกลุ่มหน่วยงาน -->
-      <div class="flex flex-col gap-1 mt-1">
-        <div class="real-group-header">
-          <i data-lucide="network" class="w-[18px] h-[18px] flex-shrink-0"></i>
-          <span class="flex-1 truncate">ผังและกลุ่มหน่วยงาน</span>
-        </div>
-        <div class="real-children-group">
-          <a href="./event-group-stats.html" class="real-nested-item" title="สุขภาพหน่วยงาน (Active)">
-            <span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span>
-          </a>
-          <a href="./org-tree-request.html" class="real-nested-item" title="ผังโครงสร้าง & ขอปรับผัง">
-            <span class="flex-1 truncate">ผังโครงสร้าง &amp; ขอปรับผัง</span>
+          <a href="./org-tree-approvals.html" class="real-nested-item" title="อนุมัติคำขอผังหน่วยงาน">
+            <span class="flex-1 truncate">อนุมัติคำขอผังหน่วยงาน</span>
           </a>
         </div>
       </div>
@@ -3903,6 +3898,16 @@
     title="เลื่อนไปด้านบน">
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a3b32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
   </button>
+  <script>
+    window.toggleRealSidebarGroup = function(headerEl) {
+      if (!headerEl) return;
+      const group = headerEl.parentElement;
+      const children = group ? group.querySelector('.real-children-group') : null;
+      const chevron = headerEl.querySelector('.real-group-chevron');
+      if (children) children.classList.toggle('hidden');
+      if (chevron) chevron.classList.toggle('rotate-180');
+    };
+  </script>
 </body>
 
 </html>

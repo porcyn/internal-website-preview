@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สุขภาพหน่วยงาน (Active) - Traffy Fondue Internal Website</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Noto Sans Thai & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /*
+      Breakpoints (WCAG 1.4.10 & Internal Website Standard):
+        mobile   ≤ 767px    @media (max-width: 767px)
+        tablet   768–1023px @media (min-width: 768px) and (max-width: 1023px)
+        desktop  ≥ 1024px   @media (min-width: 1024px)
+    */
+    :root {
+      --font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --page-min-width: 320px;
+      --content-max-width: 1536px;
+      --page-padding: 32px;
+      --sidebar-width: 260px;
+      --sidebar-collapsed-width: 72px;
+      --topbar-height: 64px;
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      :root {
+        --page-padding: 24px;
+      }
+    }
+
+    /* DashboardLayout Content Container */
+    #content-container {
+      padding: var(--page-padding) !important;
+      box-sizing: border-box;
+    }
+
+    .dashboard-body,
+    #content-container>div,
+    #content-container>section {
+      width: 100%;
+      max-width: var(--content-max-width);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --page-padding: 16px;
+        --topbar-height: 56px;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-width: var(--page-min-width);
+      font-family: var(--font-family);
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-feature-settings: "tnum" 1, "zero" 1;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #cbd5e1;
+    }
+
+    /* REAL PROJECT SIDEBAR STYLES */
+    .real-sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .real-user-card {
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .real-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+    .real-menu-item:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .real-menu-active {
+      background: #111827 !important;
+      color: #ffffff !important;
+    }
+    .real-group-header {
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .real-group-active {
+      background: #111827 !important;
+      color: #ffffff !important;
+    }
+    .real-children-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-left: 20px;
+      padding-left: 8px;
+      border-left: 1px solid #e2e8f0;
+    }
+    .real-nested-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+      color: #334155;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+    .real-nested-item:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .real-nested-item.real-nested-active,
+    .real-nested-item.real-nested-active:hover {
+      position: relative;
+      background: #52525b !important;
+      color: #ffffff !important;
+    }
+    .real-nested-item.real-nested-active::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #111827;
+      transform: translateY(-50%);
+    }
+    .real-action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .real-action-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #475569;
+      line-height: 1.2;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+    .real-action-badge:hover {
+      background: #cbd5e1;
+      color: #0f172a;
+    }
+    .real-nested-item.real-nested-active .real-action-badge,
+    .real-nested-item.real-menu-active .real-action-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .real-nested-item.real-nested-active .real-action-badge:hover,
+    .real-nested-item.real-menu-active .real-action-badge:hover {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    /* REAL PROJECT TOPBAR STYLES */
+    .real-topbar {
+      height: var(--topbar-height);
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--page-padding);
+      flex-shrink: 0;
+    }
+
+    .real-topbar-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .real-topbar-btn:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .real-sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (max-width: 767px) {
+      .real-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+        width: 280px;
+        max-width: 84vw;
+        height: 100vh;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        transform: translateX(-100%);
+      }
+
+      .real-sidebar.sidebar-open {
+        transform: translateX(0) !important;
+      }
+
+      .real-topbar {
+        padding: 0 var(--page-padding);
+        height: var(--topbar-height);
+      }
+    }
+  </style>
+</head>
+
+<body class="flex h-screen overflow-hidden text-xs">
+
+  <!-- 1. SIDEBAR NAVIGATION -->
+    <!-- Mobile Drawer Backdrop -->
+  <div id="mobile-sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden md:hidden transition-opacity duration-300"></div>
+
+  <!-- Main Sidebar (Pinned on Desktop, Slide-over Drawer on Mobile) -->
+  <aside id="main-sidebar" class="real-sidebar select-none">
+    
+    <!-- User Card -->
+    <div class="real-user-card relative">
+      <div class="flex items-center gap-2.5 pr-6 md:pr-0">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+          alt="User Profile" class="w-9 h-9 rounded-full object-cover bg-slate-200 flex-shrink-0" />
+        <div class="flex-1 min-w-0">
+          <p class="m-0 text-xs sm:text-sm font-semibold text-slate-900 truncate leading-tight">Chayanid (Admin)</p>
+          <p class="m-0 text-[11px] sm:text-xs text-slate-500 truncate">chayanid@nectec.or.th</p>
+        </div>
+        <button type="button" onclick="toggleMobileSidebar()"
+          class="md:hidden absolute top-2.5 right-2.5 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+          title="ปิดเมนู">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <button type="button"
+          class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 transition-colors"
+          title="ออกจากระบบ">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-1 mt-2">
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-amber-200 bg-amber-50 text-amber-700">ADMIN</span>
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-emerald-200 bg-emerald-50 text-emerald-700">EDITOR</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+            <nav class="flex flex-col gap-0.5">
+
+      <!-- 1. จัดการหน่วยงาน -->
+      <a href="./organizations.html" class="real-menu-item">
+        <i data-lucide="building-2" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">จัดการหน่วยงาน</span>
+      </a>
+
+      <!-- 2. จัดการ Case -->
+      <a href="./cases.html" class="real-menu-item mt-1">
+        <i data-lucide="file-text" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">จัดการ Case</span>
+      </a>
+
+      <!-- ปลดล็อกและโควต้า -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="lock-open" class="w-[18px] h-[18px] flex-shrink-0"></i>
+          <span class="flex-1 truncate">ปลดล็อกและโควต้า</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./reset-otp.html" class="real-nested-item">
+            <span class="flex-1 truncate">Reset OTP</span>
+          </a>
+          <a href="./unblock-account.html" class="real-nested-item">
+            <span class="flex-1 truncate">ปลดบล็อกบัญชี</span>
+          </a>
+          <a href="./quota.html" class="real-nested-item">
+            <span class="flex-1 truncate">เพิ่มโควต้า</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4. Flex Message -->
+      <a href="./flex-message.html" class="real-menu-item mt-1">
+        <i data-lucide="message-square" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">Flex Message</span>
+      </a>
+
+<!-- 6. จัดการแชทบอท (Bot Studio) -->
+      <a href="./bot-studio.html" class="real-menu-item mt-1">
+        <i data-lucide="bot" class="w-[18px] h-[18px] shrink-0"></i>
+        <span class="flex-1 truncate">จัดการ Line Bot</span>
+      </a>
+
+      <!-- ทดสอบ Trigger ส่งต่อ -->
+      <a href="./trigger-simulator.html" class="real-menu-item mt-1">
+        <i data-lucide="git-fork" class="w-[18px] h-[18px] shrink-0"></i>
+        <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
+      </a>
+
+      <!-- 6. รายงานและสถิติ -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="chart-column" class="w-[18px] h-[18px] flex-shrink-0"></i>
+          <span class="flex-1 truncate">รายงานและสถิติ</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
+        </div>
+        <div class="real-children-group">
+<a href="./org-group-stats.html" class="real-nested-item">
+            <span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span>
+          </a>
+<a href="./event-group-stats.html" class="real-nested-item" title="สุขภาพหน่วยงาน (Active)">
+  <span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span>
+</a>
+          <a href="./richmenu-stats.html" class="real-nested-item">
+            <span class="flex-1 truncate">สถิติ Rich Menu</span>
+          </a>
+          <a href="./exchange-stats.html" class="real-nested-item">
+            <span class="flex-1 truncate">สถิติ Exchange & Quota</span>
+          </a>
+          <a href="./bkk-assessment.html" class="real-nested-item" title="คำนวณคะแนนคุณภาพแต่ละเขตและหน่วยงานในกลุ่มเพื่อนชัชชาติ เพื่อใช้ประเมิน กทม.">
+            <span class="flex-1 truncate">ประเมินคุณภาพ กทม.</span>
+            <span class="real-action-group">
+              <span class="real-action-badge" title="ดาวน์โหลด CSV" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php?output=csv', '_blank')">[CSV]</span>
+              <span class="real-action-badge" title="เปิดดู JSON API" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php', '_blank')">[JSON]</span>
+            </span>
+          </a>
+          <a href="./impact.html" class="real-nested-item">
+            <span class="flex-1 truncate">คำนวณ Impact</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- บัญชี / สร้างหน่วยงาน -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header real-group-active" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="building" class="w-[18px] h-[18px] flex-shrink-0"></i>
+          <span class="flex-1 truncate">บัญชี / สร้างหน่วยงาน</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./create-official-account.html" class="real-nested-item">
+            <span class="flex-1 truncate">สร้างบัญชีทางการ</span>
+          </a>
+          <a href="./create-org-chart.html" class="real-nested-item">
+            <span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span>
+          </a>
+          <a href="./org-tree.html" class="real-nested-item" title="ผังโครงสร้างหน่วยงาน">
+            <span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span>
+          </a>
+          <a href="./org-tree-approvals.html" class="real-nested-item real-nested-active font-medium" title="อนุมัติคำขอผังหน่วยงาน">
+            <span class="flex-1 truncate">อนุมัติคำขอผังหน่วยงาน</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- จัดการผู้ใช้ -->
+      <a href="./users.html" class="real-menu-item mt-1">
+        <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">จัดการผู้ใช้</span>
+      </a>
+
+      <!-- ประวัติการแก้ไข -->
+      <a href="./audit-logs.html" class="real-menu-item mt-1">
+        <i data-lucide="history" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">ประวัติการแก้ไข</span>
+      </a>
+
+      <!-- 7. FAQ -->
+      <a href="./faq.html" class="real-menu-item mt-1">
+        <i data-lucide="help-circle" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">FAQ</span>
+      </a>
+
+    </nav>
+  </aside>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-1 flex flex-col min-w-0 bg-[#f8fafc] overflow-hidden h-screen">
+
+    <!-- Topbar Header -->
+    <header class="real-topbar">
+      <div class="flex items-center gap-2 text-xs min-w-0 flex-1 mr-2">
+        <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0 cursor-pointer" title="เปิดเมนูนำทาง">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <span class="text-slate-400 font-medium whitespace-nowrap hidden sm:inline">บัญชี / สร้างหน่วยงาน</span>
+        <span class="text-slate-300 hidden sm:inline">/</span>
+        <span class="font-bold text-slate-900 truncate whitespace-nowrap min-w-0">อนุมัติคำขอผังหน่วยงาน</span>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+      <div class="w-full max-w-[1536px] mx-auto flex flex-col gap-4">
+
+        <!-- Page Header -->
+        <section class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center flex-shrink-0">
+              <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">อนุมัติคำขอผังหน่วยงาน</h1>
+              <p class="text-xs text-slate-500 mt-0.5">ศูนย์รวมคำขอเพิ่มหรือนำออกหน่วยงานย่อยจากทุกหน่วยงาน เพื่อรอผู้ดูแลระบบตรวจสอบและอนุมัติ</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <a href="./org-tree.html" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+              <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
+              <span>ดูผังโครงสร้างหน่วยงาน</span>
+            </a>
+            <button type="button" onclick="resetDemoRequests()" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-600 cursor-pointer" title="คืนค่าข้อมูลคำขอจำลองเริ่มต้น">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>รีเซ็ตตัวอย่าง</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Summary KPI Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="approval-kpi-grid">
+          <!-- Rendered by JS -->
+        </section>
+
+        <!-- Filter Bar + Global Queue Table -->
+        <section class="bg-white border border-slate-200/90 rounded-2xl shadow-2xs overflow-hidden">
+          <div class="p-4 border-b border-slate-100 bg-slate-50/60 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="relative flex-1 min-w-[220px] max-w-md">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input type="text" id="req-search-input" oninput="renderApprovalsTable()" placeholder="ค้นหาชื่อหน่วยงาน, หน่วยงานย่อย, เหตุผล หรือผู้ยื่นคำขอ..." class="w-full h-9 pl-8 pr-3 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-slate-400">
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="req-type-filter" onchange="renderApprovalsTable()" class="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700">
+                <option value="all">ทุกประเภทคำขอ</option>
+                <option value="add">ขอเพิ่มหน่วยงานย่อย</option>
+                <option value="remove">ขอนำออกจากผัง</option>
+              </select>
+              <select id="req-status-filter" onchange="renderApprovalsTable()" class="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700">
+                <option value="all">ทุกสถานะ</option>
+                <option value="pending">รออนุมัติ</option>
+                <option value="approved">อนุมัติแล้ว</option>
+                <option value="rejected">ไม่อนุมัติ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-semibold text-slate-500 bg-slate-50/70">
+                  <th class="py-2.5 px-4">ประเภท</th>
+                  <th class="py-2.5 px-3">หน่วยงานหลัก</th>
+                  <th class="py-2.5 px-3">หน่วยงานย่อยที่ขอปรับ</th>
+                  <th class="py-2.5 px-3">เหตุผลและผู้ยื่นคำขอ</th>
+                  <th class="py-2.5 px-3">สถานะ</th>
+                  <th class="py-2.5 px-4 text-right">การจัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="approvals-table-body" class="divide-y divide-slate-100 text-xs">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Decision Confirmation Modal -->
+  <div id="decision-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]" onclick="closeDecisionModal()">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div id="dec-icon-wrap" class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="dec-title" class="text-sm font-bold text-slate-900">ยืนยันการอนุมัติคำขอ</h3>
+            <p id="dec-subtitle" class="text-[11px] text-slate-500">กรุณาตรวจสอบรายละเอียดก่อนยืนยันดำเนินการ</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeDecisionModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 flex flex-col gap-3.5 text-xs">
+        <div id="dec-summary-box" class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 space-y-1">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="dec-reject-reason-wrap" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">เหตุผลการไม่อนุมัติ (ถ้ามี)</label>
+          <textarea id="dec-reject-reason" rows="2" placeholder="ระบุเหตุผลเพื่อให้หน่วยงานรับทราบ เช่น ข้อมูลหน่วยงานย่อยซ้ำซ้อน" class="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:outline-none focus:border-slate-400"></textarea>
+        </div>
+
+        <div id="dec-warning-note" class="text-[11px] text-slate-500 flex items-center gap-1.5">
+          <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 flex-shrink-0"></i>
+          <span>เมื่อยืนยันแล้ว ระบบจะอัปเดตสถานะคำขอและผังโครงสร้างหน่วยงานทันที</span>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeDecisionModal()" class="h-9 px-4 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">ยกเลิก</button>
+          <button type="button" id="dec-confirm-btn" onclick="confirmDecision()" class="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">ยืนยันการอนุมัติ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">สำเร็จ</span>
+  </div>
+
+  <script src="./js/org-requests-store.js"></script>
+  <script>
+    // --- 10. SIDEBAR CONTROLS ---
+    function openMobileSidebar() {
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      if (drawer) drawer.classList.add('open');
+      if (backdrop) backdrop.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      if (drawer) drawer.classList.remove('open');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function toggleSidebarGroup(childrenId, chevronId) {
+      const el = document.getElementById(childrenId);
+      const chevron = document.getElementById(chevronId);
+      if (!el) return;
+      const isHidden = el.classList.contains('hidden');
+      if (isHidden) {
+        el.classList.remove('hidden');
+        if (chevron) chevron.classList.add('nav-chevron-open');
+      } else {
+        el.classList.add('hidden');
+        if (chevron) chevron.classList.remove('nav-chevron-open');
+      }
+    }
+
+    let isDesktopSidebarOpen = true;
+    function toggleDesktopSidebar() {
+      const sidebar = document.getElementById('desktop-sidebar');
+      const toggleHeader = document.getElementById('desktop-toggle-header');
+      const toggleSvg = document.getElementById('desktop-toggle-svg');
+      const expandedCard = document.getElementById('desktop-user-card-expanded');
+      const collapsedCard = document.getElementById('desktop-user-card-collapsed');
+      const toggleBtn = toggleHeader ? toggleHeader.querySelector('.toggle-btn') : null;
+
+      if (!sidebar) return;
+      isDesktopSidebarOpen = !isDesktopSidebarOpen;
+
+      if (isDesktopSidebarOpen) {
+        sidebar.classList.remove('sidebar-collapsed');
+        sidebar.classList.add('sidebar-expanded');
+        if (toggleHeader) {
+          toggleHeader.classList.remove('toggle-center');
+          toggleHeader.classList.add('toggle-end');
+        }
+        if (toggleSvg) toggleSvg.classList.remove('toggle-svg-rotated');
+        if (toggleBtn) toggleBtn.setAttribute('title', 'ย่อเมนูนำทาง');
+        if (expandedCard) expandedCard.classList.remove('hidden');
+        if (collapsedCard) collapsedCard.classList.add('hidden');
+
+        document.querySelectorAll('#desktop-nav-list .nav-item-label, #desktop-nav-list .nav-group-label, #desktop-nav-list .nav-chevron').forEach(el => el.classList.remove('hidden'));
+        document.querySelectorAll('#desktop-nav-list .nav-item').forEach(el => el.classList.remove('nav-item-collapsed'));
+        document.querySelectorAll('#desktop-nav-list .nav-group-header').forEach(el => el.classList.remove('nav-group-header-collapsed'));
+      } else {
+        sidebar.classList.remove('sidebar-expanded');
+        sidebar.classList.add('sidebar-collapsed');
+        if (toggleHeader) {
+          toggleHeader.classList.remove('toggle-end');
+          toggleHeader.classList.add('toggle-center');
+        }
+        if (toggleSvg) toggleSvg.classList.add('toggle-svg-rotated');
+        if (toggleBtn) toggleBtn.setAttribute('title', 'ขยายเมนูนำทาง');
+        if (expandedCard) expandedCard.classList.add('hidden');
+        if (collapsedCard) collapsedCard.classList.remove('hidden');
+
+        document.querySelectorAll('#desktop-nav-list .nav-item-label, #desktop-nav-list .nav-group-label, #desktop-nav-list .nav-chevron').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('#desktop-nav-list .nav-item').forEach(el => el.classList.add('nav-item-collapsed'));
+        document.querySelectorAll('#desktop-nav-list .nav-group-header').forEach(el => el.classList.remove('nav-group-header-collapsed'));
+        document.querySelectorAll('#desktop-nav-list .nav-children').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('#desktop-nav-list .nav-chevron').forEach(el => el.classList.remove('nav-chevron-open'));
+      }
+      lucide.createIcons();
+    }
+
+    // --- 10. CANVAS INTERACTIONS & RESPONSIVE LISTENER ---
+    function setupCanvasInteractions() {
+      const viewport = document.getElementById('hierarchy-canvas-viewport');
+      if (!viewport) return;
+
+      let isDown = false;
+      let startX = 0, startY = 0;
+      let scrollLeft = 0, scrollTop = 0;
+
+      viewport.addEventListener('mousedown', (e) => {
+        // Skip drag if clicking on interactive button, card, or modal trigger
+        if (e.target.closest('button') || e.target.closest('a') || e.target.closest('[onclick]')) return;
+        isDown = true;
+        viewport.style.cursor = 'grabbing';
+        startX = e.pageX - viewport.offsetLeft;
+        startY = e.pageY - viewport.offsetTop;
+        scrollLeft = viewport.scrollLeft;
+        scrollTop = viewport.scrollTop;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDown) {
+          isDown = false;
+          if (viewport) viewport.style.cursor = '';
+        }
+      });
+
+      viewport.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - viewport.offsetLeft;
+        const y = e.pageY - viewport.offsetTop;
+        const walkX = (x - startX);
+        const walkY = (y - startY);
+        viewport.scrollLeft = scrollLeft - walkX;
+        viewport.scrollTop = scrollTop - walkY;
+      });
+
+      // Mouse wheel zoom with Ctrl/Cmd key
+      viewport.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          if (e.deltaY < 0) {
+            zoomIn();
+          } else {
+            zoomOut();
+          }
+        }
+      }, { passive: false });
+
+      // Viewport scroll listener to update Mini-Map indicator
+      viewport.addEventListener('scroll', () => {
+        if (minimapVisible) updateMinimap();
+      }, { passive: true });
+    }
+
+    // Responsive Window Resize Debounce
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (appScreen === 'results' && currentResultView === 'hierarchy') {
+          autoFitToScreen();
+        }
+      }, 150);
+    });
+
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('main-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      if (!sidebar || !backdrop) return;
+      const isOpen = sidebar.classList.contains('sidebar-open');
+      if (isOpen) {
+        sidebar.classList.remove('sidebar-open');
+        backdrop.classList.add('hidden');
+      } else {
+        sidebar.classList.add('sidebar-open');
+        backdrop.classList.remove('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    function renderKPIs(all) {
+      const pending = all.filter(r => r.status === 'pending').length;
+      const approved = all.filter(r => r.status === 'approved').length;
+      const rejected = all.filter(r => r.status === 'rejected').length;
+      const grid = document.getElementById('approval-kpi-grid');
+      if (!grid) return;
+
+      grid.innerHTML = `
+        <div class="bg-white border border-amber-200 rounded-2xl p-3.5 shadow-2xs">
+          <div class="text-[11px] font-semibold text-amber-700">รออนุมัติ</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1">${pending} <span class="text-xs font-medium text-slate-400">รายการ</span></div>
+        </div>
+        <div class="bg-white border border-emerald-200 rounded-2xl p-3.5 shadow-2xs">
+          <div class="text-[11px] font-semibold text-emerald-700">อนุมัติแล้ว</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1">${approved} <span class="text-xs font-medium text-slate-400">รายการ</span></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-2xs">
+          <div class="text-[11px] font-semibold text-slate-500">ไม่อนุมัติ</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1">${rejected} <span class="text-xs font-medium text-slate-400">รายการ</span></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-2xs">
+          <div class="text-[11px] font-semibold text-slate-500">คำขอทั้งหมด</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1">${all.length} <span class="text-xs font-medium text-slate-400">รายการ</span></div>
+        </div>
+      `;
+    }
+
+    function renderApprovalsTable() {
+      const all = window.OrgRequestsStore ? window.OrgRequestsStore.load() : [];
+      renderKPIs(all);
+
+      const q = (document.getElementById('req-search-input')?.value || '').trim().toLowerCase();
+      const typeF = document.getElementById('req-type-filter')?.value || 'all';
+      const statusF = document.getElementById('req-status-filter')?.value || 'all';
+
+      const statusRank = { pending: 0, approved: 1, rejected: 2 };
+      const rows = all.filter(r => {
+        if (typeF !== 'all' && r.type !== typeF) return false;
+        if (statusF !== 'all' && r.status !== statusF) return false;
+        if (q) {
+          const hay = `${r.id} ${r.orgName} ${r.orgId} ${r.childName} ${r.childId} ${r.parentName} ${r.requester} ${r.reason}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (statusRank[a.status] ?? 9) - (statusRank[b.status] ?? 9));
+
+      const tbody = document.getElementById('approvals-table-body');
+      if (!tbody) return;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">ไม่พบคำขอที่ตรงกับเงื่อนไข</td></tr>';
+        return;
+      }
+
+      const statusMap = {
+        pending: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">รออนุมัติ</span>',
+        approved: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">อนุมัติแล้ว</span>',
+        rejected: '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200 whitespace-nowrap">ไม่อนุมัติ</span>'
+      };
+
+      tbody.innerHTML = rows.map(req => {
+        const typeBadge = req.type === 'add'
+          ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">+ เพิ่มหน่วยงานย่อย</span>'
+          : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">- นำออกจากผัง</span>';
+
+        const targetPath = req.type === 'remove' ? (req.childPath || req.parentPath || '') : (req.parentPath || '');
+        const orgUrl = `./org-tree.html?org=${encodeURIComponent(req.orgId || '151')}${targetPath ? `&path=${encodeURIComponent(targetPath)}` : ''}`;
+
+        const actionBtns = req.status === 'pending'
+          ? `<div class="inline-flex items-center gap-1.5">
+               <a href="${orgUrl}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold whitespace-nowrap">ดูผัง</a>
+               <button type="button" onclick="handleApprove('${req.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap">อนุมัติ</button>
+               <button type="button" onclick="handleReject('${req.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 text-slate-600 text-[11px] font-semibold cursor-pointer whitespace-nowrap">ไม่อนุมัติ</button>
+             </div>`
+          : `<a href="${orgUrl}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold whitespace-nowrap">ดูผัง</a>`;
+
+        const levelNum = req.targetLevel || (req.type === 'add'
+          ? ((req.parentPath || '').split('.').filter(Boolean).length + 1)
+          : ((req.childPath || req.parentPath || '').split('.').filter(Boolean).length || '-'));
+        const levelBadge = `<span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200/80">Lv.${levelNum}</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50/70 ${req.status !== 'pending' ? 'opacity-75' : ''}">
+            <td class="py-3.5 px-4 whitespace-nowrap align-top">${typeBadge}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap align-top">
+              <div class="font-semibold text-slate-900">${req.orgName || '-'}</div>
+              <div class="font-mono text-[10.5px] text-slate-400">ID: ${req.orgId || '-'}</div>
+            </td>
+            <td class="py-3.5 px-3 align-top max-w-[270px]">
+              <div class="font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">${levelBadge}<span>${req.childName}</span> <span class="font-mono text-[10.5px] font-normal text-slate-400">#${req.childId}</span></div>
+              <div class="text-[11px] text-slate-500 truncate mt-0.5" title="${req.parentName}">ภายใต้: <span class="text-slate-700">${req.parentName}</span></div>
+            </td>
+            <td class="py-3.5 px-3 align-top max-w-[250px]">
+              <div class="text-slate-800 font-medium leading-snug">${req.reason}</div>
+              <div class="text-[11px] text-slate-400 mt-1">${req.requester} · ${req.date}</div>
+            </td>
+            <td class="py-3.5 px-3 whitespace-nowrap align-top">${statusMap[req.status] || ''}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap align-top">${actionBtns}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    let pendingDecision = { id: null, action: null };
+
+    function handleApprove(id) {
+      openDecisionModal(id, 'approve');
+    }
+
+    function handleReject(id) {
+      openDecisionModal(id, 'reject');
+    }
+
+    function openDecisionModal(id, action) {
+      const all = window.OrgRequestsStore ? window.OrgRequestsStore.load() : [];
+      const req = all.find(r => r.id === id);
+      if (!req) return;
+
+      pendingDecision = { id, action };
+      const isApprove = action === 'approve';
+
+      const iconWrap = document.getElementById('dec-icon-wrap');
+      const titleEl = document.getElementById('dec-title');
+      const subEl = document.getElementById('dec-subtitle');
+      const summaryEl = document.getElementById('dec-summary-box');
+      const rejectWrap = document.getElementById('dec-reject-reason-wrap');
+      const rejectInput = document.getElementById('dec-reject-reason');
+      const warnEl = document.getElementById('dec-warning-note');
+      const confirmBtn = document.getElementById('dec-confirm-btn');
+
+      if (rejectInput) rejectInput.value = '';
+
+      if (isApprove) {
+        iconWrap.className = 'w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0';
+        iconWrap.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5"></i>';
+        titleEl.textContent = 'ยืนยันการอนุมัติคำขอปรับปรุงผัง';
+        subEl.textContent = 'ตรวจสอบความถูกต้องของหน่วยงานก่อนยืนยัน';
+        rejectWrap.classList.add('hidden');
+        warnEl.classList.remove('hidden');
+        confirmBtn.className = 'h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer';
+        confirmBtn.textContent = 'ยืนยันการอนุมัติ';
+      } else {
+        iconWrap.className = 'w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center flex-shrink-0';
+        iconWrap.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5"></i>';
+        titleEl.textContent = 'ยืนยันการไม่อนุมัติคำขอ';
+        subEl.textContent = 'คำขอจะถูกบันทึกสถานะเป็นไม่อนุมัติและไม่เปลี่ยนแปลงผัง';
+        rejectWrap.classList.remove('hidden');
+        warnEl.classList.add('hidden');
+        confirmBtn.className = 'h-9 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer';
+        confirmBtn.textContent = 'ยืนยันไม่อนุมัติ';
+      }
+
+      const actionText = req.type === 'add' ? 'เพิ่มหน่วยงานย่อยเข้าผัง' : 'นำหน่วยงานย่อยออกจากผัง';
+      const levelNum = req.targetLevel || (req.type === 'add'
+        ? ((req.parentPath || '').split('.').filter(Boolean).length + 1)
+        : ((req.childPath || req.parentPath || '').split('.').filter(Boolean).length || '-'));
+      summaryEl.innerHTML = `
+        <div class="text-[11px] font-semibold ${req.type === 'add' ? 'text-blue-700' : 'text-rose-700'}">${actionText} (ระดับ Lv.${levelNum})</div>
+        <div class="font-bold text-slate-900 text-sm">${req.childName} <span class="font-mono text-[11px] font-normal text-slate-400">#${req.childId}</span></div>
+        <div class="text-[11px] text-slate-600">หน่วยงานหลัก: <strong>${req.orgName || '-'}</strong> (#${req.orgId || '-'})</div>
+        <div class="text-[11px] text-slate-600">ภายใต้สังกัด: ${req.parentName}</div>
+      `;
+
+      const modal = document.getElementById('decision-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDecisionModal() {
+      const modal = document.getElementById('decision-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingDecision = { id: null, action: null };
+    }
+
+    function confirmDecision() {
+      const { id, action } = pendingDecision;
+      if (!id || !action) return;
+      if (window.OrgRequestsStore) {
+        window.OrgRequestsStore.updateStatus(id, action === 'approve' ? 'approved' : 'rejected');
+      }
+      closeDecisionModal();
+      renderApprovalsTable();
+      showToast(action === 'approve' ? 'อนุมัติคำขอปรับปรุงผังเรียบร้อยแล้ว' : 'บันทึกสถานะไม่อนุมัติคำขอแล้ว');
+    }
+
+    function resetDemoRequests() {
+      if (window.OrgRequestsStore) window.OrgRequestsStore.reset();
+      renderApprovalsTable();
+      showToast('รีเซ็ตข้อมูลคำขอตัวอย่างเรียบร้อย');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderApprovalsTable();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+  <script>
+    window.toggleRealSidebarGroup = function(headerEl) {
+      if (!headerEl) return;
+      const group = headerEl.parentElement;
+      const children = group ? group.querySelector('.real-children-group') : null;
+      const chevron = headerEl.querySelector('.real-group-chevron');
+      if (children) children.classList.toggle('hidden');
+      if (chevron) chevron.classList.toggle('rotate-180');
+    };
+  </script>
+</body>
+</html>
