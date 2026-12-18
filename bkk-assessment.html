@@ -329,20 +329,14 @@
 
     <!-- Navigation Items -->
     <nav class="flex flex-col gap-0.5">
-
-      <!-- 1. จัดการหน่วยงาน -->
       <a href="./organizations.html" class="real-menu-item">
         <i data-lucide="building-2" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการหน่วยงาน</span>
       </a>
-
-      <!-- 2. จัดการ Case -->
       <a href="./cases.html" class="real-menu-item mt-1">
         <i data-lucide="file-text" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการ Case</span>
       </a>
-
-      <!-- ปลดล็อกและโควต้า -->
       <div class="flex flex-col gap-1 mt-1">
         <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
           <i data-lucide="lock-open" class="w-[18px] h-[18px] flex-shrink-0"></i>
@@ -350,37 +344,27 @@
           <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
         </div>
         <div class="real-children-group">
-          <a href="./reset-otp.html" class="real-nested-item">
-            <span class="flex-1 truncate">Reset OTP</span>
-          </a>
-          <a href="./unblock-account.html" class="real-nested-item">
-            <span class="flex-1 truncate">ปลดบล็อกบัญชี</span>
-          </a>
-          <a href="./quota.html" class="real-nested-item">
-            <span class="flex-1 truncate">เพิ่มโควต้า</span>
-          </a>
+          <a href="./reset-otp.html" class="real-nested-item"><span class="flex-1 truncate">Reset OTP</span></a>
+          <a href="./unblock-account.html" class="real-nested-item"><span class="flex-1 truncate">ปลดบล็อกบัญชี</span></a>
+          <a href="./quota.html" class="real-nested-item"><span class="flex-1 truncate">เพิ่มโควต้า</span></a>
         </div>
       </div>
-
-      <!-- 4. Flex Message -->
+      <a href="./users.html" class="real-menu-item mt-1">
+        <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">จัดการผู้ใช้</span>
+      </a>
+      <a href="./bot-studio.html" class="real-menu-item mt-1">
+        <i data-lucide="bot" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">จัดการ Line Bot</span>
+      </a>
+      <a href="./trigger-simulator.html" class="real-menu-item mt-1">
+        <i data-lucide="git-fork" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
+      </a>
       <a href="./flex-message.html" class="real-menu-item mt-1">
         <i data-lucide="message-square" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">Flex Message</span>
       </a>
-
-<!-- 6. จัดการแชทบอท (Bot Studio) -->
-      <a href="./bot-studio.html" class="real-menu-item mt-1">
-        <i data-lucide="bot" class="w-[18px] h-[18px] shrink-0"></i>
-        <span class="flex-1 truncate">จัดการ Line Bot</span>
-      </a>
-
-      <!-- ทดสอบ Trigger ส่งต่อ -->
-      <a href="./trigger-simulator.html" class="real-menu-item mt-1">
-        <i data-lucide="git-fork" class="w-[18px] h-[18px] shrink-0"></i>
-        <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
-      </a>
-
-      <!-- 6. รายงานและสถิติ -->
       <div class="flex flex-col gap-1 mt-1">
         <div class="real-group-header real-group-active" onclick="toggleRealSidebarGroup(this)">
           <i data-lucide="chart-column" class="w-[18px] h-[18px] flex-shrink-0"></i>
@@ -388,18 +372,9 @@
           <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
         </div>
         <div class="real-children-group">
-<a href="./org-group-stats.html" class="real-nested-item">
-            <span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span>
-          </a>
-<a href="./event-group-stats.html" class="real-nested-item" title="สุขภาพหน่วยงาน (Active)">
-  <span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span>
-</a>
-          <a href="./richmenu-stats.html" class="real-nested-item">
-            <span class="flex-1 truncate">สถิติ Rich Menu</span>
-          </a>
-          <a href="./exchange-stats.html" class="real-nested-item">
-            <span class="flex-1 truncate">สถิติ Exchange & Quota</span>
-          </a>
+          <a href="./org-group-stats.html" class="real-nested-item"><span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span></a>
+          <a href="./richmenu-stats.html" class="real-nested-item"><span class="flex-1 truncate">สถิติ Rich Menu</span></a>
+          <a href="./exchange-stats.html" class="real-nested-item"><span class="flex-1 truncate">สถิติ Exchange &amp; Quota</span></a>
           <a href="./bkk-assessment.html" class="real-nested-item real-nested-active font-medium" title="คำนวณคะแนนคุณภาพแต่ละเขตและหน่วยงานในกลุ่มเพื่อนชัชชาติ เพื่อใช้ประเมิน กทม.">
             <span class="flex-1 truncate">ประเมินคุณภาพ กทม.</span>
             <span class="real-action-group">
@@ -407,13 +382,9 @@
               <span class="real-action-badge" title="เปิดดู JSON API" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php', '_blank')">[JSON]</span>
             </span>
           </a>
-          <a href="./impact.html" class="real-nested-item">
-            <span class="flex-1 truncate">คำนวณ Impact</span>
-          </a>
+          <a href="./impact.html" class="real-nested-item"><span class="flex-1 truncate">คำนวณ Impact</span></a>
         </div>
       </div>
-
-      <!-- บัญชี / สร้างหน่วยงาน -->
       <div class="flex flex-col gap-1 mt-1">
         <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
           <i data-lucide="building" class="w-[18px] h-[18px] flex-shrink-0"></i>
@@ -421,39 +392,31 @@
           <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
         </div>
         <div class="real-children-group">
-          <a href="./create-official-account.html" class="real-nested-item">
-            <span class="flex-1 truncate">สร้างบัญชีทางการ</span>
-          </a>
-          <a href="./create-org-chart.html" class="real-nested-item">
-            <span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span>
-          </a>
-          <a href="./org-tree.html" class="real-nested-item" title="ผังโครงสร้างหน่วยงาน">
-            <span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span>
-          </a>
-          <a href="./org-tree-approvals.html" class="real-nested-item" title="อนุมัติคำขอผังหน่วยงาน">
-            <span class="flex-1 truncate">อนุมัติคำขอผังหน่วยงาน</span>
-          </a>
+          <a href="./create-official-account.html" class="real-nested-item"><span class="flex-1 truncate">สร้างบัญชีทางการ</span></a>
+          <a href="./create-org-chart.html" class="real-nested-item"><span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span></a>
+          <a href="./create-subcategory.html" class="real-nested-item" title="สร้างประเภทย่อย"><span class="flex-1 truncate">สร้างประเภทย่อย</span></a>
+          <a href="./org-tree.html" class="real-nested-item" title="ผังโครงสร้างหน่วยงาน"><span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span></a>
         </div>
       </div>
-
-      <!-- จัดการผู้ใช้ -->
-      <a href="./users.html" class="real-menu-item mt-1">
-        <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0"></i>
-        <span class="flex-1 truncate">จัดการผู้ใช้</span>
-      </a>
-
-      <!-- ประวัติการแก้ไข -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="network" class="w-[18px] h-[18px] flex-shrink-0"></i>
+          <span class="flex-1 truncate">ผังและกลุ่มหน่วยงาน</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./event-group-stats.html" class="real-nested-item" title="สุขภาพหน่วยงาน (Active)"><span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span></a>
+          <a href="./org-tree-approvals.html" class="real-nested-item" title="อนุมัติคำขอผังหน่วยงาน"><span class="flex-1 truncate">อนุมัติคำขอผังหน่วยงาน</span></a>
+        </div>
+      </div>
       <a href="./audit-logs.html" class="real-menu-item mt-1">
         <i data-lucide="history" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">ประวัติการแก้ไข</span>
       </a>
-
-      <!-- 7. FAQ -->
       <a href="./faq.html" class="real-menu-item mt-1">
         <i data-lucide="help-circle" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">FAQ</span>
       </a>
-
     </nav>
   </aside>
 
