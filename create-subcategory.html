@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>สร้างประเภทย่อย (Sub-category) - Traffy Backstage</title>
 
   <!-- Tailwind CSS -->
@@ -198,12 +198,29 @@
 
     .bento-surface {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02);
+    }
+
+    .drawer-panel {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .modal-card {
+      opacity: 0;
+      transform: scale(0.95) translateY(8px);
+      transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.modal-open .modal-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
     }
   </style>
 </head>
-<body class="flex h-screen overflow-hidden bg-[#f8fafc] text-slate-900">
+<body class="flex h-dvh overflow-hidden bg-[#f8fafc] text-slate-900">
 
   <!-- Mobile Sidebar Backdrop -->
   <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()"
@@ -222,7 +239,7 @@
           <p class="m-0 text-[11px] sm:text-xs text-slate-600 truncate">chayanid@nectec.or.th</p>
         </div>
         <button type="button" onclick="toggleMobileSidebar()"
-          class="md:hidden absolute top-2.5 right-2.5 w-8 h-8 flex items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          class="md:hidden absolute top-2.5 right-2.5 w-8 h-8 flex items-center justify-center rounded-full bg-slate-200/75 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           title="ปิดเมนู" aria-label="ปิดเมนูนำทาง">
           <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
         </button>
@@ -332,7 +349,7 @@
   </aside>
 
   <!-- MAIN CONTENT -->
-  <main class="flex-1 flex flex-col min-w-0 bg-[#f8fafc] overflow-hidden h-screen">
+  <main class="flex-1 flex flex-col min-w-0 bg-[#f8fafc] overflow-hidden h-dvh">
 
     <!-- Topbar Header -->
     <header class="real-topbar">
@@ -348,10 +365,10 @@
       </div>
 
       <!-- Accessible Org Switcher -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 shrink-0 min-w-0">
         <label for="org-scenario-select" class="hidden sm:inline text-xs font-medium text-slate-600">หน่วยงาน:</label>
         <select id="org-scenario-select" onchange="setScenario(this.value)"
-          class="min-h-[34px] px-3 py-1 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-900 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
+          class="min-h-[34px] max-w-[175px] sm:max-w-none truncate px-2.5 sm:px-3 py-1 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-900 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600">
           <option value="non_premium_locked">เทศบาลตำบลบางปู (#4102) — Standard</option>
           <option value="non_premium_override">อบต. หนองสาหร่าย (#5218) — ปลดล็อกชั่วคราว</option>
           <option value="premium">กรุงเทพมหานคร (#102) — Premium</option>
@@ -360,198 +377,308 @@
     </header>
 
     <!-- Scrollable Body -->
-    <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-      <div class="max-w-5xl mx-auto space-y-5 pb-10">
+    <div class="flex-1 overflow-y-auto px-3.5 py-4 sm:px-6 sm:py-5">
+      <div class="max-w-6xl mx-auto space-y-4 pb-8">
 
-        <!-- 1. Page Heading -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">จัดการประเภทย่อยของหน่วยงาน</h1>
-            <p class="text-xs text-slate-600 mt-0.5">ตั้งค่าประเภทย่อยสำหรับรับเรื่องแจ้งและกำหนดทีมรับผิดชอบ</p>
+        <!-- 1. Compact Page Header + Inline Summary -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">ประเภทย่อยของหน่วยงาน</h1>
+              <span id="tier-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border">—</span>
+            </div>
+            <!-- Single-line Stat Pills -->
+            <div id="summary-strip" class="flex items-center gap-1.5 flex-nowrap text-[11px] sm:text-xs text-slate-600 mt-1.5"></div>
           </div>
-          <span id="selected-org-tier-badge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold border">—</span>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="banner-action-btn" onclick="handleTierAction()"
+              class="hidden min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium cursor-pointer transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+            </button>
+            <button type="button" id="open-create-drawer-btn" onclick="openCreateDrawer()"
+              class="hidden min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-medium cursor-pointer transition-colors shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span>เพิ่มประเภทย่อย</span>
+            </button>
+          </div>
         </div>
 
-        <!-- 2. Single Clean Entitlement Banner (No redundant repeats) -->
-        <section id="tier-gate-banner" aria-live="polite" class="rounded-2xl border p-4 sm:p-5 transition-colors"></section>
+        <!-- 2. Custom Org Sub-categories Section -->
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">เฉพาะหน่วยงาน</h2>
+              <span id="custom-count-badge" class="text-xs font-mono-code font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-700">0</span>
+            </div>
+            <div id="quota-inline-hint" class="hidden items-center gap-2 text-xs font-mono-code text-slate-500"></div>
+          </div>
 
-        <!-- 3. Dynamic Workspace (Adapts cleanly when Non-Premium Locked vs Unlocked/Premium) -->
-        <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div id="custom-subcat-container"></div>
+        </section>
 
-          <!-- Create Form Column (Hidden cleanly when Non-Premium & Locked — no blurred Paywall overlay!) -->
-          <section id="create-form-section" class="hidden lg:col-span-5 bento-surface rounded-2xl overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <i data-lucide="folder-plus" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
-                <h2 class="text-sm font-bold text-slate-900">เพิ่มประเภทย่อยเฉพาะหน่วยงาน</h2>
-              </div>
-              <span id="form-quota-pill" class="text-[11px] font-mono-code font-semibold px-2.5 py-0.5 rounded-full border">—</span>
+        <!-- 3. Standard Shared Sub-categories (Compact 3-Col Responsive Grid) -->
+        <section class="space-y-2.5 pt-1">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">มาตรฐานกลาง</h2>
+              <span id="std-count-badge" class="text-xs font-mono-code font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-700">0/0</span>
             </div>
 
-            <form id="create-subcat-form" onsubmit="handleCreateSubcat(event)" class="p-5 space-y-4">
-              <div>
-                <label for="input-parent-cat" class="block text-xs font-bold text-slate-700 mb-1.5">หมวดหมู่หลัก</label>
-                <select id="input-parent-cat"
-                  class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                  <option value="ถนนและทางเท้า">ถนนและทางเท้า</option>
-                  <option value="ไฟฟ้าและแสงสว่าง">ไฟฟ้าและแสงสว่าง</option>
-                  <option value="ความสะอาดและขยะ">ความสะอาดและขยะ</option>
-                  <option value="น้ำท่วมและท่อระบายน้ำ">น้ำท่วมและท่อระบายน้ำ</option>
-                  <option value="ความปลอดภัยและจราจร">ความปลอดภัยและจราจร</option>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <div class="relative flex-1 sm:w-60">
+                <label for="std-search-input" class="sr-only">ค้นหาประเภทย่อยมาตรฐานกลาง</label>
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="std-search-input" type="text" oninput="setStdSearch(this.value)" placeholder="ค้นหาประเภทย่อย..."
+                  class="w-full min-h-[36px] pl-8 pr-8 py-1 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                <button type="button" id="std-search-clear" onclick="clearStdSearch()" aria-label="ล้างคำค้นหา"
+                  class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-600 flex items-center justify-center cursor-pointer transition-colors">
+                  <i data-lucide="x" class="w-3 h-3" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Mobile Category Dropdown (No horizontal scroll!) -->
+              <div class="md:hidden shrink-0 max-w-[44%]">
+                <label for="std-category-select" class="sr-only">กรองตามหมวดหมู่</label>
+                <select id="std-category-select" onchange="setStdCategory(this.value)"
+                  class="w-full min-h-[36px] px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 cursor-pointer focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                  <option value="">ทุกหมวดหมู่</option>
                 </select>
               </div>
-
-              <div>
-                <label for="input-subcat-name" class="block text-xs font-bold text-slate-700 mb-1.5">ชื่อประเภทย่อย <span class="text-rose-700">*</span></label>
-                <input id="input-subcat-name" type="text" required placeholder="เช่น ฝาท่อระบายน้ำชำรุด / ถนนทรุดตัว"
-                  class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600">
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="input-sla-days" class="block text-xs font-bold text-slate-700 mb-1.5">เป้าหมาย SLA (วัน)</label>
-                  <input id="input-sla-days" type="number" min="1" max="90" value="7"
-                    class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono-code text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                </div>
-                <div>
-                  <label for="input-assign-team" class="block text-xs font-bold text-slate-700 mb-1.5">ทีมรับเรื่องอัตโนมัติ</label>
-                  <select id="input-assign-team"
-                    class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                    <option value="กองช่าง">กองช่าง</option>
-                    <option value="กองสาธารณสุข">กองสาธารณสุข</option>
-                    <option value="ฝ่ายเทศกิจ">ฝ่ายเทศกิจ</option>
-                    <option value="ศูนย์รับเรื่องกลาง">ศูนย์รับเรื่องกลาง</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label for="input-subcat-desc" class="block text-xs font-bold text-slate-700 mb-1.5">คำอธิบายเพิ่มเติม</label>
-                <textarea id="input-subcat-desc" rows="2" placeholder="ระบุรายละเอียดที่แสดงให้ผู้แจ้งเห็น..."
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none"></textarea>
-              </div>
-
-              <button type="submit" id="submit-subcat-btn"
-                class="w-full min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1">
-                <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
-                <span>สร้างประเภทย่อย</span>
-              </button>
-            </form>
-          </section>
-
-          <!-- Right / Primary Column -->
-          <div id="list-column" class="lg:col-span-12 space-y-5">
-
-            <!-- Custom Org Sub-categories (Only shown when canCreate OR has existing items) -->
-            <section id="custom-subcat-section" class="hidden bento-surface rounded-2xl overflow-hidden">
-              <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="tags" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
-                  <h2 class="text-sm font-bold text-slate-900">ประเภทย่อยเฉพาะหน่วยงาน</h2>
-                  <span id="custom-subcat-count" class="text-[11px] font-mono-code font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">0</span>
-                </div>
-                <span id="custom-subcat-hint" class="text-xs text-slate-600">—</span>
-              </div>
-              <div id="custom-subcat-list" class="p-4"></div>
-            </section>
-
-            <!-- Primary Workspace for Non-Premium: Standard Shared Sub-categories -->
-            <section class="bento-surface rounded-2xl overflow-hidden">
-              <div class="px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="layers" class="w-4 h-4 text-blue-700" aria-hidden="true"></i>
-                  <div>
-                    <h2 class="text-sm font-bold text-slate-900">ประเภทย่อยมาตรฐานกลาง</h2>
-                    <p class="text-xs text-slate-600">เปิด/ปิดใช้งานได้ทันทีโดยไม่ต้องเป็นหน่วยงานพรีเมียม</p>
-                  </div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span id="standard-enabled-pill" class="px-2.5 py-1 rounded-full text-xs font-mono-code font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">—</span>
-                  <div class="relative w-full sm:w-48">
-                    <label for="std-search-input" class="sr-only">ค้นหาประเภทย่อยมาตรฐานกลาง</label>
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
-                    <input id="std-search-input" type="text" oninput="setStdSearch(this.value)" placeholder="ค้นหาประเภท..."
-                      class="w-full min-h-[34px] pl-8 pr-3 py-1 rounded-full border border-slate-300 bg-slate-50 text-xs text-slate-900 placeholder-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
-                  </div>
-                </div>
-              </div>
-              <div id="standard-subcat-list" class="divide-y divide-slate-100"></div>
-            </section>
-
+            </div>
           </div>
-        </div>
+
+          <!-- Desktop Category Filter Chips (Wraps cleanly, no scrollbar) -->
+          <div id="std-category-chips" class="hidden md:flex items-center flex-wrap gap-1.5"></div>
+
+          <!-- Responsive Category Cards Grid (1 col mobile, 2 col md, 3 col xl) -->
+          <div id="standard-subcat-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </section>
 
       </div>
     </div>
   </main>
 
-  <!-- Upgrade / Request Quota Modal (WCAG 2.2 AA Compliant) -->
-  <div id="upgrade-modal" role="dialog" aria-modal="true" aria-labelledby="upgrade-modal-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" aria-hidden="true"
-    onclick="if(event.target===this) closeUpgradeModal()">
-    <div class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
-            <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
-          </div>
-          <div>
-            <h3 id="upgrade-modal-title" class="text-sm font-bold text-slate-900">ส่งคำขอเปิดสิทธิ์สร้างประเภทย่อย</h3>
-            <p class="text-xs text-slate-600" id="upgrade-modal-org">—</p>
-          </div>
+  <!-- Responsive Drawer (Bottom Sheet on Mobile, Side Drawer on Desktop) -->
+  <div id="subcat-drawer-backdrop"
+    class="fixed inset-0 z-50 hidden bg-slate-900/35 backdrop-blur-xs transition-opacity" aria-hidden="true"
+    onclick="if(event.target===this) closeSubcatDrawer()">
+    <aside id="subcat-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"
+      class="drawer-panel fixed inset-x-0 bottom-0 max-h-[90dvh] rounded-t-3xl sm:rounded-none sm:inset-y-0 sm:right-0 sm:left-auto sm:w-full sm:max-w-md sm:max-h-none bg-white shadow-2xl border-t sm:border-t-0 sm:border-l border-slate-200 flex flex-col translate-y-full sm:translate-y-0 sm:translate-x-full">
+      <div class="w-10 h-1 rounded-full bg-slate-300 mx-auto mt-2.5 sm:hidden" aria-hidden="true"></div>
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="drawer-title" class="text-base font-bold text-slate-900">เพิ่มประเภทย่อย</h2>
+          <p id="drawer-subtitle" class="text-xs text-slate-500 mt-0.5 truncate">กำหนดรายละเอียดและทีมรับผิดชอบอัตโนมัติ</p>
         </div>
-        <button type="button" id="upgrade-modal-close" onclick="closeUpgradeModal()" aria-label="ปิดหน้าต่าง"
-          class="w-8 h-8 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+        <button type="button" onclick="closeSubcatDrawer()" aria-label="ปิดหน้าต่าง"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
           <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
         </button>
       </div>
-      <form onsubmit="submitUpgradeRequest(event)" class="p-5 space-y-3.5 text-xs">
+
+      <form id="create-subcat-form" onsubmit="handleSubcatSubmit(event)" class="flex-1 overflow-y-auto p-6 space-y-5">
         <div>
-          <label for="upgrade-req-type" class="block font-bold text-slate-700 mb-1">ประเภทคำขอ</label>
-          <select id="upgrade-req-type"
-            class="w-full min-h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-            <option value="upgrade_premium">อัปเกรดเป็นหน่วยงานพรีเมียม (สร้างได้ไม่จำกัด)</option>
-            <option value="temp_quota">ขอโควตาชั่วคราว (สูงสุด 3 รายการ)</option>
+          <label for="input-parent-cat" class="block text-sm font-medium text-slate-700 mb-1.5">หมวดหมู่หลัก</label>
+          <select id="input-parent-cat"
+            class="w-full min-h-[42px] px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-900 focus:bg-white focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+            <option value="ถนนและทางเท้า">ถนนและทางเท้า</option>
+            <option value="ไฟฟ้าและแสงสว่าง">ไฟฟ้าและแสงสว่าง</option>
+            <option value="ความสะอาดและขยะ">ความสะอาดและขยะ</option>
+            <option value="น้ำท่วมและท่อระบายน้ำ">น้ำท่วมและท่อระบายน้ำ</option>
+            <option value="ความปลอดภัยและจราจร">ความปลอดภัยและจราจร</option>
           </select>
         </div>
+
         <div>
-          <label for="upgrade-req-reason" class="block font-bold text-slate-700 mb-1">เหตุผล / ความจำเป็น <span class="text-rose-700">*</span></label>
-          <textarea id="upgrade-req-reason" rows="3" required placeholder="ระบุเหตุผลที่หน่วยงานต้องใช้ประเภทย่อยเพิ่มเติม..."
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none"></textarea>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="input-subcat-name" class="block text-sm font-medium text-slate-700">ชื่อประเภทย่อย <span class="text-rose-600">*</span></label>
+            <span id="name-char-count" class="text-xs font-mono-code text-slate-400">0/80</span>
+          </div>
+          <input id="input-subcat-name" type="text" required maxlength="80" oninput="updateNameCounter()"
+            placeholder="เช่น ฝาท่อระบายน้ำชำรุด / ถนนทรุดตัว"
+            class="w-full min-h-[42px] px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
         </div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="closeUpgradeModal()"
-            class="min-h-[36px] px-4 py-1.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">ยกเลิก</button>
-          <button type="submit"
-            class="min-h-[36px] px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1">ส่งคำขอ</button>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="input-sla-days" class="block text-sm font-medium text-slate-700 mb-1.5">เป้าหมาย SLA</label>
+            <div class="relative">
+              <input id="input-sla-days" type="number" min="1" max="90" value="7" required
+                class="w-full min-h-[42px] pl-3.5 pr-10 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-mono-code text-slate-900 focus:bg-white focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">วัน</span>
+            </div>
+          </div>
+          <div>
+            <label for="input-assign-team" class="block text-sm font-medium text-slate-700 mb-1.5">ทีมรับเรื่อง</label>
+            <select id="input-assign-team"
+              class="w-full min-h-[42px] px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-900 focus:bg-white focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick SLA Presets -->
+        <div class="flex items-center gap-1.5 flex-wrap -mt-2">
+          <span class="text-xs text-slate-400 mr-1">ด่วน:</span>
+          <button type="button" onclick="setSlaPreset(1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-mono-code text-slate-700 cursor-pointer transition-colors">1 วัน</button>
+          <button type="button" onclick="setSlaPreset(3)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-mono-code text-slate-700 cursor-pointer transition-colors">3 วัน</button>
+          <button type="button" onclick="setSlaPreset(7)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-mono-code text-slate-700 cursor-pointer transition-colors">7 วัน</button>
+          <button type="button" onclick="setSlaPreset(14)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-mono-code text-slate-700 cursor-pointer transition-colors">14 วัน</button>
+          <button type="button" onclick="setSlaPreset(30)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-mono-code text-slate-700 cursor-pointer transition-colors">30 วัน</button>
+        </div>
+
+        <div>
+          <label for="input-subcat-desc" class="block text-sm font-medium text-slate-700 mb-1.5">คำอธิบายเพิ่มเติม <span class="text-slate-400 font-normal">(ไม่บังคับ)</span></label>
+          <textarea id="input-subcat-desc" rows="3" maxlength="200" placeholder="รายละเอียดที่แสดงให้ผู้แจ้งเห็น..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 resize-none"></textarea>
+        </div>
+      </form>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/60 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeSubcatDrawer()"
+          class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium cursor-pointer transition-colors">
+          ยกเลิก
+        </button>
+        <button type="submit" form="create-subcat-form" id="submit-subcat-btn"
+          class="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1">
+          <span id="submit-btn-text">สร้างประเภทย่อย</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Admin Temporary Unlock Modal -->
+  <div id="unlock-modal" role="dialog" aria-modal="true" aria-labelledby="unlock-modal-title"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs" aria-hidden="true"
+    onclick="if(event.target===this) closeModal('unlock-modal')">
+    <div class="modal-card bg-white w-full max-w-md rounded-3xl border border-slate-200/80 shadow-2xl overflow-hidden">
+      <div class="px-6 pt-5 pb-4 border-b border-slate-100 flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="unlock-modal-title" class="text-base font-bold text-slate-900">ปลดล็อกสิทธิ์ชั่วคราว</h3>
+            <p class="text-xs text-slate-500 mt-0.5 truncate" id="unlock-modal-org">—</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('unlock-modal')" aria-label="ปิดหน้าต่าง"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitAdminUnlock(event)" class="p-6 space-y-4 text-sm">
+        <div>
+          <span class="block font-medium text-slate-700 mb-2">โควตาที่อนุญาตชั่วคราว</span>
+          <input type="hidden" id="unlock-quota-select" value="3">
+          <div id="unlock-quota-pills" class="grid grid-cols-3 gap-2">
+            <button type="button" data-quota="3" onclick="selectUnlockQuota(3)"
+              class="unlock-quota-btn py-2.5 px-3 rounded-xl border text-center font-medium cursor-pointer transition-all">3 รายการ</button>
+            <button type="button" data-quota="5" onclick="selectUnlockQuota(5)"
+              class="unlock-quota-btn py-2.5 px-3 rounded-xl border text-center font-medium cursor-pointer transition-all">5 รายการ</button>
+            <button type="button" data-quota="10" onclick="selectUnlockQuota(10)"
+              class="unlock-quota-btn py-2.5 px-3 rounded-xl border text-center font-medium cursor-pointer transition-all">10 รายการ</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="unlock-reason-input" class="block font-medium text-slate-700 mb-1.5">เหตุผลสำหรับ Audit Log <span class="text-rose-600">*</span></label>
+          <textarea id="unlock-reason-input" rows="3" required placeholder="ระบุเหตุผลที่เปิดสิทธิ์ชั่วคราว..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 resize-none"></textarea>
+          <div class="flex items-center gap-1.5 flex-wrap mt-2">
+            <span class="text-xs text-slate-400">ตัวอย่าง:</span>
+            <button type="button" onclick="setUnlockReason('เปิดรับเรื่องเฉพาะกิจช่วงฤดูฝน')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs text-slate-600 cursor-pointer transition-colors">ช่วงฤดูฝน</button>
+            <button type="button" onclick="setUnlockReason('รองรับงานเทศกาล/อีเวนต์ในพื้นที่')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs text-slate-600 cursor-pointer transition-colors">งานอีเวนต์</button>
+            <button type="button" onclick="setUnlockReason('โครงการเร่งด่วนของหน่วยงาน')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs text-slate-600 cursor-pointer transition-colors">โครงการเร่งด่วน</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <span class="text-xs text-slate-400 flex items-center gap-1">
+            <i data-lucide="file-text" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>บันทึกลง Audit Log</span>
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal('unlock-modal')"
+              class="min-h-[38px] px-4 py-1.5 rounded-xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 cursor-pointer transition-colors">ยกเลิก</button>
+            <button type="submit"
+              class="min-h-[38px] px-5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium cursor-pointer transition-colors">ยืนยันปลดล็อก</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs" aria-hidden="true"
+    onclick="if(event.target===this) closeModal('delete-modal')">
+    <div class="modal-card bg-white w-full max-w-sm rounded-3xl border border-slate-200/80 shadow-2xl overflow-hidden">
+      <div class="px-6 pt-5 pb-4 flex items-start justify-between gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <button type="button" onclick="closeModal('delete-modal')" aria-label="ปิดหน้าต่าง"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="px-6 pb-5 space-y-2">
+        <h3 id="delete-modal-title" class="text-base font-bold text-slate-900">ลบประเภทย่อยนี้?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">ต้องการลบ <span id="delete-target-name" class="inline-block px-2 py-0.5 rounded-md bg-slate-100 font-semibold text-slate-900"></span> ออกจากหน่วยงานใช่หรือไม่</p>
+        <p class="text-xs text-slate-400">หากมีประวัติเรื่องแจ้งเดิม แนะนำให้ปิดใช้งานชั่วคราวแทนเพื่อเก็บสถิติไว้</p>
+      </div>
+      <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2">
+        <button type="button" onclick="closeModal('delete-modal')"
+          class="min-h-[38px] px-4 py-1.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 font-medium hover:bg-slate-50 cursor-pointer transition-colors">ยกเลิก</button>
+        <button type="button" id="pause-instead-btn" onclick="pauseInsteadOfDelete()"
+          class="hidden min-h-[38px] px-4 py-1.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 font-medium hover:bg-slate-100 cursor-pointer transition-colors">ปิดใช้งานแทน</button>
+        <button type="button" id="confirm-delete-btn" onclick="confirmDeleteSubcat()"
+          class="min-h-[38px] px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium cursor-pointer transition-colors">ลบถาวร</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Box -->
   <div id="toast-box" role="status" aria-live="polite"
-    class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 z-50 pointer-events-none">
-    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-medium border border-slate-800">
-      <i data-lucide="info" class="w-4 h-4 text-emerald-400" aria-hidden="true"></i>
+    class="fixed inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-6 sm:right-6 flex justify-center sm:justify-end transform translate-y-20 opacity-0 transition-all duration-300 z-[60] pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl border border-slate-700/60 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
       <span id="toast-message">แจ้งเตือน</span>
     </div>
   </div>
 
   <script>
+    const CATEGORY_META = {
+      "ถนนและทางเท้า": { icon: "map-pin", bg: "bg-orange-50 text-orange-600 border-orange-200/70" },
+      "ไฟฟ้าและแสงสว่าง": { icon: "lightbulb", bg: "bg-amber-50 text-amber-600 border-amber-200/70" },
+      "ความสะอาดและขยะ": { icon: "trash", bg: "bg-emerald-50 text-emerald-600 border-emerald-200/70" },
+      "น้ำท่วมและท่อระบายน้ำ": { icon: "droplets", bg: "bg-sky-50 text-sky-600 border-sky-200/70" },
+      "ความปลอดภัยและจราจร": { icon: "shield-alert", bg: "bg-rose-50 text-rose-600 border-rose-200/70" }
+    };
+    const CATEGORIES = Object.keys(CATEGORY_META);
+
+    const STANDARD_CATALOG = [
+      { id: "std-1", parent: "ถนนและทางเท้า", name: "ถนนเป็นหลุมบ่อ / ผิวทางชำรุด" },
+      { id: "std-2", parent: "ถนนและทางเท้า", name: "ทางเท้าชำรุด / สิ่งกีดขวางบนทางเท้า" },
+      { id: "std-3", parent: "ไฟฟ้าและแสงสว่าง", name: "ไฟส่องสว่างสาธารณะดับ" },
+      { id: "std-4", parent: "ไฟฟ้าและแสงสว่าง", name: "สายไฟ / สายสื่อสารห้อยระโยงระยาง" },
+      { id: "std-5", parent: "ความสะอาดและขยะ", name: "ขยะตกค้าง / ไม่ได้จัดเก็บตามรอบ" },
+      { id: "std-6", parent: "น้ำท่วมและท่อระบายน้ำ", name: "ท่อระบายน้ำอุดตัน / น้ำท่วมขัง" },
+      { id: "std-7", parent: "ความปลอดภัยและจราจร", name: "ป้ายจราจรหรือสัญญาณไฟชำรุด" }
+    ];
+
     const SCENARIOS = {
       non_premium_locked: {
         orgName: "เทศบาลตำบลบางปู (#4102)",
         isPremium: false,
         canCreate: false,
         quotaLimit: 0,
-        tierLabel: "ไม่ใช่พรีเมียม (Standard)",
-        tierBadgeClass: "bg-amber-50 text-amber-800 border-amber-300",
-        bannerClass: "bg-amber-50/70 border-amber-300",
-        bannerIcon: "shield-alert",
-        bannerIconClass: "bg-amber-100 text-amber-800 border-amber-300",
-        bannerTitle: "หน่วยงานทั่วไป (Standard) — สร้างประเภทย่อยเฉพาะหน่วยงานไม่ได้",
-        bannerDesc: "สามารถเปิดใช้งาน \"ประเภทย่อยมาตรฐานกลาง\" ด้านล่างได้ทันที หากต้องการสร้างประเภทย่อยเฉพาะหน่วยงาน กรุณาส่งคำขออัปเกรดหรือให้ Admin ปลดล็อกชั่วคราว",
+        tierLabel: "Standard",
+        tierPillClass: "bg-amber-50 text-amber-800 border-amber-200",
+        tierDotClass: "bg-amber-500",
+        teams: ["กองช่าง", "กองสาธารณสุข", "ฝ่ายเทศกิจ", "ศูนย์รับเรื่องกลาง"],
+        enabledStdIds: ["std-1", "std-3", "std-5"],
         customSubcats: []
       },
       non_premium_override: {
@@ -559,15 +686,13 @@
         isPremium: false,
         canCreate: true,
         quotaLimit: 3,
-        tierLabel: "Standard • ปลดล็อกชั่วคราว",
-        tierBadgeClass: "bg-blue-50 text-blue-800 border-blue-300",
-        bannerClass: "bg-blue-50/70 border-blue-300",
-        bannerIcon: "shield-check",
-        bannerIconClass: "bg-blue-100 text-blue-800 border-blue-300",
-        bannerTitle: "Admin ปลดล็อกสิทธิ์ชั่วคราวแล้ว (สูงสุด 3 รายการ)",
-        bannerDesc: "หน่วยงานนี้ไม่ใช่พรีเมียม แต่ได้รับสิทธิ์สร้างประเภทย่อยเฉพาะกิจชั่วคราว พร้อมบันทึกการใช้งานลง Audit Log",
+        tierLabel: "ปลดล็อกชั่วคราว",
+        tierPillClass: "bg-blue-50 text-blue-800 border-blue-200",
+        tierDotClass: "bg-blue-600",
+        teams: ["กองช่าง", "กองสาธารณสุขและสิ่งแวดล้อม", "งานป้องกันและบรรเทาสาธารณภัย", "ศูนย์รับเรื่องกลาง"],
+        enabledStdIds: ["std-1", "std-3", "std-5", "std-6"],
         customSubcats: [
-          { id: "c1", parent: "น้ำท่วมและท่อระบายน้ำ", name: "จุดเฝ้าระวังน้ำล้นตลิ่งซอย 4", sla: 3, team: "กองช่าง", desc: "ใช้เฉพาะฤดูฝนปี 2569" }
+          { id: "c1", parent: "น้ำท่วมและท่อระบายน้ำ", name: "จุดเฝ้าระวังน้ำล้นตลิ่งซอย 4", sla: 3, team: "กองช่าง", desc: "ใช้เฉพาะฤดูฝนปี 2569", active: true }
         ]
       },
       premium: {
@@ -575,241 +700,590 @@
         isPremium: true,
         canCreate: true,
         quotaLimit: Infinity,
-        tierLabel: "หน่วยงานพรีเมียม (Premium)",
-        tierBadgeClass: "bg-indigo-50 text-indigo-800 border-indigo-300",
-        bannerClass: "bg-indigo-50/60 border-indigo-300",
-        bannerIcon: "crown",
-        bannerIconClass: "bg-indigo-100 text-indigo-800 border-indigo-300",
-        bannerTitle: "หน่วยงานพรีเมียม — สร้างประเภทย่อยเฉพาะหน่วยงานได้ไม่จำกัด",
-        bannerDesc: "สร้างประเภทย่อย กำหนด SLA รายข้อ และตั้งทีมรับเรื่องอัตโนมัติได้เต็มรูปแบบ",
+        tierLabel: "Premium",
+        tierPillClass: "bg-indigo-50 text-indigo-800 border-indigo-200",
+        tierDotClass: "bg-indigo-600",
+        teams: ["สำนักการโยธา", "สำนักสิ่งแวดล้อม", "สำนักการระบายน้ำ", "สำนักเทศกิจ", "ศูนย์รับเรื่องกลาง"],
+        enabledStdIds: ["std-1", "std-2", "std-3", "std-4", "std-5", "std-6"],
         customSubcats: [
-          { id: "p1", parent: "ถนนและทางเท้า", name: "ทางเท้าชำรุด / กระเบื้องกระดก", sla: 5, team: "กองช่าง", desc: "แจ้งซ่อมทางเท้าในเขตพื้นที่รับผิดชอบ" },
-          { id: "p2", parent: "ความปลอดภัยและจราจร", name: "จอดรถกีดขวางทางเข้า-ออกฉุกเฉิน", sla: 1, team: "ฝ่ายเทศกิจ", desc: "ประสานเคลื่อนย้ายเร่งด่วน" }
+          { id: "p1", parent: "ถนนและทางเท้า", name: "ทางเท้าชำรุด / กระเบื้องกระดก", sla: 5, team: "สำนักการโยธา", desc: "แจ้งซ่อมทางเท้าในเขตพื้นที่รับผิดชอบ", active: true },
+          { id: "p2", parent: "ความปลอดภัยและจราจร", name: "จอดรถกีดขวางทางเข้า-ออกฉุกเฉิน", sla: 1, team: "สำนักเทศกิจ", desc: "ประสานเคลื่อนย้ายเร่งด่วน", active: true }
         ]
       }
     };
 
-    const STANDARD_SUBCATS = [
-      { id: "std-1", parent: "ถนนและทางเท้า", name: "ถนนเป็นหลุมบ่อ / ผิวทางชำรุด", enabled: true },
-      { id: "std-2", parent: "ไฟฟ้าและแสงสว่าง", name: "ไฟส่องสว่างสาธารณะดับ", enabled: true },
-      { id: "std-3", parent: "ความสะอาดและขยะ", name: "ขยะตกค้าง / ไม่ได้จัดเก็บตามรอบ", enabled: true },
-      { id: "std-4", parent: "น้ำท่วมและท่อระบายน้ำ", name: "ท่อระบายน้ำอุดตัน / น้ำขัง", enabled: false }
-    ];
-
     let currentScenarioKey = "non_premium_locked";
     let stdSearch = "";
-    let lastFocusedBeforeModal = null;
+    let stdCategory = "";
+    let editingSubcatId = null;
+    let pendingDeleteId = null;
+    let activeModalId = null;
+    let isDrawerOpen = false;
+    let lastFocusedBeforeOverlay = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function setScenario(key) {
       if (!SCENARIOS[key]) return;
       currentScenarioKey = key;
+      editingSubcatId = null;
       const sel = document.getElementById("org-scenario-select");
       if (sel && sel.value !== key) sel.value = key;
       renderAll();
     }
 
+    function updateNameCounter() {
+      const val = document.getElementById("input-subcat-name").value;
+      document.getElementById("name-char-count").textContent = `${val.length}/80`;
+    }
+
     function setStdSearch(val) {
       stdSearch = (val || "").trim().toLowerCase();
-      renderStandardList();
-    }
-
-    function renderStandardList() {
-      const enabledCount = STANDARD_SUBCATS.filter(x => x.enabled).length;
-      document.getElementById("standard-enabled-pill").textContent = `เปิดใช้ ${enabledCount}/${STANDARD_SUBCATS.length}`;
-
-      const rows = STANDARD_SUBCATS.filter(s =>
-        !stdSearch || `${s.parent} ${s.name}`.toLowerCase().includes(stdSearch)
-      );
-
-      const el = document.getElementById("standard-subcat-list");
-      if (!rows.length) {
-        el.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">ไม่พบประเภทย่อยมาตรฐานกลางที่ตรงคำค้นหา</div>`;
-        return;
-      }
-
-      el.innerHTML = rows.map(s => `
-        <div class="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors">
-          <div class="min-w-0">
-            <div class="text-[11px] font-medium text-slate-600">${s.parent}</div>
-            <div class="text-xs font-bold text-slate-900 truncate">${s.name}</div>
-          </div>
-          <button type="button" onclick="toggleStandardSubcat('${s.id}')" role="switch"
-            aria-checked="${s.enabled}" aria-label="เปิดหรือปิดประเภทย่อย ${s.name}"
-            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 ${s.enabled ? 'bg-emerald-600' : 'bg-slate-400'}">
-            <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-xs transition duration-200 ${s.enabled ? 'translate-x-5' : 'translate-x-0'}"></span>
-          </button>
-        </div>
-      `).join("");
-    }
-
-    function renderAll() {
-      const sc = SCENARIOS[currentScenarioKey];
-
-      // Tier badge
-      const tierBadge = document.getElementById("selected-org-tier-badge");
-      tierBadge.textContent = sc.tierLabel;
-      tierBadge.className = `self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold border ${sc.tierBadgeClass}`;
-
-      // Banner
-      const banner = document.getElementById("tier-gate-banner");
-      banner.className = `rounded-2xl border p-4 sm:p-5 transition-colors ${sc.bannerClass}`;
-      banner.innerHTML = `
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${sc.bannerIconClass}">
-              <i data-lucide="${sc.bannerIcon}" class="w-5 h-5" aria-hidden="true"></i>
-            </div>
-            <div>
-              <h2 class="text-xs sm:text-sm font-bold text-slate-900">${sc.bannerTitle}</h2>
-              <p class="text-xs text-slate-700 mt-0.5 leading-relaxed">${sc.bannerDesc}</p>
-            </div>
-          </div>
-          ${!sc.isPremium ? `
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button type="button" onclick="openUpgradeModal()"
-                class="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300" aria-hidden="true"></i>
-                <span>ขออัปเกรดพรีเมียม</span>
-              </button>
-              ${!sc.canCreate ? `
-                <button type="button" onclick="setScenario('non_premium_override')"
-                  class="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-700" aria-hidden="true"></i>
-                  <span>Admin ปลดล็อกชั่วคราว</span>
-                </button>
-              ` : `
-                <button type="button" onclick="setScenario('non_premium_locked')"
-                  class="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                  <span>สลับกลับโหมดล็อก</span>
-                </button>
-              `}
-            </div>
-          ` : ''}
-        </div>
-      `;
-
-      // Adaptive layout: Hide locked form completely when Non-Premium Locked; show 2-col when unlocked
-      const formSection = document.getElementById("create-form-section");
-      const customSection = document.getElementById("custom-subcat-section");
-      const listCol = document.getElementById("list-column");
-      const used = sc.customSubcats.length;
-
-      if (!sc.canCreate) {
-        formSection.classList.add("hidden");
-        customSection.classList.add("hidden");
-        listCol.className = "lg:col-span-12 space-y-5";
-      } else {
-        formSection.classList.remove("hidden");
-        customSection.classList.remove("hidden");
-        listCol.className = "lg:col-span-7 space-y-5";
-
-        const quotaPill = document.getElementById("form-quota-pill");
-        if (sc.quotaLimit === Infinity) {
-          quotaPill.textContent = `สร้างแล้ว ${used} (ไม่จำกัด)`;
-          quotaPill.className = "text-[11px] font-mono-code font-semibold px-2.5 py-0.5 rounded-full border bg-indigo-50 text-indigo-800 border-indigo-300";
-        } else {
-          quotaPill.textContent = `โควตา ${used}/${sc.quotaLimit} รายการ`;
-          quotaPill.className = `text-[11px] font-mono-code font-semibold px-2.5 py-0.5 rounded-full border ${
-            used >= sc.quotaLimit ? "bg-rose-50 text-rose-800 border-rose-300" : "bg-blue-50 text-blue-800 border-blue-300"
-          }`;
-        }
-
-        document.getElementById("custom-subcat-count").textContent = used;
-        document.getElementById("custom-subcat-hint").textContent =
-          sc.quotaLimit === Infinity ? "สร้างและแก้ไขได้ทั้งหมด" : `สร้างได้สูงสุด ${sc.quotaLimit} รายการ`;
-
-        const customListEl = document.getElementById("custom-subcat-list");
-        if (!used) {
-          customListEl.innerHTML = `<div class="py-6 text-center text-xs text-slate-600">ยังไม่มีประเภทย่อยเฉพาะหน่วยงาน กรอกฟอร์มด้านซ้ายเพื่อเพิ่มรายการใหม่ได้เลย</div>`;
-        } else {
-          customListEl.innerHTML = `<div class="space-y-2">${sc.customSubcats.map(item => `
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-colors">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold">${item.parent}</span>
-                  <span class="text-xs font-bold text-slate-900 truncate">${item.name}</span>
-                </div>
-                <div class="text-xs text-slate-600 mt-1">ทีมรับเรื่อง: <strong class="text-slate-800">${item.team}</strong> • SLA <span class="font-mono-code">${item.sla}</span> วัน${item.desc ? ` • ${item.desc}` : ''}</div>
-              </div>
-              <button type="button" onclick="removeCustomSubcat('${item.id}')" title="ลบประเภทย่อย ${item.name}" aria-label="ลบประเภทย่อย ${item.name}"
-                class="w-8 h-8 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 flex items-center justify-center cursor-pointer shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-                <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
-              </button>
-            </div>
-          `).join("")}</div>`;
-        }
-      }
-
+      document.getElementById("std-search-clear").classList.toggle("hidden", !stdSearch);
       renderStandardList();
       if (typeof lucide !== "undefined") lucide.createIcons();
     }
 
-    function handleCreateSubcat(e) {
+    function clearStdSearch() {
+      const input = document.getElementById("std-search-input");
+      input.value = "";
+      setStdSearch("");
+      input.focus();
+    }
+
+    function setStdCategory(cat) {
+      stdCategory = cat || "";
+      renderStandardChips();
+      renderStandardList();
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function renderStandardChips() {
+      const container = document.getElementById("std-category-chips");
+      const allCats = ["", ...CATEGORIES];
+      container.innerHTML = allCats.map(cat => {
+        const active = stdCategory === cat;
+        const label = cat || "ทั้งหมด";
+        return `<button type="button" data-cat="${escapeHtml(cat)}" onclick="setStdCategory(this.dataset.cat)"
+          class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer transition-colors border ${
+            active ? "bg-slate-900 text-white border-slate-900" : "bg-white hover:bg-slate-50 text-slate-600 border-slate-200"
+          }">${escapeHtml(label)}</button>`;
+      }).join("");
+
+      const select = document.getElementById("std-category-select");
+      if (select) {
+        select.innerHTML = allCats.map(cat =>
+          `<option value="${escapeHtml(cat)}">${escapeHtml(cat || "ทุกหมวดหมู่")}</option>`
+        ).join("");
+        select.value = stdCategory;
+      }
+    }
+
+    function setSlaPreset(days) {
+      document.getElementById("input-sla-days").value = days;
+    }
+
+    let collapsedStdGroups = new Set();
+
+    function toggleStdGroup(parentName) {
+      if (collapsedStdGroups.has(parentName)) collapsedStdGroups.delete(parentName);
+      else collapsedStdGroups.add(parentName);
+      renderStandardList();
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function renderSummaryStrip() {
+      const sc = SCENARIOS[currentScenarioKey];
+      const activeCustom = sc.customSubcats.filter(x => x.active).length;
+      const enabledStd = sc.enabledStdIds.length;
+      const totalActive = activeCustom + enabledStd;
+
+      const customText = !sc.canCreate
+        ? `<span class="sm:hidden">เฉพาะ <strong class="text-slate-700">ล็อก</strong></span><span class="hidden sm:inline">เฉพาะหน่วยงาน: <strong class="text-slate-700">ยังไม่เปิดสิทธิ์</strong></span>`
+        : sc.quotaLimit === Infinity
+          ? `<span class="sm:hidden">เฉพาะ <strong class="text-slate-900 font-mono-code">${sc.customSubcats.length}</strong></span><span class="hidden sm:inline">เฉพาะหน่วยงาน: <strong class="text-slate-900 font-mono-code">${sc.customSubcats.length}</strong> (ไม่จำกัด)</span>`
+          : `<span class="sm:hidden">เฉพาะ <strong class="text-slate-900 font-mono-code">${sc.customSubcats.length}/${sc.quotaLimit}</strong></span><span class="hidden sm:inline">เฉพาะหน่วยงาน: <strong class="text-slate-900 font-mono-code">${sc.customSubcats.length}/${sc.quotaLimit}</strong></span>`;
+
+      document.getElementById("summary-strip").innerHTML = `
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50/80 text-emerald-800 border border-emerald-200/60 whitespace-nowrap"><span class="sm:hidden">ทั้งหมด</span><span class="hidden sm:inline">เปิดรับแจ้ง</span> <strong class="font-mono-code">${totalActive}</strong></span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 whitespace-nowrap">${customText}</span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 whitespace-nowrap"><span class="sm:hidden">กลาง</span><span class="hidden sm:inline">มาตรฐานกลาง</span> <strong class="text-slate-900 font-mono-code">${enabledStd}/${STANDARD_CATALOG.length}</strong></span>
+      `;
+    }
+
+    function renderStandardList() {
+      const sc = SCENARIOS[currentScenarioKey];
+      const enabledSet = new Set(sc.enabledStdIds);
+      document.getElementById("std-count-badge").textContent = `${enabledSet.size}/${STANDARD_CATALOG.length}`;
+
+      const rows = STANDARD_CATALOG.filter(s => {
+        const matchCat = !stdCategory || s.parent === stdCategory;
+        const matchText = !stdSearch || `${s.parent} ${s.name}`.toLowerCase().includes(stdSearch);
+        return matchCat && matchText;
+      });
+
+      const el = document.getElementById("standard-subcat-list");
+      if (!rows.length) {
+        el.className = "";
+        el.innerHTML = `<div class="bento-surface rounded-2xl py-8 px-6 text-center text-sm text-slate-500">ไม่พบประเภทย่อยมาตรฐานกลางที่ตรงเงื่อนไข</div>`;
+        return;
+      }
+
+      el.className = "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 items-start";
+
+      const groups = new Map();
+      rows.forEach(item => {
+        if (!groups.has(item.parent)) groups.set(item.parent, []);
+        groups.get(item.parent).push(item);
+      });
+
+      let html = "";
+      groups.forEach((items, parentName) => {
+        const meta = CATEGORY_META[parentName] || { icon: "folder", bg: "bg-slate-100 text-slate-600 border-slate-200" };
+        const enabledInGroup = items.filter(x => enabledSet.has(x.id)).length;
+        const isCollapsed = collapsedStdGroups.has(parentName) && !stdSearch && !stdCategory;
+        html += `
+          <div class="bento-surface rounded-2xl overflow-hidden flex flex-col">
+            <button type="button" data-group="${escapeHtml(parentName)}" onclick="toggleStdGroup(this.dataset.group)"
+              aria-expanded="${!isCollapsed}"
+              class="w-full px-3.5 py-2.5 border-b ${isCollapsed ? 'border-transparent' : 'border-slate-100'} flex items-center justify-between gap-2 bg-slate-50/60 hover:bg-slate-100/70 transition-colors cursor-pointer text-left">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 ${meta.bg}">
+                  <i data-lucide="${meta.icon}" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(parentName)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-xs font-mono-code text-slate-500">${enabledInGroup}/${items.length}</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform ${isCollapsed ? '-rotate-90' : ''}" aria-hidden="true"></i>
+              </div>
+            </button>
+            <div class="${isCollapsed ? 'hidden' : 'divide-y divide-slate-100'}">
+              ${items.map(s => {
+                const isEnabled = enabledSet.has(s.id);
+                return `
+                  <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors">
+                    <span class="text-xs sm:text-sm font-medium transition-colors ${isEnabled ? 'text-slate-900' : 'text-slate-400'}">${escapeHtml(s.name)}</span>
+                    <button type="button" data-std-id="${escapeHtml(s.id)}" onclick="toggleStandardSubcat(this.dataset.stdId)" role="switch"
+                      aria-checked="${isEnabled}" aria-label="เปิดหรือปิดประเภทย่อย ${escapeHtml(s.name)}"
+                      class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 ${isEnabled ? 'bg-emerald-600' : 'bg-slate-200'}">
+                      <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition duration-200 ${isEnabled ? 'translate-x-4' : 'translate-x-0'}"></span>
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+      el.innerHTML = html;
+    }
+
+    function renderCustomPanel() {
+      const sc = SCENARIOS[currentScenarioKey];
+      const container = document.getElementById("custom-subcat-container");
+      document.getElementById("custom-count-badge").textContent = sc.customSubcats.length;
+
+      if (!sc.canCreate) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-300 bg-white/70 px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i>
+              <span class="text-xs sm:text-sm text-slate-600">ยังไม่เปิดสิทธิ์สร้างเฉพาะหน่วยงาน</span>
+            </div>
+            <button type="button" onclick="openUnlockModal()"
+              class="shrink-0 min-h-[32px] inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium cursor-pointer transition-colors">
+              <span>ปลดล็อก</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!sc.customSubcats.length) {
+        container.innerHTML = `
+          <div class="bento-surface rounded-2xl py-6 px-4 text-center flex flex-col sm:flex-row items-center justify-center gap-3">
+            <p class="text-xs sm:text-sm text-slate-500">ยังไม่มีประเภทย่อยเฉพาะหน่วยงาน</p>
+            <button type="button" onclick="openCreateDrawer()"
+              class="min-h-[34px] inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium cursor-pointer transition-colors">
+              <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>เพิ่มรายการแรก</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">${sc.customSubcats.map(item => {
+        const meta = CATEGORY_META[item.parent] || { icon: "folder", bg: "bg-slate-100 text-slate-600 border-slate-200" };
+        return `
+          <div class="bento-surface rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 transition-all hover:border-slate-300 ${!item.active ? 'opacity-60' : ''}">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-medium ${meta.bg}">
+                  <i data-lucide="${meta.icon}" class="w-3 h-3" aria-hidden="true"></i>
+                  <span>${escapeHtml(item.parent)}</span>
+                </div>
+                <button type="button" data-id="${escapeHtml(item.id)}" onclick="toggleCustomActive(this.dataset.id)" role="switch"
+                  aria-checked="${item.active}" aria-label="${item.active ? 'ปิด' : 'เปิด'}ใช้งาน ${escapeHtml(item.name)}" title="${item.active ? 'ปิดใช้งานชั่วคราว' : 'เปิดใช้งาน'}"
+                  class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${item.active ? 'bg-emerald-600' : 'bg-slate-200'}">
+                  <span class="pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition duration-200 ${item.active ? 'translate-x-4' : 'translate-x-0'}"></span>
+                </button>
+              </div>
+
+              <div>
+                <h3 class="text-sm font-bold leading-snug ${item.active ? 'text-slate-900' : 'text-slate-500'}">${escapeHtml(item.name)}</h3>
+                ${item.desc ? `<p class="text-xs text-slate-500 mt-0.5 line-clamp-1">${escapeHtml(item.desc)}</p>` : ''}
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="text-xs text-slate-500 flex items-center gap-2.5 min-w-0">
+                <span class="inline-flex items-center gap-1 truncate">
+                  <i data-lucide="users" class="w-3 h-3 text-slate-400 shrink-0" aria-hidden="true"></i>
+                  <span class="truncate">${escapeHtml(item.team)}</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-mono-code shrink-0">
+                  <i data-lucide="clock" class="w-3 h-3 text-slate-400" aria-hidden="true"></i>
+                  <span>${item.sla} วัน</span>
+                </span>
+              </div>
+
+              <div class="flex items-center gap-0.5 shrink-0">
+                <button type="button" data-id="${escapeHtml(item.id)}" onclick="openEditDrawer(this.dataset.id)"
+                  title="แก้ไข" aria-label="แก้ไข ${escapeHtml(item.name)}"
+                  class="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
+                <button type="button" data-id="${escapeHtml(item.id)}" onclick="openDeleteModal(this.dataset.id)"
+                  title="ลบ" aria-label="ลบ ${escapeHtml(item.name)}"
+                  class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}</div>`;
+    }
+
+    function renderTeamOptions() {
+      const sc = SCENARIOS[currentScenarioKey];
+      const select = document.getElementById("input-assign-team");
+      const prev = select.value;
+      select.innerHTML = sc.teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+      if (sc.teams.includes(prev)) select.value = prev;
+    }
+
+    function renderAll() {
+      const sc = SCENARIOS[currentScenarioKey];
+      const used = sc.customSubcats.length;
+      const isQuotaFull = sc.canCreate && used >= sc.quotaLimit;
+
+      // Tier pill in heading
+      const tierPill = document.getElementById("tier-pill");
+      tierPill.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${sc.tierPillClass}`;
+      tierPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${sc.tierDotClass}"></span><span>${escapeHtml(sc.tierLabel)}</span>`;
+
+      // Top action buttons
+      const createBtn = document.getElementById("open-create-drawer-btn");
+      createBtn.classList.toggle("hidden", !sc.canCreate);
+      createBtn.disabled = isQuotaFull;
+      createBtn.title = isQuotaFull ? "ใช้โควตาครบตามสิทธิ์แล้ว" : "เพิ่มประเภทย่อย";
+
+      const actionBtn = document.getElementById("banner-action-btn");
+      if (sc.isPremium || !sc.canCreate) {
+        actionBtn.classList.add("hidden");
+      } else {
+        actionBtn.classList.remove("hidden");
+        actionBtn.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5 text-slate-500" aria-hidden="true"></i><span>ปิดสิทธิ์ชั่วคราว</span>`;
+      }
+
+      // Quota inline hint + sleek progress bar
+      const quotaHint = document.getElementById("quota-inline-hint");
+      if (sc.canCreate && sc.quotaLimit !== Infinity) {
+        const pct = Math.min(100, Math.round((used / sc.quotaLimit) * 100));
+        quotaHint.classList.remove("hidden");
+        quotaHint.classList.add("flex");
+        quotaHint.innerHTML = `
+          <span class="${isQuotaFull ? 'text-rose-600 font-semibold' : 'text-slate-500'}">โควตา ${used}/${sc.quotaLimit}</span>
+          <div class="w-20 h-1.5 rounded-full bg-slate-200 overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-300 ${isQuotaFull ? 'bg-rose-500' : 'bg-blue-600'}" style="width:${pct}%"></div>
+          </div>
+        `;
+      } else {
+        quotaHint.classList.add("hidden");
+        quotaHint.classList.remove("flex");
+      }
+
+      renderSummaryStrip();
+      renderCustomPanel();
+      renderStandardChips();
+      renderStandardList();
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function handleTierAction() {
+      const sc = SCENARIOS[currentScenarioKey];
+      if (!sc.canCreate) openUnlockModal();
+      else relockOverride();
+    }
+
+    function openCreateDrawer() {
+      const sc = SCENARIOS[currentScenarioKey];
+      if (!sc.canCreate || sc.customSubcats.length >= sc.quotaLimit) return;
+      editingSubcatId = null;
+      renderTeamOptions();
+      document.getElementById("create-subcat-form").reset();
+      document.getElementById("input-sla-days").value = 7;
+      updateNameCounter();
+      document.getElementById("drawer-title").textContent = "เพิ่มประเภทย่อย";
+      document.getElementById("drawer-subtitle").textContent = sc.orgName;
+      document.getElementById("submit-btn-text").textContent = "สร้างประเภทย่อย";
+      openDrawer();
+    }
+
+    function openEditDrawer(id) {
+      const sc = SCENARIOS[currentScenarioKey];
+      const item = sc.customSubcats.find(x => x.id === id);
+      if (!item) return;
+      editingSubcatId = id;
+      renderTeamOptions();
+      document.getElementById("input-parent-cat").value = item.parent;
+      document.getElementById("input-subcat-name").value = item.name;
+      document.getElementById("input-sla-days").value = item.sla;
+      document.getElementById("input-assign-team").value = item.team;
+      document.getElementById("input-subcat-desc").value = item.desc || "";
+      updateNameCounter();
+      document.getElementById("drawer-title").textContent = "แก้ไขประเภทย่อย";
+      document.getElementById("drawer-subtitle").textContent = item.name;
+      document.getElementById("submit-btn-text").textContent = "บันทึกการแก้ไข";
+      openDrawer();
+    }
+
+    function openDrawer() {
+      lastFocusedBeforeOverlay = document.activeElement;
+      isDrawerOpen = true;
+      const backdrop = document.getElementById("subcat-drawer-backdrop");
+      const panel = document.getElementById("subcat-drawer");
+      backdrop.classList.remove("hidden");
+      backdrop.setAttribute("aria-hidden", "false");
+      requestAnimationFrame(() => {
+        panel.classList.remove("translate-y-full", "sm:translate-x-full");
+      });
+      setTimeout(() => document.getElementById("input-subcat-name").focus(), 60);
+    }
+
+    function closeSubcatDrawer() {
+      isDrawerOpen = false;
+      const backdrop = document.getElementById("subcat-drawer-backdrop");
+      const panel = document.getElementById("subcat-drawer");
+      panel.classList.add("translate-y-full", "sm:translate-x-full");
+      backdrop.setAttribute("aria-hidden", "true");
+      setTimeout(() => backdrop.classList.add("hidden"), 250);
+      if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === "function") {
+        lastFocusedBeforeOverlay.focus();
+      }
+    }
+
+    function handleSubcatSubmit(e) {
       e.preventDefault();
       const sc = SCENARIOS[currentScenarioKey];
       if (!sc.canCreate) return;
-      if (sc.customSubcats.length >= sc.quotaLimit) {
-        showToast(`เกินโควตาที่กำหนด (${sc.quotaLimit} รายการ)`);
-        return;
-      }
+
       const parent = document.getElementById("input-parent-cat").value;
       const name = document.getElementById("input-subcat-name").value.trim();
-      const sla = Number(document.getElementById("input-sla-days").value) || 7;
+      const sla = Math.min(90, Math.max(1, parseInt(document.getElementById("input-sla-days").value, 10) || 7));
       const team = document.getElementById("input-assign-team").value;
       const desc = document.getElementById("input-subcat-desc").value.trim();
       if (!name) return;
 
-      sc.customSubcats.unshift({ id: `sub-${Date.now()}`, parent, name, sla, team, desc });
-      document.getElementById("create-subcat-form").reset();
-      document.getElementById("input-sla-days").value = 7;
+      if (editingSubcatId) {
+        const idx = sc.customSubcats.findIndex(x => x.id === editingSubcatId);
+        if (idx !== -1) {
+          sc.customSubcats[idx] = { ...sc.customSubcats[idx], parent, name, sla, team, desc };
+          showToast(`บันทึก "${name}" แล้ว`);
+        }
+      } else {
+        if (sc.customSubcats.length >= sc.quotaLimit) {
+          showToast(`เกินโควตาที่กำหนด (${sc.quotaLimit} รายการ)`);
+          return;
+        }
+        sc.customSubcats.unshift({ id: `sub-${Date.now()}`, parent, name, sla, team, desc, active: true });
+        showToast(`สร้าง "${name}" เรียบร้อยแล้ว`);
+      }
+
+      editingSubcatId = null;
+      closeSubcatDrawer();
       renderAll();
-      showToast(`สร้างประเภทย่อย "${name}" เรียบร้อยแล้ว`);
     }
 
-    function removeCustomSubcat(id) {
+    function toggleCustomActive(id) {
       const sc = SCENARIOS[currentScenarioKey];
-      sc.customSubcats = sc.customSubcats.filter(x => x.id !== id);
+      const item = sc.customSubcats.find(x => x.id === id);
+      if (!item) return;
+      item.active = !item.active;
       renderAll();
-      showToast("ลบประเภทย่อยแล้ว");
+      showToast(`${item.active ? "เปิดใช้งาน" : "ปิดใช้งาน"} "${item.name}" แล้ว`);
+    }
+
+    function openDeleteModal(id) {
+      const sc = SCENARIOS[currentScenarioKey];
+      const item = sc.customSubcats.find(x => x.id === id);
+      if (!item) return;
+      pendingDeleteId = id;
+      document.getElementById("delete-target-name").textContent = item.name;
+      document.getElementById("pause-instead-btn").classList.toggle("hidden", !item.active);
+      openModal("delete-modal", "confirm-delete-btn");
+    }
+
+    function pauseInsteadOfDelete() {
+      if (!pendingDeleteId) return;
+      const sc = SCENARIOS[currentScenarioKey];
+      const item = sc.customSubcats.find(x => x.id === pendingDeleteId);
+      if (item) {
+        item.active = false;
+        showToast(`ปิดใช้งาน "${item.name}" ชั่วคราวแทนการลบแล้ว`);
+      }
+      pendingDeleteId = null;
+      closeModal("delete-modal");
+      renderAll();
+    }
+
+    function confirmDeleteSubcat() {
+      if (!pendingDeleteId) return;
+      const sc = SCENARIOS[currentScenarioKey];
+      const item = sc.customSubcats.find(x => x.id === pendingDeleteId);
+      sc.customSubcats = sc.customSubcats.filter(x => x.id !== pendingDeleteId);
+      pendingDeleteId = null;
+      closeModal("delete-modal");
+      renderAll();
+      if (item) showToast(`ลบ "${item.name}" แล้ว`);
     }
 
     function toggleStandardSubcat(id) {
-      const item = STANDARD_SUBCATS.find(x => x.id === id);
-      if (!item) return;
-      item.enabled = !item.enabled;
+      const sc = SCENARIOS[currentScenarioKey];
+      const idx = sc.enabledStdIds.indexOf(id);
+      const item = STANDARD_CATALOG.find(x => x.id === id);
+      if (idx === -1) {
+        sc.enabledStdIds.push(id);
+        if (item) showToast(`เปิดใช้งาน "${item.name}" แล้ว`);
+      } else {
+        sc.enabledStdIds.splice(idx, 1);
+        if (item) showToast(`ปิดใช้งาน "${item.name}" แล้ว`);
+      }
+      renderSummaryStrip();
       renderStandardList();
-      showToast(`${item.enabled ? "เปิดใช้งาน" : "ปิดใช้งาน"} "${item.name}" แล้ว`);
+      if (typeof lucide !== "undefined") lucide.createIcons();
     }
 
-    function openUpgradeModal() {
-      lastFocusedBeforeModal = document.activeElement;
-      const modal = document.getElementById("upgrade-modal");
-      document.getElementById("upgrade-modal-org").textContent = SCENARIOS[currentScenarioKey].orgName;
+    function selectUnlockQuota(val) {
+      document.getElementById("unlock-quota-select").value = String(val);
+      document.querySelectorAll(".unlock-quota-btn").forEach(btn => {
+        const active = Number(btn.dataset.quota) === val;
+        btn.className = `unlock-quota-btn py-2.5 px-3 rounded-xl border text-center font-medium cursor-pointer transition-all ${
+          active ? "bg-slate-900 text-white border-slate-900 shadow-2xs" : "bg-white hover:bg-slate-50 text-slate-700 border-slate-200"
+        }`;
+      });
+    }
+
+    function setUnlockReason(text) {
+      const input = document.getElementById("unlock-reason-input");
+      input.value = text;
+      input.focus();
+    }
+
+    function openUnlockModal() {
+      document.getElementById("unlock-modal-org").textContent = SCENARIOS[currentScenarioKey].orgName;
+      selectUnlockQuota(3);
+      openModal("unlock-modal", "unlock-reason-input");
+    }
+
+    function submitAdminUnlock(e) {
+      e.preventDefault();
+      const quota = parseInt(document.getElementById("unlock-quota-select").value, 10) || 3;
+      const sc = SCENARIOS[currentScenarioKey];
+      sc.canCreate = true;
+      sc.quotaLimit = quota;
+      sc.tierLabel = "ปลดล็อกชั่วคราว";
+      sc.tierPillClass = "bg-blue-50 text-blue-800 border-blue-200";
+      sc.tierDotClass = "bg-blue-600";
+      document.getElementById("unlock-reason-input").value = "";
+      closeModal("unlock-modal");
+      renderAll();
+      showToast(`ปลดล็อกสิทธิ์ชั่วคราว (${quota} รายการ) แล้ว`);
+    }
+
+    function relockOverride() {
+      const sc = SCENARIOS[currentScenarioKey];
+      sc.canCreate = false;
+      sc.quotaLimit = 0;
+      sc.tierLabel = "Standard";
+      sc.tierPillClass = "bg-amber-50 text-amber-800 border-amber-200";
+      sc.tierDotClass = "bg-amber-500";
+      renderAll();
+      showToast("ปิดสิทธิ์ชั่วคราวแล้ว");
+    }
+
+    function openModal(id, focusElId) {
+      lastFocusedBeforeOverlay = document.activeElement;
+      activeModalId = id;
+      const modal = document.getElementById(id);
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       modal.setAttribute("aria-hidden", "false");
-      document.getElementById("upgrade-req-type").focus();
+      requestAnimationFrame(() => modal.classList.add("modal-open"));
+      if (focusElId) {
+        setTimeout(() => {
+          const el = document.getElementById(focusElId);
+          if (el) el.focus();
+        }, 50);
+      }
+      if (typeof lucide !== "undefined") lucide.createIcons();
     }
 
-    function closeUpgradeModal() {
-      const modal = document.getElementById("upgrade-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove("modal-open");
       modal.setAttribute("aria-hidden", "true");
-      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
-        lastFocusedBeforeModal.focus();
+      activeModalId = null;
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 180);
+      if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === "function") {
+        lastFocusedBeforeOverlay.focus();
       }
     }
 
-    function submitUpgradeRequest(e) {
-      e.preventDefault();
-      closeUpgradeModal();
-      document.getElementById("upgrade-req-reason").value = "";
-      showToast("ส่งคำขอเปิดสิทธิ์เรียบร้อยแล้ว (รอทีมอนุมัติ)");
-    }
-
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeUpgradeModal();
+      if (e.key === "Escape") {
+        if (isDrawerOpen) { closeSubcatDrawer(); return; }
+        if (activeModalId) { closeModal(activeModalId); return; }
+      }
+      if (e.key === "Tab") {
+        const container = isDrawerOpen ? document.getElementById("subcat-drawer") : (activeModalId ? document.getElementById(activeModalId) : null);
+        if (!container) return;
+        const focusables = container.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     function toggleMobileSidebar() {
