@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คลังรูปภาพ &amp; Public URL - Traffy Fondue Internal Website</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Noto Sans Thai & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /*
+      Breakpoints (WCAG 1.4.10 & Internal Website Standard):
+        mobile   ≤ 767px    @media (max-width: 767px)
+        tablet   768–1023px @media (min-width: 768px) and (max-width: 1023px)
+        desktop  ≥ 1024px   @media (min-width: 1024px)
+    */
+    :root {
+      --font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --page-min-width: 320px;
+      --content-max-width: 1536px;
+      --page-padding: 32px;
+      --sidebar-width: 260px;
+      --sidebar-collapsed-width: 72px;
+      --topbar-height: 64px;
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      :root {
+        --page-padding: 24px;
+      }
+    }
+
+        /* DashboardLayout Content Container */
+    #content-container {
+      padding: var(--page-padding) !important;
+      box-sizing: border-box;
+    }
+    .dashboard-body,
+    #content-container > div,
+    #content-container > section {
+      width: 100%;
+      max-width: var(--content-max-width);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --page-padding: 16px;
+        --topbar-height: 56px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-width: var(--page-min-width);
+      font-family: var(--font-family) !important;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-feature-settings: "tnum" 1, "zero" 1;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #cbd5e1;
+    }
+
+    /* REAL PROJECT SIDEBAR STYLES */
+    .real-sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .real-user-card {
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .real-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+    .real-menu-item:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .real-menu-active {
+      background: #111827 !important;
+      color: #ffffff !important;
+    }
+    .real-group-header {
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .real-children-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-left: 20px;
+      padding-left: 8px;
+      border-left: 1px solid #e2e8f0;
+    }
+    .real-nested-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+      color: #334155;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+    .real-nested-item:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .real-group-active {
+      background: #111827 !important;
+      color: #ffffff !important;
+    }
+    .real-nested-item.real-nested-active,
+    .real-nested-item.real-nested-active:hover {
+      position: relative;
+      background: #52525b !important;
+      color: #ffffff !important;
+    }
+    .real-nested-item.real-nested-active::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #111827;
+      transform: translateY(-50%);
+    }
+    .real-action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .real-action-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #475569;
+      line-height: 1.2;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+    .real-action-badge:hover {
+      background: #cbd5e1;
+      color: #0f172a;
+    }
+    .real-nested-item.real-nested-active .real-action-badge,
+    .real-nested-item.real-menu-active .real-action-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .real-nested-item.real-nested-active .real-action-badge:hover,
+    .real-nested-item.real-menu-active .real-action-badge:hover {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    /* REAL PROJECT TOPBAR STYLES */
+    .real-topbar {
+      height: var(--topbar-height);
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--page-padding);
+      flex-shrink: 0;
+    }
+    .real-topbar-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .real-topbar-btn:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .real-sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (max-width: 767px) {
+      .real-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+        width: 280px;
+        max-width: 84vw;
+        height: 100vh;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        transform: translateX(-100%);
+      }
+      .real-sidebar.sidebar-open {
+        transform: translateX(0) !important;
+      }
+      .real-topbar {
+        padding: 0 var(--page-padding);
+        height: var(--topbar-height);
+      }
+    }
+
+    /* WCAG 2.2 AAA Enhancements: Focus Appearance (2.4.13), Focus Not Obscured (2.4.12), Reduced Motion */
+    .aaa-scope {
+      scroll-padding-top: 24px;
+      scroll-padding-bottom: 24px;
+    }
+    .aaa-scope :is(a, button, input, select, [tabindex]):focus-visible {
+      outline: 3px solid #0f172a !important;
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.95) !important;
+    }
+    .aaa-skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      padding: 12px 18px;
+      min-height: 44px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .aaa-skip-link:focus {
+      top: 16px;
+      outline: 3px solid #fbbf24;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden text-xs">
+  <a href="#content-container" class="aaa-skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- 1. SIDEBAR NAVIGATION -->
+    <!-- Mobile Drawer Backdrop -->
+  <div id="mobile-sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden md:hidden transition-opacity duration-300"></div>
+
+  <!-- Main Sidebar (Pinned on Desktop, Slide-over Drawer on Mobile) -->
+  <aside id="main-sidebar" class="real-sidebar select-none">
+    
+    <!-- User Card -->
+    <div class="real-user-card relative">
+      <div class="flex items-center gap-2.5 pr-6 md:pr-0">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+          alt="User Profile" class="w-9 h-9 rounded-full object-cover bg-slate-200 flex-shrink-0" />
+        <div class="flex-1 min-w-0">
+          <p class="m-0 text-xs sm:text-sm font-semibold text-slate-900 truncate leading-tight">Chayanid (Admin)</p>
+          <p class="m-0 text-[11px] sm:text-xs text-slate-500 truncate">chayanid@nectec.or.th</p>
+        </div>
+        <button type="button" onclick="toggleMobileSidebar()"
+          class="md:hidden absolute top-2.5 right-2.5 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+          title="ปิดเมนู">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <button type="button"
+          class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 transition-colors"
+          title="ออกจากระบบ">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-1 mt-2">
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-amber-200 bg-amber-50 text-amber-700">ADMIN</span>
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-emerald-200 bg-emerald-50 text-emerald-700">EDITOR</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+            <nav class="flex flex-col gap-0.5">
+      <a href="./organizations.html" class="real-menu-item">
+        <i data-lucide="building-2" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+        <span class="flex-1 truncate">จัดการหน่วยงาน</span>
+      </a>
+      <a href="./cases.html" class="real-menu-item mt-1">
+        <i data-lucide="file-text" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+        <span class="flex-1 truncate">จัดการ Case</span>
+      </a>
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="lock-open" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+          <span class="flex-1 truncate">ปลดล็อกและโควต้า</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./reset-otp.html" class="real-nested-item"><span class="flex-1 truncate">Reset OTP</span></a>
+          <a href="./reset-sensitive-code.html" class="real-nested-item"><span class="flex-1 truncate">Reset รหัส Sensitive</span></a>
+          <a href="./unblock-account.html" class="real-nested-item"><span class="flex-1 truncate">ปลดบล็อกบัญชี</span></a>
+          <a href="./quota.html" class="real-nested-item"><span class="flex-1 truncate">เพิ่มโควต้า</span></a>
+        </div>
+      </div>
+      <a href="./users.html" class="real-menu-item mt-1">
+        <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+        <span class="flex-1 truncate">จัดการผู้ใช้</span>
+      </a>
+      <!-- Chat bot -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="bot" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+          <span class="flex-1 truncate">Chat bot</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./upload-image.html" class="real-nested-item real-nested-active font-medium"><span class="flex-1 truncate">คลังรูปภาพ &amp; Public URL</span></a>
+          <a href="./bot-studio.html" class="real-nested-item"><span class="flex-1 truncate">จัดการ Line Bot</span></a>
+          <a href="./flex-message.html" class="real-nested-item"><span class="flex-1 truncate">Flex Message</span></a>
+        </div>
+      </div>
+      <a href="./trigger-simulator.html" class="real-menu-item mt-1">
+        <i data-lucide="git-fork" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
+      </a>
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="chart-column" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+          <span class="flex-1 truncate">รายงานและสถิติ</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./org-group-stats.html" class="real-nested-item"><span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span></a>
+          <a href="./richmenu-stats.html" class="real-nested-item"><span class="flex-1 truncate">สถิติ Rich Menu</span></a>
+          <a href="./exchange-stats.html" class="real-nested-item"><span class="flex-1 truncate">สถิติ Exchange &amp; Quota</span></a>
+          <a href="./bkk-assessment.html" class="real-nested-item" title="คำนวณคะแนนคุณภาพแต่ละเขตและหน่วยงานในกลุ่มเพื่อนชัชชาติ เพื่อใช้ประเมิน กทม.">
+            <span class="flex-1 truncate">ประเมินคุณภาพ กทม.</span>
+            <span class="real-action-group">
+              <span class="real-action-badge" title="ดาวน์โหลด CSV" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php?output=csv', '_blank')">[CSV]</span>
+              <span class="real-action-badge" title="เปิดดู JSON API" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php', '_blank')">[JSON]</span>
+            </span>
+          </a>
+          <a href="./impact.html" class="real-nested-item"><span class="flex-1 truncate">คำนวณ Impact</span></a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="building" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+          <span class="flex-1 truncate">บัญชี / สร้างหน่วยงาน</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./create-official-account.html" class="real-nested-item"><span class="flex-1 truncate">สร้างบัญชีทางการ</span></a>
+          <a href="./create-org-chart.html" class="real-nested-item"><span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span></a>
+          <a href="./create-subcategory.html" class="real-nested-item" title="สร้างประเภทย่อย"><span class="flex-1 truncate">สร้างประเภทย่อย</span></a>
+          <a href="./org-tree.html" class="real-nested-item" title="ผังโครงสร้างหน่วยงาน"><span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span></a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="network" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+          <span class="flex-1 truncate">ผังและกลุ่มหน่วยงาน</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./event-group-stats.html" class="real-nested-item" title="สุขภาพหน่วยงาน (Active)"><span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span></a>
+          <a href="./org-tree-approvals.html" class="real-nested-item" title="อนุมัติคำขอผังหน่วยงาน"><span class="flex-1 truncate">อนุมัติคำขอผังหน่วยงาน</span></a>
+        </div>
+      </div>
+      <a href="./audit-logs.html" class="real-menu-item mt-1">
+        <i data-lucide="history" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+        <span class="flex-1 truncate">ประวัติการแก้ไข</span>
+      </a>
+      <a href="./faq.html" class="real-menu-item mt-1">
+        <i data-lucide="help-circle" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+        <span class="flex-1 truncate">FAQ</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- 2. MAIN CONTENT AREA -->
+  <main class="flex-1 flex flex-col min-w-0 bg-[#f8fafc] overflow-hidden">
+    
+    <!-- Topbar Header -->
+    <header class="real-topbar">
+      <!-- Left: Mobile Hamburger + Breadcrumb -->
+      <div class="flex items-center gap-2 text-xs min-w-0 flex-1 mr-2">
+        <button type="button" onclick="toggleMobileSidebar()" class="md:hidden p-1.5 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0" title="เปิดเมนูนำทาง">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <span class="text-slate-600 font-medium whitespace-nowrap hidden sm:inline">Chat bot</span>
+        <span class="text-slate-400 hidden sm:inline">/</span>
+        <span class="font-semibold text-slate-900 truncate">คลังรูปภาพ &amp; Public URL</span>
+      </div>
+
+
+    </header>
+
+    <!-- Scrollable Content Body -->
+    <div class="flex-1 overflow-y-auto aaa-scope" id="content-container" tabindex="-1">
+      <div class="w-full max-w-[1536px] mx-auto space-y-5 pb-10">
+
+        <!-- 1. PAGE HERO & ACTION HUB (Matches bot-studio.html standard) -->
+        <section aria-labelledby="page-main-heading" class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+              <i data-lucide="image-up" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h1 id="page-main-heading" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">คลังรูปภาพ &amp; Public URL</h1>
+              <p class="text-xs text-slate-700 font-medium mt-0.5 sm:truncate">อัปโหลดรูปภาพเข้า Public Bucket และคัดลอก Public URL ไปใช้งานใน Line Bot / Flex Message ได้ทันที</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0 w-full lg:w-auto">
+            <a href="https://console.cloud.google.com/storage/browser/traffy_public_bucket/chat-bot-img/bkk;tab=objects?project=traffy-cloud"
+              target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all shadow-2xs">
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-600 flex-shrink-0" aria-hidden="true"></i>
+              <span class="truncate">เปิด GCS Console</span>
+            </a>
+            <button type="button" onclick="openCreateFolderModal()"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all shadow-2xs cursor-pointer">
+              <i data-lucide="folder-plus" class="w-4 h-4 text-slate-600 flex-shrink-0" aria-hidden="true"></i>
+              <span class="truncate">สร้างโฟลเดอร์</span>
+            </button>
+            <button type="button" onclick="openUploadModal()"
+              class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition-all cursor-pointer">
+              <i data-lucide="upload" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+              <span>Upload files</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. UNIFIED WORKSPACE: Folder Tree + File Browser (Supports Drag & Drop anywhere on right pane) -->
+        <section aria-label="ตัวจัดการโฟลเดอร์และไฟล์รูปภาพ" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col lg:flex-row min-h-[580px]">
+          <!-- Left: Collapsible Folder Browser (Hidden by default on mobile/tablet so images show first) -->
+          <aside id="folder-tree-panel" aria-label="โครงสร้างโฟลเดอร์" class="hidden lg:flex w-full lg:w-72 xl:w-80 border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50/70 flex-col flex-shrink-0">
+            <div class="px-3.5 py-2.5 border-b border-slate-200/80 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-bold text-slate-900">
+                <i data-lucide="folder-tree" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
+                <h2>โฟลเดอร์ทั้งหมด</h2>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="openCreateFolderModal()" title="สร้างโฟลเดอร์ย่อยในตำแหน่งนี้" aria-label="สร้างโฟลเดอร์ย่อยในตำแหน่งนี้"
+                  class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-200/70 transition-colors cursor-pointer">
+                  <i data-lucide="folder-plus" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <button type="button" onclick="toggleFolderPanel()" aria-label="ปิดแถบโฟลเดอร์"
+                  class="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-slate-800 hover:bg-slate-200/70 transition-colors cursor-pointer">
+                  <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Folder Search -->
+            <div class="p-2.5 border-b border-slate-200/70">
+              <label for="folder-search-input" class="sr-only">ค้นหาโฟลเดอร์</label>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-700 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="folder-search-input" type="search" oninput="renderFolderTree()"
+                  placeholder="ค้นหาโฟลเดอร์..."
+                  class="w-full min-h-[44px] pl-9 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-600 bg-white border border-slate-300 rounded-xl focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Tree List -->
+            <div id="folder-tree-list" role="tree" aria-label="รายการโฟลเดอร์" class="p-2 flex-1 overflow-y-auto max-h-72 lg:max-h-none space-y-0.5 text-xs"></div>
+
+            <!-- Folder Panel Footer Summary -->
+            <div class="px-3.5 py-2.5 border-t border-slate-200/80 bg-white/70 text-xs text-slate-700 flex items-center justify-between gap-2">
+              <span id="tree-total-folders">0 โฟลเดอร์</span>
+              <span id="tree-total-files" class="font-semibold text-slate-900">0 ไฟล์ทั้งหมด</span>
+            </div>
+          </aside>
+
+          <!-- Right: Files Area + Integrated Dropzone -->
+          <div class="flex-1 min-w-0 flex flex-col">
+            <!-- Breadcrumb & Folder Status Bar -->
+            <div class="px-4 sm:px-5 py-2.5 border-b border-slate-200/80 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <nav aria-label="ตำแหน่งโฟลเดอร์ปัจจุบัน" class="flex items-center gap-1 flex-wrap text-xs" id="path-breadcrumb"></nav>
+
+              <div class="flex items-center gap-2.5 text-xs text-slate-700 font-medium flex-shrink-0" aria-live="polite">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-700" aria-hidden="true"></span>
+                  Public Access
+                </span>
+                <span class="text-slate-400" aria-hidden="true">•</span>
+                <span id="folder-stats-summary" class="text-slate-900 font-semibold">0 ไฟล์</span>
+              </div>
+            </div>
+
+            <!-- Search & Toolbar -->
+            <div class="px-4 sm:px-5 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200/80 bg-slate-50/50">
+              <div class="flex items-center gap-2 flex-1 min-w-0">
+                <button type="button" onclick="toggleFolderPanel()" title="ซ่อน/แสดงแถบโฟลเดอร์" aria-label="ซ่อนหรือแสดงแถบโฟลเดอร์"
+                  class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 lg:px-0 lg:min-w-[44px] rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-100 shadow-2xs cursor-pointer flex-shrink-0">
+                  <i data-lucide="folder-tree" class="w-4 h-4 lg:hidden" aria-hidden="true"></i>
+                  <span class="text-xs font-semibold lg:hidden">โฟลเดอร์</span>
+                  <i data-lucide="panel-left" class="w-4 h-4 hidden lg:block" aria-hidden="true"></i>
+                </button>
+                <div class="relative flex-1 min-w-0 lg:max-w-md">
+                  <label for="search-input" class="sr-only">ค้นหาชื่อไฟล์รูปในโฟลเดอร์นี้</label>
+                  <i data-lucide="search" class="w-4 h-4 text-slate-700 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                  <input id="search-input" type="search" oninput="renderFiles()"
+                    placeholder="ค้นหาชื่อไฟล์รูปในโฟลเดอร์นี้..."
+                    class="w-full min-h-[44px] pl-10 pr-11 py-2 text-xs text-slate-900 placeholder:text-slate-600 bg-white border border-slate-200 rounded-xl shadow-2xs focus:outline-none" />
+                  <button id="clear-search-btn" type="button" onclick="clearSearch()" aria-label="ล้างคำค้นหา"
+                    class="hidden absolute right-1 top-1/2 -translate-y-1/2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center text-slate-700 hover:text-slate-900 rounded-lg cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                <!-- Custom Modern Sort Menu -->
+                <div class="relative" id="sort-menu-wrap">
+                  <button type="button" id="sort-trigger" onclick="toggleSortMenu(event)"
+                    aria-haspopup="listbox" aria-expanded="false" aria-label="เรียงลำดับไฟล์"
+                    class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 text-xs bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-xl text-slate-900 font-semibold shadow-2xs cursor-pointer transition-colors">
+                    <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-slate-700" aria-hidden="true"></i>
+                    <span id="sort-trigger-label">ล่าสุดก่อน</span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-700" aria-hidden="true"></i>
+                  </button>
+                  <div id="sort-menu-dropdown" role="listbox" aria-label="ตัวเลือกการเรียงลำดับ"
+                    class="hidden absolute right-0 top-[calc(100%+6px)] z-30 w-48 bg-white rounded-xl shadow-xl border border-slate-200 p-1.5 space-y-0.5 text-xs">
+                  </div>
+                </div>
+
+                <!-- View Toggle (Clean flex-message.html style) -->
+                <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200" role="group" aria-label="สลับมุมมองรายการไฟล์">
+                  <button id="view-grid-btn" type="button" onclick="setViewMode('grid')" aria-pressed="true"
+                    class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white text-slate-900 shadow-xs"
+                    title="มุมมองการ์ดพร้อมรูปตัวอย่าง">
+                    <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">รูปภาพ</span>
+                  </button>
+                  <button id="view-table-btn" type="button" onclick="setViewMode('table')" aria-pressed="false"
+                    class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-700 hover:text-slate-900"
+                    title="มุมมองตาราง">
+                    <i data-lucide="list" class="w-4 h-4" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">ตาราง</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contextual Bulk Selection Bar (Doesn't squish Search) -->
+            <div id="bulk-actions" class="hidden px-4 sm:px-5 py-2.5 border-b border-indigo-200 bg-indigo-50/70 items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-xs font-semibold text-indigo-950">
+                <span id="selected-count-badge">เลือก 0 ไฟล์</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleSelectAll(false)"
+                  class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-800 hover:bg-white/80 cursor-pointer">
+                  ยกเลิกที่เลือก
+                </button>
+                <button type="button" onclick="copySelectedUrls()"
+                  class="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 cursor-pointer">
+                  <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>คัดลอก URL ที่เลือก</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Compact Integrated Upload Bar (Always 1-click or Drag & Drop) -->
+            <div class="px-4 sm:px-5 pt-4">
+              <input id="file-input" type="file" accept="image/*" multiple class="sr-only" aria-label="เลือกไฟล์รูปภาพเพื่ออัปโหลด" onchange="handleFilesSelected(this.files)" />
+              <button id="dropzone" type="button"
+                onclick="triggerFilePicker()"
+                ondragover="handleDragOver(event)"
+                ondragleave="handleDragLeave(event)"
+                ondrop="handleDrop(event)"
+                aria-label="คลิกหรือลากไฟล์รูปภาพมาวางเพื่ออัปโหลดเข้าโฟลเดอร์ปัจจุบัน"
+                class="w-full group rounded-xl border border-dashed border-slate-400 hover:border-slate-900 bg-slate-50/70 hover:bg-slate-100/80 transition-all px-4 py-3 min-h-[52px] flex flex-col sm:flex-row items-center justify-between gap-2 text-left cursor-pointer">
+                <span class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-lg bg-white border border-slate-300 group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900 text-slate-800 flex items-center justify-center transition-colors flex-shrink-0" aria-hidden="true">
+                    <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                  </span>
+                  <span>
+                    <span class="text-xs font-bold text-slate-900">ลากรูปภาพมาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</span>
+                    <span class="block text-xs text-slate-700">รองรับ PNG, JPG, WEBP, GIF — อัปโหลดเข้า <strong id="dropzone-folder-label" class="text-slate-900">chat-bot-img/bkk/</strong></span>
+                  </span>
+                </span>
+                <span class="text-xs font-semibold text-slate-900 bg-white border border-slate-300 px-3 py-1.5 rounded-lg group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900 transition-colors flex-shrink-0">
+                  เลือกไฟล์จากเครื่อง
+                </span>
+              </button>
+            </div>
+
+            <!-- Subfolders strip (when current folder has child folders) -->
+            <div id="subfolders-strip" class="hidden px-4 sm:px-5 pt-4">
+              <div class="text-xs font-bold text-slate-800 mb-2">โฟลเดอร์ย่อย</div>
+              <div id="subfolders-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Grid View -->
+            <div id="files-grid-container" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+            <!-- Table View (Modern Clean Table) -->
+            <div id="files-table-container" class="hidden mt-4 overflow-x-auto border-t border-slate-200">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-700">
+                    <th class="py-2.5 pl-4 sm:pl-5 pr-2 w-11">
+                      <label class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer">
+                        <input id="select-all-checkbox" type="checkbox" aria-label="เลือกไฟล์ทั้งหมดในหน้านี้" onchange="toggleSelectAll(this.checked)" class="w-4 h-4 rounded border-slate-400 text-slate-900 cursor-pointer" />
+                      </label>
+                    </th>
+                    <th class="py-2.5 px-2 sm:px-3">ชื่อไฟล์</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap hidden sm:table-cell">ขนาด</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap hidden md:table-cell">ประเภท</th>
+                    <th class="py-2.5 px-3 whitespace-nowrap hidden lg:table-cell">อัปเดตล่าสุด</th>
+                    <th class="py-2.5 pl-2 pr-4 sm:pr-5 text-right whitespace-nowrap">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="files-table-body" class="divide-y divide-slate-200/80 text-xs"></tbody>
+              </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden py-14 px-6 text-center flex-1 flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto mb-3" aria-hidden="true">
+                <i data-lucide="image-off" class="w-6 h-6"></i>
+              </div>
+              <div class="text-sm font-bold text-slate-900">ยังไม่มีไฟล์รูปภาพในโฟลเดอร์นี้</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">คลิกที่โฟลเดอร์ย่อยด้านบน หรืออัปโหลดรูปใหม่เข้าโฟลเดอร์นี้ได้เลย</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Image Preview Modal -->
+  <div id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-filename" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4" onclick="if(event.target===this) closePreviewModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-300 w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh]">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+            <i data-lucide="image" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="preview-filename" class="text-sm sm:text-base font-bold text-slate-900 truncate">filename.png</h3>
+              <span id="preview-version-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-900 border border-indigo-200">v2</span>
+            </div>
+            <p id="preview-folder-path" class="text-xs text-slate-700 truncate mt-0.5">traffy_public_bucket / chat-bot-img / bkk</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePreviewModal()" aria-label="ปิดหน้าต่างดูรูปตัวอย่าง" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-800 hover:bg-slate-100 cursor-pointer flex-shrink-0">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="overflow-y-auto flex-1">
+        <!-- Image Gallery Stage -->
+        <div class="bg-slate-100/90 p-5 sm:p-6 flex items-center justify-center border-b border-slate-200">
+          <img id="preview-img" src="" alt="ภาพตัวอย่างขนาดใหญ่" class="max-h-[42vh] max-w-full rounded-xl shadow-md border border-slate-200 object-contain bg-white" />
+        </div>
+
+        <!-- Inspector & Full Public URL -->
+        <div class="p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-800">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 font-medium">
+                ขนาด: <strong id="preview-size" class="text-slate-900">-</strong>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 font-medium">
+                ประเภท: <strong id="preview-type" class="text-slate-900">-</strong>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 font-medium">
+                อัปเดต: <strong id="preview-created" class="text-slate-900">-</strong>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <a id="preview-open-tab" href="#" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-900">
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
+                <span>เปิดดูรูปเต็ม</span>
+              </a>
+              <button type="button" onclick="triggerReplaceImage(state.previewFileId)"
+                class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-900 cursor-pointer">
+                <i data-lucide="refresh-cw" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
+                <span>เปลี่ยนรูปแทนไฟล์เดิม</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Multi-line Public URL Card -->
+          <div class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 sm:p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-900">Public URL (ลิงก์สำหรับนำไปใช้งาน)</span>
+              <span class="text-xs text-slate-700">คลิกที่ลิงก์เพื่อคลุมดำ หรือกดปุ่มคัดลอก</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div id="preview-url-display" tabindex="0"
+                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 font-mono-code text-xs text-slate-900 leading-relaxed [overflow-wrap:anywhere] select-all">
+                https://storage.googleapis.com/...
+              </div>
+              <button type="button" id="preview-copy-btn" onclick="copyPreviewUrl(this)"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold cursor-pointer flex-shrink-0 transition-colors">
+                <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+                <span>คัดลอก URL</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Audit Log / Replace History -->
+          <div id="preview-history-wrap" class="hidden rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-bold text-slate-900">
+                <i data-lucide="history" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
+                <span>ประวัติการเปลี่ยนรูป (Audit Log)</span>
+              </div>
+              <span id="preview-history-count" class="text-xs font-semibold text-slate-700">0 ครั้ง</span>
+            </div>
+            <div id="preview-history-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Replace Image Modal (Requires Reason + Logs History) -->
+  <div id="replace-modal" role="dialog" aria-modal="true" aria-labelledby="replace-modal-title" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4" onclick="if(event.target===this) closeReplaceModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-300 w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="replace-modal-title" class="text-base font-bold text-slate-900 leading-tight">เปลี่ยนรูปแทนไฟล์เดิม</h3>
+            <p id="replace-modal-subtitle" class="text-xs text-slate-700 truncate mt-0.5">ไฟล์: test.JPG → เวอร์ชันถัดไป (?v=2)</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeReplaceModal()" aria-label="ปิดหน้าต่างเปลี่ยนรูป" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-800 hover:bg-slate-100 cursor-pointer flex-shrink-0">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 overflow-y-auto flex-1">
+        <!-- Step 1: Pick New Image (Before vs After) -->
+        <div class="space-y-2">
+          <div class="text-xs sm:text-sm font-bold text-slate-900">1. เลือกรูปภาพใหม่ <span class="text-rose-700">*</span></div>
+          <input id="replace-file-input" type="file" accept="image/*" class="sr-only" aria-label="เลือกรูปภาพใหม่เพื่อแทนที่ไฟล์เดิม" onchange="handleReplaceFile(this.files)" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center gap-3 min-w-0 overflow-hidden">
+              <img id="replace-old-thumb" src="" alt="รูปเดิม" class="w-16 h-16 rounded-lg object-cover border border-slate-300 bg-white flex-shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-slate-900 truncate">รูปเดิมปัจจุบัน</div>
+                <div id="replace-old-meta" class="text-xs text-slate-700 mt-0.5 truncate">-</div>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('replace-file-input')?.click()"
+              class="w-full rounded-xl border-2 border-dashed border-slate-400 hover:border-slate-900 bg-white hover:bg-slate-50 p-3 flex items-center gap-3 text-left cursor-pointer min-h-[88px] min-w-0 overflow-hidden transition-colors">
+              <img id="replace-new-thumb" src="" alt="รูปใหม่" class="hidden w-16 h-16 rounded-lg object-cover border border-slate-300 bg-white flex-shrink-0" />
+              <div id="replace-new-icon" class="w-12 h-12 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                <i data-lucide="image-plus" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div id="replace-new-title" class="text-xs font-bold text-slate-900 truncate">คลิกเลือกรูปใหม่</div>
+                <div id="replace-new-meta" class="text-xs text-slate-700 mt-0.5 truncate">PNG, JPG, WEBP, GIF</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Required Reason for Audit Log -->
+        <div class="space-y-2">
+          <label for="replace-reason-input" class="block text-xs sm:text-sm font-bold text-slate-900">2. เหตุผลที่เปลี่ยนรูป (บันทึกเข้าประวัติ) <span class="text-rose-700">*</span></label>
+          <textarea id="replace-reason-input" rows="3" oninput="updateReplaceSubmitState()"
+            placeholder="ระบุเหตุผล เช่น แก้ไขข้อความ/เบอร์โทรในแบนเนอร์ หรืออัปเดตภาพใหม่ประจำเดือน..."
+            class="w-full px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-600 bg-white border border-slate-300 rounded-xl focus:outline-none resize-none"></textarea>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setQuickReplaceReason('แก้คำผิด / ข้อมูลในภาพ')" class="min-h-[36px] px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-900 cursor-pointer">+ แก้คำผิด / ข้อมูลในภาพ</button>
+            <button type="button" onclick="setQuickReplaceReason('อัปเดตภาพแคมเปญใหม่')" class="min-h-[36px] px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-900 cursor-pointer">+ อัปเดตภาพแคมเปญใหม่</button>
+            <button type="button" onclick="setQuickReplaceReason('ปรับขนาด/ความคมชัดภาพ')" class="min-h-[36px] px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-900 cursor-pointer">+ ปรับขนาด/ความคมชัดภาพ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50/70 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeReplaceModal()" class="min-h-[44px] px-5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 hover:bg-slate-100 cursor-pointer">ยกเลิก</button>
+        <button id="confirm-replace-btn" type="button" onclick="confirmReplaceImage()" disabled
+          class="min-h-[44px] px-5 py-2 rounded-xl bg-slate-900 disabled:bg-slate-300 disabled:text-slate-600 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 cursor-pointer disabled:cursor-not-allowed transition-colors">
+          ยืนยันเปลี่ยนรูป
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Files Modal (Searchable Folder Picker + Preview Queue) -->
+  <div id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" onclick="if(event.target===this) closeUploadModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-300 w-full max-w-xl overflow-visible flex flex-col max-h-[90vh]">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-indigo-700 text-white flex items-center justify-center flex-shrink-0 shadow-xs" aria-hidden="true">
+            <i data-lucide="upload" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="upload-modal-title" class="text-base font-bold text-slate-900 leading-tight">อัปโหลดรูปภาพ</h3>
+            <p class="text-xs text-slate-700 mt-0.5">เลือกว่าจะเก็บไฟล์ไว้ที่โฟลเดอร์ไหน แล้วเลือกรูปภาพที่ต้องการอัปโหลด</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeUploadModal()" aria-label="ปิดหน้าต่างอัปโหลด" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-800 hover:bg-slate-100 cursor-pointer flex-shrink-0">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 overflow-y-auto flex-1">
+        <!-- Step 1: Searchable Target Folder Picker -->
+        <div class="space-y-2">
+          <label id="upload-picker-label" class="block text-xs sm:text-sm font-bold text-slate-900">1. อัปโหลดไว้ที่โฟลเดอร์ไหน <span class="text-rose-700">*</span></label>
+          <div class="relative" id="upload-picker-wrap">
+            <button type="button" id="upload-picker-trigger" onclick="toggleFolderPicker('upload')"
+              aria-haspopup="listbox" aria-expanded="false" aria-labelledby="upload-picker-label upload-picker-text"
+              class="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-slate-500 flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-medium text-slate-900 cursor-pointer">
+              <span id="upload-picker-text" class="truncate">chat-bot-img / bkk</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-700 flex-shrink-0" aria-hidden="true"></i>
+            </button>
+            <div id="upload-picker-dropdown" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] z-40 bg-white rounded-2xl shadow-2xl border border-slate-300 p-2.5 space-y-2">
+              <div class="relative">
+                <label for="upload-picker-search" class="sr-only">พิมพ์ชื่อโปรเจคหรือโฟลเดอร์เพื่อค้นหา</label>
+                <input id="upload-picker-search" type="search" oninput="renderPickerOptions('upload')"
+                  placeholder="พิมพ์ชื่อโปรเจค หรือ path โฟลเดอร์เพื่อค้นหา..."
+                  class="w-full min-h-[44px] px-3.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-600 bg-white border-2 border-indigo-700 rounded-xl focus:outline-none" />
+              </div>
+              <div id="upload-picker-options" role="listbox" class="max-h-52 overflow-y-auto space-y-1 pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Hierarchy & URL Preview Box -->
+          <div class="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-xs space-y-1">
+            <div class="text-slate-700">
+              เก็บไว้ที่: <strong id="upload-preview-folder" class="text-slate-900">traffy_public_bucket / chat-bot-img / bkk</strong>
+            </div>
+            <div class="flex items-start gap-1.5 text-indigo-800 font-semibold pl-2 min-w-0">
+              <span aria-hidden="true" class="flex-shrink-0">└──</span>
+              <span id="upload-target-url-preview" class="font-mono-code text-xs min-w-0 flex-1 [overflow-wrap:anywhere]">https://storage.googleapis.com/traffy_public_bucket/chat-bot-img/bkk/&lt;ชื่อไฟล์&gt;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Select Single Image (Preview replaces dropzone cleanly) -->
+        <div class="space-y-2">
+          <div class="text-xs sm:text-sm font-bold text-slate-900">2. เลือกรูปภาพ <span class="text-rose-700">*</span></div>
+          <input id="modal-file-input" type="file" accept="image/*" class="sr-only" aria-label="เลือกไฟล์รูปภาพในหน้าต่างอัปโหลด" onchange="handleModalFiles(this.files)" />
+
+          <!-- Empty State Dropzone -->
+          <button id="modal-dropzone-empty" type="button" onclick="document.getElementById('modal-file-input')?.click()"
+            ondragover="event.preventDefault(); this.classList.add('border-slate-900','bg-slate-100')"
+            ondragleave="event.preventDefault(); this.classList.remove('border-slate-900','bg-slate-100')"
+            ondrop="event.preventDefault(); this.classList.remove('border-slate-900','bg-slate-100'); handleModalFiles(event.dataTransfer?.files)"
+            class="w-full rounded-xl border-2 border-dashed border-slate-400 hover:border-slate-900 bg-slate-50 hover:bg-slate-100 transition-all p-6 text-center cursor-pointer min-h-[120px]">
+            <span class="flex flex-col items-center gap-1.5">
+              <i data-lucide="image-plus" class="w-7 h-7 text-slate-800" aria-hidden="true"></i>
+              <span class="text-xs sm:text-sm font-bold text-slate-900">คลิกเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่</span>
+              <span class="text-xs text-slate-700">รองรับ PNG, JPG, WEBP, GIF</span>
+            </span>
+          </button>
+
+          <!-- Selected Image Preview Card (Replaces dropzone when a file is chosen) -->
+          <div id="modal-selected-preview" class="hidden rounded-xl border border-slate-300 bg-slate-50/70 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <img id="modal-preview-thumb" src="" alt="ตัวอย่างรูปภาพที่เลือก" class="w-24 h-24 rounded-xl object-cover border border-slate-300 bg-white flex-shrink-0" />
+              <div class="min-w-0 flex-1 w-full space-y-2">
+                <div>
+                  <label for="modal-preview-filename" class="block text-xs font-bold text-slate-900 mb-1">ชื่อไฟล์ (แก้ได้ หรือใช้ชื่อเดิม)</label>
+                  <div class="flex items-stretch rounded-xl border border-slate-300 bg-white overflow-hidden focus-within:ring-2 focus-within:ring-slate-900/20">
+                    <input id="modal-preview-filename" type="text" oninput="updateSelectedFileName(this.value)"
+                      placeholder="เช่น banner-2026"
+                      aria-describedby="modal-filename-warning"
+                      class="flex-1 min-w-0 min-h-[44px] px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 bg-white focus:outline-none" />
+                    <span id="modal-preview-ext" class="inline-flex items-center px-3 min-h-[44px] bg-slate-100 border-l border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 select-none flex-shrink-0">.jpg</span>
+                  </div>
+                  <p id="modal-filename-warning" role="status" class="hidden mt-1.5 rounded-lg bg-amber-50 border border-amber-700/40 px-2.5 py-1.5 text-xs font-semibold text-amber-950">
+                    แนะนำให้ตั้งชื่อเป็นภาษาอังกฤษ ตัวเลข - หรือ _ (ถ้าใช้ภาษาไทย ลิงก์รูปที่ได้จะยาวและอ่านยาก)
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="modal-preview-meta" class="text-xs text-slate-700">0 KB • image/png</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="document.getElementById('modal-file-input')?.click()"
+                      class="min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-900 cursor-pointer">
+                      เปลี่ยนรูป
+                    </button>
+                    <button type="button" onclick="clearUploadQueue()" aria-label="ลบรูปที่เลือกออก"
+                      class="min-h-[36px] px-3 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-xs font-semibold text-rose-800 cursor-pointer">
+                      ลบออก
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50/70 rounded-b-2xl flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeUploadModal()" class="min-h-[44px] px-5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 hover:bg-slate-100 cursor-pointer">ยกเลิก</button>
+        <button id="confirm-upload-btn" type="button" onclick="confirmModalUpload()" disabled
+          class="min-h-[44px] px-5 py-2 rounded-xl bg-slate-900 disabled:bg-slate-300 disabled:text-slate-600 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 cursor-pointer disabled:cursor-not-allowed transition-colors">
+          อัปโหลดไฟล์
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Folder Modal (Searchable Parent Picker + Tree Preview) -->
+  <div id="create-folder-modal" role="dialog" aria-modal="true" aria-labelledby="create-folder-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" onclick="if(event.target===this) closeCreateFolderModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-300 w-full max-w-xl overflow-visible flex flex-col max-h-[90vh]">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center flex-shrink-0 shadow-xs" aria-hidden="true">
+            <i data-lucide="folder-plus" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="create-folder-title" class="text-base font-bold text-slate-900 leading-tight">สร้างโฟลเดอร์ใหม่</h3>
+            <p class="text-xs text-slate-700 mt-0.5">เลือกตำแหน่งที่ต้องการสร้าง แล้วตั้งชื่อโฟลเดอร์ใหม่</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCreateFolderModal()" aria-label="ปิดหน้าต่างสร้างโฟลเดอร์" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-800 hover:bg-slate-100 cursor-pointer flex-shrink-0">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 overflow-y-auto flex-1">
+        <!-- Step 1: Searchable Parent Folder Picker -->
+        <div class="space-y-2">
+          <label id="create-picker-label" class="block text-xs sm:text-sm font-bold text-slate-900">1. สร้างไว้ในโฟลเดอร์ไหน</label>
+          <div class="relative" id="create-picker-wrap">
+            <button type="button" id="create-picker-trigger" onclick="toggleFolderPicker('create')"
+              aria-haspopup="listbox" aria-expanded="false" aria-labelledby="create-picker-label create-picker-text"
+              class="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-slate-500 flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-medium text-slate-900 cursor-pointer">
+              <span id="create-picker-text" class="truncate">chat-bot-img / bkk</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-700 flex-shrink-0" aria-hidden="true"></i>
+            </button>
+            <div id="create-picker-dropdown" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] z-40 bg-white rounded-2xl shadow-2xl border border-slate-300 p-2.5 space-y-2">
+              <div class="relative">
+                <label for="create-picker-search" class="sr-only">พิมพ์ชื่อโปรเจคหรือโฟลเดอร์เพื่อค้นหา</label>
+                <input id="create-picker-search" type="search" oninput="renderPickerOptions('create')"
+                  placeholder="พิมพ์ชื่อโปรเจค หรือ path โฟลเดอร์เพื่อค้นหา..."
+                  class="w-full min-h-[44px] px-3.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-600 bg-white border-2 border-emerald-700 rounded-xl focus:outline-none" />
+              </div>
+              <div id="create-picker-options" role="listbox" class="max-h-52 overflow-y-auto space-y-1 pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Hierarchy Preview Box -->
+          <div class="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-xs space-y-1">
+            <div class="text-slate-700">
+              สร้างไว้ใน: <strong id="create-parent-name-preview" class="text-slate-900">chat-bot-img / bkk</strong>
+            </div>
+            <div class="flex items-center gap-1.5 text-emerald-800 font-bold pl-2">
+              <span aria-hidden="true">└──</span>
+              <span id="create-child-preview">โฟลเดอร์ใหม่: ชื่อโฟลเดอร์ใหม่</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: New Folder Name -->
+        <div class="space-y-2">
+          <label for="new-folder-name" class="block text-xs sm:text-sm font-bold text-slate-900">2. ตั้งชื่อโฟลเดอร์ใหม่ <span class="text-rose-700">*</span></label>
+          <input id="new-folder-name" type="text" placeholder="เช่น campaign-2026 หรือ event-banner"
+            aria-describedby="new-folder-hint new-folder-error"
+            oninput="updateCreateFolderPreview()"
+            onkeydown="if(event.key==='Enter') confirmCreateFolder()"
+            class="w-full min-h-[44px] px-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-600 border border-slate-300 rounded-xl focus:outline-none" />
+          <p id="new-folder-hint" class="text-xs text-slate-700">ใช้ได้เฉพาะภาษาอังกฤษ (a-z, A-Z), ตัวเลข (0-9), - และ _ เท่านั้น</p>
+          <p id="new-folder-error" role="alert" class="hidden text-xs font-bold text-rose-800">ตั้งชื่อได้เฉพาะภาษาอังกฤษ, ตัวเลข, - และ _ เท่านั้น (ไม่รองรับภาษาไทยหรือช่องว่าง)</p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50/70 rounded-b-2xl flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeCreateFolderModal()" class="min-h-[44px] px-5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 hover:bg-slate-100 cursor-pointer">ยกเลิก</button>
+        <button id="confirm-create-folder-btn" type="button" onclick="confirmCreateFolder()" disabled
+          class="min-h-[44px] px-5 py-2 rounded-xl bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-800 cursor-pointer disabled:cursor-not-allowed transition-colors">
+          สร้างโฟลเดอร์ใหม่
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Box -->
+  <div id="toast-box" role="status" aria-live="polite" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 z-50 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium border border-slate-800">
+      <i data-lucide="info" class="w-4 h-4 text-emerald-400" aria-hidden="true"></i>
+      <span id="toast-message">แจ้งเตือน</span>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('main-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      if (!sidebar || !backdrop) return;
+      const isOpen = sidebar.classList.contains('sidebar-open');
+      if (isOpen) {
+        closeMobileSidebar();
+      } else {
+        sidebar.classList.add('sidebar-open');
+        backdrop.classList.remove('hidden');
+      }
+    }
+
+    function closeMobileSidebar() {
+      const sidebar = document.getElementById('main-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      if (sidebar) sidebar.classList.remove('sidebar-open');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    lucide.createIcons();
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2200);
+    }
+  </script>
+  <script>
+    window.toggleRealSidebarGroup = function(headerEl) {
+      if (!headerEl) return;
+      const group = headerEl.parentElement;
+      const children = group ? group.querySelector('.real-children-group') : null;
+      const chevron = headerEl.querySelector('.real-group-chevron');
+      if (children) children.classList.toggle('hidden');
+      if (chevron) chevron.classList.toggle('rotate-180');
+    };
+  </script>
+  <script>
+    const BUCKET_BASE = 'https://storage.googleapis.com/traffy_public_bucket';
+
+    function makeMockThumb(label, accent) {
+      const ext = (label.split('.').pop() || 'IMG').toUpperCase().slice(0, 4);
+      const color = accent || '#4f46e5';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250">
+        <rect width="400" height="250" fill="#f1f5f9"/>
+        <rect x="148" y="64" width="104" height="84" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="178" cy="94" r="9" fill="${color}" opacity="0.85"/>
+        <path d="M162 132 L192 104 L214 124 L226 112 L238 132 Z" fill="${color}" opacity="0.28"/>
+        <rect x="166" y="164" width="68" height="24" rx="8" fill="#e2e8f0"/>
+        <text x="200" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155">${ext}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const state = {
+      folders: [
+        'attachment',
+        'badge_icon',
+        'Banner',
+        'case_type_icons',
+        'chat-bot-img',
+        'chat-bot-img/BangkokForAll',
+        'chat-bot-img/BangkokForAll/2026',
+        'chat-bot-img/BangkokForAll/banners',
+        'chat-bot-img/bank',
+        'chat-bot-img/bank/icons',
+        'chat-bot-img/bkk',
+        'chat-bot-img/cat-dog',
+        'chat-bot-img/cat-dog/adopt',
+        'chat-bot-img/chatbot-erc-user-card',
+        'chat-bot-img/chatbot-icon',
+        'chat-bot-img/chatbot-leaderboard',
+        'chat-bot-img/chatbot-thaihealth-event',
+        'chat-bot-img/chatbot-volunteer'
+      ],
+      expandedFolders: new Set(['', 'chat-bot-img']),
+      currentFolder: 'chat-bot-img/bkk',
+      sortBy: 'newest',
+      viewMode: 'grid',
+      selectedIds: new Set(),
+      recentIds: [],
+      openMenuId: null,
+      files: [
+        { id: 'f1', folder: 'chat-bot-img/bkk', name: 'RAOT_01.jpg', sizeBytes: 633139, sizeLabel: '618.3 KB', type: 'image/jpeg', createdAt: '2026-11-24T10:41:35', createdLabel: 'Nov 24, 2026', thumb: makeMockThumb('RAOT_01.jpg', '#0f766e') },
+        { id: 'f2', folder: 'chat-bot-img/bkk', name: '111280.png', sizeBytes: 1887436, sizeLabel: '1.8 MB', type: 'image/png', createdAt: '2026-11-18T13:37:30', createdLabel: 'Nov 18, 2026', thumb: makeMockThumb('111280.png', '#334155') },
+        { id: 'f3', folder: 'chat-bot-img/bkk', name: 'Traffy MNRE (2).png', sizeBytes: 1677721, sizeLabel: '1.6 MB', type: 'image/png', createdAt: '2026-11-18T15:05:34', createdLabel: 'Nov 18, 2026', thumb: makeMockThumb('Traffy MNRE (2).png', '#059669') },
+        { id: 'f4', folder: 'chat-bot-img/bkk', name: 'PM25report_edit.jpg', sizeBytes: 6501171, sizeLabel: '6.2 MB', type: 'image/jpeg', createdAt: '2026-10-28T18:18:23', createdLabel: 'Oct 28, 2026', thumb: makeMockThumb('PM25report_edit.jpg', '#d97706') },
+        { id: 'f5', folder: 'chat-bot-img/bkk', name: 'Ministry of Education.png', sizeBytes: 7340032, sizeLabel: '7.0 MB', type: 'image/png', createdAt: '2026-08-22T17:17:56', createdLabel: 'Aug 22, 2026', thumb: 'https://storage.googleapis.com/traffy_public_bucket/chat-bot-img/bkk/Ministry%20of%20Education.png' },
+        { id: 'f6', folder: 'chat-bot-img/bkk', name: 'fire_exit_2.png', sizeBytes: 3565158, sizeLabel: '3.4 MB', type: 'image/png', createdAt: '2026-07-16T13:29:20', createdLabel: 'Jul 16, 2026', thumb: makeMockThumb('fire_exit_2.png', '#e11d48') },
+        { id: 'f7', folder: 'chat-bot-img/bkk', name: 'fire_5.png', sizeBytes: 2516582, sizeLabel: '2.4 MB', type: 'image/png', createdAt: '2026-07-16T10:57:52', createdLabel: 'Jul 16, 2026', thumb: makeMockThumb('fire_5.png', '#dc2626') },
+        { id: 'f8', folder: 'chat-bot-img/bkk', name: 'Frie.png', sizeBytes: 3565158, sizeLabel: '3.4 MB', type: 'image/png', createdAt: '2026-07-15T13:11:19', createdLabel: 'Jul 15, 2026', thumb: makeMockThumb('Frie.png', '#4f46e5') },
+        { id: 'f9', folder: 'chat-bot-img/bkk', name: '67036.jpg', sizeBytes: 182579, sizeLabel: '178.3 KB', type: 'image/jpeg', createdAt: '2026-05-18T10:15:37', createdLabel: 'May 18, 2026', thumb: makeMockThumb('67036.jpg', '#475569') },
+        { id: 'f10', folder: 'chat-bot-img/bkk', name: 'Flex_กระทรวงแรงงาน.png', sizeBytes: 1363148, sizeLabel: '1.3 MB', type: 'image/png', createdAt: '2026-05-16T14:27:59', createdLabel: 'May 16, 2026', thumb: makeMockThumb('Flex_กระทรวงแรงงาน.png', '#0284c7') },
+        { id: 'f11', folder: 'chat-bot-img/bkk', name: 'hack-bkk-2023.jpg', sizeBytes: 273203, sizeLabel: '266.8 KB', type: 'image/jpeg', createdAt: '2023-08-25T16:34:01', createdLabel: 'Aug 25, 2023', thumb: makeMockThumb('hack-bkk-2023.jpg', '#7c3aed') },
+        { id: 'f12', folder: 'chat-bot-img/chatbot-icon', name: 'Flex_menu_ซ่อมสร้าง.png', sizeBytes: 128400, sizeLabel: '125.4 KB', type: 'image/png', createdAt: '2026-07-04T11:43:42', createdLabel: 'Jul 4, 2026', thumb: 'https://storage.googleapis.com/traffy_public_bucket/chat-bot-img/chatbot-icon/Flex_menu_%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87.png?v=2' },
+        { id: 'f13', folder: 'chat-bot-img/BangkokForAll/banners', name: 'bkk_for_all_banner.png', sizeBytes: 942080, sizeLabel: '920.0 KB', type: 'image/png', createdAt: '2026-09-12T09:20:00', createdLabel: 'Sep 12, 2026', thumb: makeMockThumb('bkk_for_all_banner.png', '#059669') },
+        { id: 'f14', folder: 'Banner', name: 'traffy_main_banner.png', sizeBytes: 1258291, sizeLabel: '1.2 MB', type: 'image/png', createdAt: '2026-10-02T14:10:00', createdLabel: 'Oct 2, 2026', thumb: makeMockThumb('traffy_main_banner.png', '#0284c7') },
+        { id: 'f15', folder: 'badge_icon', name: 'gold_volunteer.png', sizeBytes: 45120, sizeLabel: '44.1 KB', type: 'image/png', createdAt: '2026-06-15T11:00:00', createdLabel: 'Jun 15, 2026', thumb: makeMockThumb('gold_volunteer.png', '#d97706') }
+      ]
+    };
+
+    function getPublicUrl(file) {
+      const encodedFolder = file.folder ? file.folder.split('/').map(encodeURIComponent).join('/') + '/' : '';
+      const base = `${BUCKET_BASE}/${encodedFolder}${encodeURIComponent(file.name)}`;
+      return file.version && file.version > 1 ? `${base}?v=${file.version}` : base;
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function getDirectChildFolders(parentPath) {
+      const prefix = parentPath ? `${parentPath}/` : '';
+      return state.folders.filter(f => {
+        if (!f.startsWith(prefix) || f === parentPath) return false;
+        const rest = f.slice(prefix.length);
+        return rest.length > 0 && !rest.includes('/');
+      }).sort((a, b) => a.localeCompare(b));
+    }
+
+    function toggleFolderExpand(e, path) {
+      e.stopPropagation();
+      if (state.expandedFolders.has(path)) state.expandedFolders.delete(path);
+      else state.expandedFolders.add(path);
+      renderFolderTree();
+    }
+
+    function toggleFolderPanel() {
+      const panel = document.getElementById('folder-tree-panel');
+      if (!panel) return;
+      if (window.innerWidth >= 1024) {
+        panel.classList.toggle('lg:hidden');
+      } else {
+        const isHidden = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !isHidden);
+        panel.classList.toggle('flex', isHidden);
+      }
+    }
+
+    function renderBreadcrumb() {
+      const el = document.getElementById('path-breadcrumb');
+      const dropLabel = document.getElementById('dropzone-folder-label');
+      if (dropLabel) dropLabel.textContent = state.currentFolder ? `${state.currentFolder}/` : 'traffy_public_bucket/';
+      if (!el) return;
+
+      const parts = state.currentFolder ? state.currentFolder.split('/') : [];
+      let html = `
+        <button type="button" onclick="selectFolder('')"
+          ${parts.length === 0 ? 'aria-current="location"' : ''}
+          class="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 rounded-lg ${parts.length === 0 ? 'bg-slate-100 text-slate-900 font-bold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 font-medium'} text-xs cursor-pointer transition-colors">
+          <i data-lucide="database" class="w-3.5 h-3.5 text-slate-700" aria-hidden="true"></i>
+          <span>traffy_public_bucket</span>
+        </button>
+      `;
+
+      let acc = '';
+      parts.forEach((p, idx) => {
+        acc = acc ? `${acc}/${p}` : p;
+        const isLast = idx === parts.length - 1;
+        html += `
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500 flex-shrink-0" aria-hidden="true"></i>
+          <button type="button" onclick="selectFolder('${acc}')"
+            ${isLast ? 'aria-current="location"' : ''}
+            class="min-h-[36px] px-2.5 py-1 rounded-lg text-xs cursor-pointer transition-colors ${
+              isLast ? 'bg-slate-100 text-slate-900 font-bold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 font-medium'
+            }">${p}</button>
+        `;
+      });
+
+      html += `
+        <button type="button" onclick="copyCurrentPath()" title="คัดลอก Path ปัจจุบัน" aria-label="คัดลอก Path ปัจจุบัน"
+          class="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer">
+          <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        </button>
+      `;
+      el.innerHTML = html;
+    }
+
+    function renderFolderTree() {
+      const container = document.getElementById('folder-tree-list');
+      if (!container) return;
+      const q = (document.getElementById('folder-search-input')?.value || '').trim().toLowerCase();
+
+      if (q) {
+        const matches = state.folders.filter(f => f.toLowerCase().includes(q));
+        if (matches.length === 0) {
+          container.innerHTML = '<div class="text-center text-slate-400 py-6 text-[11px]">ไม่พบโฟลเดอร์</div>';
+          return;
+        }
+        container.innerHTML = matches.map(f => {
+          const active = f === state.currentFolder;
+          const count = state.files.filter(item => item.folder === f).length;
+          return `
+            <button type="button" role="treeitem" aria-selected="${active}" onclick="selectFolder('${f}')"
+              class="w-full min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
+                active ? 'bg-slate-900 text-white font-bold' : 'text-slate-900 hover:bg-slate-200/80 font-medium'
+              }">
+              <span class="flex items-center gap-2 min-w-0">
+                <i data-lucide="folder" class="w-4 h-4 flex-shrink-0 ${active ? 'text-amber-300' : 'text-slate-700'}" aria-hidden="true"></i>
+                <span class="text-xs truncate">${f}</span>
+              </span>
+              <span class="text-xs font-semibold ${active ? 'text-white' : 'text-slate-700'}">${count}</span>
+            </button>
+          `;
+        }).join('');
+        lucide.createIcons();
+        return;
+      }
+
+      function buildNode(path, label, depth) {
+        const children = getDirectChildFolders(path);
+        const hasChildren = children.length > 0;
+        const isExpanded = state.expandedFolders.has(path);
+        const isActive = state.currentFolder === path;
+        const count = state.files.filter(item => item.folder === path).length;
+
+        let html = `
+          <div role="treeitem" aria-selected="${isActive}" ${hasChildren ? `aria-expanded="${isExpanded}"` : ''}
+            class="flex items-center gap-1 rounded-xl min-h-[44px] pr-2 transition-colors ${
+              isActive ? 'bg-slate-900 text-white font-bold' : 'text-slate-900 hover:bg-slate-200/70 font-medium'
+            }" style="padding-left: ${depth * 14 + 4}px">
+            ${hasChildren ? `
+              <button type="button" onclick="toggleFolderExpand(event, '${path}')"
+                aria-label="${isExpanded ? 'ย่อโฟลเดอร์' : 'ขยายโฟลเดอร์'} ${label}" aria-expanded="${isExpanded}"
+                class="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg flex-shrink-0 cursor-pointer ${isActive ? 'text-white hover:bg-white/15' : 'text-slate-700 hover:bg-slate-300/60'}">
+                <i data-lucide="chevron-right" class="w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''}" aria-hidden="true"></i>
+              </button>
+            ` : '<span class="w-6 flex-shrink-0" aria-hidden="true"></span>'}
+            <button type="button" onclick="selectFolder('${path}')"
+              class="flex-1 min-w-0 min-h-[44px] flex items-center gap-2 text-left cursor-pointer">
+              <i data-lucide="${path === '' ? 'database' : 'folder'}" class="w-4 h-4 flex-shrink-0 ${isActive ? 'text-amber-300' : 'text-slate-700'}" aria-hidden="true"></i>
+              <span class="text-xs truncate flex-1">${label}</span>
+              ${count > 0 ? `<span class="text-xs font-semibold px-1.5 rounded ${isActive ? 'bg-white/20 text-white' : 'text-slate-700'}">${count}</span>` : ''}
+            </button>
+          </div>
+        `;
+        if (hasChildren && isExpanded) {
+          children.forEach(c => {
+            const cLabel = c.split('/').pop();
+            html += buildNode(c, cLabel, depth + 1);
+          });
+        }
+        return html;
+      }
+
+      container.innerHTML = buildNode('', 'traffy_public_bucket', 0);
+      lucide.createIcons();
+    }
+
+    function renderSubfoldersStrip() {
+      const strip = document.getElementById('subfolders-strip');
+      const listEl = document.getElementById('subfolders-list');
+      if (!strip || !listEl) return;
+      const children = getDirectChildFolders(state.currentFolder);
+      if (children.length === 0) {
+        strip.classList.add('hidden');
+        return;
+      }
+      strip.classList.remove('hidden');
+      listEl.innerHTML = children.map(c => {
+        const name = c.split('/').pop();
+        const fileCount = state.files.filter(f => f.folder === c || f.folder.startsWith(c + '/')).length;
+        return `
+          <button type="button" onclick="selectFolder('${c}')"
+            class="group inline-flex items-center gap-2.5 min-h-[44px] pl-2.5 pr-3 py-1.5 rounded-xl border border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50 shadow-2xs text-xs transition-all cursor-pointer">
+            <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200/80 text-amber-700 group-hover:bg-amber-100 flex items-center justify-center flex-shrink-0 transition-colors" aria-hidden="true">
+              <i data-lucide="folder" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-xs font-semibold text-slate-900">${name}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${fileCount} ไฟล์</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFolderControls() {
+      renderBreadcrumb();
+      renderFolderTree();
+      renderSubfoldersStrip();
+      const tfEl = document.getElementById('tree-total-folders');
+      const tfilesEl = document.getElementById('tree-total-files');
+      if (tfEl) tfEl.textContent = `${state.folders.length} โฟลเดอร์`;
+      if (tfilesEl) tfilesEl.textContent = `${state.files.length} ไฟล์ทั้งหมด`;
+      lucide.createIcons();
+    }
+
+    function selectFolder(folder) {
+      state.currentFolder = folder;
+      // Ensure all ancestor folders are expanded in the tree
+      const parts = folder ? folder.split('/') : [];
+      state.expandedFolders.add('');
+      let acc = '';
+      parts.forEach(p => {
+        acc = acc ? `${acc}/${p}` : p;
+        state.expandedFolders.add(acc);
+      });
+      state.selectedIds.clear();
+      state.openMenuId = null;
+      if (window.innerWidth < 1024) {
+        const panel = document.getElementById('folder-tree-panel');
+        if (panel) {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+        }
+      }
+      renderFolderControls();
+      renderFiles();
+    }
+
+    function getFilteredFiles() {
+      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const sort = state.sortBy || 'newest';
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+
+      let list = state.files.filter(f => f.folder === state.currentFolder);
+      if (q) {
+        list = list.filter(f => f.name.toLowerCase().includes(q));
+      }
+
+      if (sort === 'name') {
+        list.sort((a, b) => a.name.localeCompare(b.name, 'th'));
+      } else if (sort === 'size') {
+        list.sort((a, b) => b.sizeBytes - a.sizeBytes);
+      } else {
+        list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      }
+      return list;
+    }
+
+    function updateBulkBar() {
+      const bulk = document.getElementById('bulk-actions');
+      const badge = document.getElementById('selected-count-badge');
+      const count = state.selectedIds.size;
+      if (bulk) {
+        bulk.classList.toggle('hidden', count === 0);
+        bulk.classList.toggle('flex', count > 0);
+      }
+      if (badge) badge.textContent = `เลือก ${count} ไฟล์`;
+    }
+
+    function renderFiles() {
+      const list = getFilteredFiles();
+      const summary = document.getElementById('folder-stats-summary');
+      const totalInFolder = state.files.filter(f => f.folder === state.currentFolder);
+      const totalBytes = totalInFolder.reduce((sum, f) => sum + f.sizeBytes, 0);
+      if (summary) summary.textContent = `${totalInFolder.length} ไฟล์ (${formatBytes(totalBytes)})`;
+
+      const gridEl = document.getElementById('files-grid-container');
+      const tableWrap = document.getElementById('files-table-container');
+      const tbody = document.getElementById('files-table-body');
+      const emptyEl = document.getElementById('empty-state');
+
+      updateBulkBar();
+
+      if (list.length === 0) {
+        gridEl.classList.add('hidden');
+        tableWrap.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      if (state.viewMode === 'grid') {
+        gridEl.classList.remove('hidden');
+        tableWrap.classList.add('hidden');
+        gridEl.innerHTML = list.map(f => {
+          const isNew = state.recentIds.includes(f.id);
+          const checked = state.selectedIds.has(f.id);
+          return `
+            <article onclick="openPreview('${f.id}')" class="group relative rounded-2xl border ${isNew ? 'border-emerald-600 ring-2 ring-emerald-100' : 'border-slate-200/90 hover:border-slate-300'} bg-white hover:shadow-md transition-all overflow-visible flex flex-col cursor-pointer">
+              <!-- Clean Image Stage -->
+              <div class="relative aspect-[16/10] bg-slate-100 rounded-t-2xl overflow-hidden">
+                <button type="button" onclick="event.stopPropagation(); openPreview('${f.id}')" aria-label="ดูรูปตัวอย่างขนาดใหญ่ของ ${f.name}"
+                  class="w-full h-full block cursor-pointer focus:outline-none">
+                  <img src="${f.thumb}" alt="ตัวอย่างรูปภาพ ${f.name}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+                </button>
+                <label onclick="event.stopPropagation()" class="absolute top-1 left-1 inline-flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer ${checked ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100'} transition-opacity" title="เลือกไฟล์ ${f.name}">
+                  <input type="checkbox" ${checked ? 'checked' : ''} aria-label="เลือกไฟล์ ${f.name}" onchange="toggleSelect('${f.id}', this.checked)"
+                    class="w-4 h-4 rounded border-slate-400 text-slate-900 bg-white shadow-sm cursor-pointer" />
+                </label>
+                ${isNew ? '<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-800 text-white shadow-xs">ใหม่</span>' : ''}
+              </div>
+
+              <!-- Clean Card Body -->
+              <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="flex items-start justify-between gap-1">
+                  <div class="min-w-0 flex-1">
+                    <div title="${f.name}" class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${f.name}</div>
+                    <div class="text-xs text-slate-700 mt-0.5">${f.sizeLabel} • ${f.createdLabel}</div>
+                  </div>
+                  <div class="relative flex-shrink-0 -mr-1.5 -mt-1" onclick="event.stopPropagation()">
+                    <button type="button" onclick="toggleRowMenu(event, '${f.id}')"
+                      aria-label="เมนูเพิ่มเติมสำหรับ ${f.name}" aria-expanded="${state.openMenuId === f.id}"
+                      class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 cursor-pointer" title="เมนูเพิ่มเติม">
+                      <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    ${state.openMenuId === f.id ? renderOverflowMenu(f) : ''}
+                  </div>
+                </div>
+
+                <button type="button" onclick="event.stopPropagation(); copyUrlById('${f.id}', this)"
+                  class="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-900 hover:text-white border border-slate-200 hover:border-slate-900 text-xs font-semibold transition-colors cursor-pointer">
+                  <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>คัดลอก Public URL</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        gridEl.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+        tbody.innerHTML = list.map(f => {
+          const isNew = state.recentIds.includes(f.id);
+          const checked = state.selectedIds.has(f.id);
+          return `
+            <tr onclick="openPreview('${f.id}')" class="hover:bg-slate-50 transition-colors cursor-pointer ${isNew ? 'bg-emerald-50/50' : ''}">
+              <td class="py-2 pl-4 sm:pl-5 pr-2" onclick="event.stopPropagation()">
+                <label class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer">
+                  <input type="checkbox" ${checked ? 'checked' : ''} aria-label="เลือกไฟล์ ${f.name}" onchange="toggleSelect('${f.id}', this.checked)"
+                    class="w-4 h-4 rounded border-slate-400 text-slate-900 cursor-pointer" />
+                </label>
+              </td>
+              <td class="py-2 px-2 sm:px-3">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <img src="${f.thumb}" alt="" class="w-10 h-10 rounded-xl object-cover border border-slate-200 flex-shrink-0 bg-slate-100" />
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="font-semibold text-slate-900 truncate max-w-[130px] sm:max-w-[240px] text-xs sm:text-sm">${f.name}</span>
+                      ${f.version > 1 ? `<span class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-900 flex-shrink-0">v${f.version}</span>` : ''}
+                      ${isNew ? '<span class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-800 text-white flex-shrink-0">ใหม่</span>' : ''}
+                    </div>
+                    <div class="text-[11px] text-slate-700 sm:hidden">${f.sizeLabel}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-2 px-3 text-slate-800 text-xs font-medium whitespace-nowrap hidden sm:table-cell">${f.sizeLabel}</td>
+              <td class="py-2 px-3 text-slate-700 text-xs whitespace-nowrap hidden md:table-cell">${f.type}</td>
+              <td class="py-2 px-3 text-slate-700 text-xs whitespace-nowrap hidden lg:table-cell">${f.createdLabel}</td>
+              <td class="py-2 pl-2 pr-4 sm:pr-5 text-right" onclick="event.stopPropagation()">
+                <div class="inline-flex items-center gap-1 sm:gap-1.5 justify-end relative">
+                  <button type="button" onclick="copyUrlById('${f.id}', this)"
+                    class="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-900 hover:text-white border border-slate-200 hover:border-slate-900 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">คัดลอก URL</span>
+                    <span class="sm:hidden">URL</span>
+                  </button>
+                  <button type="button" onclick="toggleRowMenu(event, '${f.id}')"
+                    aria-label="เมนูเพิ่มเติมสำหรับ ${f.name}" aria-expanded="${state.openMenuId === f.id}"
+                    class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 cursor-pointer" title="เมนูเพิ่มเติม">
+                    <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  ${state.openMenuId === f.id ? renderOverflowMenu(f) : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderOverflowMenu(f) {
+      const url = getPublicUrl(f);
+      return `
+        <div role="menu" onclick="event.stopPropagation()" class="absolute right-0 top-12 z-30 w-52 bg-white rounded-xl shadow-xl border border-slate-300 py-1.5 text-left text-xs">
+          <button type="button" role="menuitem" onclick="copyUrlById('${f.id}'); closeMenus()" class="w-full min-h-[44px] px-3.5 py-2 hover:bg-slate-100 flex items-center gap-2.5 text-slate-900 font-semibold cursor-pointer">
+            <i data-lucide="link" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
+            <span>Copy public URL</span>
+          </button>
+          <button type="button" role="menuitem" onclick="openPreview('${f.id}'); closeMenus()" class="w-full min-h-[44px] px-3.5 py-2 hover:bg-slate-100 flex items-center gap-2.5 text-slate-900 font-semibold cursor-pointer">
+            <i data-lucide="eye" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
+            <span>ดูรูปภาพขนาดใหญ่</span>
+          </button>
+          <button type="button" role="menuitem" onclick="triggerReplaceImage('${f.id}'); closeMenus()" class="w-full min-h-[44px] px-3.5 py-2 hover:bg-slate-100 flex items-center gap-2.5 text-slate-900 font-semibold cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
+            <span>เปลี่ยนรูปแทนไฟล์เดิม</span>
+          </button>
+          <a href="${url}" role="menuitem" target="_blank" rel="noopener noreferrer" onclick="closeMenus()" class="w-full min-h-[44px] px-3.5 py-2 hover:bg-slate-100 flex items-center gap-2.5 text-slate-900 font-semibold">
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-700" aria-hidden="true"></i>
+            <span>เปิดดูรูปเต็ม</span>
+          </a>
+          <div class="my-1 border-t border-slate-200" role="separator"></div>
+          <button type="button" role="menuitem" onclick="deleteFile('${f.id}'); closeMenus()" class="w-full min-h-[44px] px-3.5 py-2 hover:bg-rose-50 flex items-center gap-2.5 text-rose-800 font-bold cursor-pointer">
+            <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+            <span>ลบไฟล์</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleRowMenu(e, id) {
+      e.stopPropagation();
+      state.openMenuId = state.openMenuId === id ? null : id;
+      renderFiles();
+    }
+
+    const SORT_OPTIONS = [
+      { value: 'newest', label: 'ล่าสุดก่อน' },
+      { value: 'name', label: 'ชื่อไฟล์ (A-Z)' },
+      { value: 'size', label: 'ขนาดใหญ่สุด' }
+    ];
+
+    function toggleSortMenu(e) {
+      e.stopPropagation();
+      const dd = document.getElementById('sort-menu-dropdown');
+      const trig = document.getElementById('sort-trigger');
+      if (!dd || !trig) return;
+      const isOpen = !dd.classList.contains('hidden');
+      closeSortMenu();
+      if (!isOpen) {
+        dd.innerHTML = SORT_OPTIONS.map(opt => {
+          const active = state.sortBy === opt.value;
+          return `
+            <button type="button" role="option" aria-selected="${active}" onclick="selectSortOption('${opt.value}')"
+              class="w-full min-h-[40px] px-3 py-2 rounded-lg flex items-center justify-between gap-2 text-left cursor-pointer transition-colors ${
+                active ? 'bg-slate-100 text-slate-900 font-bold' : 'text-slate-800 hover:bg-slate-50 font-medium'
+              }">
+              <span>${opt.label}</span>
+              ${active ? '<i data-lucide="check" class="w-4 h-4 text-slate-900" aria-hidden="true"></i>' : ''}
+            </button>
+          `;
+        }).join('');
+        dd.classList.remove('hidden');
+        trig.setAttribute('aria-expanded', 'true');
+        lucide.createIcons();
+      }
+    }
+
+    function closeSortMenu() {
+      document.getElementById('sort-menu-dropdown')?.classList.add('hidden');
+      document.getElementById('sort-trigger')?.setAttribute('aria-expanded', 'false');
+    }
+
+    function selectSortOption(val) {
+      state.sortBy = val;
+      const found = SORT_OPTIONS.find(o => o.value === val);
+      const lbl = document.getElementById('sort-trigger-label');
+      if (lbl && found) lbl.textContent = found.label;
+      closeSortMenu();
+      renderFiles();
+    }
+
+    function closeMenus() {
+      closeSortMenu();
+      if (state.openMenuId !== null) {
+        state.openMenuId = null;
+        renderFiles();
+      }
+    }
+    document.addEventListener('click', closeMenus);
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const gridBtn = document.getElementById('view-grid-btn');
+      const tableBtn = document.getElementById('view-table-btn');
+      gridBtn.setAttribute('aria-pressed', mode === 'grid' ? 'true' : 'false');
+      tableBtn.setAttribute('aria-pressed', mode === 'table' ? 'true' : 'false');
+      if (mode === 'grid') {
+        gridBtn.className = 'inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white text-slate-900 shadow-xs';
+        tableBtn.className = 'inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-700 hover:text-slate-900';
+      } else {
+        tableBtn.className = 'inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white text-slate-900 shadow-xs';
+        gridBtn.className = 'inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-700 hover:text-slate-900';
+      }
+      renderFiles();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      renderFiles();
+    }
+
+    function toggleSelect(id, checked) {
+      if (checked) state.selectedIds.add(id);
+      else state.selectedIds.delete(id);
+      updateBulkBar();
+    }
+
+    function toggleSelectAll(checked) {
+      const list = getFilteredFiles();
+      list.forEach(f => {
+        if (checked) state.selectedIds.add(f.id);
+        else state.selectedIds.delete(f.id);
+      });
+      renderFiles();
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast(successMsg || 'คัดลอก Public URL เรียบร้อยแล้ว');
+    }
+
+    function copyUrlById(id, btnEl) {
+      const f = state.files.find(x => x.id === id);
+      if (!f) return;
+      const url = getPublicUrl(f);
+      copyText(url, `คัดลอก URL ของ ${f.name} แล้ว`);
+      if (btnEl) {
+        const oldHtml = btnEl.innerHTML;
+        const oldClass = btnEl.className;
+        btnEl.className = oldClass
+          .replace(/bg-slate-100|bg-slate-900|hover:bg-slate-800|hover:bg-slate-900|text-slate-900|hover:text-white/g, '')
+          .trim() + ' bg-emerald-800 text-white border-emerald-800';
+        btnEl.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i><span>คัดลอกแล้ว!</span>';
+        lucide.createIcons();
+        setTimeout(() => {
+          btnEl.className = oldClass;
+          btnEl.innerHTML = oldHtml;
+          lucide.createIcons();
+        }, 1400);
+      }
+    }
+
+    function copySelectedUrls() {
+      const urls = state.files.filter(f => state.selectedIds.has(f.id)).map(getPublicUrl);
+      if (urls.length === 0) return;
+      copyText(urls.join('\n'), `คัดลอก ${urls.length} URL เรียบร้อยแล้ว`);
+    }
+
+    function copyCurrentPath() {
+      const path = state.currentFolder ? `${BUCKET_BASE}/${state.currentFolder}/` : `${BUCKET_BASE}/`;
+      copyText(path, `คัดลอก Path ${state.currentFolder || 'traffy_public_bucket'}/ แล้ว`);
+    }
+
+    function triggerFilePicker() {
+      document.getElementById('file-input')?.click();
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dropzone')?.classList.add('border-slate-900', 'bg-slate-50');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('dropzone')?.classList.remove('border-slate-900', 'bg-slate-50');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('dropzone')?.classList.remove('border-slate-900', 'bg-slate-50');
+      if (e.dataTransfer?.files?.length) {
+        handleFilesSelected(e.dataTransfer.files);
+      }
+    }
+
+    function handleFilesSelected(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+      if (files.length === 0) {
+        showToast('กรุณาเลือกไฟล์รูปภาพ (PNG, JPG, WEBP, GIF)');
+        return;
+      }
+
+      const newlyAdded = [];
+      let processed = 0;
+
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const id = `up-${Date.now()}-${idx}`;
+          const now = new Date();
+          const newObj = {
+            id,
+            folder: state.currentFolder,
+            name: file.name,
+            sizeBytes: file.size,
+            sizeLabel: formatBytes(file.size),
+            type: file.type || 'image/png',
+            createdAt: now.toISOString(),
+            createdLabel: 'เมื่อสักครู่',
+            thumb: ev.target.result
+          };
+          state.files.unshift(newObj);
+          state.recentIds.unshift(id);
+          newlyAdded.push(newObj);
+          addActivityLog('UPLOAD', `${state.currentFolder ? state.currentFolder + '/' : ''}${file.name}`, `${formatBytes(file.size)} • ${file.type || 'image/png'}`);
+          processed++;
+
+          if (processed === files.length) {
+            renderFolderControls();
+            renderFiles();
+            showToast(`อัปโหลด ${files.length} ไฟล์เข้า ${state.currentFolder}/ สำเร็จ`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const input = document.getElementById('file-input');
+      if (input) input.value = '';
+    }
+
+    function deleteFile(id) {
+      const target = state.files.find(f => f.id === id);
+      if (!target) return;
+      state.files = state.files.filter(f => f.id !== id);
+      state.selectedIds.delete(id);
+      addActivityLog('DELETE', `${target.folder ? target.folder + '/' : ''}${target.name}`, `${target.sizeLabel} • ลบออกจากรายการ`);
+      renderFolderControls();
+      renderFiles();
+      showToast(`ลบไฟล์ ${target.name} แล้ว`);
+    }
+
+    function openPreview(id) {
+      const f = state.files.find(x => x.id === id);
+      if (!f) return;
+      state.previewFileId = id;
+      const url = getPublicUrl(f);
+      document.getElementById('preview-filename').textContent = f.name;
+      const vBadge = document.getElementById('preview-version-badge');
+      if (vBadge) {
+        vBadge.textContent = `v${f.version || 1}`;
+        vBadge.classList.toggle('hidden', !(f.version && f.version > 1));
+      }
+      const folderEl = document.getElementById('preview-folder-path');
+      if (folderEl) {
+        folderEl.textContent = f.folder ? `traffy_public_bucket / ${f.folder.replace(/\//g, ' / ')}` : 'traffy_public_bucket';
+      }
+      document.getElementById('preview-img').src = f.thumb;
+      document.getElementById('preview-size').textContent = f.sizeLabel;
+      document.getElementById('preview-type').textContent = f.type;
+      document.getElementById('preview-created').textContent = f.createdLabel;
+      document.getElementById('preview-url-display').textContent = url;
+      const openTabEl = document.getElementById('preview-open-tab');
+      if (openTabEl) openTabEl.href = url;
+
+      // Render audit history if present
+      const histWrap = document.getElementById('preview-history-wrap');
+      const histList = document.getElementById('preview-history-list');
+      const histCount = document.getElementById('preview-history-count');
+      const history = f.history || [];
+      if (histWrap && histList && histCount) {
+        if (history.length === 0) {
+          histWrap.classList.add('hidden');
+        } else {
+          histWrap.classList.remove('hidden');
+          histCount.textContent = `${history.length} ครั้ง`;
+          histList.innerHTML = history.map(h => `
+            <div class="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs space-y-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-slate-900">${h.actor} <span class="font-semibold text-indigo-800">(v${h.version})</span></span>
+                <span class="text-slate-700">${h.timestamp}</span>
+              </div>
+              <div class="text-slate-800">เหตุผล: ${h.reason}</div>
+            </div>
+          `).join('');
+        }
+      }
+
+      const modal = document.getElementById('preview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    let replaceDraft = { targetId: null, newFile: null };
+
+    function triggerReplaceImage(id) {
+      const target = state.files.find(x => x.id === id);
+      if (!target) return;
+      replaceDraft = { targetId: id, newFile: null };
+      const nextVer = (target.version || 1) + 1;
+      document.getElementById('replace-modal-subtitle').textContent = `ไฟล์: ${target.name} → เวอร์ชันถัดไป (?v=${nextVer})`;
+      document.getElementById('replace-old-thumb').src = target.thumb;
+      document.getElementById('replace-old-meta').textContent = `${target.sizeLabel} • v${target.version || 1}`;
+      document.getElementById('replace-new-thumb').classList.add('hidden');
+      document.getElementById('replace-new-icon').classList.remove('hidden');
+      document.getElementById('replace-new-title').textContent = 'คลิกเลือกรูปใหม่';
+      document.getElementById('replace-new-meta').textContent = 'PNG, JPG, WEBP, GIF';
+      document.getElementById('replace-reason-input').value = '';
+      updateReplaceSubmitState();
+
+      const modal = document.getElementById('replace-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeReplaceModal() {
+      const modal = document.getElementById('replace-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      replaceDraft = { targetId: null, newFile: null };
+    }
+
+    function handleReplaceFile(fileList) {
+      const file = Array.from(fileList || []).find(f => f.type.startsWith('image/'));
+      const input = document.getElementById('replace-file-input');
+      if (input) input.value = '';
+      if (!file) {
+        showToast('กรุณาเลือกไฟล์รูปภาพ (PNG, JPG, WEBP, GIF)');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        replaceDraft.newFile = {
+          thumb: ev.target.result,
+          sizeBytes: file.size,
+          sizeLabel: formatBytes(file.size),
+          type: file.type || 'image/png'
+        };
+        const newThumb = document.getElementById('replace-new-thumb');
+        newThumb.src = ev.target.result;
+        newThumb.classList.remove('hidden');
+        document.getElementById('replace-new-icon').classList.add('hidden');
+        document.getElementById('replace-new-title').textContent = file.name;
+        document.getElementById('replace-new-meta').textContent = `${replaceDraft.newFile.sizeLabel} • ${replaceDraft.newFile.type}`;
+        updateReplaceSubmitState();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setQuickReplaceReason(text) {
+      const input = document.getElementById('replace-reason-input');
+      if (!input) return;
+      input.value = text;
+      updateReplaceSubmitState();
+      input.focus();
+    }
+
+    function updateReplaceSubmitState() {
+      const reason = (document.getElementById('replace-reason-input')?.value || '').trim();
+      const btn = document.getElementById('confirm-replace-btn');
+      if (btn) btn.disabled = !(replaceDraft.newFile && reason.length > 0);
+    }
+
+    function confirmReplaceImage() {
+      const target = state.files.find(x => x.id === replaceDraft.targetId);
+      const reason = (document.getElementById('replace-reason-input')?.value || '').trim();
+      if (!target || !replaceDraft.newFile || !reason) return;
+
+      const nextVer = (target.version || 1) + 1;
+      const nowLabel = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+      target.thumb = replaceDraft.newFile.thumb;
+      target.sizeBytes = replaceDraft.newFile.sizeBytes;
+      target.sizeLabel = replaceDraft.newFile.sizeLabel;
+      target.type = replaceDraft.newFile.type;
+      target.createdAt = new Date().toISOString();
+      target.createdLabel = 'อัปเดตเมื่อสักครู่';
+      target.version = nextVer;
+      target.history = target.history || [];
+      target.history.unshift({
+        version: nextVer,
+        actor: 'Chayanid (Admin)',
+        timestamp: nowLabel,
+        reason
+      });
+      addActivityLog('REPLACE', `${target.folder ? target.folder + '/' : ''}${target.name} (v${nextVer})`, `เหตุผล: ${reason}`);
+
+      if (!state.recentIds.includes(target.id)) state.recentIds.unshift(target.id);
+      const targetId = target.id;
+      const targetName = target.name;
+      closeReplaceModal();
+      renderFiles();
+      if (!document.getElementById('preview-modal')?.classList.contains('hidden') && state.previewFileId === targetId) {
+        openPreview(targetId);
+      }
+      showToast(`เปลี่ยนรูป ${targetName} เป็น v${nextVer} และบันทึกเหตุผลแล้ว`);
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyPreviewUrl(btnEl) {
+      const val = document.getElementById('preview-url-display')?.textContent?.trim();
+      if (!val) return;
+      copyText(val, 'คัดลอก Public URL แล้ว');
+      if (btnEl) {
+        const oldHtml = btnEl.innerHTML;
+        btnEl.classList.remove('bg-slate-900', 'hover:bg-slate-800');
+        btnEl.classList.add('bg-emerald-800', 'hover:bg-emerald-900');
+        btnEl.innerHTML = '<i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i><span>คัดลอกแล้ว!</span>';
+        lucide.createIcons();
+        setTimeout(() => {
+          btnEl.classList.remove('bg-emerald-800', 'hover:bg-emerald-900');
+          btnEl.classList.add('bg-slate-900', 'hover:bg-slate-800');
+          btnEl.innerHTML = oldHtml;
+          lucide.createIcons();
+        }, 1400);
+      }
+    }
+
+    let modalUploadQueue = [];
+    const pickerState = {
+      upload: state.currentFolder,
+      create: state.currentFolder,
+      openKind: null
+    };
+
+    function getFolderDisplayLabel(path) {
+      if (!path) return 'traffy_public_bucket (หน้าหลัก)';
+      return path.replace(/\//g, ' / ');
+    }
+
+    function toggleFolderPicker(kind) {
+      const dropdown = document.getElementById(`${kind}-picker-dropdown`);
+      const trigger = document.getElementById(`${kind}-picker-trigger`);
+      const search = document.getElementById(`${kind}-picker-search`);
+      if (!dropdown || !trigger) return;
+
+      const isOpen = !dropdown.classList.contains('hidden');
+      closeAllPickers();
+      if (!isOpen) {
+        pickerState.openKind = kind;
+        dropdown.classList.remove('hidden');
+        trigger.setAttribute('aria-expanded', 'true');
+        if (search) search.value = '';
+        renderPickerOptions(kind);
+        setTimeout(() => search?.focus(), 30);
+      }
+    }
+
+    function closeAllPickers() {
+      ['upload', 'create'].forEach(k => {
+        document.getElementById(`${k}-picker-dropdown`)?.classList.add('hidden');
+        document.getElementById(`${k}-picker-trigger`)?.setAttribute('aria-expanded', 'false');
+      });
+      pickerState.openKind = null;
+    }
+
+    function renderPickerOptions(kind) {
+      const listEl = document.getElementById(`${kind}-picker-options`);
+      const q = (document.getElementById(`${kind}-picker-search`)?.value || '').trim().toLowerCase();
+      if (!listEl) return;
+
+      const allItems = [
+        { path: '', name: 'traffy_public_bucket (หน้าหลัก)' },
+        ...[...state.folders].sort((a, b) => a.localeCompare(b)).map(f => ({
+          path: f,
+          name: f.replace(/\//g, ' / ')
+        }))
+      ];
+
+      const filtered = q
+        ? allItems.filter(item => item.name.toLowerCase().includes(q) || item.path.toLowerCase().includes(q))
+        : allItems;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="py-4 text-center text-xs text-slate-700">ไม่พบโฟลเดอร์ที่ค้นหา</div>';
+        return;
+      }
+
+      const selectedPath = pickerState[kind];
+      const activeBg = kind === 'create' ? 'bg-emerald-50 text-emerald-950 font-bold' : 'bg-indigo-50 text-indigo-950 font-bold';
+
+      listEl.innerHTML = filtered.map(item => {
+        const isSelected = item.path === selectedPath;
+        return `
+          <button type="button" role="option" aria-selected="${isSelected}"
+            onclick="selectPickerOption('${kind}', '${item.path}')"
+            class="w-full min-h-[44px] px-3 py-2 rounded-xl flex items-center gap-2 text-left text-xs sm:text-sm transition-colors cursor-pointer ${
+              isSelected ? activeBg : 'text-slate-900 hover:bg-slate-100 font-medium'
+            }">
+            <i data-lucide="folder" class="w-4 h-4 flex-shrink-0 ${isSelected ? 'text-current' : 'text-slate-700'}" aria-hidden="true"></i>
+            <span class="truncate">${item.name}</span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function selectPickerOption(kind, path) {
+      pickerState[kind] = path;
+      const textEl = document.getElementById(`${kind}-picker-text`);
+      if (textEl) textEl.textContent = getFolderDisplayLabel(path);
+      closeAllPickers();
+      if (kind === 'upload') updateUploadUrlPreview();
+      else updateCreateFolderPreview();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (pickerState.openKind) {
+        const wrap = document.getElementById(`${pickerState.openKind}-picker-wrap`);
+        if (wrap && !wrap.contains(e.target)) {
+          closeAllPickers();
+        }
+      }
+    });
+
+    function openUploadModal() {
+      modalUploadQueue = [];
+      pickerState.upload = state.currentFolder;
+      const textEl = document.getElementById('upload-picker-text');
+      if (textEl) textEl.textContent = getFolderDisplayLabel(pickerState.upload);
+      closeAllPickers();
+      updateUploadUrlPreview();
+      renderUploadQueue();
+      const modal = document.getElementById('upload-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+      setTimeout(() => document.getElementById('upload-picker-trigger')?.focus(), 50);
+    }
+
+    function closeUploadModal() {
+      closeAllPickers();
+      const modal = document.getElementById('upload-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalUploadQueue = [];
+    }
+
+    function updateUploadUrlPreview() {
+      const target = pickerState.upload || '';
+      const folderPreview = document.getElementById('upload-preview-folder');
+      const urlPreview = document.getElementById('upload-target-url-preview');
+      const fileName = modalUploadQueue[0]?.name ? encodeURIComponent(modalUploadQueue[0].name) : '<ชื่อไฟล์>';
+      if (folderPreview) {
+        folderPreview.textContent = target ? `traffy_public_bucket / ${target.replace(/\//g, ' / ')}` : 'traffy_public_bucket (หน้าหลัก)';
+      }
+      if (urlPreview) {
+        const folderPath = target ? target.split('/').map(encodeURIComponent).join('/') + '/' : '';
+        urlPreview.textContent = `${BUCKET_BASE}/${folderPath}${fileName}`;
+      }
+    }
+
+    function splitFileName(fullName) {
+      const idx = fullName.lastIndexOf('.');
+      if (idx <= 0) return { base: fullName, ext: '' };
+      return { base: fullName.slice(0, idx), ext: fullName.slice(idx) };
+    }
+
+    function handleModalFiles(fileList) {
+      const file = Array.from(fileList || []).find(f => f.type.startsWith('image/'));
+      if (!file) {
+        showToast('กรุณาเลือกไฟล์รูปภาพ (PNG, JPG, WEBP, GIF)');
+        return;
+      }
+      const { base, ext } = splitFileName(file.name);
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        modalUploadQueue = [{
+          id: `q-${Date.now()}`,
+          baseName: base,
+          ext: ext,
+          name: file.name,
+          sizeBytes: file.size,
+          sizeLabel: formatBytes(file.size),
+          type: file.type || 'image/png',
+          thumb: ev.target.result
+        }];
+        renderUploadQueue();
+      };
+      reader.readAsDataURL(file);
+      const input = document.getElementById('modal-file-input');
+      if (input) input.value = '';
+    }
+
+    function clearUploadQueue() {
+      modalUploadQueue = [];
+      renderUploadQueue();
+    }
+
+    function renderUploadQueue() {
+      const emptyDropzone = document.getElementById('modal-dropzone-empty');
+      const previewCard = document.getElementById('modal-selected-preview');
+      const thumbEl = document.getElementById('modal-preview-thumb');
+      const nameInput = document.getElementById('modal-preview-filename');
+      const extEl = document.getElementById('modal-preview-ext');
+      const metaEl = document.getElementById('modal-preview-meta');
+      const btn = document.getElementById('confirm-upload-btn');
+      if (!emptyDropzone || !previewCard || !btn) return;
+
+      if (modalUploadQueue.length === 0) {
+        emptyDropzone.classList.remove('hidden');
+        previewCard.classList.add('hidden');
+        document.getElementById('modal-filename-warning')?.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = 'อัปโหลดรูปภาพ';
+        updateUploadUrlPreview();
+        return;
+      }
+
+      const item = modalUploadQueue[0];
+      emptyDropzone.classList.add('hidden');
+      previewCard.classList.remove('hidden');
+      if (thumbEl) thumbEl.src = item.thumb;
+      if (nameInput) nameInput.value = item.baseName;
+      if (extEl) {
+        extEl.textContent = item.ext;
+        extEl.classList.toggle('hidden', !item.ext);
+      }
+      if (metaEl) metaEl.textContent = `${item.sizeLabel} • ${item.type}`;
+      btn.disabled = !item.baseName.trim();
+      btn.textContent = 'อัปโหลดรูปภาพ';
+      updateFilenameSoftWarning(item.baseName);
+      updateUploadUrlPreview();
+      lucide.createIcons();
+    }
+
+    function updateFilenameSoftWarning(baseVal) {
+      const warnEl = document.getElementById('modal-filename-warning');
+      if (!warnEl) return;
+      const trimmed = (baseVal || '').trim();
+      const needsWarning = trimmed.length > 0 && !VALID_FOLDER_REGEX.test(trimmed);
+      warnEl.classList.toggle('hidden', !needsWarning);
+    }
+
+    function updateSelectedFileName(val) {
+      const item = modalUploadQueue[0];
+      if (!item) return;
+      const cleanBase = val.trim();
+      item.baseName = cleanBase;
+      item.name = cleanBase ? `${cleanBase}${item.ext}` : '';
+      const btn = document.getElementById('confirm-upload-btn');
+      if (btn) btn.disabled = !cleanBase;
+      updateFilenameSoftWarning(cleanBase);
+      updateUploadUrlPreview();
+    }
+
+    function confirmModalUpload() {
+      if (modalUploadQueue.length === 0) return;
+      const targetFolder = pickerState.upload || '';
+      const now = new Date();
+      const newlyAdded = [];
+
+      modalUploadQueue.forEach((item, idx) => {
+        const id = `up-${Date.now()}-${idx}`;
+        const newObj = {
+          id,
+          folder: targetFolder,
+          name: item.name,
+          sizeBytes: item.sizeBytes,
+          sizeLabel: item.sizeLabel,
+          type: item.type,
+          createdAt: now.toISOString(),
+          createdLabel: 'เมื่อสักครู่',
+          thumb: item.thumb
+        };
+        state.files.unshift(newObj);
+        state.recentIds.unshift(id);
+        newlyAdded.push(newObj);
+        addActivityLog('UPLOAD', `${targetFolder ? targetFolder + '/' : ''}${item.name}`, `${item.sizeLabel} • ${item.type}`);
+      });
+
+      const count = newlyAdded.length;
+      closeUploadModal();
+      selectFolder(targetFolder);
+      showToast(`อัปโหลด ${count} ไฟล์เข้า ${targetFolder || 'traffy_public_bucket'}/ สำเร็จ`);
+    }
+
+    function openCreateFolderModal() {
+      const modal = document.getElementById('create-folder-modal');
+      const input = document.getElementById('new-folder-name');
+      pickerState.create = state.currentFolder;
+      const textEl = document.getElementById('create-picker-text');
+      if (textEl) textEl.textContent = getFolderDisplayLabel(pickerState.create);
+      closeAllPickers();
+      if (input) input.value = '';
+      updateCreateFolderPreview();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+      setTimeout(() => input?.focus(), 50);
+    }
+
+    function closeCreateFolderModal() {
+      closeAllPickers();
+      const modal = document.getElementById('create-folder-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const VALID_FOLDER_REGEX = /^[a-zA-Z0-9_-]+$/;
+
+    function updateCreateFolderPreview() {
+      const parent = pickerState.create || '';
+      const inputEl = document.getElementById('new-folder-name');
+      const raw = (inputEl?.value || '').trim();
+      const isValid = raw.length > 0 && VALID_FOLDER_REGEX.test(raw);
+      const hasInvalid = raw.length > 0 && !VALID_FOLDER_REGEX.test(raw);
+
+      const namePreview = document.getElementById('create-parent-name-preview');
+      const childPreview = document.getElementById('create-child-preview');
+      const errorEl = document.getElementById('new-folder-error');
+      const submitBtn = document.getElementById('confirm-create-folder-btn');
+
+      if (namePreview) namePreview.textContent = parent ? parent.replace(/\//g, ' / ') : 'traffy_public_bucket (หน้าหลัก)';
+      if (childPreview) {
+        childPreview.textContent = `โฟลเดอร์ใหม่: ${isValid ? raw : 'ชื่อโฟลเดอร์ใหม่'}`;
+      }
+      if (errorEl) errorEl.classList.toggle('hidden', !hasInvalid);
+      if (inputEl) {
+        inputEl.classList.toggle('border-rose-700', hasInvalid);
+        inputEl.classList.toggle('border-slate-300', !hasInvalid);
+        inputEl.setAttribute('aria-invalid', hasInvalid ? 'true' : 'false');
+      }
+      if (submitBtn) submitBtn.disabled = !isValid;
+    }
+
+    function confirmCreateFolder() {
+      const parent = pickerState.create || '';
+      const raw = (document.getElementById('new-folder-name')?.value || '').trim();
+      if (!raw || !VALID_FOLDER_REGEX.test(raw)) {
+        updateCreateFolderPreview();
+        showToast('ตั้งชื่อได้เฉพาะภาษาอังกฤษ, ตัวเลข, - และ _ เท่านั้น');
+        return;
+      }
+      const fullPath = parent ? `${parent}/${raw}` : raw;
+      if (!state.folders.includes(fullPath)) {
+        state.folders.push(fullPath);
+      }
+      addActivityLog('CREATE_FOLDER', `${fullPath}/`, `สร้างภายใต้ ${parent || 'traffy_public_bucket (หน้าหลัก)'}`);
+      closeCreateFolderModal();
+      selectFolder(fullPath);
+      showToast(`สร้างและเปิดโฟลเดอร์ ${fullPath}/ แล้ว`);
+    }
+
+    const AUDIT_STORAGE_KEY = 'traffy_upload_image_audit_logs';
+    const ACTIVITY_META = {
+      UPLOAD: { actionType: 'create', actionTitle: 'อัปโหลดรูปภาพ (Chat bot)' },
+      CREATE_FOLDER: { actionType: 'create', actionTitle: 'สร้างโฟลเดอร์รูปภาพใหม่' },
+      REPLACE: { actionType: 'update', actionTitle: 'เปลี่ยนรูปแทนไฟล์เดิม' },
+      DELETE: { actionType: 'delete', actionTitle: 'ลบไฟล์รูปภาพ' }
+    };
+
+    function addActivityLog(type, target, detail) {
+      const meta = ACTIVITY_META[type] || { actionType: 'update', actionTitle: type };
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
+      const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+      const timestampStr = `${now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })} ${timeStr}`;
+
+      const entry = {
+        id: `LOG-IMG-${Date.now().toString().slice(-5)}`,
+        module: 'chatbot',
+        moduleLabel: 'แชทบอท & LINE',
+        actionType: meta.actionType,
+        target: `อัพรูป: ${target}`,
+        actionTitle: meta.actionTitle,
+        summaryChange: detail || target,
+        fullSummary: `${meta.actionTitle} ที่ ${target}${detail ? ' — ' + detail : ''}`,
+        actorName: 'Chayanid (Admin)',
+        actorEmail: 'chayanid@nectec.or.th',
+        actorRole: 'ADMIN',
+        actorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
+        date: dateStr,
+        time: timeStr,
+        timestamp: timestampStr,
+        diff: [
+          { field: 'ตำแหน่ง / ไฟล์', oldVal: type === 'UPLOAD' || type === 'CREATE_FOLDER' ? '-' : target, newVal: type === 'DELETE' ? 'ถูกลบ' : target },
+          ...(detail ? [{ field: 'รายละเอียด / เหตุผล', oldVal: '-', newVal: detail }] : [])
+        ],
+        comment: detail || 'ดำเนินการผ่านหน้า อัพรูป (Chat bot)'
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem(AUDIT_STORAGE_KEY) || '[]');
+        existing.unshift(entry);
+        localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify(existing.slice(0, 50)));
+      } catch {}
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (pickerState.openKind) {
+          closeAllPickers();
+          return;
+        }
+        closePreviewModal();
+        closeReplaceModal();
+        closeUploadModal();
+        closeCreateFolderModal();
+        closeMenus();
+      }
+    });
+
+    // Initial render
+    renderFolderControls();
+    renderFiles();
+  </script>
+</body>
+</html>

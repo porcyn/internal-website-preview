@@ -291,17 +291,22 @@
         <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการผู้ใช้</span>
       </a>
-      <a href="./bot-studio.html" class="real-menu-item mt-1">
-        <i data-lucide="bot" class="w-[18px] h-[18px] flex-shrink-0"></i>
-        <span class="flex-1 truncate">จัดการ Line Bot</span>
-      </a>
+      <!-- Chat bot -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="bot" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+          <span class="flex-1 truncate">Chat bot</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./upload-image.html" class="real-nested-item"><span class="flex-1 truncate">คลังรูปภาพ &amp; Public URL</span></a>
+          <a href="./bot-studio.html" class="real-nested-item"><span class="flex-1 truncate">จัดการ Line Bot</span></a>
+          <a href="./flex-message.html" class="real-nested-item"><span class="flex-1 truncate">Flex Message</span></a>
+        </div>
+      </div>
       <a href="./trigger-simulator.html" class="real-menu-item mt-1">
-        <i data-lucide="git-fork" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <i data-lucide="git-fork" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
-      </a>
-      <a href="./flex-message.html" class="real-menu-item mt-1">
-        <i data-lucide="message-square" class="w-[18px] h-[18px] flex-shrink-0"></i>
-        <span class="flex-1 truncate">Flex Message</span>
       </a>
       <div class="flex flex-col gap-1 mt-1">
         <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
@@ -798,7 +803,51 @@
         comment: "ออก Token ใหม่เพื่อใช้กับ API Gateway v2"
       },
 
-      // --- แชทบอท & LINE OA (bot-studio, flex-message, richmenu, richmenu-stats, create-official-account) ---
+      // --- แชทบอท & LINE OA (upload-image, bot-studio, flex-message, richmenu, richmenu-stats, create-official-account) ---
+      {
+        id: "LOG-10504",
+        module: "chatbot",
+        moduleLabel: "แชทบอท & LINE",
+        actionType: "update",
+        target: "อัพรูป: chat-bot-img/chatbot-icon/Flex_menu_ซ่อมสร้าง.png (v2)",
+        actionTitle: "เปลี่ยนรูปแทนไฟล์เดิม",
+        summaryChange: "อัปเดตภาพใหม่ (?v=1 ➔ ?v=2)",
+        fullSummary: "เปลี่ยนรูปภาพแทนไฟล์เดิมใน Bucket และสร้างลิงก์เวอร์ชันใหม่ (?v=2) เพื่อล้างแคชบน LINE",
+        actorName: "Chayanid (Admin)",
+        actorEmail: "chayanid@nectec.or.th",
+        actorRole: "ADMIN",
+        actorAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
+        date: "25 พ.ย. 69",
+        time: "11:20 น.",
+        timestamp: "25 พ.ย. 2569 11:20 น.",
+        diff: [
+          { field: "Public URL", oldVal: ".../Flex_menu_ซ่อมสร้าง.png", newVal: ".../Flex_menu_ซ่อมสร้าง.png?v=2" },
+          { field: "เหตุผลที่เปลี่ยนรูป", oldVal: "-", newVal: "ปรับไอคอนและข้อความให้คมชัดขึ้น" }
+        ],
+        comment: "ปรับไอคอนและข้อความให้คมชัดขึ้น (หน้า อัพรูป Chat bot)"
+      },
+      {
+        id: "LOG-10503",
+        module: "chatbot",
+        moduleLabel: "แชทบอท & LINE",
+        actionType: "create",
+        target: "อัพรูป: chat-bot-img/bkk/RAOT_01.jpg",
+        actionTitle: "อัปโหลดรูปภาพ (Chat bot)",
+        summaryChange: "อัปโหลดไฟล์ใหม่เข้า chat-bot-img/bkk/",
+        fullSummary: "อัปโหลดรูปภาพ RAOT_01.jpg (618.3 KB • image/jpeg) เข้าโฟลเดอร์ chat-bot-img/bkk/",
+        actorName: "Chayanid (Admin)",
+        actorEmail: "chayanid@nectec.or.th",
+        actorRole: "ADMIN",
+        actorAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
+        date: "24 พ.ย. 69",
+        time: "10:41 น.",
+        timestamp: "24 พ.ย. 2569 10:41 น.",
+        diff: [
+          { field: "ตำแหน่ง / ไฟล์", oldVal: "-", newVal: "chat-bot-img/bkk/RAOT_01.jpg" },
+          { field: "ขนาดไฟล์", oldVal: "-", newVal: "618.3 KB • image/jpeg" }
+        ],
+        comment: "อัปโหลดผ่านหน้า อัพรูป (Chat bot)"
+      },
       {
         id: "LOG-10502",
         module: "chatbot",
@@ -1223,6 +1272,13 @@
         comment: "รับเรื่องจากคุณวิภาดา แจ้งปัญหาขยะตกค้างหน้าหมู่บ้าน"
       }
     ];
+
+    try {
+      const liveUploadLogs = JSON.parse(localStorage.getItem('traffy_upload_image_audit_logs') || '[]');
+      if (Array.isArray(liveUploadLogs) && liveUploadLogs.length > 0) {
+        auditLogsData.unshift(...liveUploadLogs);
+      }
+    } catch {}
 
     let currentModule = 'all';
 

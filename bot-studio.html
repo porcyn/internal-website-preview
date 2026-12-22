@@ -161,6 +161,27 @@
       background: #f1f5f9;
       color: #0f172a;
     }
+    .real-group-active {
+      background: #111827 !important;
+      color: #ffffff !important;
+    }
+    .real-nested-item.real-nested-active,
+    .real-nested-item.real-nested-active:hover {
+      position: relative;
+      background: #52525b !important;
+      color: #ffffff !important;
+    }
+    .real-nested-item.real-nested-active::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #111827;
+      transform: translateY(-50%);
+    }
 
     .real-topbar {
       height: var(--topbar-height);
@@ -302,17 +323,22 @@
         <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0"></i>
         <span class="flex-1 truncate">จัดการผู้ใช้</span>
       </a>
-      <a href="./bot-studio.html" class="real-menu-item mt-1 real-menu-active">
-        <i data-lucide="bot" class="w-[18px] h-[18px] flex-shrink-0"></i>
-        <span class="flex-1 truncate">จัดการ Line Bot</span>
-      </a>
+      <!-- Chat bot -->
+      <div class="flex flex-col gap-1 mt-1">
+        <div class="real-group-header real-group-active" onclick="toggleRealSidebarGroup(this)">
+          <i data-lucide="bot" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
+          <span class="flex-1 truncate">Chat bot</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
+        </div>
+        <div class="real-children-group">
+          <a href="./upload-image.html" class="real-nested-item"><span class="flex-1 truncate">คลังรูปภาพ &amp; Public URL</span></a>
+          <a href="./bot-studio.html" class="real-nested-item real-nested-active font-medium"><span class="flex-1 truncate">จัดการ Line Bot</span></a>
+          <a href="./flex-message.html" class="real-nested-item"><span class="flex-1 truncate">Flex Message</span></a>
+        </div>
+      </div>
       <a href="./trigger-simulator.html" class="real-menu-item mt-1">
-        <i data-lucide="git-fork" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <i data-lucide="git-fork" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
-      </a>
-      <a href="./flex-message.html" class="real-menu-item mt-1">
-        <i data-lucide="message-square" class="w-[18px] h-[18px] flex-shrink-0"></i>
-        <span class="flex-1 truncate">Flex Message</span>
       </a>
       <div class="flex flex-col gap-1 mt-1">
         <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
@@ -379,7 +405,7 @@
           title="เปิดเมนูนำทาง">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <span class="text-slate-400 font-medium whitespace-nowrap hidden sm:inline">Traffy Backstage</span>
+        <span class="text-slate-400 font-medium whitespace-nowrap hidden sm:inline">Chat bot</span>
         <span class="text-slate-300 hidden sm:inline">/</span>
         <span id="topbar-breadcrumb" class="font-bold text-slate-900 truncate whitespace-nowrap min-w-0">จัดการ Line
           Bot</span>
