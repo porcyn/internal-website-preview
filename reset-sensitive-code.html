@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ตรวจสอบ &amp; Reset PIN ดูเรื่อง Sensitive - Traffy Fondue Internal Website</title>
+  <title>Reset รหัส Sensitive - Traffy Fondue Internal Website</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -343,210 +343,150 @@
         </button>
         <span class="text-slate-600 font-medium whitespace-nowrap">ปลดล็อกและโควต้า</span>
         <span class="text-slate-400" aria-hidden="true">/</span>
-        <span class="font-bold text-slate-900 truncate">Reset PIN ดูเรื่อง Sensitive</span>
+        <span class="font-bold text-slate-900 truncate">Reset รหัส Sensitive</span>
       </div>
     </header>
 
     <!-- Scrollable Body -->
-    <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8" id="content-container">
+    <div class="flex-1 overflow-y-auto p-3.5 sm:p-6 lg:p-8" id="content-container">
 
-      <div class="w-full max-w-[1536px] mx-auto space-y-6">
+      <div class="w-full max-w-[1536px] mx-auto space-y-5 sm:space-y-6">
 
-        <!-- ROW 1: Lookup (Left 5/12) + PIN Verification & Decision (Right 7/12) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- ROW 1: Form & Preview (Stack on mobile & tablet with sidebar, 2-col on lg+) -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6">
 
-          <!-- Left Column: Lookup User -->
-          <section class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-5">
+          <!-- Left: Main Form -->
+          <div class="lg:col-span-3 bg-white p-5 sm:p-7 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 flex flex-col">
             <div>
-              <h1 class="text-lg font-bold text-slate-900 flex items-center gap-2.5 mb-1.5">
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2.5 mb-1.5">
                 <span class="w-8 h-8 bg-slate-900 text-white rounded-lg flex items-center justify-center shrink-0">
                   <i data-lucide="shield-alert" class="w-4 h-4" aria-hidden="true"></i>
                 </span>
-                <span>ตรวจสอบ &amp; Reset PIN Sensitive</span>
+                <span>Reset PIN ดูเรื่อง Sensitive</span>
               </h1>
-              <p class="text-slate-600 mb-5 text-xs sm:text-sm leading-relaxed">ค้นหาผู้ใช้งานเพื่อตรวจสอบประวัติการกรอก PIN ผิดก่อนตัดสินใจ Reset</p>
-
-              <!-- Search Mode Hint Pills -->
-              <div class="grid grid-cols-2 gap-2 mb-4 text-[11px]">
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div class="font-semibold text-slate-900">ฝั่งเจ้าหน้าที่</div>
-                  <div class="text-slate-600 mt-0.5">ใช้ User ID, ชื่อ หรืออีเมล</div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div class="font-semibold text-slate-900">ฝั่งผู้แจ้งเรื่อง</div>
-                  <div class="text-slate-600 mt-0.5">ใช้ Ticket ID หาเจ้าของเรื่อง</div>
-                </div>
-              </div>
+              <p class="text-slate-600 mb-5 text-xs sm:text-sm leading-relaxed">ค้นหาผู้ใช้งานเพื่อตรวจสอบจำนวนครั้งที่กรอกผิดและ Reset PIN</p>
 
               <label for="input-user-query" class="block text-xs font-semibold text-slate-800 mb-1.5">User ID, ชื่อ, อีเมล หรือ Ticket ID</label>
-              <div class="relative">
-                <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
-                <input type="text" id="input-user-query"
-                  placeholder="เช่น USR-88903 หรือ 2026-3U3734"
-                  oninput="simulateUserSearch(this.value)"
-                  class="w-full h-11 pl-10 pr-10 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/15 outline-none transition-all placeholder:text-slate-500">
-                <button type="button" id="query-clear-btn" onclick="clearSearch()" aria-label="ล้างคำค้นหา"
-                  class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center cursor-pointer transition-colors">
-                  <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <div class="relative flex-1">
+                  <input type="text" id="input-user-query"
+                    placeholder="เช่น USR-88903 หรือ 2026-3U3734"
+                    oninput="simulateUserSearch(this.value)"
+                    onkeydown="if(event.key==='Enter'){ event.preventDefault(); validateAndOpenModal(); }"
+                    class="w-full px-3.5 py-2.5 pr-9 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/15 outline-none transition-all placeholder:text-slate-500">
+                  <button type="button" id="query-clear-btn" onclick="clearSearch()" aria-label="ล้างคำค้นหา"
+                    class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center cursor-pointer transition-colors">
+                    <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <button type="button" id="reset-submit-btn" onclick="validateAndOpenModal()"
+                  class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed text-white px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shadow-xs flex-shrink-0">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Reset PIN</span>
                 </button>
               </div>
 
-              <!-- Multi-match selector (Shown when query matches >1 user) -->
+              <!-- Multi-match selector -->
               <div id="multi-match-box" class="hidden mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <div id="multi-match-label" class="text-[11px] font-semibold text-slate-700">พบหลายรายชื่อ กรุณาเลือก:</div>
                 <div id="multi-match-list" class="flex flex-wrap gap-1.5"></div>
               </div>
             </div>
 
-            <!-- Sample Scenarios -->
-            <div class="pt-4 border-t border-slate-100 space-y-2">
-              <span class="block text-[11px] font-semibold text-slate-600">เคสตัวอย่างสำหรับทดสอบ:</span>
-              <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <!-- Sample Quick Picks (1 line on desktop; 1 item + ดูเพิ่มเติม on mobile) -->
+            <div class="pt-4 mt-4 border-t border-slate-100 space-y-2">
+              <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap text-[11px] sm:text-xs">
+                <span class="text-slate-600 font-medium shrink-0">ตัวอย่าง:</span>
                 <button type="button" onclick="pickSampleUser('2026-3U3734')"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 cursor-pointer transition-colors">
-                  <span class="w-2 h-2 rounded-full bg-rose-600" aria-hidden="true"></span>
-                  <span class="font-mono-code font-medium">2026-3U3734</span>
-                  <span class="text-slate-600">ผู้แจ้ง (ผิด 5/5)</span>
+                  class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-900 border border-slate-300 shadow-2xs font-mono-code font-medium cursor-pointer transition-all whitespace-nowrap shrink-0">
+                  <span>2026-3U3734 (ผู้แจ้ง)</span>
                 </button>
-                <button type="button" onclick="pickSampleUser('2026-8M1104')"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 cursor-pointer transition-colors">
-                  <span class="w-2 h-2 rounded-full bg-amber-600" aria-hidden="true"></span>
-                  <span class="font-mono-code font-medium">2026-8M1104</span>
-                  <span class="text-slate-600">ผู้แจ้ง (ผิด 0/5)</span>
+                <button type="button" id="toggle-more-samples-btn" onclick="toggleMoreSamples()" aria-expanded="false"
+                  class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer transition-colors whitespace-nowrap shrink-0">
+                  <span id="toggle-more-samples-label">ดูเพิ่มเติม</span>
+                  <i data-lucide="chevron-down" id="toggle-more-samples-icon" class="w-3.5 h-3.5 transition-transform duration-200" aria-hidden="true"></i>
                 </button>
-                <button type="button" onclick="pickSampleUser('USR-88903')"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 cursor-pointer transition-colors">
-                  <span class="w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
-                  <span class="font-mono-code font-medium">USR-88903</span>
-                  <span class="text-slate-600">เจ้าหน้าที่ (ผิด 2/5)</span>
-                </button>
+                <div id="more-samples-list" class="hidden sm:flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+                  <button type="button" onclick="pickSampleUser('2026-8M1104')"
+                    class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-900 border border-slate-300 shadow-2xs font-mono-code font-medium cursor-pointer transition-all whitespace-nowrap shrink-0">
+                    <span>2026-8M1104 (ผิด 0)</span>
+                  </button>
+                  <button type="button" onclick="pickSampleUser('USR-88903')"
+                    class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-900 border border-slate-300 shadow-2xs font-mono-code font-medium cursor-pointer transition-all whitespace-nowrap shrink-0">
+                    <span>USR-88903 (จนท.)</span>
+                  </button>
+                </div>
               </div>
             </div>
-          </section>
+          </div>
 
-          <!-- Right Column: Investigation & Decision Card -->
-          <section class="lg:col-span-7 bg-white p-6 sm:p-7 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-center" aria-live="polite">
+          <!-- Right: Account Preview (Essential info only) -->
+          <div class="lg:col-span-2 bg-slate-50 p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 flex flex-col justify-center min-w-0" aria-live="polite">
+            <h2 class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-4">ข้อมูลบัญชีผู้ใช้ (Account Preview)</h2>
 
-            <!-- Static Empty State (No misleading loading pulse) -->
-            <div id="user-empty" class="py-8 text-center space-y-2.5">
-              <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mx-auto">
-                <i data-lucide="user-search" class="w-5 h-5" aria-hidden="true"></i>
-              </div>
-              <div class="text-sm font-semibold text-slate-800">ยังไม่ได้เลือกผู้ใช้งาน</div>
-              <p class="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">กรอก User ID, ชื่อ, อีเมล หรือ Ticket ID ด้านซ้าย เพื่อดูจำนวนครั้งที่กรอก PIN ผิดและเวลาล่าสุดก่อนตัดสินใจ Reset</p>
+            <!-- Empty State (Static, clean) -->
+            <div id="user-empty" class="p-5 border border-slate-200 border-dashed rounded-2xl bg-white/70 text-center space-y-1.5">
+              <div class="text-xs font-semibold text-slate-700">ยังไม่ได้เลือกผู้ใช้งาน</div>
+              <p class="text-[11px] text-slate-600">กรอก User ID, ชื่อ, อีเมล หรือ Ticket ID เพื่อตรวจสอบข้อมูล</p>
             </div>
 
             <!-- Not Found State -->
-            <div id="user-not-found" class="hidden py-10 text-center space-y-1.5">
-              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mx-auto">
-                <i data-lucide="user-x" class="w-5 h-5" aria-hidden="true"></i>
-              </div>
-              <div class="text-sm font-semibold text-slate-900">ไม่พบข้อมูลผู้ใช้งานหรือ Ticket ที่ค้นหา</div>
-              <p class="text-xs text-slate-600">กรุณาตรวจสอบ User ID, ชื่อ, อีเมล หรือ Ticket ID อีกครั้ง</p>
+            <div id="user-not-found" class="hidden p-4 border border-amber-200 rounded-2xl bg-amber-50 text-center space-y-1">
+              <div class="text-xs font-semibold text-amber-950">ไม่พบผู้ใช้งานที่ค้นหา</div>
+              <p class="text-[11px] text-amber-900">กรุณาตรวจสอบ User ID, ชื่อ, อีเมล หรือ Ticket ID อีกครั้ง</p>
             </div>
 
-            <!-- Found User Investigation View -->
-            <div id="user-found" class="hidden flex-1 flex flex-col justify-between space-y-5">
-              <div class="space-y-4">
-                <!-- Persistent Reset Success Banner (Shown right after reset) -->
-                <div id="reset-done-banner" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-xs text-emerald-900">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true"></i>
-                  <span><strong>Reset PIN สำเร็จแล้ว</strong> — ล้าง PIN เดิมและสถานะ Cooldown เรียบร้อย ผู้ใช้สามารถตั้ง PIN ใหม่ได้ทันที</span>
-                </div>
-
-                <!-- User Identity Header -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <div id="preview-avatar" class="w-11 h-11 rounded-full bg-slate-900 text-white text-sm font-bold flex items-center justify-center shrink-0">—</div>
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <h2 id="preview-name" class="font-bold text-slate-900 text-base truncate">—</h2>
-                        <span id="preview-user-type" class="px-2 py-0.5 rounded-md text-[11px] font-semibold">—</span>
-                      </div>
-                      <div class="text-xs text-slate-600 mt-0.5 flex items-center gap-2 flex-wrap">
-                        <span id="preview-sub" class="font-mono-code">ID: —</span>
-                        <span class="text-slate-400" aria-hidden="true">•</span>
-                        <span id="preview-org" class="truncate">—</span>
-                      </div>
-                    </div>
-                  </div>
-                  <span id="preview-status-pill" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold border shrink-0">—</span>
-                </div>
-
-                <!-- Resolved from Ticket Banner (Shown when searched by Ticket ID) -->
-                <div id="preview-ticket-banner" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <i data-lucide="ticket" class="w-3.5 h-3.5 text-slate-600 shrink-0" aria-hidden="true"></i>
-                    <span class="text-slate-600">เจ้าของเรื่องจาก Ticket:</span>
-                    <strong id="preview-ticket-id" class="font-mono-code text-slate-900">—</strong>
-                  </div>
-                  <span id="preview-ticket-title" class="text-slate-600 truncate hidden sm:inline">—</span>
-                </div>
-
-                <!-- Key Verification Metrics (3 Clean Boxes) -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <!-- Box 1: Wrong Attempts + 5 Dots -->
-                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                    <div class="text-[11px] text-slate-600 font-medium">ใส่รหัสผิดไปแล้ว</div>
-                    <div class="flex items-center justify-between gap-2">
-                      <span id="preview-attempts-text" class="text-base font-bold font-mono-code text-slate-900">—</span>
-                      <div id="preview-attempts-dots" class="flex items-center gap-1" aria-hidden="true"></div>
-                    </div>
-                  </div>
-
-                  <!-- Box 2: Last Wrong Attempt Time -->
-                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                    <div class="text-[11px] text-slate-600 font-medium">ใส่ผิดล่าสุดเมื่อ</div>
-                    <div id="preview-last-wrong" class="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">—</div>
-                  </div>
-
-                  <!-- Box 3: PIN Updated At -->
-                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                    <div class="text-[11px] text-slate-600 font-medium">ตั้ง PIN ล่าสุดเมื่อ</div>
-                    <div id="preview-pin-updated" class="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">—</div>
-                  </div>
-                </div>
-
-                <!-- Guardrail Alert (When 0 wrong attempts) -->
-                <div id="guardrail-notice" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-950">
-                  <i data-lucide="alert-circle" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true"></i>
-                  <div>
-                    <div class="font-semibold">ผู้ใช้งานนี้ยังไม่เคยมีประวัติกรอก PIN ผิด (0 / 5 รอบ)</div>
-                    <p class="text-amber-900 mt-0.5">หากผู้ขอแจ้งว่าติดล็อกหรือส่งรูปหน้า UI มาไม่ตรงฝั่ง ควรตรวจสอบหลักฐานให้แน่ใจก่อนกด Reset</p>
-                  </div>
-                </div>
+            <!-- Found User State -->
+            <div id="user-found" class="hidden space-y-4">
+              <div id="reset-done-banner" class="hidden px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-900 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true"></i>
+                <span>Reset PIN สำเร็จแล้ว</span>
               </div>
 
-              <!-- Action Footer -->
-              <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p class="text-xs text-slate-600">การ Reset จะล้าง PIN เดิมและล้างสถานะ Cooldown ของผู้ใช้นี้</p>
-                <button type="button" id="reset-submit-btn" onclick="validateAndOpenModal()"
-                  class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer shrink-0">
-                  <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
-                  <span>Reset PIN ผู้ใช้นี้</span>
-                </button>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div id="preview-avatar" class="w-10 h-10 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">—</div>
+                  <div class="min-w-0">
+                    <div id="preview-name" class="font-bold text-slate-900 text-sm truncate">—</div>
+                    <div id="preview-sub" class="text-[11px] text-slate-600 font-mono-code truncate">—</div>
+                  </div>
+                </div>
+                <span id="preview-user-type" class="px-2 py-0.5 rounded-md text-[11px] font-semibold shrink-0">—</span>
+              </div>
+
+              <div class="space-y-2.5 text-xs pt-1">
+                <div id="preview-ticket-row" class="hidden flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
+                  <span class="text-slate-600 shrink-0">เจ้าของเรื่อง (Ticket):</span>
+                  <span id="preview-ticket" class="font-mono-code font-semibold text-slate-900 text-right break-all">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70 min-w-0">
+                  <span class="text-slate-600 shrink-0">ข้อมูลติดต่อ / หน่วยงาน:</span>
+                  <span id="preview-org" class="font-medium text-slate-900 truncate text-right min-w-0">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
+                  <span class="text-slate-600 shrink-0">กรอก PIN ผิดไปแล้ว:</span>
+                  <span id="preview-attempts" class="font-bold text-right">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pb-1">
+                  <span class="text-slate-600 shrink-0">ใส่ผิดล่าสุดเมื่อ:</span>
+                  <span id="preview-last-wrong" class="font-medium text-slate-900 text-right">—</span>
+                </div>
               </div>
             </div>
+          </div>
 
-          </section>
         </div>
 
-        <!-- ROW 2: Audit Log History with Accessible Filter -->
-        <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
+        <!-- ROW 2: History Log (Matching reset-otp.html) -->
+        <section class="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50">
             <div class="flex items-center gap-2">
               <i data-lucide="history" class="w-4 h-4 text-slate-600" aria-hidden="true"></i>
-              <h2 class="font-bold text-slate-900 text-xs sm:text-sm">ประวัติการ Reset PIN ล่าสุด</h2>
-              <span id="history-count-badge" class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-800 text-[11px] font-bold">0 รายการ</span>
+              <h2 class="font-bold text-slate-900 text-xs sm:text-sm">ประวัติการรีเซ็ตล่าสุด (วันนี้)</h2>
             </div>
-            <div class="inline-flex items-center p-1 rounded-xl bg-slate-200/70 text-xs self-start sm:self-auto" role="tablist" aria-label="กรองประวัติตามประเภทผู้ใช้">
-              <button type="button" role="tab" aria-selected="true" onclick="setHistoryFilter('all')" id="filter-all"
-                class="px-3 py-1 rounded-lg font-medium bg-white text-slate-900 shadow-2xs cursor-pointer transition-all">ทั้งหมด</button>
-              <button type="button" role="tab" aria-selected="false" onclick="setHistoryFilter('ผู้แจ้ง')" id="filter-citizen"
-                class="px-3 py-1 rounded-lg font-medium text-slate-700 hover:text-slate-900 cursor-pointer transition-all">ผู้แจ้ง</button>
-              <button type="button" role="tab" aria-selected="false" onclick="setHistoryFilter('เจ้าหน้าที่')" id="filter-staff"
-                class="px-3 py-1 rounded-lg font-medium text-slate-700 hover:text-slate-900 cursor-pointer transition-all">เจ้าหน้าที่</button>
-            </div>
+            <span id="history-count-badge" class="px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-800 text-[11px] font-bold">
+              0 รายการ
+            </span>
           </div>
 
           <div id="history-list" class="divide-y divide-slate-100"></div>
@@ -581,14 +521,9 @@
           ยืนยันล้าง PIN ดูเรื่อง Sensitive ของ <strong id="modal-user-name" class="text-slate-900">—</strong> (<span id="modal-user-type">—</span>) เพื่อให้ตั้ง PIN ใหม่เองในครั้งถัดไป
         </p>
         <div>
-          <label for="input-reset-reason" class="block text-xs font-semibold text-slate-800 mb-1.5">หมายเหตุ / เหตุผล (Audit Log)</label>
-          <input type="text" id="input-reset-reason" maxlength="150" placeholder="เช่น ผู้ใช้ลืม PIN และติด Cooldown 5 นาที"
+          <label for="input-reset-reason" class="block text-xs font-semibold text-slate-800 mb-1.5">เหตุผล (ไม่บังคับ)</label>
+          <input type="text" id="input-reset-reason" maxlength="150" placeholder="เช่น ผู้ใช้งานลืม PIN ดูเรื่อง Sensitive"
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-slate-900 focus:outline-none">
-          <div class="flex items-center gap-1.5 flex-wrap mt-2">
-            <button type="button" onclick="setReasonPreset('ลืม PIN ดูเรื่อง Sensitive')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 cursor-pointer transition-colors">ลืม PIN</button>
-            <button type="button" onclick="setReasonPreset('ใส่รหัสผิดครบ 5 รอบ (ติด Cooldown)')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 cursor-pointer transition-colors">ผิดครบ 5 รอบ</button>
-            <button type="button" onclick="setReasonPreset('ตรวจสอบหลักฐานแล้ว อนุญาต Reset')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 cursor-pointer transition-colors">ตรวจหลักฐานแล้ว</button>
-          </div>
         </div>
       </div>
       <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
@@ -614,34 +549,26 @@
       {
         userId: "USR-109422",
         userType: "ผู้แจ้ง",
-        tickets: [
-          { id: "2026-3U3734", title: "ร้องเรียนพฤติกรรมเจ้าหน้าที่..." }
-        ],
+        tickets: ["2026-3U3734"],
         name: "นภา สุขใจ",
         initials: "นภ",
         email: "napha.s@gmail.com",
-        org: "ประชาชนผู้แจ้งเรื่อง",
+        org: "napha.s@gmail.com",
         hasCode: true,
-        wrongCount: 5,
-        cooldown: true,
-        lastWrongAt: "22 ธ.ค. 2569 • 09:30 น.",
-        pinUpdatedAt: "18 ธ.ค. 2569 • 14:15 น."
+        wrongCount: 6,
+        lastWrongAt: "22 ธ.ค. 2569 • 09:30 น."
       },
       {
         userId: "USR-112085",
         userType: "ผู้แจ้ง",
-        tickets: [
-          { id: "2026-8M1104", title: "แจ้งเหตุคุกคามความปลอดภัย..." }
-        ],
+        tickets: ["2026-8M1104"],
         name: "กิตติพงษ์ มั่นคง",
         initials: "กต",
         email: "kittipong.m@gmail.com",
-        org: "ประชาชนผู้แจ้งเรื่อง",
+        org: "kittipong.m@gmail.com",
         hasCode: true,
         wrongCount: 0,
-        cooldown: false,
-        lastWrongAt: "ยังไม่เคยกรอกผิด",
-        pinUpdatedAt: "20 ธ.ค. 2569 • 11:05 น."
+        lastWrongAt: "ยังไม่เคยกรอกผิด"
       },
       {
         userId: "USR-88903",
@@ -653,9 +580,7 @@
         org: "กรุงเทพมหานคร (#102)",
         hasCode: true,
         wrongCount: 2,
-        cooldown: false,
-        lastWrongAt: "22 ธ.ค. 2569 • 08:52 น.",
-        pinUpdatedAt: "15 ธ.ค. 2569 • 16:40 น."
+        lastWrongAt: "22 ธ.ค. 2569 • 08:52 น."
       },
       {
         userId: "USR-88412",
@@ -667,9 +592,7 @@
         org: "เทศบาลนครนนทบุรี (#102)",
         hasCode: true,
         wrongCount: 5,
-        cooldown: true,
-        lastWrongAt: "22 ธ.ค. 2569 • 09:12 น.",
-        pinUpdatedAt: "10 ธ.ค. 2569 • 10:00 น."
+        lastWrongAt: "22 ธ.ค. 2569 • 09:12 น."
       }
     ];
 
@@ -678,25 +601,24 @@
         userId: "USR-88412",
         userType: "เจ้าหน้าที่",
         targetUser: "สมชาย ใจดี",
-        wrongSummary: "ผิด 5/5 รอบ",
+        wrongCount: 5,
         admin: "Chayanid (Admin)",
-        reason: "ใส่รหัสผิดครบ 5 รอบ (ติด Cooldown)",
+        reason: "ลืม PIN ดูเรื่อง Sensitive",
         time: "09:18 น."
       },
       {
         userId: "USR-109422",
         userType: "ผู้แจ้ง",
         targetUser: "นภา สุขใจ",
-        wrongSummary: "ผิด 5/5 รอบ",
+        wrongCount: 6,
         admin: "Chayanid (Admin)",
         reason: "ลืม PIN ดูเรื่อง Sensitive",
-        time: "เมื่อวาน 16:40 น."
+        time: "08:40 น."
       }
     ];
 
     let activeUser = null;
     let activeMatchedTicket = null;
-    let historyFilter = "all";
     let lastFocusedBeforeModal = null;
 
     function escapeHtml(str) {
@@ -712,6 +634,18 @@
       const input = document.getElementById("input-user-query");
       input.value = query;
       simulateUserSearch(query);
+    }
+
+    function toggleMoreSamples() {
+      const listEl = document.getElementById("more-samples-list");
+      const btnEl = document.getElementById("toggle-more-samples-btn");
+      const labelEl = document.getElementById("toggle-more-samples-label");
+      const iconEl = document.getElementById("toggle-more-samples-icon");
+      const isHidden = listEl.classList.contains("hidden");
+      listEl.classList.toggle("hidden", !isHidden);
+      btnEl.setAttribute("aria-expanded", isHidden ? "true" : "false");
+      labelEl.textContent = isHidden ? "ซ่อน" : "ดูเพิ่มเติม";
+      iconEl.classList.toggle("rotate-180", isHidden);
     }
 
     function clearSearch() {
@@ -730,6 +664,7 @@
       const notFoundEl = document.getElementById("user-not-found");
       const foundEl = document.getElementById("user-found");
       const multiBox = document.getElementById("multi-match-box");
+      const resetBtn = document.getElementById("reset-submit-btn");
 
       emptyEl.classList.add("hidden");
       notFoundEl.classList.add("hidden");
@@ -739,13 +674,14 @@
       if (!q) {
         activeUser = null;
         activeMatchedTicket = null;
+        resetBtn.disabled = false;
         emptyEl.classList.remove("hidden");
         return;
       }
 
       const matches = [];
       MOCK_USERS.forEach(u => {
-        const t = (u.tickets || []).find(tk => tk.id.toLowerCase() === q || tk.id.toLowerCase().includes(q));
+        const t = (u.tickets || []).find(tk => tk.toLowerCase() === q || tk.toLowerCase().includes(q));
         if (t) {
           matches.push({ user: u, ticket: t });
         } else if (
@@ -760,6 +696,7 @@
       if (matches.length === 0) {
         activeUser = null;
         activeMatchedTicket = null;
+        resetBtn.disabled = true;
         notFoundEl.classList.remove("hidden");
         return;
       }
@@ -793,55 +730,59 @@
       document.getElementById("preview-avatar").textContent = found.initials;
       document.getElementById("preview-name").textContent = found.name;
       document.getElementById("preview-sub").textContent = `ID: ${found.userId}`;
-      document.getElementById("preview-org").textContent = found.userType === "ผู้แจ้ง" ? found.email : found.org;
+      document.getElementById("preview-org").textContent = found.org;
 
       const typeEl = document.getElementById("preview-user-type");
       typeEl.textContent = found.userType;
       typeEl.className = found.userType === "ผู้แจ้ง"
-        ? "px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-800 border border-blue-200/70"
-        : "px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200";
+        ? "px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-800 border border-blue-200/70 shrink-0"
+        : "px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-200/70 text-slate-800 border border-slate-300/70 shrink-0";
 
-      const ticketBanner = document.getElementById("preview-ticket-banner");
+      const ticketRow = document.getElementById("preview-ticket-row");
       if (matchedTicket) {
-        ticketBanner.classList.remove("hidden");
-        document.getElementById("preview-ticket-id").textContent = matchedTicket.id;
-        document.getElementById("preview-ticket-title").textContent = matchedTicket.title;
+        ticketRow.classList.remove("hidden");
+        document.getElementById("preview-ticket").textContent = matchedTicket;
       } else {
-        ticketBanner.classList.add("hidden");
+        ticketRow.classList.add("hidden");
       }
 
-      document.getElementById("preview-attempts-text").textContent = `${found.wrongCount} / 5 รอบ`;
-      const dotsEl = document.getElementById("preview-attempts-dots");
-      dotsEl.innerHTML = Array.from({ length: 5 }, (_, idx) => {
-        const filled = idx < found.wrongCount;
-        const color = filled ? (found.wrongCount >= 5 ? "bg-rose-600" : "bg-amber-600") : "bg-slate-200";
-        return `<span class="w-2 h-2 rounded-full ${color}"></span>`;
-      }).join("");
-
-      document.getElementById("preview-last-wrong").textContent = found.lastWrongAt;
-      document.getElementById("preview-pin-updated").textContent = found.pinUpdatedAt;
-
-      const pillEl = document.getElementById("preview-status-pill");
+      const attemptsEl = document.getElementById("preview-attempts");
       if (!found.hasCode) {
-        pillEl.className = "self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold border bg-slate-100 text-slate-700 border-slate-300 shrink-0";
-        pillEl.textContent = "ยังไม่ตั้ง PIN";
-      } else if (found.cooldown) {
-        pillEl.className = "self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold border bg-rose-50 text-rose-800 border-rose-200 shrink-0";
-        pillEl.textContent = "ติด Cooldown 5 นาที";
+        attemptsEl.textContent = "ยังไม่เคยตั้ง PIN";
+        attemptsEl.className = "font-medium text-slate-600 text-right";
       } else {
-        pillEl.className = "self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold border bg-emerald-50 text-emerald-800 border-emerald-200 shrink-0";
-        pillEl.textContent = "PIN ใช้งานปกติ";
+        attemptsEl.textContent = `${found.wrongCount} รอบ`;
+        attemptsEl.className = found.wrongCount >= 5
+          ? "font-bold text-rose-700 text-right font-mono-code"
+          : found.wrongCount === 0
+            ? "font-bold text-amber-800 text-right font-mono-code"
+            : "font-bold text-slate-900 text-right font-mono-code";
       }
 
-      document.getElementById("guardrail-notice").classList.toggle("hidden", !(found.hasCode && found.wrongCount === 0));
+      document.getElementById("preview-last-wrong").textContent = found.lastWrongAt || "-";
+
       document.getElementById("reset-submit-btn").disabled = !found.hasCode;
       if (typeof lucide !== "undefined") lucide.createIcons();
     }
 
     function validateAndOpenModal() {
-      if (!activeUser || !activeUser.hasCode) return;
+      const input = document.getElementById("input-user-query");
+      if (!input.value.trim()) {
+        showToast("กรุณากรอก User ID, ชื่อ, อีเมล หรือ Ticket ID");
+        input.focus();
+        return;
+      }
+      if (!activeUser) {
+        showToast("ไม่พบผู้ใช้งานที่ค้นหา");
+        input.focus();
+        return;
+      }
+      if (!activeUser.hasCode) {
+        showToast(`${activeUser.name} ยังไม่เคยตั้ง PIN`);
+        return;
+      }
 
-      document.getElementById("modal-user-sub").textContent = `ID: ${activeUser.userId} • ผิด ${activeUser.wrongCount}/5 รอบ`;
+      document.getElementById("modal-user-sub").textContent = `ID: ${activeUser.userId} • ผิด ${activeUser.wrongCount} รอบ`;
       document.getElementById("modal-user-name").textContent = activeUser.name;
       document.getElementById("modal-user-type").textContent = activeUser.userType;
       document.getElementById("input-reset-reason").value = "";
@@ -854,12 +795,6 @@
       requestAnimationFrame(() => modal.classList.add("modal-open"));
       setTimeout(() => document.getElementById("confirm-exec-btn").focus(), 50);
       if (typeof lucide !== "undefined") lucide.createIcons();
-    }
-
-    function setReasonPreset(text) {
-      const input = document.getElementById("input-reset-reason");
-      input.value = text;
-      input.focus();
     }
 
     function closeConfirmModal() {
@@ -882,10 +817,8 @@
 
       const prevWrong = activeUser.wrongCount;
       activeUser.hasCode = false;
-      activeUser.cooldown = false;
       activeUser.wrongCount = 0;
-      activeUser.lastWrongAt = "ล้างประวัติแล้ว";
-      activeUser.pinUpdatedAt = "รอตั้ง PIN ใหม่";
+      activeUser.lastWrongAt = "-";
 
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, "0");
@@ -895,7 +828,7 @@
         userId: activeUser.userId,
         userType: activeUser.userType,
         targetUser: activeUser.name,
-        wrongSummary: `ผิด ${prevWrong}/5 รอบ`,
+        wrongCount: prevWrong,
         admin: "Chayanid (Admin)",
         reason,
         time: `${hh}:${mm} น.`
@@ -909,34 +842,11 @@
       showToast(`Reset PIN ให้ ${targetName} สำเร็จแล้ว`);
     }
 
-    function setHistoryFilter(filter) {
-      historyFilter = filter;
-      const map = { all: "filter-all", "ผู้แจ้ง": "filter-citizen", "เจ้าหน้าที่": "filter-staff" };
-      Object.entries(map).forEach(([key, id]) => {
-        const el = document.getElementById(id);
-        const active = key === filter;
-        el.setAttribute("aria-selected", active ? "true" : "false");
-        el.className = active
-          ? "px-3 py-1 rounded-lg font-medium bg-white text-slate-900 shadow-2xs cursor-pointer transition-all"
-          : "px-3 py-1 rounded-lg font-medium text-slate-700 hover:text-slate-900 cursor-pointer transition-all";
-      });
-      renderHistory();
-    }
-
     function renderHistory() {
-      const items = historyFilter === "all"
-        ? HISTORY_LOGS
-        : HISTORY_LOGS.filter(l => l.userType === historyFilter);
-
-      document.getElementById("history-count-badge").textContent = `${items.length} รายการ`;
+      document.getElementById("history-count-badge").textContent = `${HISTORY_LOGS.length} รายการ`;
       const listEl = document.getElementById("history-list");
 
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">ไม่มีรายการประวัติในหมวดนี้</div>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map(log => `
+      listEl.innerHTML = HISTORY_LOGS.map(log => `
         <div class="p-3.5 sm:p-4 hover:bg-slate-50/70 transition-colors flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 border border-emerald-200/70">
@@ -952,7 +862,7 @@
               <div class="text-[11px] text-slate-600 flex items-center gap-2 mt-0.5 flex-wrap">
                 <span class="text-slate-800 font-medium">${escapeHtml(log.admin)}</span>
                 <span class="text-slate-400" aria-hidden="true">•</span>
-                <span>${escapeHtml(log.wrongSummary)}</span>
+                <span>ผิด ${escapeHtml(log.wrongCount)} รอบ</span>
                 <span class="text-slate-400" aria-hidden="true">•</span>
                 <span>${escapeHtml(log.reason)}</span>
                 <span class="text-slate-400" aria-hidden="true">•</span>
