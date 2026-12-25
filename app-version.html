@@ -469,11 +469,6 @@
               <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
               <span>เปลี่ยนเวอร์ชั่น &amp; ข้อความ</span>
             </button>
-            <button type="button" role="tab" id="tab-history" aria-selected="false" aria-controls="pane-history" data-tab="history" onclick="switchTab('history')"
-              class="app-tab-btn min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5">
-              <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-              <span>ประวัติการเปลี่ยนเวอร์ชั่น</span>
-            </button>
           </div>
 
           <!-- Mobile / Tablet Custom Icon Dropdown (Matching organizations.html) -->
@@ -509,14 +504,6 @@
                   <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                 </span>
                 <span class="flex-1 truncate">เปลี่ยนเวอร์ชั่น &amp; ข้อความ</span>
-              </button>
-              <button type="button" role="option" aria-selected="false" onclick="selectMobileTab('history')"
-                class="mobile-tab-item min-h-[44px] flex items-center gap-2.5 w-full p-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors text-left cursor-pointer"
-                data-tab="history">
-                <span class="mobile-tab-icon w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0" aria-hidden="true">
-                  <i data-lucide="history" class="w-3.5 h-3.5"></i>
-                </span>
-                <span class="flex-1 truncate">ประวัติการเปลี่ยนเวอร์ชั่น</span>
               </button>
             </div>
           </div>
@@ -703,13 +690,6 @@
                 </div>
               </div>
 
-              <div>
-                <label for="cfg-change-note" class="block text-xs font-semibold text-slate-800 mb-1.5">หมายเหตุการแก้ไข (สำหรับ Audit Log)</label>
-                <input type="text" id="cfg-change-note"
-                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900"
-                  placeholder="เช่น อัปเดตเลขให้ตรงกับ constants.js รอบปล่อย v2.6.13" />
-              </div>
-
               <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
                 <button type="button" onclick="openDeleteModal(selectedRecordId)"
                   class="min-h-[44px] px-4 py-2 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-900 font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5">
@@ -787,74 +767,6 @@
               </div>
             </div>
 
-          </div>
-        </section>
-
-        <!-- ==========================================
-             TAB 3: VERSION HISTORY / AUDIT LOG
-             ========================================== -->
-        <section id="pane-history" role="tabpanel" aria-labelledby="tab-history" class="tab-pane hidden space-y-5">
-          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-slate-200/90 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-              <div>
-                <h2 class="text-sm font-bold text-slate-900">ประวัติการเปลี่ยนเวอร์ชั่น</h2>
-                <p class="text-xs text-slate-700 mt-0.5">บันทึกการแก้ไขเลข Version และ Force Update พร้อมปุ่ม Rollback กลับค่าเดิม</p>
-              </div>
-              <div>
-                <input type="hidden" id="history-filter-platform" value="all" />
-                <div class="relative custom-select-wrapper" data-select-id="history-filter-platform" data-onchange="renderHistory">
-                  <button type="button" onclick="toggleCustomSelect(this, event)"
-                    aria-haspopup="listbox" aria-expanded="false" aria-label="กรองประวัติตามแพลตฟอร์ม"
-                    class="custom-select-trigger min-h-[44px] min-w-[150px] flex items-center justify-between gap-2.5 bg-[#f8fafc] hover:bg-slate-100 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 transition-all cursor-pointer shadow-2xs">
-                    <span class="custom-select-label truncate">ทุก Platform</span>
-                    <i data-lucide="chevron-down" class="custom-select-chevron w-4 h-4 text-slate-700 transition-transform duration-200 shrink-0" aria-hidden="true"></i>
-                  </button>
-                  <div role="listbox" aria-label="กรองประวัติตามแพลตฟอร์ม"
-                    class="custom-select-menu hidden absolute top-full mt-1.5 right-0 left-0 sm:left-auto sm:min-w-[180px] bg-white border border-slate-300 rounded-xl p-1.5 shadow-xl z-40 flex flex-col gap-1">
-                    <button type="button" role="option" aria-selected="true" data-value="all" data-label="ทุก Platform" onclick="pickCustomSelectOption(this)"
-                      class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100 text-left cursor-pointer">
-                      <span>ทุก Platform</span>
-                      <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" role="option" aria-selected="false" data-value="ios" data-label="ios" onclick="pickCustomSelectOption(this)"
-                      class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 text-left cursor-pointer">
-                      <span class="font-mono-code">ios</span>
-                      <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900 hidden" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" role="option" aria-selected="false" data-value="android" data-label="android" onclick="pickCustomSelectOption(this)"
-                      class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 text-left cursor-pointer">
-                      <span class="font-mono-code">android</span>
-                      <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900 hidden" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Desktop Table -->
-            <div class="hidden md:block overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-700 uppercase">
-                    <th scope="col" class="py-2.5 px-3">วัน-เวลา</th>
-                    <th scope="col" class="py-2.5 px-3">Platform</th>
-                    <th scope="col" class="py-2.5 px-3">Version (Old → New)</th>
-                    <th scope="col" class="py-2.5 px-3">Force Update</th>
-                    <th scope="col" class="py-2.5 px-3">ผู้แก้ไข</th>
-                    <th scope="col" class="py-2.5 px-3">หมายเหตุ</th>
-                    <th scope="col" class="py-2.5 px-3 text-right">จัดการ</th>
-                  </tr>
-                </thead>
-                <tbody id="history-tbody" class="divide-y divide-slate-100 text-xs">
-                  <!-- Rendered by JS -->
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Mobile Card List (No horizontal scroll) -->
-            <div id="history-mobile-list" class="md:hidden space-y-3">
-              <!-- Rendered by JS -->
-            </div>
           </div>
         </section>
 
@@ -1078,31 +990,6 @@
       }
     ];
 
-    const historyData = [
-      {
-        id: 'LOG-102',
-        timestamp: '20 ธ.ค. 2569 14:20',
-        platform: 'ios',
-        name: 'ProjectFondue',
-        oldVersion: '2.6.11',
-        newVersion: '2.6.12',
-        forceUpdate: 0,
-        user: 'Chayanid (Admin)',
-        note: 'App Store อนุมัติเวอร์ชั่น 2.6.12'
-      },
-      {
-        id: 'LOG-101',
-        timestamp: '19 ธ.ค. 2569 10:05',
-        platform: 'android',
-        name: 'ProjectFondue',
-        oldVersion: '2.6.11',
-        newVersion: '2.6.12',
-        forceUpdate: 0,
-        user: 'Chayanid (Admin)',
-        note: 'ปล่อยอัปเดต Google Play ตรงกับ constants.js'
-      }
-    ];
-
     let selectedRecordId = appVersions[0].id;
     let previewLang = 'th';
 
@@ -1128,8 +1015,7 @@
     // ==========================================
     const TAB_META = {
       list: { label: 'รายการเวอร์ชั่น (iOS / Android)', icon: 'list' },
-      edit: { label: 'เปลี่ยนเวอร์ชั่น & ข้อความ', icon: 'sliders-horizontal' },
-      history: { label: 'ประวัติการเปลี่ยนเวอร์ชั่น', icon: 'history' }
+      edit: { label: 'เปลี่ยนเวอร์ชั่น & ข้อความ', icon: 'sliders-horizontal' }
     };
 
     function toggleMobileTabDropdown(e) {
@@ -1443,7 +1329,6 @@
       document.getElementById('cfg-title-en').value = item.titleEn;
       document.getElementById('cfg-detail-th').value = item.detailTh;
       document.getElementById('cfg-detail-en').value = item.detailEn;
-      document.getElementById('cfg-change-note').value = '';
       updateLivePreview();
       if (window.lucide) lucide.createIcons();
     }
@@ -1535,7 +1420,6 @@
 
     function confirmSaveConfig() {
       const item = appVersions.find(v => v.id === selectedRecordId);
-      const oldVer = item.version;
 
       item.name = document.getElementById('cfg-name').value.trim() || 'ProjectFondue';
       item.version = document.getElementById('cfg-version').value.trim();
@@ -1545,20 +1429,6 @@
       item.detailTh = document.getElementById('cfg-detail-th').value.trim();
       item.detailEn = document.getElementById('cfg-detail-en').value.trim();
       item.updatedAt = 'เมื่อสักครู่';
-
-      const note = document.getElementById('cfg-change-note').value.trim() || 'อัปเดตเวอร์ชั่นบน Database';
-
-      historyData.unshift({
-        id: 'LOG-' + (103 + historyData.length),
-        timestamp: '25 ธ.ค. 2569 09:56',
-        platform: item.platform,
-        name: item.name,
-        oldVersion: oldVer,
-        newVersion: item.version,
-        forceUpdate: item.forceUpdate,
-        user: 'Chayanid (Admin)',
-        note: note
-      });
 
       closeConfirmSaveModal();
       renderAll();
@@ -1653,18 +1523,6 @@
       const removed = appVersions[idx];
       appVersions.splice(idx, 1);
 
-      historyData.unshift({
-        id: 'LOG-' + (103 + historyData.length),
-        timestamp: '25 ธ.ค. 2569 10:05',
-        platform: removed.platform,
-        name: removed.name,
-        oldVersion: removed.version,
-        newVersion: 'ลบรายการ',
-        forceUpdate: removed.forceUpdate,
-        user: 'Chayanid (Admin)',
-        note: `ลบ ${removed.name} (${removed.platform}) v${removed.version}`
-      });
-
       if (selectedRecordId === pendingDeleteId && appVersions.length > 0) {
         selectedRecordId = appVersions[0].id;
       }
@@ -1676,98 +1534,12 @@
     }
 
     // ==========================================
-    // TAB 3: HISTORY & ROLLBACK
-    // ==========================================
-    function renderHistory() {
-      const filter = document.getElementById('history-filter-platform').value;
-      const tbody = document.getElementById('history-tbody');
-      const filtered = historyData.filter(h => filter === 'all' || h.platform === filter);
-
-      tbody.innerHTML = filtered.map(h => `
-        <tr class="hover:bg-slate-50/70">
-          <td class="py-3 px-3 text-slate-700 whitespace-nowrap">${h.timestamp}</td>
-          <td class="py-3 px-3">${getPlatformBadge(h.platform)}</td>
-          <td class="py-3 px-3 font-mono-code">
-            <span class="text-slate-700">${h.oldVersion}</span> → <span class="font-bold text-slate-900">${h.newVersion}</span>
-          </td>
-          <td class="py-3 px-3">${getForceBadge(h.forceUpdate)}</td>
-          <td class="py-3 px-3 font-medium text-slate-800">${h.user}</td>
-          <td class="py-3 px-3 text-slate-800">${h.note}</td>
-          <td class="py-3 px-3 text-right">
-            <button type="button" onclick="rollbackVersion('${h.id}')"
-              class="min-h-[44px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
-              <span>Rollback</span>
-            </button>
-          </td>
-        </tr>
-      `).join('');
-
-      const mobileHistory = document.getElementById('history-mobile-list');
-      if (mobileHistory) {
-        mobileHistory.innerHTML = filtered.map(h => `
-          <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                ${getPlatformBadge(h.platform)}
-                <span class="text-[11px] font-medium text-slate-700">${h.timestamp}</span>
-              </div>
-              ${getForceBadge(h.forceUpdate)}
-            </div>
-            <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 space-y-1">
-              <div class="font-mono-code text-xs">
-                <span class="text-slate-700">Version:</span>
-                <span class="text-slate-700">${h.oldVersion}</span> → <span class="font-bold text-slate-900">${h.newVersion}</span>
-              </div>
-              <p class="text-xs text-slate-800"><span class="font-semibold text-slate-900">โดย:</span> ${h.user}</p>
-              <p class="text-xs text-slate-800 break-words"><span class="font-semibold text-slate-900">หมายเหตุ:</span> ${h.note}</p>
-            </div>
-            <button type="button" onclick="rollbackVersion('${h.id}')"
-              class="w-full min-h-[44px] py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs cursor-pointer inline-flex items-center justify-center gap-1.5">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
-              <span>Rollback กลับเป็น ${h.oldVersion}</span>
-            </button>
-          </div>
-        `).join('');
-      }
-    }
-
-    function rollbackVersion(logId) {
-      const log = historyData.find(h => h.id === logId);
-      if (!log) return;
-
-      const target = appVersions.find(v => v.platform === log.platform && v.name === log.name)
-        || appVersions.find(v => v.platform === log.platform);
-      if (!target) return;
-
-      const currentVer = target.version;
-      target.version = log.oldVersion;
-      target.updatedAt = 'Rollback เมื่อสักครู่';
-
-      historyData.unshift({
-        id: 'LOG-' + (103 + historyData.length),
-        timestamp: '25 ธ.ค. 2569 09:56',
-        platform: target.platform,
-        name: target.name,
-        oldVersion: currentVer,
-        newVersion: log.oldVersion,
-        forceUpdate: target.forceUpdate,
-        user: 'Chayanid (Admin)',
-        note: `Rollback กลับเป็น ${log.oldVersion} (ก่อน ${log.id})`
-      });
-
-      renderAll();
-      showToast(`Rollback ${target.platform} กลับเป็น ${log.oldVersion} สำเร็จ`);
-    }
-
-    // ==========================================
     // SHARED UI & INIT
     // ==========================================
     function renderAll() {
       renderPlatformCards();
       renderListTable();
       loadEditForm();
-      renderHistory();
       if (window.lucide) lucide.createIcons();
     }
 
