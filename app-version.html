@@ -243,15 +243,6 @@
         padding: 0 12px;
       }
     }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
   </style>
 </head>
 
@@ -412,9 +403,9 @@
           aria-label="เปิดเมนูนำทาง" title="เปิดเมนูนำทาง">
           <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
         </button>
-        <span class="text-slate-700 font-medium whitespace-nowrap hidden sm:inline">จัดการเวอร์ชั่นแอป</span>
+        <span class="text-slate-700 font-medium whitespace-nowrap hidden sm:inline">ระบบ</span>
         <span class="text-slate-500 hidden sm:inline" aria-hidden="true">/</span>
-        <span id="topbar-breadcrumb" class="font-bold text-slate-900 truncate whitespace-nowrap min-w-0">รายการเวอร์ชั่น (iOS / Android)</span>
+        <span class="font-bold text-slate-900 truncate whitespace-nowrap min-w-0">จัดการเวอร์ชั่นแอป (App Version)</span>
       </div>
     </header>
 
@@ -422,33 +413,38 @@
     <div class="flex-1 overflow-y-auto" id="content-container">
       <div class="w-full max-w-[1536px] mx-auto space-y-5 pb-12">
 
-        <!-- Main Header + Sub-nav Tabs Card -->
-        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-xs border border-slate-200/90 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-            <div class="flex items-center gap-3.5">
+        <!-- 1. COMPACT PAGE HEADER CARD -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-slate-200/90 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
               <div
                 class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
                 <i data-lucide="smartphone" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true"></i>
               </div>
-              <div>
+              <div class="min-w-0">
                 <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">จัดการเวอร์ชั่นแอป (App Version)</h1>
                 <p class="text-xs text-slate-700 mt-0.5">
-                  จัดการเลขเวอร์ชั่นบน Database (เทียบกับ <code class="font-mono-code bg-slate-100 px-1.5 py-0.5 rounded text-slate-900 font-semibold">constants.js</code> ในแอป) แยก iOS และ Android
+                  เทียบเลขบน Database กับ <code class="font-mono-code bg-slate-100 px-1.5 py-0.5 rounded text-slate-900 font-semibold">constants.js</code> ในแอป แยก iOS และ Android
                 </p>
               </div>
             </div>
 
-            <div class="flex items-center gap-2 w-full sm:w-auto sm:self-center">
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:shrink-0">
+              <button type="button" onclick="toggleHowItWorks()" id="how-it-works-btn" aria-expanded="false" aria-controls="how-it-works-box"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5">
+                <i data-lucide="info" class="w-4 h-4 text-sky-800" aria-hidden="true"></i>
+                <span>วิธีทำงาน</span>
+              </button>
               <button type="button" onclick="openAddVersionModal()"
-                class="w-full sm:w-auto min-h-[44px] justify-center px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs whitespace-nowrap shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5">
+                class="flex-1 sm:flex-initial min-h-[44px] justify-center px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5">
                 <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
                 <span>Add App Version</span>
               </button>
             </div>
           </div>
 
-          <!-- Mechanism Info Callout -->
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 flex items-start gap-3">
+          <!-- Collapsible How-It-Works Box (Progressive Disclosure) -->
+          <div id="how-it-works-box" class="hidden bg-sky-50 border border-sky-200 rounded-2xl p-3.5 flex items-start gap-3">
             <div class="w-7 h-7 rounded-xl bg-sky-100 text-sky-900 flex items-center justify-center shrink-0 mt-0.5">
               <i data-lucide="info" class="w-4 h-4" aria-hidden="true"></i>
             </div>
@@ -456,318 +452,196 @@
               <span class="font-bold">หลักการทำงาน:</span> เมื่อผู้ใช้เปิดแอป ระบบจะนำเลขเวอร์ชั่นจากไฟล์ <code class="font-mono-code bg-white px-1.5 py-0.5 rounded border border-sky-300 text-slate-900 font-semibold">constants.js</code> ในตัวแอปมาเทียบกับเลข <span class="font-semibold">Version</span> บน Database ด้านล่างนี้ หากเลขไม่ตรงกันจะแสดง Popup แจ้งอัปเดตตามข้อความและค่า <span class="font-semibold">Force Update (0 หรือ 1)</span> ของแต่ละแพลตฟอร์ม
             </div>
           </div>
-
-          <!-- Sub-navigation Tabs (Desktop Pill Tabs + Mobile Custom Dropdown) -->
-          <div role="tablist" aria-label="หมวดหมู่การจัดการเวอร์ชั่นแอป" class="hidden md:flex flex-wrap items-center gap-1.5">
-            <button type="button" role="tab" id="tab-list" aria-selected="true" aria-controls="pane-list" data-tab="list" onclick="switchTab('list')"
-              class="app-tab-btn min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5">
-              <i data-lucide="list" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-              <span>รายการเวอร์ชั่น (iOS / Android)</span>
-            </button>
-            <button type="button" role="tab" id="tab-edit" aria-selected="false" aria-controls="pane-edit" data-tab="edit" onclick="switchTab('edit')"
-              class="app-tab-btn min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5">
-              <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-              <span>เปลี่ยนเวอร์ชั่น &amp; ข้อความ</span>
-            </button>
-          </div>
-
-          <!-- Mobile / Tablet Custom Icon Dropdown (Matching organizations.html) -->
-          <div class="flex md:hidden relative w-full" id="mobile-tab-dropdown-wrapper">
-            <button type="button" onclick="toggleMobileTabDropdown(event)" id="mobile-tab-trigger"
-              aria-haspopup="listbox" aria-expanded="false" aria-controls="mobile-tab-menu"
-              class="w-full min-h-[44px] flex items-center justify-between gap-2 bg-[#f8fafc] hover:bg-slate-100 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-900 transition-all cursor-pointer shadow-2xs">
-              <div class="flex items-center gap-2 min-w-0">
-                <span id="mobile-tab-current-icon"
-                  class="text-blue-700 flex items-center justify-center flex-shrink-0" aria-hidden="true">
-                  <i data-lucide="list" class="w-4 h-4"></i>
-                </span>
-                <span id="mobile-tab-current-label" class="truncate">รายการเวอร์ชั่น (iOS / Android)</span>
-              </div>
-              <i data-lucide="chevron-down" id="mobile-tab-chevron" aria-hidden="true"
-                class="w-4 h-4 text-slate-700 transition-transform duration-200 flex-shrink-0"></i>
-            </button>
-
-            <div id="mobile-tab-menu" role="listbox" aria-label="เลือกหมวดหมู่"
-              class="hidden absolute top-full mt-1.5 left-0 right-0 bg-white border border-slate-300 rounded-xl p-1.5 shadow-xl z-50 flex flex-col gap-1">
-              <button type="button" role="option" aria-selected="true" onclick="selectMobileTab('list')"
-                class="mobile-tab-item min-h-[44px] flex items-center gap-2.5 w-full p-2 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100 text-left cursor-pointer"
-                data-tab="list">
-                <span class="mobile-tab-icon w-6 h-6 rounded-md bg-blue-50 text-blue-800 flex items-center justify-center flex-shrink-0" aria-hidden="true">
-                  <i data-lucide="list" class="w-3.5 h-3.5"></i>
-                </span>
-                <span class="flex-1 truncate">รายการเวอร์ชั่น (iOS / Android)</span>
-              </button>
-              <button type="button" role="option" aria-selected="false" onclick="selectMobileTab('edit')"
-                class="mobile-tab-item min-h-[44px] flex items-center gap-2.5 w-full p-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors text-left cursor-pointer"
-                data-tab="edit">
-                <span class="mobile-tab-icon w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0" aria-hidden="true">
-                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                </span>
-                <span class="flex-1 truncate">เปลี่ยนเวอร์ชั่น &amp; ข้อความ</span>
-              </button>
-            </div>
-          </div>
         </div>
 
-        <!-- ==========================================
-             TAB 1: APP VERSION LIST & PLATFORM CARDS
-             ========================================== -->
-        <section id="pane-list" role="tabpanel" aria-labelledby="tab-list" class="tab-pane space-y-5">
-          <!-- iOS & Android Quick Cards -->
+        <!-- 2. PLATFORM CARDS (iOS & Android) -->
+        <section aria-label="รายการเวอร์ชั่นปัจจุบัน">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="platform-cards-grid">
             <!-- Rendered by JS -->
           </div>
-
-          <!-- Database Table (Matches Django Admin: Select app version to change) -->
-          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-slate-200/90 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-sm font-bold text-slate-900">รายการ App Version บน Database</h2>
-                <p class="text-xs text-slate-700 mt-0.5">กดปุ่ม "แก้ไข" เพื่อเปลี่ยนเวอร์ชั่นและข้อความแจ้งเตือน</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <input type="hidden" id="list-filter-platform" value="all" />
-                <div class="relative custom-select-wrapper" data-select-id="list-filter-platform" data-onchange="renderListTable">
-                  <button type="button" onclick="toggleCustomSelect(this, event)"
-                    aria-haspopup="listbox" aria-expanded="false" aria-label="กรองตามแพลตฟอร์ม"
-                    class="custom-select-trigger min-h-[44px] min-w-[150px] flex items-center justify-between gap-2.5 bg-[#f8fafc] hover:bg-slate-100 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 transition-all cursor-pointer shadow-2xs">
-                    <span class="custom-select-label truncate">ทุก Platform</span>
-                    <i data-lucide="chevron-down" class="custom-select-chevron w-4 h-4 text-slate-700 transition-transform duration-200 shrink-0" aria-hidden="true"></i>
-                  </button>
-                  <div role="listbox" aria-label="กรองตามแพลตฟอร์ม"
-                    class="custom-select-menu hidden absolute top-full mt-1.5 right-0 left-0 sm:left-auto sm:min-w-[180px] bg-white border border-slate-300 rounded-xl p-1.5 shadow-xl z-40 flex flex-col gap-1">
-                    <button type="button" role="option" aria-selected="true" data-value="all" data-label="ทุก Platform" onclick="pickCustomSelectOption(this)"
-                      class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100 text-left cursor-pointer">
-                      <span>ทุก Platform</span>
-                      <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" role="option" aria-selected="false" data-value="ios" data-label="ios" onclick="pickCustomSelectOption(this)"
-                      class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 text-left cursor-pointer">
-                      <span class="font-mono-code">ios</span>
-                      <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900 hidden" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" role="option" aria-selected="false" data-value="android" data-label="android" onclick="pickCustomSelectOption(this)"
-                      class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 text-left cursor-pointer">
-                      <span class="font-mono-code">android</span>
-                      <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900 hidden" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Desktop Table -->
-            <div class="hidden md:block overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-700 uppercase">
-                    <th scope="col" class="py-2.5 px-3">Name</th>
-                    <th scope="col" class="py-2.5 px-3">Platform</th>
-                    <th scope="col" class="py-2.5 px-3">Version</th>
-                    <th scope="col" class="py-2.5 px-3">Force Update</th>
-                    <th scope="col" class="py-2.5 px-3">Title TH</th>
-                    <th scope="col" class="py-2.5 px-3">Title EN</th>
-                    <th scope="col" class="py-2.5 px-3 text-right">จัดการ</th>
-                  </tr>
-                </thead>
-                <tbody id="version-list-tbody" class="divide-y divide-slate-100 text-xs">
-                  <!-- Rendered by JS -->
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Mobile Card List (No horizontal scroll) -->
-            <div id="version-list-mobile" class="md:hidden space-y-3">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
         </section>
 
-        <!-- ==========================================
-             TAB 2: CHANGE APP VERSION (EDIT FORM + LIVE PREVIEW)
-             ========================================== -->
-        <section id="pane-edit" role="tabpanel" aria-labelledby="tab-edit" class="tab-pane hidden space-y-5">
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <!-- 3. CHANGE APP VERSION + LIVE PREVIEW (SINGLE PAGE WORKSPACE) -->
+        <section id="edit-section" aria-label="เปลี่ยนเวอร์ชั่นและข้อความแจ้งเตือน" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
 
-            <!-- Left: Form matching Django Admin fields (7 cols) -->
-            <div class="xl:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-slate-200/90 space-y-5">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                <div>
-                  <h2 class="text-sm font-bold text-slate-900">Change App Version</h2>
-                  <p class="text-xs text-slate-700 mt-0.5">เลือกแพลตฟอร์มที่ต้องการแก้ไข (iOS และ Android แยกกัน)</p>
-                </div>
-                <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start" id="edit-platform-tabs" role="group" aria-label="เลือกแพลตฟอร์มที่จะแก้ไข">
-                  <!-- Rendered by JS -->
-                </div>
+          <!-- Left: Form matching Django Admin fields (7 cols) -->
+          <div class="xl:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-slate-200/90 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">เปลี่ยนเวอร์ชั่น &amp; ข้อความแจ้งเตือน</h2>
+                <p class="text-xs text-slate-700 mt-0.5">เลือกแพลตฟอร์มที่ต้องการแก้ไข แล้วกดบันทึก</p>
               </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="cfg-name" class="block text-xs font-semibold text-slate-800 mb-1.5">
-                    Name <span class="text-rose-800" aria-hidden="true">*</span>
-                  </label>
-                  <input type="text" id="cfg-name" required oninput="updateLivePreview()"
-                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 font-mono-code"
-                    placeholder="ProjectFondue" />
-                </div>
-
-                <div>
-                  <label for="cfg-platform" class="block text-xs font-semibold text-slate-800 mb-1.5">
-                    Platform
-                  </label>
-                  <input type="text" id="cfg-platform" readonly
-                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-100 text-slate-800 text-xs font-mono-code cursor-not-allowed" />
-                </div>
-
-                <div>
-                  <label for="cfg-version" class="block text-xs font-semibold text-slate-800 mb-1.5">
-                    Version <span class="text-rose-800" aria-hidden="true">*</span>
-                  </label>
-                  <input type="text" id="cfg-version" required aria-describedby="cfg-version-help" oninput="updateLivePreview()"
-                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 font-mono-code"
-                    placeholder="เช่น 2.6.12" />
-                  <p id="cfg-version-help" class="text-[11px] text-slate-700 mt-1">ต้องตรงกับเลขใน <code class="font-mono-code font-semibold">constants.js</code> เมื่อปล่อยเวอร์ชั่นใหม่</p>
-                </div>
-
-                <div>
-                  <span id="cfg-force-label" class="block text-xs font-semibold text-slate-800 mb-1.5">
-                    Force Update
-                  </span>
-                  <input type="hidden" id="cfg-force-update" value="0" />
-                  <div class="relative custom-select-wrapper" data-select-id="cfg-force-update" data-onchange="updateLivePreview">
-                    <button type="button" onclick="toggleCustomSelect(this, event)"
-                      aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cfg-force-label"
-                      class="custom-select-trigger w-full min-h-[44px] flex items-center justify-between gap-2 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 transition-all cursor-pointer">
-                      <span class="custom-select-label truncate">0 — แจ้งเตือนปกติ (กดข้ามได้)</span>
-                      <i data-lucide="chevron-down" class="custom-select-chevron w-4 h-4 text-slate-700 transition-transform duration-200 shrink-0" aria-hidden="true"></i>
-                    </button>
-                    <div role="listbox" aria-labelledby="cfg-force-label"
-                      class="custom-select-menu hidden absolute top-full mt-1.5 left-0 right-0 bg-white border border-slate-300 rounded-xl p-1.5 shadow-xl z-40 flex flex-col gap-1">
-                      <button type="button" role="option" aria-selected="true" data-value="0" data-label="0 — แจ้งเตือนปกติ (กดข้ามได้)" onclick="pickCustomSelectOption(this)"
-                        class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100 text-left cursor-pointer">
-                        <span>0 — แจ้งเตือนปกติ (กดข้ามได้)</span>
-                        <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900" aria-hidden="true"></i>
-                      </button>
-                      <button type="button" role="option" aria-selected="false" data-value="1" data-label="1 — บังคับอัปเดต (Force Update)" onclick="pickCustomSelectOption(this)"
-                        class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 text-left cursor-pointer">
-                        <span>1 — บังคับอัปเดต (Force Update)</span>
-                        <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900 hidden" aria-hidden="true"></i>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Title TH / EN -->
-              <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="cfg-title-th" class="block text-xs font-semibold text-slate-800 mb-1.5">Title TH</label>
-                  <input type="text" id="cfg-title-th" oninput="updateLivePreview()"
-                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900"
-                    placeholder="มีอัปเดตใหม่" />
-                </div>
-                <div>
-                  <label for="cfg-title-en" class="block text-xs font-semibold text-slate-800 mb-1.5">Title EN</label>
-                  <input type="text" id="cfg-title-en" oninput="updateLivePreview()"
-                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900"
-                    placeholder="New update" />
-                </div>
-              </div>
-
-              <!-- Detail TH / EN -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="cfg-detail-th" class="block text-xs font-semibold text-slate-800 mb-1.5">Detail TH</label>
-                  <textarea id="cfg-detail-th" rows="3" oninput="updateLivePreview()"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900"
-                    placeholder="โปรดอัปเดตแอป เพื่อเพิ่มประสิทธิภาพการใช้งาน"></textarea>
-                </div>
-                <div>
-                  <label for="cfg-detail-en" class="block text-xs font-semibold text-slate-800 mb-1.5">Detail EN</label>
-                  <textarea id="cfg-detail-en" rows="3" oninput="updateLivePreview()"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900"
-                    placeholder="Please update the app for better performance"></textarea>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
-                <button type="button" onclick="openDeleteModal(selectedRecordId)"
-                  class="min-h-[44px] px-4 py-2 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-900 font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5">
-                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
-                  <span>ลบรายการนี้</span>
-                </button>
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <button type="button" onclick="resetEditForm()"
-                    class="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs cursor-pointer">
-                    คืนค่าเดิม
-                  </button>
-                  <button type="button" onclick="openConfirmSaveModal()"
-                    class="min-h-[44px] px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-xs cursor-pointer inline-flex items-center gap-1.5">
-                    <i data-lucide="save" class="w-4 h-4" aria-hidden="true"></i>
-                    <span>บันทึกการเปลี่ยนแปลง</span>
-                  </button>
-                </div>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start" id="edit-platform-tabs" role="group" aria-label="เลือกแพลตฟอร์มที่จะแก้ไข">
+                <!-- Rendered by JS -->
               </div>
             </div>
 
-            <!-- Right: Live Mobile Popup Preview (5 cols) -->
-            <div class="xl:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-slate-200/90 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-sm font-bold text-slate-900">ตัวอย่าง Popup บนแอป</h3>
-                  <p class="text-xs text-slate-700 mt-0.5">แสดงเมื่อเลขไม่ตรงกับ <code class="font-mono-code font-semibold">constants.js</code></p>
-                </div>
-                <!-- Language Switcher for Preview -->
-                <div class="inline-flex rounded-xl bg-slate-100 p-1" role="group" aria-label="เลือกภาษาตัวอย่าง Popup">
-                  <button type="button" id="prev-lang-th" onclick="setPreviewLang('th')" aria-pressed="true"
-                    class="min-h-[44px] min-w-[44px] px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs cursor-pointer">TH</button>
-                  <button type="button" id="prev-lang-en" onclick="setPreviewLang('en')" aria-pressed="false"
-                    class="min-h-[44px] min-w-[44px] px-3 py-1 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 cursor-pointer">EN</button>
-                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cfg-name" class="block text-xs font-semibold text-slate-800 mb-1.5">
+                  Name <span class="text-rose-800" aria-hidden="true">*</span>
+                </label>
+                <input type="text" id="cfg-name" required oninput="updateLivePreview()"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 font-mono-code"
+                  placeholder="ProjectFondue" />
               </div>
 
-              <!-- Phone Mockup -->
-              <div class="mx-auto w-full max-w-[300px] rounded-[36px] border-[6px] border-slate-900 bg-slate-800 p-3 shadow-lg">
-                <div class="w-20 h-4 bg-slate-900 rounded-full mx-auto mb-3"></div>
-                <div class="bg-slate-200 rounded-[24px] h-[410px] flex items-center justify-center p-4 relative overflow-hidden">
-                  <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px]"></div>
-
-                  <!-- Popup Dialog -->
-                  <div class="relative z-10 w-full bg-white rounded-2xl p-4 shadow-xl text-center space-y-3">
-                    <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto">
-                      <i data-lucide="arrow-up-circle" class="w-6 h-6" aria-hidden="true"></i>
-                    </div>
-                    <div class="space-y-1">
-                      <div class="flex items-center justify-center gap-1.5">
-                        <span id="preview-platform-tag" class="text-[11px] font-mono-code uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">ios</span>
-                        <span id="preview-version-tag" class="text-xs font-mono-code font-bold text-emerald-800">v2.6.12</span>
-                      </div>
-                      <h4 id="preview-title" class="text-sm font-bold text-slate-900">มีอัปเดตใหม่</h4>
-                      <p id="preview-detail" class="text-xs text-slate-700 leading-relaxed">
-                        โปรดอัปเดตแอป เพื่อเพิ่มประสิทธิภาพการใช้งาน
-                      </p>
-                    </div>
-                    <div class="space-y-2 pt-1">
-                      <div class="w-full min-h-[44px] flex items-center justify-center rounded-xl bg-slate-900 text-white text-xs font-semibold">
-                        <span id="preview-update-btn">อัปเดตเลย</span>
-                      </div>
-                      <div id="preview-skip-btn" class="w-full min-h-[44px] flex items-center justify-center rounded-xl text-slate-700 text-xs font-semibold border border-slate-200">
-                        ไว้ภายหลัง
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div>
+                <label for="cfg-platform" class="block text-xs font-semibold text-slate-800 mb-1.5">
+                  Platform
+                </label>
+                <input type="text" id="cfg-platform" readonly
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-100 text-slate-800 text-xs font-mono-code cursor-not-allowed" />
               </div>
 
-              <div class="flex items-center justify-center gap-2 text-xs text-slate-700">
-                <span>สถานะ Force Update:</span>
-                <span id="preview-force-badge" class="px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-900 border border-amber-300 font-mono-code">
-                  0 (กดข้ามได้)
+              <div>
+                <label for="cfg-version" class="block text-xs font-semibold text-slate-800 mb-1.5">
+                  Version <span class="text-rose-800" aria-hidden="true">*</span>
+                </label>
+                <input type="text" id="cfg-version" required aria-describedby="cfg-version-help" oninput="updateLivePreview()"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 font-mono-code"
+                  placeholder="เช่น 2.6.12" />
+                <p id="cfg-version-help" class="text-[11px] text-slate-700 mt-1">ต้องตรงกับเลขใน <code class="font-mono-code font-semibold">constants.js</code> เมื่อปล่อยเวอร์ชั่นใหม่</p>
+              </div>
+
+              <div>
+                <span id="cfg-force-label" class="block text-xs font-semibold text-slate-800 mb-1.5">
+                  Force Update
                 </span>
+                <input type="hidden" id="cfg-force-update" value="0" />
+                <div class="relative custom-select-wrapper" data-select-id="cfg-force-update" data-onchange="updateLivePreview">
+                  <button type="button" onclick="toggleCustomSelect(this, event)"
+                    aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cfg-force-label"
+                    class="custom-select-trigger w-full min-h-[44px] flex items-center justify-between gap-2 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 transition-all cursor-pointer">
+                    <span class="custom-select-label truncate">0 — แจ้งเตือนปกติ (กดข้ามได้)</span>
+                    <i data-lucide="chevron-down" class="custom-select-chevron w-4 h-4 text-slate-700 transition-transform duration-200 shrink-0" aria-hidden="true"></i>
+                  </button>
+                  <div role="listbox" aria-labelledby="cfg-force-label"
+                    class="custom-select-menu hidden absolute top-full mt-1.5 left-0 right-0 bg-white border border-slate-300 rounded-xl p-1.5 shadow-xl z-40 flex flex-col gap-1">
+                    <button type="button" role="option" aria-selected="true" data-value="0" data-label="0 — แจ้งเตือนปกติ (กดข้ามได้)" onclick="pickCustomSelectOption(this)"
+                      class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100 text-left cursor-pointer">
+                      <span>0 — แจ้งเตือนปกติ (กดข้ามได้)</span>
+                      <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" role="option" aria-selected="false" data-value="1" data-label="1 — บังคับอัปเดต (Force Update)" onclick="pickCustomSelectOption(this)"
+                      class="custom-select-option min-h-[44px] flex items-center justify-between gap-2 w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 text-left cursor-pointer">
+                      <span>1 — บังคับอัปเดต (Force Update)</span>
+                      <i data-lucide="check" class="custom-select-check w-4 h-4 text-slate-900 hidden" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
+            <!-- Title TH / EN -->
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cfg-title-th" class="block text-xs font-semibold text-slate-800 mb-1.5">Title TH</label>
+                <input type="text" id="cfg-title-th" oninput="updateLivePreview()"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900"
+                  placeholder="มีอัปเดตใหม่" />
+              </div>
+              <div>
+                <label for="cfg-title-en" class="block text-xs font-semibold text-slate-800 mb-1.5">Title EN</label>
+                <input type="text" id="cfg-title-en" oninput="updateLivePreview()"
+                  class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900"
+                  placeholder="New update" />
+              </div>
+            </div>
+
+            <!-- Detail TH / EN -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cfg-detail-th" class="block text-xs font-semibold text-slate-800 mb-1.5">Detail TH</label>
+                <textarea id="cfg-detail-th" rows="3" oninput="updateLivePreview()"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900"
+                  placeholder="โปรดอัปเดตแอป เพื่อเพิ่มประสิทธิภาพการใช้งาน"></textarea>
+              </div>
+              <div>
+                <label for="cfg-detail-en" class="block text-xs font-semibold text-slate-800 mb-1.5">Detail EN</label>
+                <textarea id="cfg-detail-en" rows="3" oninput="updateLivePreview()"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900"
+                  placeholder="Please update the app for better performance"></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+              <button type="button" onclick="openDeleteModal(selectedRecordId)"
+                class="min-h-[44px] px-4 py-2 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-900 font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5">
+                <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                <span>ลบรายการนี้</span>
+              </button>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="resetEditForm()"
+                  class="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs cursor-pointer">
+                  คืนค่าเดิม
+                </button>
+                <button type="button" onclick="openConfirmSaveModal()"
+                  class="min-h-[44px] px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-xs cursor-pointer inline-flex items-center gap-1.5">
+                  <i data-lucide="save" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>บันทึกการเปลี่ยนแปลง</span>
+                </button>
+              </div>
+            </div>
           </div>
+
+          <!-- Right: Live Mobile Popup Preview (5 cols) -->
+          <div class="xl:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-slate-200/90 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">ตัวอย่าง Popup บนแอป</h3>
+                <p class="text-xs text-slate-700 mt-0.5">แสดงเมื่อเลขไม่ตรงกับ <code class="font-mono-code font-semibold">constants.js</code></p>
+              </div>
+              <!-- Language Switcher for Preview -->
+              <div class="inline-flex rounded-xl bg-slate-100 p-1" role="group" aria-label="เลือกภาษาตัวอย่าง Popup">
+                <button type="button" id="prev-lang-th" onclick="setPreviewLang('th')" aria-pressed="true"
+                  class="min-h-[44px] min-w-[44px] px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs cursor-pointer">TH</button>
+                <button type="button" id="prev-lang-en" onclick="setPreviewLang('en')" aria-pressed="false"
+                  class="min-h-[44px] min-w-[44px] px-3 py-1 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 cursor-pointer">EN</button>
+              </div>
+            </div>
+
+            <!-- Phone Mockup -->
+            <div class="mx-auto w-full max-w-[300px] rounded-[36px] border-[6px] border-slate-900 bg-slate-800 p-3 shadow-lg">
+              <div class="w-20 h-4 bg-slate-900 rounded-full mx-auto mb-3"></div>
+              <div class="bg-slate-200 rounded-[24px] h-[410px] flex items-center justify-center p-4 relative overflow-hidden">
+                <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px]"></div>
+
+                <!-- Popup Dialog -->
+                <div class="relative z-10 w-full bg-white rounded-2xl p-4 shadow-xl text-center space-y-3">
+                  <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto">
+                    <i data-lucide="arrow-up-circle" class="w-6 h-6" aria-hidden="true"></i>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-center gap-1.5">
+                      <span id="preview-platform-tag" class="text-[11px] font-mono-code uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">ios</span>
+                      <span id="preview-version-tag" class="text-xs font-mono-code font-bold text-emerald-800">v2.6.12</span>
+                    </div>
+                    <h4 id="preview-title" class="text-sm font-bold text-slate-900">มีอัปเดตใหม่</h4>
+                    <p id="preview-detail" class="text-xs text-slate-700 leading-relaxed">
+                      โปรดอัปเดตแอป เพื่อเพิ่มประสิทธิภาพการใช้งาน
+                    </p>
+                  </div>
+                  <div class="space-y-2 pt-1">
+                    <div class="w-full min-h-[44px] flex items-center justify-center rounded-xl bg-slate-900 text-white text-xs font-semibold">
+                      <span id="preview-update-btn">อัปเดตเลย</span>
+                    </div>
+                    <div id="preview-skip-btn" class="w-full min-h-[44px] flex items-center justify-center rounded-xl text-slate-700 text-xs font-semibold border border-slate-200">
+                      ไว้ภายหลัง
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 text-xs text-slate-700">
+              <span>สถานะ Force Update:</span>
+              <span id="preview-force-badge" class="px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-900 border border-amber-300 font-mono-code">
+                0 (กดข้ามได้)
+              </span>
+            </div>
+          </div>
+
         </section>
 
       </div>
@@ -1011,44 +885,14 @@
     }
 
     // ==========================================
-    // TAB NAVIGATION & MOBILE DROPDOWN
+    // PROGRESSIVE DISCLOSURE: HOW IT WORKS
     // ==========================================
-    const TAB_META = {
-      list: { label: 'รายการเวอร์ชั่น (iOS / Android)', icon: 'list' },
-      edit: { label: 'เปลี่ยนเวอร์ชั่น & ข้อความ', icon: 'sliders-horizontal' }
-    };
-
-    function toggleMobileTabDropdown(e) {
-      if (e) e.stopPropagation();
-      const menu = document.getElementById('mobile-tab-menu');
-      const chevron = document.getElementById('mobile-tab-chevron');
-      const trigger = document.getElementById('mobile-tab-trigger');
-      if (!menu) return;
-      const isNowOpen = !menu.classList.toggle('hidden');
-      if (chevron) chevron.classList.toggle('rotate-180', isNowOpen);
-      if (trigger) {
-        trigger.setAttribute('aria-expanded', String(isNowOpen));
-        trigger.classList.toggle('border-blue-700', isNowOpen);
-        trigger.classList.toggle('ring-2', isNowOpen);
-        trigger.classList.toggle('ring-blue-700/20', isNowOpen);
-      }
-    }
-
-    function closeMobileTabDropdown() {
-      const menu = document.getElementById('mobile-tab-menu');
-      const chevron = document.getElementById('mobile-tab-chevron');
-      const trigger = document.getElementById('mobile-tab-trigger');
-      if (menu) menu.classList.add('hidden');
-      if (chevron) chevron.classList.remove('rotate-180');
-      if (trigger) {
-        trigger.setAttribute('aria-expanded', 'false');
-        trigger.classList.remove('border-blue-700', 'ring-2', 'ring-blue-700/20');
-      }
-    }
-
-    function selectMobileTab(tabId) {
-      closeMobileTabDropdown();
-      switchTab(tabId);
+    function toggleHowItWorks() {
+      const box = document.getElementById('how-it-works-box');
+      const btn = document.getElementById('how-it-works-btn');
+      if (!box || !btn) return;
+      const isOpen = !box.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(isOpen));
     }
 
     // ==========================================
@@ -1119,10 +963,6 @@
     }
 
     document.addEventListener('click', function (e) {
-      const wrapper = document.getElementById('mobile-tab-dropdown-wrapper');
-      if (wrapper && !wrapper.contains(e.target)) {
-        closeMobileTabDropdown();
-      }
       if (!e.target.closest('.custom-select-wrapper')) {
         closeAllCustomSelects();
       }
@@ -1130,7 +970,6 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        closeMobileTabDropdown();
         closeAllCustomSelects();
         closeConfirmSaveModal();
         closeAddVersionModal();
@@ -1138,166 +977,76 @@
       }
     });
 
-    function switchTab(tabId) {
-      const meta = TAB_META[tabId];
-      const breadcrumbEl = document.getElementById('topbar-breadcrumb');
-      if (breadcrumbEl && meta) {
-        breadcrumbEl.textContent = meta.label;
-      }
-
-      const currentLabel = document.getElementById('mobile-tab-current-label');
-      const currentIcon = document.getElementById('mobile-tab-current-icon');
-      if (currentLabel && meta) currentLabel.textContent = meta.label;
-      if (currentIcon && meta) currentIcon.innerHTML = `<i data-lucide="${meta.icon}" class="w-4 h-4"></i>`;
-
-      document.querySelectorAll('.mobile-tab-item').forEach(btn => {
-        const isMatch = btn.dataset.tab === tabId;
-        btn.setAttribute('aria-selected', String(isMatch));
-        const iconBox = btn.querySelector('.mobile-tab-icon');
-        if (isMatch) {
-          btn.className = 'mobile-tab-item min-h-[44px] flex items-center gap-2.5 w-full p-2 rounded-lg text-xs font-semibold text-slate-900 bg-slate-100 text-left cursor-pointer';
-          if (iconBox) iconBox.className = 'mobile-tab-icon w-6 h-6 rounded-md bg-blue-50 text-blue-800 flex items-center justify-center flex-shrink-0';
-        } else {
-          btn.className = 'mobile-tab-item min-h-[44px] flex items-center gap-2.5 w-full p-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors text-left cursor-pointer';
-          if (iconBox) iconBox.className = 'mobile-tab-icon w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0';
-        }
-      });
-
-      document.querySelectorAll('.app-tab-btn').forEach(btn => {
-        const isMatch = btn.dataset.tab === tabId;
-        btn.setAttribute('aria-selected', String(isMatch));
-        btn.className = isMatch
-          ? 'app-tab-btn min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-2xs transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5'
-          : 'app-tab-btn min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5';
-      });
-
-      document.querySelectorAll('.tab-pane').forEach(pane => {
-        pane.classList.toggle('hidden', pane.id !== `pane-${tabId}`);
-      });
-
-      if (window.lucide) lucide.createIcons();
-    }
-
     // ==========================================
-    // TAB 1: RENDER CARDS & LIST TABLE
+    // PLATFORM CARDS
     // ==========================================
     function renderPlatformCards() {
       const grid = document.getElementById('platform-cards-grid');
-      grid.innerHTML = appVersions.map(item => `
-        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-slate-200/90 flex flex-col justify-between gap-4">
-          <div class="flex flex-wrap items-start justify-between gap-2.5">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-2xl ${item.platform === 'ios' ? 'bg-slate-900 text-white' : 'bg-emerald-800 text-white'} flex items-center justify-center shrink-0">
-                <i data-lucide="${item.platform === 'ios' ? 'apple' : 'smartphone'}" class="w-5 h-5" aria-hidden="true"></i>
+      grid.innerHTML = appVersions.map(item => {
+        const isSelected = item.id === selectedRecordId;
+        return `
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs ${isSelected ? 'border-2 border-slate-900 ring-2 ring-slate-900/10' : 'border border-slate-200/90'} flex flex-col justify-between gap-4 transition-all">
+            <div class="flex flex-wrap items-start justify-between gap-2.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl ${item.platform === 'ios' ? 'bg-slate-900 text-white' : 'bg-emerald-800 text-white'} flex items-center justify-center shrink-0">
+                  <i data-lucide="${item.platform === 'ios' ? 'apple' : 'smartphone'}" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 class="text-sm font-bold text-slate-900">${item.name}</h2>
+                    ${getPlatformBadge(item.platform)}
+                  </div>
+                  <p class="text-[11px] text-slate-700 mt-0.5 whitespace-nowrap">อัปเดตล่าสุด: ${item.updatedAt}</p>
+                </div>
+              </div>
+              ${getForceBadge(item.forceUpdate)}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70">
+              <div>
+                <p class="text-[11px] font-medium text-slate-700">Version (Database)</p>
+                <p class="text-base font-bold font-mono-code text-slate-900 mt-0.5">${item.version}</p>
               </div>
               <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h3 class="text-sm font-bold text-slate-900">${item.name}</h3>
-                  ${getPlatformBadge(item.platform)}
-                </div>
-                <p class="text-[11px] text-slate-700 mt-0.5 whitespace-nowrap">อัปเดตล่าสุด: ${item.updatedAt}</p>
+                <p class="text-[11px] font-medium text-slate-700">Title TH / EN</p>
+                <p class="text-xs font-semibold text-slate-900 mt-1 break-words">${item.titleTh} / ${item.titleEn}</p>
               </div>
             </div>
-            ${getForceBadge(item.forceUpdate)}
-          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70">
-            <div>
-              <p class="text-[11px] font-medium text-slate-700">Version (Database)</p>
-              <p class="text-base font-bold font-mono-code text-slate-900 mt-0.5">${item.version}</p>
+            <div class="text-xs text-slate-800 bg-slate-50 rounded-xl px-3 py-2.5 border border-slate-200/70 space-y-1">
+              <p class="break-words"><span class="font-bold text-slate-900">TH:</span> ${item.detailTh}</p>
+              <p class="break-words"><span class="font-bold text-slate-900">EN:</span> ${item.detailEn}</p>
             </div>
-            <div class="min-w-0">
-              <p class="text-[11px] font-medium text-slate-700">Title TH / EN</p>
-              <p class="text-xs font-semibold text-slate-900 mt-1 break-words">${item.titleTh} / ${item.titleEn}</p>
-            </div>
-          </div>
 
-          <div class="text-xs text-slate-800 bg-slate-50 rounded-xl px-3 py-2.5 border border-slate-200/70 space-y-1">
-            <p class="break-words"><span class="font-bold text-slate-900">TH:</span> ${item.detailTh}</p>
-            <p class="break-words"><span class="font-bold text-slate-900">EN:</span> ${item.detailEn}</p>
-          </div>
-
-          <button type="button" onclick="editRecord('${item.id}')"
-            class="w-full min-h-[44px] py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs cursor-pointer transition-colors inline-flex items-center justify-center gap-1.5">
-            <i data-lucide="edit-3" class="w-4 h-4" aria-hidden="true"></i>
-            <span>เปลี่ยนเวอร์ชั่น (${item.platform})</span>
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function renderListTable() {
-      const filter = document.getElementById('list-filter-platform').value;
-      const tbody = document.getElementById('version-list-tbody');
-      const filtered = appVersions.filter(v => filter === 'all' || v.platform === filter);
-
-      tbody.innerHTML = filtered.map(v => `
-        <tr class="hover:bg-slate-50/70">
-          <td class="py-3 px-3 font-semibold text-slate-900 font-mono-code whitespace-nowrap">${v.name}</td>
-          <td class="py-3 px-3 whitespace-nowrap">${getPlatformBadge(v.platform)}</td>
-          <td class="py-3 px-3 font-mono-code font-bold text-slate-900 whitespace-nowrap">${v.version}</td>
-          <td class="py-3 px-3 whitespace-nowrap">${getForceBadge(v.forceUpdate)}</td>
-          <td class="py-3 px-3 text-slate-800 whitespace-nowrap">${v.titleTh}</td>
-          <td class="py-3 px-3 text-slate-700 whitespace-nowrap">${v.titleEn}</td>
-          <td class="py-3 px-3 text-right whitespace-nowrap">
-            <div class="inline-flex items-center gap-1.5">
-              <button type="button" onclick="editRecord('${v.id}')"
-                class="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs cursor-pointer">
-                แก้ไข
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="editRecord('${item.id}')"
+                class="flex-1 min-h-[44px] py-2 rounded-xl ${isSelected ? 'bg-slate-900 text-white hover:bg-slate-800' : 'border border-slate-300 bg-white hover:bg-slate-50 text-slate-900'} font-semibold text-xs cursor-pointer transition-colors inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="edit-3" class="w-4 h-4" aria-hidden="true"></i>
+                <span>${isSelected ? `กำลังแก้ไข (${item.platform})` : `เปลี่ยนเวอร์ชั่น (${item.platform})`}</span>
               </button>
-              <button type="button" onclick="openDeleteModal('${v.id}')" aria-label="ลบ ${v.name} (${v.platform})"
+              <button type="button" onclick="openDeleteModal('${item.id}')" aria-label="ลบ ${item.name} (${item.platform})"
                 class="min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-900 font-semibold text-xs cursor-pointer inline-flex items-center justify-center">
                 <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
               </button>
             </div>
-          </td>
-        </tr>
-      `).join('');
-
-      const mobileList = document.getElementById('version-list-mobile');
-      if (mobileList) {
-        mobileList.innerHTML = filtered.map(v => `
-          <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-slate-900 font-mono-code text-xs">${v.name}</span>
-                ${getPlatformBadge(v.platform)}
-              </div>
-              ${getForceBadge(v.forceUpdate)}
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-white rounded-xl p-2.5 border border-slate-200/80">
-              <div>
-                <p class="text-[11px] font-medium text-slate-700">Version</p>
-                <p class="font-mono-code font-bold text-slate-900 text-sm">${v.version}</p>
-              </div>
-              <div class="min-w-0">
-                <p class="text-[11px] font-medium text-slate-700">Title TH / EN</p>
-                <p class="text-xs font-semibold text-slate-900 break-words">${v.titleTh} / ${v.titleEn}</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="editRecord('${v.id}')"
-                class="flex-1 min-h-[44px] py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs cursor-pointer">
-                แก้ไข (${v.platform})
-              </button>
-              <button type="button" onclick="openDeleteModal('${v.id}')" aria-label="ลบ ${v.name} (${v.platform})"
-                class="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-900 font-semibold text-xs cursor-pointer inline-flex items-center justify-center">
-                <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
-              </button>
-            </div>
           </div>
-        `).join('');
-      }
+        `;
+      }).join('');
     }
 
     function editRecord(id) {
       selectedRecordId = id;
+      renderPlatformCards();
       loadEditForm();
-      switchTab('edit');
+      const editSection = document.getElementById('edit-section');
+      if (editSection) {
+        editSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setTimeout(() => document.getElementById('cfg-version')?.focus(), 200);
     }
 
     // ==========================================
-    // TAB 2: EDIT FORM & LIVE PREVIEW
+    // EDIT FORM & LIVE PREVIEW
     // ==========================================
     function renderEditPlatformTabs() {
       const container = document.getElementById('edit-platform-tabs');
@@ -1315,12 +1064,14 @@
 
     function selectEditRecord(id) {
       selectedRecordId = id;
+      renderPlatformCards();
       loadEditForm();
     }
 
     function loadEditForm() {
       renderEditPlatformTabs();
       const item = appVersions.find(v => v.id === selectedRecordId) || appVersions[0];
+      if (!item) return;
       document.getElementById('cfg-name').value = item.name;
       document.getElementById('cfg-platform').value = item.platform;
       document.getElementById('cfg-version').value = item.version;
@@ -1414,13 +1165,14 @@
 
     function closeConfirmSaveModal() {
       const modal = document.getElementById('confirm-save-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     }
 
     function confirmSaveConfig() {
       const item = appVersions.find(v => v.id === selectedRecordId);
-
       item.name = document.getElementById('cfg-name').value.trim() || 'ProjectFondue';
       item.version = document.getElementById('cfg-version').value.trim();
       item.forceUpdate = Number(document.getElementById('cfg-force-update').value);
@@ -1447,8 +1199,10 @@
 
     function closeAddVersionModal() {
       const modal = document.getElementById('add-version-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     }
 
     function submitNewVersion() {
@@ -1483,6 +1237,7 @@
         updatedAt: 'เมื่อสักครู่'
       });
 
+      selectedRecordId = newId;
       document.getElementById('add-version').value = '';
       closeAddVersionModal();
       renderAll();
@@ -1528,7 +1283,6 @@
       }
 
       closeDeleteModal();
-      switchTab('list');
       renderAll();
       showToast(`ลบ ${removed.name} (${removed.platform}) สำเร็จ`);
     }
@@ -1538,7 +1292,6 @@
     // ==========================================
     function renderAll() {
       renderPlatformCards();
-      renderListTable();
       loadEditForm();
       if (window.lucide) lucide.createIcons();
     }
