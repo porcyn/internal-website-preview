@@ -3,243 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ปลดบล็อกบัญชี - Traffy Fondue Internal Website</title>
-  
-  <!-- Tailwind CSS CDN -->
+  <title>ปลดล็อก / แบนบัญชี - Traffy Fondue Internal Website</title>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+
   <!-- Google Fonts: Noto Sans Thai & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans Thai', 'Prompt', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    /*
-      Breakpoints (WCAG 1.4.10 & Internal Website Standard):
-        mobile   ≤ 767px    @media (max-width: 767px)
-        tablet   768–1023px @media (min-width: 768px) and (max-width: 1023px)
-        desktop  ≥ 1024px   @media (min-width: 1024px)
-    */
     :root {
-      --font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --page-min-width: 320px;
-      --content-max-width: 1536px;
-      --page-padding: 32px;
+      --font-family: "Noto Sans Thai", "Prompt", system-ui, -apple-system, sans-serif;
       --sidebar-width: 260px;
-      --sidebar-collapsed-width: 72px;
       --topbar-height: 64px;
     }
 
-    @media (min-width: 768px) and (max-width: 1023px) {
-      :root {
-        --page-padding: 24px;
-      }
-    }
-
-        /* DashboardLayout Content Container */
-    #content-container {
-      padding: var(--page-padding) !important;
-      box-sizing: border-box;
-    }
-    .dashboard-body,
-    #content-container > div,
-    #content-container > section {
-      width: 100%;
-      max-width: var(--content-max-width);
-      margin-left: auto;
-      margin-right: auto;
-    }
-
     @media (max-width: 767px) {
-      :root {
-        --page-padding: 16px;
-        --topbar-height: 56px;
-      }
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
+      :root { --topbar-height: 56px; }
     }
 
     body {
       margin: 0;
-      min-width: var(--page-min-width);
+      min-width: 320px;
       font-family: var(--font-family);
       background-color: #f8fafc;
       color: #0f172a;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
     }
+
     .font-mono-code {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-feature-settings: "tnum" 1, "zero" 1;
     }
-    ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #e2e8f0;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #cbd5e1;
-    }
 
-    /* REAL PROJECT SIDEBAR STYLES */
-    .real-sidebar {
-      width: var(--sidebar-width);
-      height: 100vh;
-      background: #ffffff;
-      border-right: 1px solid #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding: 16px 12px;
-      overflow-y: auto;
-      flex-shrink: 0;
-    }
-    .real-user-card {
-      padding: 12px;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      background: #f8fafc;
-    }
-    .real-menu-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      color: #334155;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background 0.15s, color 0.15s;
-      cursor: pointer;
-    }
-    .real-menu-item:hover {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-    .real-menu-active {
-      background: #111827 !important;
-      color: #ffffff !important;
-    }
-    .real-group-header {
-      cursor: pointer;
-      user-select: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0;
-      padding: 9px 12px;
-      border-radius: 10px;
-      color: #334155;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .real-children-group {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-left: 20px;
-      padding-left: 8px;
-      border-left: 1px solid #e2e8f0;
-    }
-    .real-nested-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 12px;
-      font-size: 13px;
-      border-radius: 10px;
-      color: #334155;
-      text-decoration: none;
-      transition: background 0.15s, color 0.15s;
-      cursor: pointer;
-    }
-    .real-nested-item:hover {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-    .real-action-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-left: auto;
-      flex-shrink: 0;
-    }
-    .real-action-badge {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      padding: 1px 4px;
-      border-radius: 4px;
-      background: #e2e8f0;
-      color: #475569;
-      line-height: 1.2;
-      transition: background 0.15s, color 0.15s;
-      cursor: pointer;
-    }
-    .real-action-badge:hover {
-      background: #cbd5e1;
-      color: #0f172a;
-    }
-    .real-nested-item.real-nested-active .real-action-badge,
-    .real-nested-item.real-menu-active .real-action-badge {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-    .real-nested-item.real-nested-active .real-action-badge:hover,
-    .real-nested-item.real-menu-active .real-action-badge:hover {
-      background: #ffffff;
-      color: #0f172a;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* REAL PROJECT TOPBAR STYLES */
-    .real-topbar {
-      height: var(--topbar-height);
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 var(--page-padding);
-      flex-shrink: 0;
-    }
-    .real-topbar-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      height: 36px;
-      padding: 0 14px;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      background: #ffffff;
-      color: #334155;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s;
-    }
-    .real-topbar-btn:hover {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
+    /* REAL PROJECT SIDEBAR STYLES (Matching internal-website) */
     .real-sidebar {
       width: var(--sidebar-width);
       height: 100vh;
@@ -254,34 +75,85 @@
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @media (max-width: 767px) {
-      .real-sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        z-index: 50;
-        width: 280px;
-        max-width: 84vw;
-        height: 100vh;
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        transform: translateX(-100%);
-      }
-      .real-sidebar.sidebar-open {
-        transform: translateX(0) !important;
-      }
-      .real-topbar {
-        padding: 0 var(--page-padding);
-        height: var(--topbar-height);
-      }
+    .real-user-card {
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
     }
-    .real-nested-item.real-nested-active,
-    .real-nested-item.real-nested-active:hover {
-      position: relative;
+
+    .real-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+
+    .real-menu-item:hover { background: #f1f5f9; color: #0f172a; }
+    .real-menu-active { background: #111827 !important; color: #ffffff !important; }
+
+    .real-group-header {
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .real-group-header:hover { background: #f1f5f9; color: #0f172a; }
+    .real-group-active { background: #111827 !important; color: #ffffff !important; }
+    .real-group-active:hover { background: #111827 !important; color: #ffffff !important; }
+
+    .real-children-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-left: 20px;
+      padding-left: 8px;
+      border-left: 1px solid #e2e8f0;
+    }
+
+    .real-children-group.hidden {
+      display: none !important;
+    }
+
+    .real-nested-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+      color: #334155;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+
+    .real-nested-item:hover { background: #f1f5f9; color: #0f172a; }
+
+    .real-nested-active,
+    .real-nested-active:hover {
+      position: relative !important;
       background: #52525b !important;
       color: #ffffff !important;
+      font-weight: 500 !important;
     }
-    .real-nested-item.real-nested-active::before {
+
+    .real-nested-active::before {
       content: "";
       position: absolute;
       top: 50%;
@@ -292,79 +164,115 @@
       background: #111827;
       transform: translateY(-50%);
     }
+
+    .real-topbar {
+      height: var(--topbar-height);
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 767px) {
+      .real-sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+        width: 280px; max-width: 84vw; height: 100vh;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        transform: translateX(-100%);
+      }
+      .real-sidebar.sidebar-open { transform: translateX(0) !important; }
+      .real-topbar { padding: 0 12px; height: 54px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    .modal-backdrop { transition: opacity 0.2s ease; }
+    .modal-card {
+      opacity: 0;
+      transform: scale(0.95) translateY(8px);
+      transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.modal-open .modal-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
   </style>
 </head>
-<body class="flex h-screen overflow-hidden text-xs">
+<body class="flex h-dvh overflow-hidden bg-[#f8fafc] text-slate-900">
 
-  <!-- 1. SIDEBAR NAVIGATION -->
-    <!-- Mobile Drawer Backdrop -->
-  <div id="mobile-sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden md:hidden transition-opacity duration-300"></div>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()"
+    class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden md:hidden transition-opacity duration-300"></div>
 
-  <!-- Main Sidebar (Pinned on Desktop, Slide-over Drawer on Mobile) -->
-  <aside id="main-sidebar" class="real-sidebar select-none">
-    
-    <!-- User Card -->
+  <!-- Main Sidebar -->
+  <aside id="main-sidebar" class="real-sidebar select-none" aria-label="เมนูหลัก">
     <div class="real-user-card relative">
       <div class="flex items-center gap-2.5 pr-6 md:pr-0">
         <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
-          alt="User Profile" class="w-9 h-9 rounded-full object-cover bg-slate-200 flex-shrink-0" />
+          alt="รูปโปรไฟล์ผู้ใช้งาน" class="w-9 h-9 rounded-full object-cover bg-slate-200 flex-shrink-0" />
         <div class="flex-1 min-w-0">
           <p class="m-0 text-xs sm:text-sm font-semibold text-slate-900 truncate leading-tight">Chayanid (Admin)</p>
           <p class="m-0 text-[11px] sm:text-xs text-slate-500 truncate">chayanid@nectec.or.th</p>
         </div>
         <button type="button" onclick="toggleMobileSidebar()"
           class="md:hidden absolute top-2.5 right-2.5 w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
-          title="ปิดเมนู">
-          <i data-lucide="x" class="w-4 h-4"></i>
+          title="ปิดเมนู" aria-label="ปิดเมนูนำทาง">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
         </button>
         <button type="button"
-          class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 transition-colors"
-          title="ออกจากระบบ">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
+          class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50 transition-colors cursor-pointer"
+          title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
         </button>
       </div>
       <div class="flex flex-wrap gap-1 mt-2">
-        <span
-          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-amber-200 bg-amber-50 text-amber-700">ADMIN</span>
-        <span
-          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-emerald-200 bg-emerald-50 text-emerald-700">EDITOR</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-amber-200 bg-amber-50 text-amber-700">ADMIN</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-emerald-200 bg-emerald-50 text-emerald-700">EDITOR</span>
       </div>
     </div>
 
-    <!-- Navigation Menu Items -->
-    <nav class="flex flex-col gap-0.5">
+    <nav class="flex flex-col gap-0.5" aria-label="รายการเมนูระบบ">
       <a href="./organizations.html" class="real-menu-item">
-        <i data-lucide="building-2" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <i data-lucide="building-2" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">จัดการหน่วยงาน</span>
       </a>
       <a href="./cases.html" class="real-menu-item mt-1">
-        <i data-lucide="file-text" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <i data-lucide="file-text" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">จัดการ Case</span>
       </a>
       <div class="flex flex-col gap-1 mt-1">
-        <div class="real-group-header real-group-active" onclick="toggleRealSidebarGroup(this)">
-          <i data-lucide="lock-open" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <div class="real-group-header real-group-active" role="button" tabindex="0" aria-expanded="true"
+          onclick="toggleRealSidebarGroup(this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); toggleRealSidebarGroup(this); }">
+          <i data-lucide="lock-open" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
           <span class="flex-1 truncate">ปลดล็อกและโควต้า</span>
-          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-80 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
         </div>
         <div class="real-children-group">
-          <a href="./reset-otp.html" class="real-nested-item"><span class="flex-1 truncate">Reset OTP</span></a>
-          <a href="./reset-sensitive-code.html" class="real-nested-item"><span class="flex-1 truncate">Reset รหัส Sensitive</span></a>
-          <a href="./unblock-account.html" class="real-nested-item real-nested-active font-medium"><span class="flex-1 truncate">ปลดบล็อกบัญชี</span></a>
+          <a href="./unblock-account.html" class="real-nested-item real-nested-active font-medium" aria-current="page"><span class="flex-1 truncate">ปลดล็อก / แบนบัญชี</span></a>
           <a href="./quota.html" class="real-nested-item"><span class="flex-1 truncate">เพิ่มโควต้า</span></a>
         </div>
       </div>
       <a href="./users.html" class="real-menu-item mt-1">
-        <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <i data-lucide="users" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">จัดการผู้ใช้</span>
       </a>
-            <a href="./app-version.html" class="real-menu-item mt-1">
-        <i data-lucide="smartphone" class="w-[18px] h-[18px] flex-shrink-0"></i>
+      <a href="./app-version.html" class="real-menu-item mt-1">
+        <i data-lucide="smartphone" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">จัดการเวอร์ชั่นแอป</span>
       </a>
-      <!-- Chat bot -->
       <div class="flex flex-col gap-1 mt-1">
-        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
+        <div class="real-group-header" role="button" tabindex="0" aria-expanded="true"
+          onclick="toggleRealSidebarGroup(this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); toggleRealSidebarGroup(this); }">
           <i data-lucide="bot" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
           <span class="flex-1 truncate">Chat bot</span>
           <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
@@ -380,303 +288,843 @@
         <span class="flex-1 truncate">ทดสอบ Trigger ส่งต่อ</span>
       </a>
       <div class="flex flex-col gap-1 mt-1">
-        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
-          <i data-lucide="chart-column" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <div class="real-group-header" role="button" tabindex="0" aria-expanded="true"
+          onclick="toggleRealSidebarGroup(this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); toggleRealSidebarGroup(this); }">
+          <i data-lucide="chart-column" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
           <span class="flex-1 truncate">รายงานและสถิติ</span>
-          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
         </div>
         <div class="real-children-group">
           <a href="./org-group-stats.html" class="real-nested-item"><span class="flex-1 truncate">สถิติกลุ่มหน่วยงาน</span></a>
           <a href="./richmenu-stats.html" class="real-nested-item"><span class="flex-1 truncate">สถิติ Rich Menu</span></a>
           <a href="./exchange-stats.html" class="real-nested-item"><span class="flex-1 truncate">สถิติ Exchange &amp; Quota</span></a>
-          <a href="./bkk-assessment.html" class="real-nested-item" title="คำนวณคะแนนคุณภาพแต่ละเขตและหน่วยงานในกลุ่มเพื่อนชัชชาติ เพื่อใช้ประเมิน กทม.">
-            <span class="flex-1 truncate">ประเมินคุณภาพ กทม.</span>
-            <span class="real-action-group">
-              <span class="real-action-badge" title="ดาวน์โหลด CSV" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php?output=csv', '_blank')">[CSV]</span>
-              <span class="real-action-badge" title="เปิดดู JSON API" onclick="event.stopPropagation(); window.open('https://dashboard.traffy.in.th/api_for_bkk_assessment.php', '_blank')">[JSON]</span>
-            </span>
-          </a>
+          <a href="./bkk-assessment.html" class="real-nested-item"><span class="flex-1 truncate">ประเมินคุณภาพ กทม.</span></a>
           <a href="./impact.html" class="real-nested-item"><span class="flex-1 truncate">คำนวณ Impact</span></a>
         </div>
       </div>
       <div class="flex flex-col gap-1 mt-1">
-        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
-          <i data-lucide="building" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <div class="real-group-header" role="button" tabindex="0" aria-expanded="true"
+          onclick="toggleRealSidebarGroup(this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); toggleRealSidebarGroup(this); }">
+          <i data-lucide="building" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
           <span class="flex-1 truncate">บัญชี / สร้างหน่วยงาน</span>
-          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
         </div>
         <div class="real-children-group">
           <a href="./create-official-account.html" class="real-nested-item"><span class="flex-1 truncate">สร้างบัญชีทางการ</span></a>
           <a href="./create-org-chart.html" class="real-nested-item"><span class="flex-1 truncate">สร้างบัญชีทางการ + ผูกผังองค์กร</span></a>
-          <a href="./create-subcategory.html" class="real-nested-item" title="สร้างประเภทย่อย"><span class="flex-1 truncate">สร้างประเภทย่อย</span></a>
-          <a href="./org-tree.html" class="real-nested-item" title="ผังโครงสร้างหน่วยงาน"><span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span></a>
+          <a href="./create-subcategory.html" class="real-nested-item"><span class="flex-1 truncate">สร้างประเภทย่อย</span></a>
+          <a href="./org-tree.html" class="real-nested-item"><span class="flex-1 truncate">ผังโครงสร้างหน่วยงาน</span></a>
         </div>
       </div>
       <div class="flex flex-col gap-1 mt-1">
-        <div class="real-group-header" onclick="toggleRealSidebarGroup(this)">
-          <i data-lucide="network" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <div class="real-group-header" role="button" tabindex="0" aria-expanded="true"
+          onclick="toggleRealSidebarGroup(this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){ event.preventDefault(); toggleRealSidebarGroup(this); }">
+          <i data-lucide="network" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
           <span class="flex-1 truncate">ผังและกลุ่มหน่วยงาน</span>
-          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180"></i>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto flex-shrink-0 opacity-60 transition-transform duration-200 real-group-chevron rotate-180" aria-hidden="true"></i>
         </div>
         <div class="real-children-group">
-          <a href="./event-group-stats.html" class="real-nested-item" title="สุขภาพหน่วยงาน (Active)"><span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span></a>
-          <a href="./org-tree-approvals.html" class="real-nested-item" title="อนุมัติคำขอผังหน่วยงาน"><span class="flex-1 truncate">อนุมัติคำขอผังหน่วยงาน</span></a>
+          <a href="./event-group-stats.html" class="real-nested-item"><span class="flex-1 truncate">สุขภาพหน่วยงาน (Active)</span></a>
+          <a href="./org-tree-approvals.html" class="real-nested-item"><span class="flex-1 truncate">อนุมัติคำขอผังหน่วยงาน</span></a>
         </div>
       </div>
-<a href="./audit-logs.html" class="real-menu-item mt-1">
-        <i data-lucide="history" class="w-[18px] h-[18px] flex-shrink-0"></i>
+      <a href="./audit-logs.html" class="real-menu-item mt-1">
+        <i data-lucide="history" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">ประวัติการแก้ไข</span>
       </a>
       <a href="./faq.html" class="real-menu-item mt-1">
-        <i data-lucide="help-circle" class="w-[18px] h-[18px] flex-shrink-0"></i>
+        <i data-lucide="help-circle" class="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true"></i>
         <span class="flex-1 truncate">FAQ</span>
       </a>
     </nav>
   </aside>
 
-  <!-- 2. MAIN CONTENT AREA -->
-  <main class="flex-1 flex flex-col min-w-0 bg-[#f8fafc] overflow-hidden">
-    
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 flex flex-col min-w-0 bg-[#f8fafc] overflow-hidden relative">
+
     <!-- Topbar Header -->
     <header class="real-topbar">
-      <!-- Left: Mobile Hamburger + Breadcrumb -->
       <div class="flex items-center gap-2 text-xs min-w-0 flex-1 mr-2">
-        <button type="button" onclick="toggleMobileSidebar()" class="md:hidden p-1.5 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0" title="เปิดเมนูนำทาง">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+        <button type="button" onclick="toggleMobileSidebar()"
+          class="md:hidden p-1.5 -ml-1 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0 cursor-pointer"
+          title="เปิดเมนูนำทาง" aria-label="เปิดเมนูนำทาง">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
         </button>
-        <span class="text-slate-400 font-medium whitespace-nowrap">ปลดล็อกและโควต้า</span>
-        <span class="text-slate-300">/</span>
-        <span class="font-bold text-slate-800 truncate">ปลดบล็อกบัญชี</span>
+        <span class="text-slate-600 font-medium whitespace-nowrap">ปลดล็อกและโควต้า</span>
+        <span class="text-slate-400" aria-hidden="true">/</span>
+        <span class="font-bold text-slate-900 truncate">ปลดล็อก / แบนบัญชี</span>
       </div>
-
-
     </header>
 
-    <!-- Scrollable Content Body (หน้าโล่งเปล่าๆ รอเพื่อนมาแปะโค้ด) -->
-    <div class="flex-1 overflow-y-auto" id="content-container">
+    <!-- Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-3 sm:p-6 xl:p-8" id="content-container">
 
-      <div class="w-full mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="w-full max-w-[1536px] mx-auto space-y-3 sm:space-y-5">
 
-          <!-- Left: ค้นหา User ID -->
-          <form onsubmit="searchUser(event)" class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200">
-            <div class="flex items-center gap-2 mb-5">
-              <div class="w-8 h-8 bg-slate-900 text-white rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="user-x" class="w-4 h-4"></i></div>
-              <h2 class="text-lg font-bold text-slate-900 m-0">ปลดบล็อกบัญชี</h2>
+        <!-- Clean Hero Search Section (Compact on mobile to minimize scrolling) -->
+        <section class="bg-white p-3.5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2.5 sm:space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight">ปลดล็อก / แบนบัญชีผู้ใช้</h1>
+              <p class="hidden sm:block text-sm text-slate-600 mt-0.5">ค้นหาด้วย User ID หรือ Ticket ID เพื่อตรวจสอบประวัติและจัดการบัญชี</p>
             </div>
-
-            <label for="input-user-id" class="block text-xs font-semibold text-slate-700 mb-1.5">User ID</label>
-            <div class="flex gap-2">
-              <input id="input-user-id" type="text" inputmode="numeric" autocomplete="off" autofocus placeholder="เช่น 11705" oninput="onUserIdInput(this)" class="flex-1 sm:flex-none sm:w-60 min-w-0 px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm font-mono-code text-slate-900 focus:border-slate-900 focus:ring-1 focus:ring-slate-900 outline-none transition-all placeholder:text-slate-400">
-              <button type="submit" id="search-btn" disabled class="flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 disabled:cursor-not-allowed transition-colors cursor-pointer">
-                <i data-lucide="search" class="w-3.5 h-3.5"></i>
-                <span>ค้นหา</span>
-              </button>
-            </div>
-            <p id="search-hint" class="text-xs text-slate-500 mt-2 mb-0 min-h-[18px]" aria-live="polite"></p>
-          </form>
-
-          <!-- Right: สถานะบัญชี -->
-          <div class="bg-slate-50 p-5 sm:p-6 rounded-3xl border border-slate-200/80 flex flex-col gap-4">
-            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest m-0">ข้อมูลผู้ใช้งาน</h3>
-            <div id="user-status"></div>
           </div>
 
+          <form onsubmit="searchUser(event)" class="flex flex-row gap-2">
+            <div class="relative flex-1 min-w-0">
+              <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <label for="input-user-id" class="sr-only">User ID หรือ Ticket ID</label>
+              <input id="input-user-id" type="text" autocomplete="off"
+                placeholder="User ID หรือ Ticket ID"
+                oninput="onUserIdInput(this)"
+                class="w-full h-10 sm:h-11 pl-9 pr-9 bg-slate-50/70 border border-slate-200 rounded-xl text-xs sm:text-sm font-mono-code text-slate-900 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 outline-none transition-all placeholder:font-sans placeholder:text-slate-500">
+              <button type="button" id="clear-id-btn" onclick="clearUserId()" aria-label="ล้างคำค้นหา"
+                class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center cursor-pointer transition-colors">
+                <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="submit" id="search-btn" disabled
+              class="h-10 sm:h-11 px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0">
+              <span>ค้นหา</span>
+            </button>
+          </form>
+
+          <!-- Clean Sample Chips (1 line on desktop; 1 item + ดูเพิ่มเติม on mobile) -->
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap text-[11px] sm:text-xs">
+              <span class="text-slate-600 font-medium shrink-0">ตัวอย่าง:</span>
+              <button type="button" onclick="pickUser('11705')"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 font-mono-code cursor-pointer transition-colors whitespace-nowrap shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                <span>11705</span>
+                <span class="font-sans text-slate-600">ปกติ</span>
+              </button>
+              <button type="button" id="toggle-more-samples-btn" onclick="toggleMoreSamples()" aria-expanded="false"
+                class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer transition-colors whitespace-nowrap shrink-0">
+                <span id="toggle-more-samples-label">+3 ดูเพิ่มเติม</span>
+                <i data-lucide="chevron-down" id="toggle-more-samples-icon" class="w-3.5 h-3.5 transition-transform duration-200" aria-hidden="true"></i>
+              </button>
+              <div id="more-samples-list" class="hidden sm:flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+                <button type="button" onclick="pickUser('2026-3U3734')"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 font-mono-code cursor-pointer transition-colors whitespace-nowrap shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>
+                  <span>2026-3U3734</span>
+                  <span class="font-sans text-slate-600">Ticket</span>
+                </button>
+                <button type="button" onclick="pickUser('11890')"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 font-mono-code cursor-pointer transition-colors whitespace-nowrap shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-600" aria-hidden="true"></span>
+                  <span>11890</span>
+                  <span class="font-sans text-slate-600">ถูกบล็อก</span>
+                </button>
+                <button type="button" onclick="pickUser('11942')"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 font-mono-code cursor-pointer transition-colors whitespace-nowrap shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-600" aria-hidden="true"></span>
+                  <span>11942</span>
+                  <span class="font-sans text-slate-600">ถูกแบน</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Workspace Area -->
+        <div aria-live="polite">
+          <!-- Empty State -->
+          <div id="empty-state" class="bg-white py-14 px-6 rounded-2xl border border-slate-200/90 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mx-auto">
+              <i data-lucide="user-search" class="w-6 h-6" aria-hidden="true"></i>
+            </div>
+            <div class="space-y-1">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">ค้นหาผู้ใช้งานเพื่อเริ่มจัดการ</h2>
+              <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">ดูรูปโปรไฟล์ ชื่อ เบอร์ อีเมล ประวัติการแจ้งเรื่อง พร้อมปุ่มปลดบล็อก, Reset OTP, Reset รหัส Sensitive และแบนผู้ใช้</p>
+            </div>
+          </div>
+
+          <!-- Not Found State -->
+          <div id="not-found-state" class="hidden bg-white py-12 px-6 rounded-2xl border border-amber-200 text-center space-y-2">
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mx-auto">
+              <i data-lucide="user-x" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <h2 id="not-found-title" class="text-sm sm:text-base font-bold text-slate-900">ไม่พบผู้ใช้งาน</h2>
+            <p class="text-xs sm:text-sm text-slate-600">กรุณาตรวจสอบ User ID หรือ Ticket ID อีกครั้ง</p>
+          </div>
+
+          <!-- Found User Workspace (2-Column Balanced Master-Detail on xl+, stacked cleanly on tablet/laptop with sidebar) -->
+          <div id="user-workspace" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-3 sm:gap-5 items-stretch">
+
+            <!-- Left Column (4 cols): Clean Profile Card Only -->
+            <aside class="xl:col-span-4 flex flex-col min-w-0">
+              <div class="flex-1 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-3 sm:space-y-4">
+                <!-- Avatar & Name -->
+                <div class="flex items-center gap-3">
+                  <img id="user-avatar" src="" alt="" class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover bg-slate-200 border border-slate-200 shrink-0">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 id="user-name" class="text-sm sm:text-base font-bold text-slate-900 truncate">—</h2>
+                      <span id="user-status-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0">—</span>
+                    </div>
+                    <p id="user-handle" class="text-xs text-slate-600 truncate mt-0.5">—</p>
+                  </div>
+                </div>
+
+                <!-- Ban Banner (If banned) -->
+                <div id="ban-info-banner" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950 space-y-0.5">
+                  <div class="font-bold">ระงับการใช้งาน (<span id="ban-duration-label">—</span>)</div>
+                  <p class="text-rose-900 leading-relaxed"><span id="ban-reason-label">—</span></p>
+                </div>
+
+                <!-- Clean Key-Value Details -->
+                <dl class="divide-y divide-slate-100 text-xs">
+                  <div class="py-2 sm:py-2.5 flex items-center justify-between gap-3">
+                    <dt class="text-slate-600 shrink-0">User ID</dt>
+                    <dd id="user-id-label" class="font-mono-code font-semibold text-slate-900 text-right">—</dd>
+                  </div>
+                  <div class="py-2 sm:py-2.5 flex items-center justify-between gap-3">
+                    <dt class="text-slate-600 shrink-0">เบอร์โทรศัพท์</dt>
+                    <dd id="user-phone" class="font-mono-code font-medium text-slate-900 text-right">—</dd>
+                  </div>
+                  <div class="py-2 sm:py-2.5 flex items-center justify-between gap-3 min-w-0">
+                    <dt class="text-slate-600 shrink-0">อีเมล</dt>
+                    <dd id="user-email" class="font-medium text-slate-900 truncate text-right min-w-0">—</dd>
+                  </div>
+                  <div class="py-2 sm:py-2.5 flex items-center justify-between gap-3">
+                    <dt class="text-slate-600 shrink-0">แจ้งเรื่องแล้ว</dt>
+                    <dd id="user-ticket-count" class="font-semibold text-slate-900 text-right">—</dd>
+                  </div>
+                  <div class="py-2 sm:py-2.5 flex items-center justify-between gap-3">
+                    <dt class="text-slate-600 shrink-0">กรอก PIN ผิด</dt>
+                    <dd id="user-pin-wrong" class="font-mono-code font-semibold text-slate-900 text-right min-w-0">—</dd>
+                  </div>
+                </dl>
+              </div>
+            </aside>
+
+            <!-- Right Column (8 cols): Horizontal Action Toolbar + Tabbed Details -->
+            <div class="xl:col-span-8 flex flex-col gap-3 sm:gap-4 min-w-0">
+              <!-- Action Toolbar -->
+              <section class="bg-white p-3.5 sm:px-5 sm:py-4 rounded-2xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+                <span class="text-xs font-bold text-slate-600 uppercase tracking-wider shrink-0">จัดการบัญชี</span>
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
+                  <button type="button" id="btn-unblock" onclick="openSimpleActionModal('unblock')"
+                    class="h-9 px-2.5 sm:px-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap">
+                    <i data-lucide="lock-open" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                    <span>ปลดบล็อก</span>
+                  </button>
+                  <button type="button" id="btn-reset-otp" onclick="openSimpleActionModal('reset_otp')"
+                    class="h-9 px-2.5 sm:px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-600 shrink-0" aria-hidden="true"></i>
+                    <span>Reset OTP</span>
+                  </button>
+                  <button type="button" id="btn-reset-pin" onclick="openSimpleActionModal('reset_pin')"
+                    class="h-9 px-2.5 sm:px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap">
+                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-slate-600 shrink-0" aria-hidden="true"></i>
+                    <span class="sm:hidden">Reset PIN</span>
+                    <span class="hidden sm:inline">Reset รหัส Sensitive</span>
+                  </button>
+                  <button type="button" id="btn-ban" onclick="openBanModal()"
+                    class="h-9 px-2.5 sm:px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap">
+                    <i data-lucide="ban" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                    <span>แบนผู้ใช้งาน</span>
+                  </button>
+                  <button type="button" id="btn-unban" onclick="openSimpleActionModal('unban')"
+                    class="hidden col-span-2 sm:col-span-1 h-9 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                    <span>ปลดแบนผู้ใช้งาน</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Tabbed Tickets & Account Logs -->
+              <section class="flex-1 bg-white rounded-2xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
+              <!-- Tabs Header -->
+              <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50/60">
+                <div class="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center p-1 rounded-xl bg-slate-200/70 text-[11px] sm:text-xs font-semibold" role="tablist" aria-label="ข้อมูลผู้ใช้">
+                  <button type="button" role="tab" aria-selected="true" id="tab-tickets" onclick="switchRightTab('tickets')"
+                    class="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs cursor-pointer transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <span>ประวัติการแจ้งเรื่อง</span>
+                    <span id="ticket-count-badge" class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono-code text-[11px]">0</span>
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" id="tab-logs" onclick="switchRightTab('logs')"
+                    class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <span>ประวัติจัดการบัญชี</span>
+                    <span id="action-log-badge" class="px-1.5 py-0.5 rounded-md bg-slate-200/80 text-slate-700 font-mono-code text-[11px]">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tab Panel 1: Tickets -->
+              <div id="panel-tickets" class="p-3.5 sm:p-4 space-y-3 bg-slate-50/40"></div>
+
+              <!-- Tab Panel 2: Account Action Logs -->
+              <div id="panel-logs" class="hidden p-3.5 sm:p-4 space-y-3 bg-slate-50/40"></div>
+              </section>
+            </div>
+
+          </div>
         </div>
+
       </div>
     </div>
   </main>
 
-  <!-- Confirm Modal -->
-  <div id="confirmModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
-    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
-    <div id="confirmModalContent" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-sm mx-4 relative z-10 text-center opacity-0 transform scale-95 transition-all">
-      <button type="button" onclick="closeConfirmModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors cursor-pointer" aria-label="ปิด">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <div class="w-16 h-16 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-4 border-4 border-amber-100">
-        <i data-lucide="lock-open" class="w-7 h-7"></i>
+  <!-- Simple Action Confirmation Modal -->
+  <div id="simpleActionModal" role="dialog" aria-modal="true" aria-labelledby="simpleModalTitle"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs" aria-hidden="true"
+    onclick="if(event.target===this) closeModal('simpleActionModal')">
+    <div class="modal-card bg-white w-full max-w-sm rounded-3xl border border-slate-200 shadow-2xl p-6 text-center space-y-4">
+      <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-900 flex items-center justify-center mx-auto">
+        <i id="simpleModalIcon" data-lucide="shield-check" class="w-6 h-6" aria-hidden="true"></i>
       </div>
-      <h3 id="confirmModalTitle" class="text-xl font-bold text-slate-900 mb-2">ยืนยันปลดบล็อกบัญชี</h3>
-      <p id="confirmModalText" class="text-sm text-slate-500 mb-6"></p>
-      <div class="flex gap-3">
-        <button type="button" onclick="closeConfirmModal()" class="flex-1 py-3 rounded-xl font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all text-sm cursor-pointer">ยกเลิก</button>
-        <button type="button" onclick="confirmAction()" class="flex-1 py-3 rounded-xl font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-all text-sm cursor-pointer">ยืนยันปลดบล็อก</button>
+      <div class="space-y-1.5">
+        <h3 id="simpleModalTitle" class="text-base font-bold text-slate-900">ยืนยันการดำเนินการ</h3>
+        <p id="simpleModalText" class="text-xs sm:text-sm text-slate-600 leading-relaxed">—</p>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button type="button" onclick="closeModal('simpleActionModal')"
+          class="flex-1 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold cursor-pointer transition-colors">ยกเลิก</button>
+        <button type="button" id="simpleModalConfirmBtn" onclick="executeSimpleAction()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold cursor-pointer transition-colors">ยืนยัน</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification Box -->
-  <div id="toast-box" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 z-50 pointer-events-none">
-    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-medium border border-slate-800">
-      <i data-lucide="circle-check" class="w-4 h-4 text-emerald-400"></i>
+  <!-- Ban User Modal -->
+  <div id="banModal" role="dialog" aria-modal="true" aria-labelledby="banModalTitle"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs" aria-hidden="true"
+    onclick="if(event.target===this) closeModal('banModal')">
+    <div class="modal-card bg-white w-full max-w-md rounded-3xl border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="px-6 pt-5 pb-4 border-b border-slate-100 flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
+            <i data-lucide="ban" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 id="banModalTitle" class="text-base font-bold text-slate-900">แบนผู้ใช้งาน</h3>
+            <p id="banModalSub" class="text-xs text-slate-600 mt-0.5">—</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('banModal')" aria-label="ปิดหน้าต่าง"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 cursor-pointer transition-colors">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="banForm" novalidate onsubmit="submitBanUser(event)" class="p-6 space-y-4 text-xs sm:text-sm">
+        <div class="space-y-2">
+          <span class="block text-xs font-semibold text-slate-800">เหตุผลในการแบน <span class="text-rose-600">*</span></span>
+          <div class="grid grid-cols-1 gap-2">
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer has-[:checked]:border-rose-600 has-[:checked]:bg-rose-50/40">
+              <input type="radio" name="ban-reason" value="ส่งภาพไม่เหมาะสม / ลามกอนาจาร" checked class="accent-rose-600">
+              <span class="text-xs font-medium text-slate-800">ส่งภาพไม่เหมาะสม / ลามกอนาจาร</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer has-[:checked]:border-rose-600 has-[:checked]:bg-rose-50/40">
+              <input type="radio" name="ban-reason" value="ใช้คำหยาบคาย / ไม่เหมาะสม" class="accent-rose-600">
+              <span class="text-xs font-medium text-slate-800">ใช้คำหยาบคาย / ไม่เหมาะสม</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer has-[:checked]:border-rose-600 has-[:checked]:bg-rose-50/40">
+              <input type="radio" name="ban-reason" value="แจ้งเรื่องสแปม / ก่อกวนระบบ" class="accent-rose-600">
+              <span class="text-xs font-medium text-slate-800">แจ้งเรื่องสแปม / ก่อกวนระบบ</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="ban-duration" class="block text-xs font-semibold text-slate-800">ระยะเวลาการแบน</label>
+          <select id="ban-duration" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-slate-900 focus:outline-none">
+            <option value="7 วัน">แบนชั่วคราว 7 วัน</option>
+            <option value="30 วัน">แบนชั่วคราว 30 วัน</option>
+            <option value="ถาวร">แบนถาวร</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="ban-note" class="block text-xs font-semibold text-slate-800">Ticket ที่เกี่ยวข้อง / หมายเหตุ <span class="text-slate-500 font-normal">(ไม่บังคับ)</span></label>
+          <textarea id="ban-note" rows="2" maxlength="200" placeholder="เช่น พบภาพไม่เหมาะสมใน Ticket 2026-3U3734..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-slate-900 focus:outline-none resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('banModal')"
+            class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-medium cursor-pointer transition-colors">ยกเลิก</button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold cursor-pointer transition-colors">ยืนยันแบนผู้ใช้</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" role="status" aria-live="polite"
+    class="fixed inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-6 sm:right-6 flex justify-center sm:justify-end transform translate-y-20 opacity-0 transition-all duration-300 z-[60] pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl border border-slate-700/60 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
       <span id="toast-message">แจ้งเตือน</span>
     </div>
   </div>
 
   <script>
-    function toggleMobileSidebar() {
-      const sidebar = document.getElementById('main-sidebar');
-      const backdrop = document.getElementById('mobile-sidebar-backdrop');
-      if (!sidebar || !backdrop) return;
-      const isOpen = sidebar.classList.contains('sidebar-open');
-      if (isOpen) {
-        closeMobileSidebar();
+    const MOCK_USERS = {
+      "11705": {
+        id: "11705",
+        name: "AbuDaHBeE ทับทิม",
+        handle: "@abudahbee",
+        avatar: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=150&auto=format&fit=crop&q=80",
+        phone: "0899963925",
+        email: "abudahbee@gmail.com",
+        pinWrongCount: 4,
+        pinLastWrongAt: "25 ธ.ค. 09:10 น.",
+        status: "normal",
+        banInfo: null,
+        tickets: [
+          { id: "2026-3U3734", category: "ทางเท้า / สิ่งกีดขวาง", summary: "แจ้งพบสิ่งกีดขวางทางเท้าหน้าปากซอย...", date: "22 ธ.ค. 2569", state: "กำลังดำเนินการ", flagged: true, flagReason: "แนบภาพไม่เหมาะสม" },
+          { id: "2026-1A0921", category: "ไฟฟ้า / แสงสว่าง", summary: "ไฟส่องสว่างดับบริเวณทางม้าลาย...", date: "15 ธ.ค. 2569", state: "เสร็จสิ้น", flagged: false }
+        ],
+        logs: [
+          { action: "Reset OTP", by: "Chayanid (Admin)", detail: "รีเซ็ต OTP ให้ผู้ใช้", time: "20 ธ.ค. 2569 • 10:15 น." }
+        ]
+      },
+      "11890": {
+        id: "11890",
+        name: "สมชาย ใจดี",
+        handle: "@somchai.j",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+        phone: "0812345678",
+        email: "somchai.j@gmail.com",
+        pinWrongCount: 1,
+        pinLastWrongAt: "24 ธ.ค. 11:05 น.",
+        status: "blocked",
+        banInfo: null,
+        tickets: [
+          { id: "2026-8M1104", category: "ความสะอาด / ขยะ", summary: "ขยะตกค้างริมถนน...", date: "21 ธ.ค. 2569", state: "รอรับเรื่อง", flagged: false }
+        ],
+        logs: [
+          { action: "ระบบบล็อกอัตโนมัติ", by: "System", detail: "กรอก OTP ผิดเกินกำหนด", time: "24 ธ.ค. 2569 • 14:20 น." }
+        ]
+      },
+      "11942": {
+        id: "11942",
+        name: "นิรันดร์ สายลุย",
+        handle: "@niran99",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+        phone: "0865554321",
+        email: "niran99@hotmail.com",
+        pinWrongCount: 0,
+        pinLastWrongAt: "-",
+        status: "banned",
+        banInfo: { duration: "30 วัน", reason: "ใช้คำหยาบคาย / ไม่เหมาะสม (Ticket 2026-7K4410)", by: "Chayanid (Admin)" },
+        tickets: [
+          { id: "2026-7K4410", category: "ร้องเรียนทั่วไป", summary: "ใช้ถ้อยคำหยาบคายต่อว่าเจ้าหน้าที่...", date: "19 ธ.ค. 2569", state: "ปิดเรื่อง", flagged: true, flagReason: "ใช้คำไม่เหมาะสม" }
+        ],
+        logs: [
+          { action: "แบนผู้ใช้ (30 วัน)", by: "Chayanid (Admin)", detail: "ใช้คำหยาบคาย / ไม่เหมาะสม", time: "19 ธ.ค. 2569 • 16:05 น." }
+        ]
+      }
+    };
+
+    let currentUserId = null;
+    let activeRightTab = "tickets";
+    let pendingSimpleAction = null;
+    let lastFocusedBeforeModal = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function onUserIdInput(input) {
+      const hasVal = !!input.value.trim();
+      document.getElementById("search-btn").disabled = !hasVal;
+      document.getElementById("clear-id-btn").classList.toggle("hidden", !hasVal);
+    }
+
+    function clearUserId() {
+      const input = document.getElementById("input-user-id");
+      input.value = "";
+      onUserIdInput(input);
+      currentUserId = null;
+      renderWorkspace();
+      input.focus();
+    }
+
+    function resolveUser(query) {
+      const q = String(query || "").trim();
+      if (!q) return null;
+      if (MOCK_USERS[q]) return MOCK_USERS[q];
+      const lower = q.toLowerCase();
+      return Object.values(MOCK_USERS).find(u =>
+        u.tickets.some(t => t.id.toLowerCase() === lower)
+      ) || null;
+    }
+
+    function pickUser(query) {
+      const input = document.getElementById("input-user-id");
+      input.value = query;
+      onUserIdInput(input);
+      const found = resolveUser(query);
+      currentUserId = found ? found.id : query;
+      renderWorkspace();
+    }
+
+    function toggleMoreSamples() {
+      const listEl = document.getElementById("more-samples-list");
+      const btnEl = document.getElementById("toggle-more-samples-btn");
+      const labelEl = document.getElementById("toggle-more-samples-label");
+      const iconEl = document.getElementById("toggle-more-samples-icon");
+      const isHidden = listEl.classList.contains("hidden");
+      listEl.classList.toggle("hidden", !isHidden);
+      btnEl.setAttribute("aria-expanded", isHidden ? "true" : "false");
+      labelEl.textContent = isHidden ? "ซ่อน" : "+3 ดูเพิ่มเติม";
+      iconEl.classList.toggle("rotate-180", isHidden);
+    }
+
+    function searchUser(e) {
+      e.preventDefault();
+      const val = document.getElementById("input-user-id").value.trim();
+      if (!val) return;
+      const found = resolveUser(val);
+      currentUserId = found ? found.id : val;
+      renderWorkspace();
+    }
+
+    function switchRightTab(tab) {
+      activeRightTab = tab;
+      const isTickets = tab === "tickets";
+      document.getElementById("panel-tickets").classList.toggle("hidden", !isTickets);
+      document.getElementById("panel-logs").classList.toggle("hidden", isTickets);
+      document.getElementById("tab-tickets").setAttribute("aria-selected", isTickets ? "true" : "false");
+      document.getElementById("tab-logs").setAttribute("aria-selected", !isTickets ? "true" : "false");
+      document.getElementById("tab-tickets").className = isTickets
+        ? "px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs cursor-pointer transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+        : "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap";
+      document.getElementById("tab-logs").className = !isTickets
+        ? "px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs cursor-pointer transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+        : "px-2.5 sm:px-3.5 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 cursor-pointer transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap";
+    }
+
+    function renderWorkspace() {
+      const emptyEl = document.getElementById("empty-state");
+      const notFoundEl = document.getElementById("not-found-state");
+      const workspaceEl = document.getElementById("user-workspace");
+
+      emptyEl.classList.add("hidden");
+      notFoundEl.classList.add("hidden");
+      workspaceEl.classList.add("hidden");
+
+      if (!currentUserId) {
+        emptyEl.classList.remove("hidden");
+        if (typeof lucide !== "undefined") lucide.createIcons();
+        return;
+      }
+
+      const user = MOCK_USERS[currentUserId];
+      if (!user) {
+        notFoundEl.classList.remove("hidden");
+        document.getElementById("not-found-title").textContent = `ไม่พบข้อมูลสำหรับ "${currentUserId}"`;
+        if (typeof lucide !== "undefined") lucide.createIcons();
+        return;
+      }
+
+      workspaceEl.classList.remove("hidden");
+      document.getElementById("user-avatar").src = user.avatar;
+      document.getElementById("user-avatar").alt = `รูปโปรไฟล์ ${user.name}`;
+      document.getElementById("user-name").textContent = user.name;
+      document.getElementById("user-handle").textContent = user.handle;
+      document.getElementById("user-id-label").textContent = user.id;
+      document.getElementById("user-phone").textContent = user.phone;
+      document.getElementById("user-email").textContent = user.email;
+      document.getElementById("user-ticket-count").textContent = `${user.tickets.length} ครั้ง`;
+      document.getElementById("user-pin-wrong").textContent = user.pinWrongCount > 0
+        ? `${user.pinWrongCount} รอบ (${user.pinLastWrongAt})`
+        : "0 รอบ";
+
+      const badgeEl = document.getElementById("user-status-badge");
+      const btnUnblock = document.getElementById("btn-unblock");
+      const btnBan = document.getElementById("btn-ban");
+      const btnUnban = document.getElementById("btn-unban");
+      const banBanner = document.getElementById("ban-info-banner");
+
+      btnUnblock.disabled = user.status !== "blocked";
+      btnUnblock.classList.toggle("hidden", user.status === "banned");
+      btnBan.classList.toggle("hidden", user.status === "banned");
+      btnUnban.classList.toggle("hidden", user.status !== "banned");
+
+      if (user.status === "banned") {
+        badgeEl.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-rose-50 text-rose-800 border-rose-200 shrink-0";
+        badgeEl.textContent = "ถูกแบน";
+        banBanner.classList.remove("hidden");
+        document.getElementById("ban-duration-label").textContent = user.banInfo?.duration || "ถาวร";
+        document.getElementById("ban-reason-label").textContent = user.banInfo?.reason || "-";
+      } else if (user.status === "blocked") {
+        badgeEl.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-amber-50 text-amber-800 border-amber-200 shrink-0";
+        badgeEl.textContent = "ถูกบล็อก";
+        banBanner.classList.add("hidden");
       } else {
-        sidebar.classList.add('sidebar-open');
-        backdrop.classList.remove('hidden');
+        badgeEl.className = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border bg-emerald-50 text-emerald-800 border-emerald-200 shrink-0";
+        badgeEl.textContent = "ปกติ";
+        banBanner.classList.add("hidden");
+      }
+
+      // Render Tickets (Individual cards)
+      document.getElementById("ticket-count-badge").textContent = user.tickets.length;
+      document.getElementById("panel-tickets").innerHTML = user.tickets.map(t => `
+        <article class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs hover:border-slate-300 transition-colors space-y-2.5">
+          <!-- Row 1: Ticket ID (Left) + Status (Right) -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" onclick="copyText('${escapeHtml(t.id)}')" title="คัดลอก Ticket ID"
+                class="font-bold font-mono-code text-slate-900 hover:underline text-xs sm:text-sm cursor-pointer whitespace-nowrap shrink-0">${escapeHtml(t.id)}</button>
+              <span class="text-xs text-slate-500 truncate min-w-0">• ${escapeHtml(t.category)}</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 ${t.state === 'เสร็จสิ้น' ? 'text-emerald-700' : 'text-slate-700'}">
+              <span class="w-1.5 h-1.5 rounded-full ${t.state === 'เสร็จสิ้น' ? 'bg-emerald-500' : 'bg-amber-500'}" aria-hidden="true"></span>
+              <span>${escapeHtml(t.state)}</span>
+            </span>
+          </div>
+
+          <!-- Row 2: Summary + Date -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+            <p class="text-slate-700 line-clamp-1">${escapeHtml(t.summary)}</p>
+            <span class="text-[11px] text-slate-500 shrink-0">${escapeHtml(t.date)}</span>
+          </div>
+
+          <!-- Row 3 (Only if flagged): Clear Warning + Action -->
+          ${t.flagged ? `
+            <div class="pt-1 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-50/80 border border-rose-200/80">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-800">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-rose-600 shrink-0" aria-hidden="true"></i>
+                <span>${escapeHtml(t.flagReason)}</span>
+              </span>
+              ${user.status !== "banned" ? `
+                <button type="button" onclick="openBanModal('${escapeHtml(t.id)}', '${escapeHtml(t.flagReason)}')"
+                  class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold cursor-pointer transition-colors shrink-0">แบนจากเคสนี้</button>
+              ` : ''}
+            </div>
+          ` : ''}
+        </article>
+      `).join("");
+
+      // Render Action Logs (Individual cards)
+      document.getElementById("action-log-badge").textContent = user.logs.length;
+      document.getElementById("panel-logs").innerHTML = user.logs.length === 0
+        ? `<div class="p-8 text-center text-xs text-slate-600 bg-white rounded-xl border border-slate-200/80">ยังไม่มีประวัติการดำเนินการ</div>`
+        : user.logs.map(l => `
+          <article class="bg-white p-4 rounded-xl border border-slate-200/90 shadow-2xs flex items-start justify-between gap-3">
+            <div class="space-y-0.5 min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(l.action)}</div>
+              <p class="text-xs text-slate-600">${escapeHtml(l.detail)}</p>
+              <div class="text-[11px] text-slate-500">โดย ${escapeHtml(l.by)}</div>
+            </div>
+            <span class="text-[11px] text-slate-500 shrink-0">${escapeHtml(l.time)}</span>
+          </article>
+        `).join("");
+
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function openSimpleActionModal(type) {
+      const user = MOCK_USERS[currentUserId];
+      if (!user) return;
+      pendingSimpleAction = type;
+
+      const config = {
+        unblock: {
+          title: "ยืนยันปลดบล็อกบัญชี",
+          text: `User ID ${user.id} (${user.name}) จะกลับมาใช้งานได้ทันที`,
+          btn: "ยืนยันปลดบล็อก",
+          icon: "lock-open"
+        },
+        reset_otp: {
+          title: "ยืนยัน Reset OTP",
+          text: `ระบบจะรีเซ็ตสถานะล็อกอิน OTP ของ ${user.name} (${user.phone})`,
+          btn: "ยืนยัน Reset OTP",
+          icon: "key-round"
+        },
+        reset_pin: {
+          title: "ยืนยัน Reset รหัส Sensitive",
+          text: `ระบบจะล้าง PIN ดูเรื่อง Sensitive ของ ${user.name} (ผิด ${user.pinWrongCount} รอบ) เพื่อให้ตั้งใหม่เอง`,
+          btn: "ยืนยัน Reset PIN",
+          icon: "shield-alert"
+        },
+        unban: {
+          title: "ยืนยันปลดแบนผู้ใช้",
+          text: `บัญชีของ ${user.name} (User ID ${user.id}) จะสามารถกลับมาแจ้งเรื่องได้ตามปกติ`,
+          btn: "ยืนยันปลดแบน",
+          icon: "shield-check"
+        }
+      }[type];
+
+      document.getElementById("simpleModalTitle").textContent = config.title;
+      document.getElementById("simpleModalText").textContent = config.text;
+      document.getElementById("simpleModalConfirmBtn").textContent = config.btn;
+      document.getElementById("simpleModalIcon").setAttribute("data-lucide", config.icon);
+
+      openModal("simpleActionModal", "simpleModalConfirmBtn");
+    }
+
+    function executeSimpleAction() {
+      const user = MOCK_USERS[currentUserId];
+      if (!user || !pendingSimpleAction) return;
+
+      const now = new Date();
+      const timeStr = `วันนี้ • ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} น.`;
+
+      if (pendingSimpleAction === "unblock" || pendingSimpleAction === "unban") {
+        user.status = "normal";
+        user.banInfo = null;
+        const label = pendingSimpleAction === "unblock" ? "ปลดบล็อกบัญชี" : "ปลดแบนผู้ใช้";
+        user.logs.unshift({ action: label, by: "Chayanid (Admin)", detail: "คืนสถานะปกติ", time: timeStr });
+        showToast(`${label} User ID ${user.id} สำเร็จ`);
+      } else if (pendingSimpleAction === "reset_otp") {
+        user.logs.unshift({ action: "Reset OTP", by: "Chayanid (Admin)", detail: `รีเซ็ต OTP (${user.phone})`, time: timeStr });
+        showToast(`Reset OTP ให้ ${user.name} สำเร็จ`);
+      } else if (pendingSimpleAction === "reset_pin") {
+        const prevWrong = user.pinWrongCount;
+        user.pinWrongCount = 0;
+        user.pinLastWrongAt = "-";
+        user.logs.unshift({ action: "Reset รหัส Sensitive", by: "Chayanid (Admin)", detail: `ล้าง PIN ดูเรื่อง Sensitive (ผิดก่อนหน้า ${prevWrong} รอบ)`, time: timeStr });
+        showToast(`Reset รหัส Sensitive ให้ ${user.name} สำเร็จ`);
+      }
+
+      closeModal("simpleActionModal");
+      renderWorkspace();
+    }
+
+    function openBanModal(ticketId = "", flagReason = "") {
+      const user = MOCK_USERS[currentUserId];
+      if (!user) return;
+      document.getElementById("banForm").reset();
+      document.getElementById("banModalSub").textContent = `${user.name} (User ID ${user.id})`;
+      if (ticketId) {
+        document.getElementById("ban-note").value = `${flagReason ? flagReason + " ใน " : ""}Ticket ${ticketId}`;
+      }
+      openModal("banModal", "ban-duration");
+    }
+
+    function submitBanUser(e) {
+      e.preventDefault();
+      const user = MOCK_USERS[currentUserId];
+      if (!user) return;
+
+      const reason = document.querySelector('input[name="ban-reason"]:checked')?.value || "พฤติกรรมไม่เหมาะสม";
+      const duration = document.getElementById("ban-duration").value;
+      const note = document.getElementById("ban-note").value.trim();
+      const fullReason = note ? `${reason} (${note})` : reason;
+
+      const now = new Date();
+      const timeStr = `วันนี้ • ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} น.`;
+
+      user.status = "banned";
+      user.banInfo = { duration, reason: fullReason, by: "Chayanid (Admin)" };
+      user.logs.unshift({
+        action: `แบนผู้ใช้ (${duration})`,
+        by: "Chayanid (Admin)",
+        detail: fullReason,
+        time: timeStr
+      });
+
+      closeModal("banModal");
+      renderWorkspace();
+      showToast(`แบน User ID ${user.id} (${duration}) เรียบร้อยแล้ว`);
+    }
+
+    function openModal(id, focusId) {
+      lastFocusedBeforeModal = document.activeElement;
+      const modal = document.getElementById(id);
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      modal.setAttribute("aria-hidden", "false");
+      requestAnimationFrame(() => modal.classList.add("modal-open"));
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      setTimeout(() => document.getElementById(focusId)?.focus(), 50);
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal || modal.classList.contains("hidden")) return;
+      modal.classList.remove("modal-open");
+      modal.setAttribute("aria-hidden", "true");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 180);
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+        lastFocusedBeforeModal.focus();
       }
     }
 
-    function closeMobileSidebar() {
-      const sidebar = document.getElementById('main-sidebar');
-      const backdrop = document.getElementById('mobile-sidebar-backdrop');
-      if (sidebar) sidebar.classList.remove('sidebar-open');
-      if (backdrop) backdrop.classList.add('hidden');
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+      showToast(`คัดลอก ${txt} แล้ว`);
     }
 
-    lucide.createIcons();
+    document.addEventListener("keydown", e => {
+      const openModals = ["simpleActionModal", "banModal"].filter(id => !document.getElementById(id).classList.contains("hidden"));
+      if (openModals.length === 0) return;
+      const activeId = openModals[openModals.length - 1];
+      const modal = document.getElementById(activeId);
+
+      if (e.key === "Escape") {
+        closeModal(activeId);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusable = modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])');
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById("main-sidebar");
+      const backdrop = document.getElementById("mobile-sidebar-backdrop");
+      if (!sidebar) return;
+      sidebar.classList.toggle("sidebar-open");
+      if (backdrop) backdrop.classList.toggle("hidden");
+    }
+
+    window.toggleRealSidebarGroup = function(headerEl) {
+      const groupWrapper = headerEl.parentElement;
+      const childrenContainer = groupWrapper.querySelector(".real-children-group");
+      const chevron = headerEl.querySelector(".real-group-chevron");
+      if (!childrenContainer) return;
+      childrenContainer.classList.toggle("hidden");
+      const isOpen = !childrenContainer.classList.contains("hidden");
+      headerEl.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (chevron) chevron.classList.toggle("rotate-180", isOpen);
+    };
 
     let toastTimer = null;
     function showToast(msg) {
-      const toast = document.getElementById('toast-box');
-      const msgEl = document.getElementById('toast-message');
+      const toast = document.getElementById("toast-box");
+      const msgEl = document.getElementById("toast-message");
       if (!toast || !msgEl) return;
-
       msgEl.textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      toast.classList.add('translate-y-0', 'opacity-100');
-
+      toast.classList.remove("translate-y-20", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-        toast.classList.remove('translate-y-0', 'opacity-100');
-      }, 2200);
-    }
-  </script>
-  <script>
-    function openConfirmModal(text) {
-      document.getElementById('confirmModalText').textContent = text;
-      const modal = document.getElementById('confirmModal');
-      const content = document.getElementById('confirmModalContent');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      requestAnimationFrame(() => {
-        content.classList.remove('opacity-0', 'scale-95');
-        content.classList.add('opacity-100', 'scale-100');
-      });
+        toast.classList.add("translate-y-20", "opacity-0");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 2400);
     }
 
-    function closeConfirmModal() {
-      const modal = document.getElementById('confirmModal');
-      const content = document.getElementById('confirmModalContent');
-      content.classList.remove('opacity-100', 'scale-100');
-      content.classList.add('opacity-0', 'scale-95');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }, 150);
-    }
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeConfirmModal();
-    });
-
-    const MOCK_USERS = {
-      '11705': { id: 11705, name: 'สมชาย ใจดี', blocked: true, unblocked: false },
-    };
-    let searchedId = null;
-
-    function onUserIdInput(input) {
-      input.value = input.value.replace(/\D/g, '');
-      document.getElementById('search-btn').disabled = !input.value;
-      searchedId = null;
-      renderUnblock();
-    }
-
-    function searchUser(event) {
-      event.preventDefault();
-      const value = document.getElementById('input-user-id').value;
-      if (!value) return;
-      searchedId = value;
-      renderUnblock();
-    }
-
-    function getHint(user) {
-      if (!searchedId) return ['ลองค้นหา User ID 11705 (บัญชีตัวอย่างที่ถูกบล็อก)', 'text-slate-500'];
-      if (!user) return [`ไม่พบ User ID ${searchedId}`, 'text-red-600'];
-      if (user.blocked) return ['บัญชีนี้ถูกบล็อก กด “ปลดบล็อก” เพื่อให้กลับมาใช้งานได้', 'text-amber-700'];
-      return ['ปลดบล็อกแล้ว ผู้ใช้กลับมาใช้งานได้ตามปกติ', 'text-emerald-700'];
-    }
-
-    function renderUserCard(user) {
-      const avatar = user.blocked
-        ? '<div class="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 bg-rose-50 text-rose-600 border border-rose-200"><i data-lucide="user-x" class="w-5 h-5"></i></div>'
-        : '<div class="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 bg-emerald-50 text-emerald-600 border border-emerald-200"><i data-lucide="user-check" class="w-5 h-5"></i></div>';
-      const badge = user.blocked
-        ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-rose-50 text-rose-700 border border-rose-200"><i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>ถูกบล็อก</span>'
-        : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap bg-emerald-50 text-emerald-700 border border-emerald-200"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i>ปลดบล็อกแล้ว</span>';
-      const action = user.blocked
-        ? '<button type="button" onclick="openUnblockModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-colors cursor-pointer"><i data-lucide="lock-open" class="w-4 h-4"></i>ปลดบล็อก</button>'
-        : '';
-
-      return `
-        <div class="flex flex-col gap-4">
-          <div class="flex flex-wrap items-center gap-3">
-            ${avatar}
-            <div class="flex-1 min-w-[8rem]">
-              <div class="text-[15px] font-bold text-slate-900">${user.name}</div>
-              <div class="text-xs text-slate-500 font-mono-code">User ID ${user.id}</div>
-            </div>
-            ${badge}
-          </div>
-          ${action}
-        </div>`;
-    }
-
-    function renderUnblock() {
-      const user = searchedId ? MOCK_USERS[searchedId] : null;
-      const [hintText, hintTone] = getHint(user);
-      const hint = document.getElementById('search-hint');
-      hint.textContent = hintText;
-      hint.className = `text-xs mt-2 mb-0 min-h-[18px] ${hintTone}`;
-
-      const status = document.getElementById('user-status');
-      if (!searchedId) {
-        status.innerHTML = '<div class="p-5 border border-slate-300 border-dashed rounded-xl bg-white/50 text-center text-slate-400 text-xs">กรอก User ID แล้วกดค้นหา เพื่อดูว่าบัญชีถูกบล็อกหรือไม่</div>';
-      } else if (!user) {
-        status.innerHTML = `<div class="flex items-center gap-2 p-3 rounded-xl border border-red-200 bg-red-50 text-red-700 text-sm font-semibold"><i data-lucide="search-x" class="w-4 h-4 flex-shrink-0"></i>ไม่พบ User ID ${searchedId}</div>`;
-      } else {
-        status.innerHTML = renderUserCard(user);
-      }
-      lucide.createIcons();
-    }
-
-    function openUnblockModal() {
-      const user = MOCK_USERS[searchedId];
-      openConfirmModal(`User ID ${user.id} (${user.name}) จะกลับมาใช้งานได้ทันที`);
-    }
-
-    function confirmAction() {
-      const user = MOCK_USERS[searchedId];
-      closeConfirmModal();
-      user.blocked = false;
-      user.unblocked = true;
-      renderUnblock();
-      showToast(`ปลดบล็อก User ID ${user.id} สำเร็จ`);
-    }
-
-    renderUnblock();
-  </script>
-  <script>
-    window.toggleRealSidebarGroup = function(headerEl) {
-      if (!headerEl) return;
-      const group = headerEl.parentElement;
-      const children = group ? group.querySelector('.real-children-group') : null;
-      const chevron = headerEl.querySelector('.real-group-chevron');
-      if (children) children.classList.toggle('hidden');
-      if (chevron) chevron.classList.toggle('rotate-180');
-    };
+    renderWorkspace();
   </script>
 </body>
 </html>
